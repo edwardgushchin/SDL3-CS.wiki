@@ -31,8 +31,8 @@ This updates any TTF_Text objects using this font.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to modify. |
-| $(IntPtr fallback.Name) | $directionIntPtr | the font to add as a fallback. |
+| `font` | `IntPtr` | the font to modify. |
+| `fallback` | `IntPtr` | the font to add as a fallback. |
 
 **Returns**
 
@@ -62,9 +62,9 @@ Append UTF-8 text to a text object. This function may cause the internal text re
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to modify. |
-| $(System.String string.Name) | $directionstring | the UTF-8 text to insert. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length of the text, in bytes, or 0 for `null` terminated text. |
+| `text` | `IntPtr` | the `TTF.TTFText` to modify. |
+| `string` | `string` | the UTF-8 text to insert. |
+| `length` | `UIntPtr` | the length of the text, in bytes, or 0 for `null` terminated text. |
 
 **Returns**
 
@@ -96,7 +96,7 @@ This updates any TTF_Text objects using this font.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to modify. |
+| `font` | `IntPtr` | the font to modify. |
 
 **Thread safety**
 
@@ -126,7 +126,7 @@ The font is not valid after being passed to this function. String pointers from 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to dispose of. |
+| `font` | `IntPtr` | the font to dispose of. |
 
 **Thread safety**
 
@@ -156,7 +156,7 @@ When done with the returned TTF_Font, use `TTF.CloseFont` to dispose of it.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr existingFont.Name) | $directionIntPtr | the font to copy. |
+| `existingFont` | `IntPtr` | the font to copy. |
 
 **Returns**
 
@@ -186,7 +186,7 @@ Create a text engine for drawing text with the SDL GPU API.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | the SDL_GPUDevice to use for creating textures and drawing text. |
+| `device` | `IntPtr` | the SDL_GPUDevice to use for creating textures and drawing text. |
 
 **Returns**
 
@@ -221,7 +221,7 @@ These are the supported properties:
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to use. |
+| `props` | `uint` | the properties to use. |
 
 **Returns**
 
@@ -251,7 +251,7 @@ Create a text engine for drawing text on an SDL renderer.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer to use for creating textures and drawing text. |
+| `renderer` | `IntPtr` | the renderer to use for creating textures and drawing text. |
 
 **Returns**
 
@@ -286,7 +286,7 @@ These are the supported properties:
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to use. |
+| `props` | `uint` | the properties to use. |
 
 **Returns**
 
@@ -340,10 +340,10 @@ Create a text object from UTF-8 text and a text engine.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr engine.Name) | $directionIntPtr | the text engine to use when creating the text object, may be `null`. |
-| $(IntPtr font.Name) | $directionIntPtr | the font to render with. |
-| $(System.String text.Name) | $directionstring | the text to use, in UTF-8 encoding. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length of the text, in bytes, or 0 for `null` terminated text. |
+| `engine` | `IntPtr` | the text engine to use when creating the text object, may be `null`. |
+| `font` | `IntPtr` | the font to render with. |
+| `text` | `string` | the text to use, in UTF-8 encoding. |
+| `length` | `UIntPtr` | the length of the text, in bytes, or 0 for `null` terminated text. |
 
 **Returns**
 
@@ -373,9 +373,9 @@ Delete UTF-8 text from a text object. This function may cause the internal text 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to modify. |
-| $(Int32 offset.Name) | $directionint | the offset, in bytes, from the beginning of the string if >= 0, the offset from the end of the string if < 0. Note that this does not do UTF-8 validation, so you should only delete at UTF-8 sequence boundaries. |
-| $(Int32 length.Name) | $directionint | the length of text to delete, in bytes, or -1 for the remainder of the string. |
+| `text` | `IntPtr` | the `TTF.TTFText` to modify. |
+| `offset` | `int` | the offset, in bytes, from the beginning of the string if >= 0, the offset from the end of the string if < 0. Note that this does not do UTF-8 validation, so you should only delete at UTF-8 sequence boundaries. |
+| `length` | `int` | the length of text to delete, in bytes, or -1 for the remainder of the string. |
 
 **Returns**
 
@@ -407,7 +407,7 @@ All text created by this engine should be destroyed before calling this function
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr engine.Name) | $directionIntPtr | a TTF_TextEngine object created with `TTF.CreateGPUTextEngine`. |
+| `engine` | `IntPtr` | a TTF_TextEngine object created with `TTF.CreateGPUTextEngine`. |
 
 **Thread safety**
 
@@ -435,7 +435,7 @@ All text created by this engine should be destroyed before calling this function
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr engine.Name) | $directionIntPtr | a TTF_TextEngine object created with `TTF.CreateRendererTextEngine`. |
+| `engine` | `IntPtr` | a TTF_TextEngine object created with `TTF.CreateRendererTextEngine`. |
 
 **Thread safety**
 
@@ -463,7 +463,7 @@ All text created by this engine should be destroyed before calling this function
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr engine.Name) | $directionIntPtr | a TTF_TextEngine object created with `TTF.CreateSurfaceTextEngine`. |
+| `engine` | `IntPtr` | a TTF_TextEngine object created with `TTF.CreateSurfaceTextEngine`. |
 
 **Thread safety**
 
@@ -489,7 +489,7 @@ Destroy a text object created by a text engine.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the text to destroy. |
+| `text` | `IntPtr` | the text to destroy. |
 
 **Thread safety**
 
@@ -517,9 +517,9 @@ Draw text to an SDL renderer.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the text to draw. |
-| $(Single x.Name) | $directionfloat | the x coordinate in pixels, positive from the left edge towards the right. |
-| $(Single y.Name) | $directionfloat | the y coordinate in pixels, positive from the top edge towards the bottom. |
+| `text` | `IntPtr` | the text to draw. |
+| `x` | `float` | the x coordinate in pixels, positive from the left edge towards the right. |
+| `y` | `float` | the y coordinate in pixels, positive from the top edge towards the bottom. |
 
 **Returns**
 
@@ -551,10 +551,10 @@ Draw text to an SDL surface.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the text to draw. |
-| $(Int32 x.Name) | $directionint | the x coordinate in pixels, positive from the left edge towards the right. |
-| $(Int32 y.Name) | $directionint | the y coordinate in pixels, positive from the top edge towards the bottom. |
-| $(IntPtr surface.Name) | $directionIntPtr | the surface to draw on. |
+| `text` | `IntPtr` | the text to draw. |
+| `x` | `int` | the x coordinate in pixels, positive from the left edge towards the right. |
+| `y` | `int` | the y coordinate in pixels, positive from the top edge towards the bottom. |
+| `surface` | `IntPtr` | the surface to draw on. |
 
 **Returns**
 
@@ -584,8 +584,8 @@ Check whether a glyph is provided by the font for a UNICODE codepoint.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
-| $(UInt32 ch.Name) | $directionuint | the codepoint to check. |
+| `font` | `IntPtr` | the font to query. |
+| `ch` | `uint` | the codepoint to check. |
 
 **Returns**
 
@@ -617,7 +617,7 @@ A "fixed-width" font means all glyphs are the same width across; a lowercase 'i'
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
+| `font` | `IntPtr` | the font to query. |
 
 **Returns**
 
@@ -649,7 +649,7 @@ Scalability lets us distinguish between outline and bitmap fonts.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
+| `font` | `IntPtr` | the font to query. |
 
 **Returns**
 
@@ -681,7 +681,7 @@ This is a positive value, relative to the baseline.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
+| `font` | `IntPtr` | the font to query. |
 
 **Returns**
 
@@ -713,7 +713,7 @@ This is a negative value, relative to the baseline.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
+| `font` | `IntPtr` | the font to query. |
 
 **Returns**
 
@@ -745,7 +745,7 @@ This defaults to `TTF.Direction.Invalid` if it hasn't been set.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
+| `font` | `IntPtr` | the font to query. |
 
 **Returns**
 
@@ -775,9 +775,9 @@ Get font target resolutions, in dots per inch.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
-| $(Int32& hdpi.Name) | $directionint | a pointer filled in with the target horizontal DPI. |
-| $(Int32& vdpi.Name) | $directionint | a pointer filled in with the target vertical DPI. |
+| `font` | `IntPtr` | the font to query. |
+| `hdpi` | `out int` | a pointer filled in with the target horizontal DPI. |
+| `vdpi` | `out int` | a pointer filled in with the target vertical DPI. |
 
 **Returns**
 
@@ -811,7 +811,7 @@ Note that the returned string is to internal storage, and should not be modified
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
+| `font` | `IntPtr` | the font to query. |
 
 **Returns**
 
@@ -843,7 +843,7 @@ The generation is incremented each time font properties change that require rebu
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
+| `font` | `IntPtr` | the font to query. |
 
 **Returns**
 
@@ -875,7 +875,7 @@ This is usually equal to point size.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
+| `font` | `IntPtr` | the font to query. |
 
 **Returns**
 
@@ -913,7 +913,7 @@ The hinter setting is a single value:
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
+| `font` | `IntPtr` | the font to query. |
 
 **Returns**
 
@@ -943,7 +943,7 @@ Query whether or not kerning is enabled for a font.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
+| `font` | `IntPtr` | the font to query. |
 
 **Returns**
 
@@ -973,7 +973,7 @@ Query the spacing between lines of text for a font.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
+| `font` | `IntPtr` | the font to query. |
 
 **Returns**
 
@@ -1003,7 +1003,7 @@ Query a font's current outline.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
+| `font` | `IntPtr` | the font to query. |
 
 **Returns**
 
@@ -1039,7 +1039,7 @@ The following read-write properties are provided by SDL:
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
+| `font` | `IntPtr` | the font to query. |
 
 **Returns**
 
@@ -1069,7 +1069,7 @@ Get the script used for text shaping a font.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
+| `font` | `IntPtr` | the font to query. |
 
 **Returns**
 
@@ -1099,7 +1099,7 @@ Query whether Signed Distance Field rendering is enabled for a font.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
+| `font` | `IntPtr` | the font to query. |
 
 **Returns**
 
@@ -1129,7 +1129,7 @@ Get the size of a font.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
+| `font` | `IntPtr` | the font to query. |
 
 **Returns**
 
@@ -1167,7 +1167,7 @@ The font styles are a set of bit flags, OR'd together:
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
+| `font` | `IntPtr` | the font to query. |
 
 **Returns**
 
@@ -1201,7 +1201,7 @@ Note that the returned string is to internal storage, and should not be modified
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
+| `font` | `IntPtr` | the font to query. |
 
 **Returns**
 
@@ -1231,7 +1231,7 @@ Query a font's weight, in terms of the lightness/heaviness of the strokes.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr& font.Name) | $directionIntPtr | the font to query. |
+| `font` | `in IntPtr` | the font to query. |
 
 **Returns**
 
@@ -1261,7 +1261,7 @@ Query a font's current wrap alignment option.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
+| `font` | `IntPtr` | the font to query. |
 
 **Returns**
 
@@ -1293,9 +1293,9 @@ Query the version of the FreeType library in use.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& major.Name) | $directionint | to be filled in with the major version number. Can be `null`. |
-| $(Int32& minor.Name) | $directionint | to be filled in with the minor version number. Can be `null`.. |
-| $(Int32& patch.Name) | $directionint | to be filled in with the param version number. Can be `null`.. |
+| `major` | `out int` | to be filled in with the major version number. Can be `null`. |
+| `minor` | `out int` | to be filled in with the minor version number. Can be `null`.. |
+| `patch` | `out int` | to be filled in with the param version number. Can be `null`.. |
 
 **Thread safety**
 
@@ -1321,9 +1321,9 @@ Get the pixel image for a UNICODE codepoint.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
-| $(UInt32 ch.Name) | $directionuint | the codepoint to check. |
-| $(IntPtr imageType.Name) | $directionIntPtr | a pointer filled in with the glyph image type, may be `null`. |
+| `font` | `IntPtr` | the font to query. |
+| `ch` | `uint` | the codepoint to check. |
+| `imageType` | `IntPtr` | a pointer filled in with the glyph image type, may be `null`. |
 
 **Returns**
 
@@ -1353,9 +1353,9 @@ Get the pixel image for a UNICODE codepoint.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
-| $(UInt32 ch.Name) | $directionuint | the codepoint to check. |
-| $(ImageType& imageType.Name) | $directionTTF.ImageType | a pointer filled in with the glyph image type, may be `null`. |
+| `font` | `IntPtr` | the font to query. |
+| `ch` | `uint` | the codepoint to check. |
+| `imageType` | `out TTF.ImageType` | a pointer filled in with the glyph image type, may be `null`. |
 
 **Returns**
 
@@ -1387,9 +1387,9 @@ This is useful for text engine implementations, which can call this with the `gl
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
-| $(UInt32 glyphIndex.Name) | $directionuint | the index of the glyph to return. |
-| $(IntPtr imageType.Name) | $directionIntPtr | a pointer filled in with the glyph image type, may be `null`. |
+| `font` | `IntPtr` | the font to query. |
+| `glyphIndex` | `uint` | the index of the glyph to return. |
+| `imageType` | `IntPtr` | a pointer filled in with the glyph image type, may be `null`. |
 
 **Returns**
 
@@ -1421,9 +1421,9 @@ This is useful for text engine implementations, which can call this with the `gl
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
-| $(UInt32 glyphIndex.Name) | $directionuint | the index of the glyph to return. |
-| $(ImageType& imageType.Name) | $directionTTF.ImageType | a pointer filled in with the glyph image type, may be `null`. |
+| `font` | `IntPtr` | the font to query. |
+| `glyphIndex` | `uint` | the index of the glyph to return. |
+| `imageType` | `out TTF.ImageType` | a pointer filled in with the glyph image type, may be `null`. |
 
 **Returns**
 
@@ -1453,10 +1453,10 @@ Query the kerning size between the glyphs of two UNICODE codepoints.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
-| $(UInt32 previousCh.Name) | $directionuint | the previous codepoint. |
-| $(UInt32 ch.Name) | $directionuint | the current codepoint. |
-| $(Int32& kerning.Name) | $directionint | a pointer filled in with the kerning size between the two glyphs, in pixels, may be `null`. |
+| `font` | `IntPtr` | the font to query. |
+| `previousCh` | `uint` | the previous codepoint. |
+| `ch` | `uint` | the current codepoint. |
+| `kerning` | `out int` | a pointer filled in with the kerning size between the two glyphs, in pixels, may be `null`. |
 
 **Returns**
 
@@ -1490,13 +1490,13 @@ https://freetype.sourceforge.net/freetype2/docs/tutorial/step2.html
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
-| $(UInt32 ch.Name) | $directionuint | the codepoint to check. |
-| $(Int32& minx.Name) | $directionint | a pointer filled in with the minimum x coordinate of the glyph from the left edge of its bounding box. This value may be negative. |
-| $(Int32& maxx.Name) | $directionint | a pointer filled in with the maximum x coordinate of the glyph from the left edge of its bounding box. |
-| $(Int32& miny.Name) | $directionint | a pointer filled in with the minimum y coordinate of the glyph from the bottom edge of its bounding box. This value may be negative. |
-| $(Int32& maxy.Name) | $directionint | a pointer filled in with the maximum y coordinate of the glyph from the bottom edge of its bounding box. |
-| $(Int32& advance.Name) | $directionint | a pointer filled in with the distance to the next glyph from the left edge of this glyph's bounding box. |
+| `font` | `IntPtr` | the font to query. |
+| `ch` | `uint` | the codepoint to check. |
+| `minx` | `out int` | a pointer filled in with the minimum x coordinate of the glyph from the left edge of its bounding box. This value may be negative. |
+| `maxx` | `out int` | a pointer filled in with the maximum x coordinate of the glyph from the left edge of its bounding box. |
+| `miny` | `out int` | a pointer filled in with the minimum y coordinate of the glyph from the bottom edge of its bounding box. This value may be negative. |
+| `maxy` | `out int` | a pointer filled in with the maximum y coordinate of the glyph from the bottom edge of its bounding box. |
+| `advance` | `out int` | a pointer filled in with the distance to the next glyph from the left edge of this glyph's bounding box. |
 
 **Returns**
 
@@ -1526,7 +1526,7 @@ Get the script used by a 32-bit codepoint.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 ch.Name) | $directionuint | the character code to check. |
+| `ch` | `uint` | the character code to check. |
 
 **Returns**
 
@@ -1562,7 +1562,7 @@ If the text looks blocky use linear filtering.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the text to draw. |
+| `text` | `IntPtr` | the text to draw. |
 
 **Returns**
 
@@ -1592,7 +1592,7 @@ Get the winding order of the vertices returned by `TTF.GetGPUTextDrawData` for a
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr engine.Name) | $directionIntPtr | a TTF_TextEngine object created with `TTF.CreateGPUTextEngine`. |
+| `engine` | `IntPtr` | a TTF_TextEngine object created with `TTF.CreateGPUTextEngine`. |
 
 **Returns**
 
@@ -1624,9 +1624,9 @@ If HarfBuzz is not available, the version reported is 0.0.0.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& major.Name) | $directionint | to be filled in with the major version number. Can be `null`. |
-| $(Int32& minor.Name) | $directionint | to be filled in with the minor version number. Can be `null`.. |
-| $(Int32& patch.Name) | $directionint | to be filled in with the param version number. Can be `null`.. |
+| `major` | `out int` | to be filled in with the major version number. Can be `null`. |
+| `minor` | `out int` | to be filled in with the minor version number. Can be `null`.. |
+| `patch` | `out int` | to be filled in with the param version number. Can be `null`.. |
 
 **Thread safety**
 
@@ -1654,9 +1654,9 @@ If called at the end of the text, this will return a zero length substring with 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the TTF_Text to query. |
-| $(SubString& substring.Name) | $directionTTF.SubString | the `TTF.SubString` to query. |
-| $(SubString& next.Name) | $directionTTF.SubString | a pointer filled in with the next substring. |
+| `text` | `IntPtr` | the TTF_Text to query. |
+| `substring` | `in TTF.SubString` | the `TTF.SubString` to query. |
+| `next` | `out TTF.SubString` | a pointer filled in with the next substring. |
 
 **Returns**
 
@@ -1686,7 +1686,7 @@ Query the number of faces of a font.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
+| `font` | `IntPtr` | the font to query. |
 
 **Returns**
 
@@ -1718,9 +1718,9 @@ If called at the start of the text, this will return a zero length substring wit
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the TTF_Text to query. |
-| $(SubString& substring.Name) | $directionTTF.SubString | the `TTF.SubString` to query. |
-| $(SubString& previous.Name) | $directionTTF.SubString | `true` on success or `false` on failure; call `SDL.GetError` for more information. |
+| `text` | `IntPtr` | the TTF_Text to query. |
+| `substring` | `in TTF.SubString` | the `TTF.SubString` to query. |
+| `previous` | `out TTF.SubString` | `true` on success or `false` on failure; call `SDL.GetError` for more information. |
 
 **Thread safety**
 
@@ -1748,11 +1748,11 @@ This will report the width and height, in pixels, of the space that the specifie
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
-| $(Byte* text.Name) | $directionbyte* | text to calculate, in UTF-8 encoding. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length of the text, in bytes, or 0 for `null` terminated text. |
-| $(Int32& w.Name) | $directionint | will be filled with width, in pixels, on return. |
-| $(Int32& h.Name) | $directionint | will be filled with height, in pixels, on return. |
+| `font` | `IntPtr` | the font to query. |
+| `text` | `byte*` | text to calculate, in UTF-8 encoding. |
+| `length` | `UIntPtr` | the length of the text, in bytes, or 0 for `null` terminated text. |
+| `w` | `out int` | will be filled with width, in pixels, on return. |
+| `h` | `out int` | will be filled with height, in pixels, on return. |
 
 **Returns**
 
@@ -1784,11 +1784,11 @@ This will report the width and height, in pixels, of the space that the specifie
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
-| $(IntPtr text.Name) | $directionIntPtr | text to calculate, in UTF-8 encoding. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length of the text, in bytes, or 0 for `null` terminated text. |
-| $(Int32& w.Name) | $directionint | will be filled with width, in pixels, on return. |
-| $(Int32& h.Name) | $directionint | will be filled with height, in pixels, on return. |
+| `font` | `IntPtr` | the font to query. |
+| `text` | `IntPtr` | text to calculate, in UTF-8 encoding. |
+| `length` | `UIntPtr` | the length of the text, in bytes, or 0 for `null` terminated text. |
+| `w` | `out int` | will be filled with width, in pixels, on return. |
+| `h` | `out int` | will be filled with height, in pixels, on return. |
 
 **Returns**
 
@@ -1820,11 +1820,11 @@ This will report the width and height, in pixels, of the space that the specifie
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
-| $(System.String text.Name) | $directionstring | text to calculate, in UTF-8 encoding. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length of the text, in bytes, or 0 for `null` terminated text. |
-| $(Int32& w.Name) | $directionint | will be filled with width, in pixels, on return. |
-| $(Int32& h.Name) | $directionint | will be filled with height, in pixels, on return. |
+| `font` | `IntPtr` | the font to query. |
+| `text` | `string` | text to calculate, in UTF-8 encoding. |
+| `length` | `UIntPtr` | the length of the text, in bytes, or 0 for `null` terminated text. |
+| `w` | `out int` | will be filled with width, in pixels, on return. |
+| `h` | `out int` | will be filled with height, in pixels, on return. |
 
 **Returns**
 
@@ -1860,12 +1860,12 @@ If wrap_width is 0, this function will only wrap on newline characters.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
-| $(System.String text.Name) | $directionstring | text to calculate, in UTF-8 encoding. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length of the text, in bytes, or 0 for `null` terminated text. |
-| $(Int32 wrapWidth.Name) | $directionint | the maximum width or 0 to wrap on newline characters. |
-| $(Int32& w.Name) | $directionint | will be filled with width, in pixels, on return. |
-| $(Int32& h.Name) | $directionint | will be filled with height, in pixels, on return. |
+| `font` | `IntPtr` | the font to query. |
+| `text` | `string` | text to calculate, in UTF-8 encoding. |
+| `length` | `UIntPtr` | the length of the text, in bytes, or 0 for `null` terminated text. |
+| `wrapWidth` | `int` | the maximum width or 0 to wrap on newline characters. |
+| `w` | `out int` | will be filled with width, in pixels, on return. |
+| `h` | `out int` | will be filled with height, in pixels, on return. |
 
 **Returns**
 
@@ -1895,11 +1895,11 @@ Get the color of a text object.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to query. |
-| $(Byte& r.Name) | $directionbyte | a pointer filled in with the red color value in the range of 0-255, may be `null`. |
-| $(Byte& g.Name) | $directionbyte | a pointer filled in with the green color value in the range of 0-255, may be `null`. |
-| $(Byte& b.Name) | $directionbyte | a pointer filled in with the blue color value in the range of 0-255, may be `null`. |
-| $(Byte& a.Name) | $directionbyte | a pointer filled in with the alpha value in the range of 0-255, may be `null`. |
+| `text` | `IntPtr` | the `TTF.TTFText` to query. |
+| `r` | `out byte` | a pointer filled in with the red color value in the range of 0-255, may be `null`. |
+| `g` | `out byte` | a pointer filled in with the green color value in the range of 0-255, may be `null`. |
+| `b` | `out byte` | a pointer filled in with the blue color value in the range of 0-255, may be `null`. |
+| `a` | `out byte` | a pointer filled in with the alpha value in the range of 0-255, may be `null`. |
 
 **Returns**
 
@@ -1929,11 +1929,11 @@ Get the color of a text object.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to query. |
-| $(Single& r.Name) | $directionfloat | a pointer filled in with the red color value, normally in the range of 0-1, may be `null`. |
-| $(Single& g.Name) | $directionfloat | a pointer filled in with the green color value, normally in the range of 0-1, may be `null`. |
-| $(Single& b.Name) | $directionfloat | a pointer filled in with the blue color value, normally in the range of 0-1, may be `null`. |
-| $(Single& a.Name) | $directionfloat | a pointer filled in with the alpha value in the range of 0-1, may be `null`. |
+| `text` | `IntPtr` | the `TTF.TTFText` to query. |
+| `r` | `out float` | a pointer filled in with the red color value, normally in the range of 0-1, may be `null`. |
+| `g` | `out float` | a pointer filled in with the green color value, normally in the range of 0-1, may be `null`. |
+| `b` | `out float` | a pointer filled in with the blue color value, normally in the range of 0-1, may be `null`. |
+| `a` | `out float` | a pointer filled in with the alpha value in the range of 0-1, may be `null`. |
 
 **Returns**
 
@@ -1965,7 +1965,7 @@ This defaults to the direction of the font used by the text object.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the text to query. |
+| `text` | `IntPtr` | the text to query. |
 
 **Returns**
 
@@ -1995,7 +1995,7 @@ Get the text engine used by a text object.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to query. |
+| `text` | `IntPtr` | the `TTF.TTFText` to query. |
 
 **Returns**
 
@@ -2025,7 +2025,7 @@ Get the font used by a text object.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to query. |
+| `text` | `IntPtr` | the `TTF.TTFText` to query. |
 
 **Returns**
 
@@ -2055,9 +2055,9 @@ Get the position of a text object.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to query. |
-| $(Int32& x.Name) | $directionint | a pointer filled in with the x offset of the upper left corner of this text in pixels, may be `null`. |
-| $(Int32& y.Name) | $directionint | a pointer filled in with the y offset of the upper left corner of this text in pixels, may be `null`. |
+| `text` | `IntPtr` | the `TTF.TTFText` to query. |
+| `x` | `out int` | a pointer filled in with the x offset of the upper left corner of this text in pixels, may be `null`. |
+| `y` | `out int` | a pointer filled in with the y offset of the upper left corner of this text in pixels, may be `null`. |
 
 **Returns**
 
@@ -2087,7 +2087,7 @@ Get the properties associated with a text object.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to query. |
+| `text` | `IntPtr` | the `TTF.TTFText` to query. |
 
 **Returns**
 
@@ -2119,7 +2119,7 @@ This defaults to the script of the font used by the text object.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the text to query. |
+| `text` | `IntPtr` | the text to query. |
 
 **Returns**
 
@@ -2151,9 +2151,9 @@ The size of the text may change when the font or font style and size change.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to query. |
-| $(Int32& w.Name) | $directionint | a pointer filled in with the width of the text, in pixels, may be `null`. |
-| $(Int32& h.Name) | $directionint | a pointer filled in with the height of the text, in pixels, may be `null`. |
+| `text` | `IntPtr` | the `TTF.TTFText` to query. |
+| `w` | `out int` | a pointer filled in with the width of the text, in pixels, may be `null`. |
+| `h` | `out int` | a pointer filled in with the height of the text, in pixels, may be `null`. |
 
 **Returns**
 
@@ -2185,9 +2185,9 @@ If `offset` is less than 0, this will return a zero length substring at the begi
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to query. |
-| $(Int32 offset.Name) | $directionint | a byte offset into the text string. |
-| $(SubString& substring.Name) | $directionTTF.SubString | a pointer filled in with the substring containing the offset. |
+| `text` | `IntPtr` | the `TTF.TTFText` to query. |
+| `offset` | `int` | a byte offset into the text string. |
+| `substring` | `out TTF.SubString` | a pointer filled in with the substring containing the offset. |
 
 **Returns**
 
@@ -2219,9 +2219,9 @@ If `line` is less than 0, this will return a zero length substring at the beginn
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to query. |
-| $(Int32 line.Name) | $directionint | a zero-based line index, in the range [0 .. Text.NumLines-1]. |
-| $(SubString& substring.Name) | $directionTTF.SubString | a pointer filled in with the substring containing the offset. |
+| `text` | `IntPtr` | the `TTF.TTFText` to query. |
+| `line` | `int` | a zero-based line index, in the range [0 .. Text.NumLines-1]. |
+| `substring` | `out TTF.SubString` | a pointer filled in with the substring containing the offset. |
 
 **Returns**
 
@@ -2253,10 +2253,10 @@ This will return the closest substring of text to the given point.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to query. |
-| $(Int32 x.Name) | $directionint | the x coordinate relative to the left side of the text, may be outside the bounds of the text area. |
-| $(Int32 y.Name) | $directionint | the y coordinate relative to the top side of the text, may be outside the bounds of the text area. |
-| $(SubString& substring.Name) | $directionTTF.SubString | a pointer filled in with the closest substring of text to the given point. |
+| `text` | `IntPtr` | the `TTF.TTFText` to query. |
+| `x` | `int` | the x coordinate relative to the left side of the text, may be outside the bounds of the text area. |
+| `y` | `int` | the y coordinate relative to the top side of the text, may be outside the bounds of the text area. |
+| `substring` | `out TTF.SubString` | a pointer filled in with the closest substring of text to the given point. |
 
 **Returns**
 
@@ -2286,10 +2286,10 @@ Get the substrings of a text object that contain a range of text.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to query. |
-| $(Int32 offset.Name) | $directionint | a byte offset into the text string. |
-| $(Int32 length.Name) | $directionint | the length of the range being queried, in bytes, or -1 for the remainder of the string. |
-| $(Int32& count.Name) | $directionint | a pointer filled in with the number of substrings returned, may be `null`. |
+| `text` | `IntPtr` | the `TTF.TTFText` to query. |
+| `offset` | `int` | a byte offset into the text string. |
+| `length` | `int` | the length of the range being queried, in bytes, or -1 for the remainder of the string. |
+| `count` | `out int` | a pointer filled in with the number of substrings returned, may be `null`. |
 
 **Returns**
 
@@ -2313,8 +2313,8 @@ Get whether wrapping is enabled on a text object.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to query. |
-| $(Int32& wrapWidth.Name) | $directionint | a pointer filled in with the maximum width in pixels or 0 if the text is being wrapped on newline characters. |
+| `text` | `IntPtr` | the `TTF.TTFText` to query. |
+| `wrapWidth` | `out int` | a pointer filled in with the maximum width in pixels or 0 if the text is being wrapped on newline characters. |
 
 **Returns**
 
@@ -2368,10 +2368,10 @@ Insert UTF-8 text into a text object. This function may cause the internal text 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to modify. |
-| $(Int32 offset.Name) | $directionint | the offset, in bytes, from the beginning of the string if >= 0, the offset from the end of the string if < 0. Note that this does not do UTF-8 validation, so you should only insert at UTF-8 sequence boundaries. |
-| $(System.String string.Name) | $directionstring | the UTF-8 text to insert. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length of the text, in bytes, or 0 for `null` terminated text. |
+| `text` | `IntPtr` | the `TTF.TTFText` to modify. |
+| `offset` | `int` | the offset, in bytes, from the beginning of the string if >= 0, the offset from the end of the string if < 0. Note that this does not do UTF-8 validation, so you should only insert at UTF-8 sequence boundaries. |
+| `string` | `string` | the UTF-8 text to insert. |
+| `length` | `UIntPtr` | the length of the text, in bytes, or 0 for `null` terminated text. |
 
 **Returns**
 
@@ -2405,12 +2405,12 @@ This does not need to render the string to do this calculation.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to query. |
-| $(System.String text.Name) | $directionstring | text to calculate, in UTF-8 encoding. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length of the text, in bytes, or 0 for `null` terminated text. |
-| $(Int32 maxWidth.Name) | $directionint | maximum width, in pixels, available for the string, or 0 for unbounded width. |
-| $(Int32& measuredWidth.Name) | $directionint | a pointer filled in with the width, in pixels, of the string that will fit, may be `null`. |
-| $(UInt64& measuredLength.Name) | $directionulong | a pointer filled in with the length, in bytes, of the string that will fit, may be `null`. |
+| `font` | `IntPtr` | the font to query. |
+| `text` | `string` | text to calculate, in UTF-8 encoding. |
+| `length` | `UIntPtr` | the length of the text, in bytes, or 0 for `null` terminated text. |
+| `maxWidth` | `int` | maximum width, in pixels, available for the string, or 0 for unbounded width. |
+| `measuredWidth` | `out int` | a pointer filled in with the width, in pixels, of the string that will fit, may be `null`. |
+| `measuredLength` | `out ulong` | a pointer filled in with the length, in bytes, of the string that will fit, may be `null`. |
 
 **Returns**
 
@@ -2444,8 +2444,8 @@ When done with the returned TTF_Font, use `TTF.CloseFont` to dispose of it.
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String file.Name) | $directionstring | path to font file. |
-| $(Single ptsize.Name) | $directionfloat | point size to use for the newly-opened font. |
+| `file` | `string` | path to font file. |
+| `ptsize` | `float` | point size to use for the newly-opened font. |
 
 **Returns**
 
@@ -2481,9 +2481,9 @@ When done with the returned TTF_Font, use `TTF.CloseFont` to dispose of it.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream to provide a font file's data. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close `src` when the font is closed, `false` to leave it open. |
-| $(Single ptsize.Name) | $directionfloat | point size to use for the newly-opened font. |
+| `src` | `IntPtr` | an SDL_IOStream to provide a font file's data. |
+| `closeio` | `bool` | `true` to close `src` when the font is closed, `false` to leave it open. |
+| `ptsize` | `float` | point size to use for the newly-opened font. |
 
 **Returns**
 
@@ -2525,7 +2525,7 @@ These are the supported properties:
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to use. |
+| `props` | `uint` | the properties to use. |
 
 **Returns**
 
@@ -2583,8 +2583,8 @@ This updates any TTF_Text objects using this font.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to modify. |
-| $(IntPtr fallback.Name) | $directionIntPtr | the font to remove as a fallback. |
+| `font` | `IntPtr` | the font to modify. |
+| `fallback` | `IntPtr` | the font to remove as a fallback. |
 
 **Thread safety**
 
@@ -2616,9 +2616,9 @@ You can render at other quality levels with `TTF.RenderGlyphSolid`, `TTF.RenderG
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to render with. |
-| $(UInt64 ch.Name) | $directionulong | the codepoint to render. |
-| $(Color fg.Name) | $directionSDL.Color | the foreground color for the text. |
+| `font` | `IntPtr` | the font to render with. |
+| `ch` | `ulong` | the codepoint to render. |
+| `fg` | `SDL.Color` | the foreground color for the text. |
 
 **Returns**
 
@@ -2654,10 +2654,10 @@ You can render at other quality levels with `TTF.RenderGlyphSolid`, `TTF.RenderG
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to render with. |
-| $(UInt32 ch.Name) | $directionuint | the codepoint to render. |
-| $(Color fg.Name) | $directionSDL.Color | the foreground color for the text. |
-| $(Color bg.Name) | $directionSDL.Color | the background color for the text. |
+| `font` | `IntPtr` | the font to render with. |
+| `ch` | `uint` | the codepoint to render. |
+| `fg` | `SDL.Color` | the foreground color for the text. |
+| `bg` | `SDL.Color` | the background color for the text. |
 
 **Returns**
 
@@ -2693,10 +2693,10 @@ You can render at other quality levels with `TTF.RenderGlyphSolid`, `TTF.RenderG
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to render with. |
-| $(UInt32 ch.Name) | $directionuint | the codepoint to render. |
-| $(Color fg.Name) | $directionSDL.Color | the foreground color for the text. |
-| $(Color bg.Name) | $directionSDL.Color | the background color for the text. |
+| `font` | `IntPtr` | the font to render with. |
+| `ch` | `uint` | the codepoint to render. |
+| `fg` | `SDL.Color` | the foreground color for the text. |
+| `bg` | `SDL.Color` | the background color for the text. |
 
 **Returns**
 
@@ -2732,9 +2732,9 @@ You can render at other quality levels with `TTF.RenderGlyphShaded`, `TTF.Render
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to render with. |
-| $(UInt32 ch.Name) | $directionuint | the character to render. |
-| $(Color fg.Name) | $directionSDL.Color | the foreground color for the text. |
+| `font` | `IntPtr` | the font to render with. |
+| `ch` | `uint` | the character to render. |
+| `fg` | `SDL.Color` | the foreground color for the text. |
 
 **Returns**
 
@@ -2772,10 +2772,10 @@ You can render at other quality levels with `TTF.RenderTextSolid`, `TTF.RenderTe
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to render with. |
-| $(Byte* text.Name) | $directionbyte* | text to render, in UTF-8 encoding. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length of the text, in bytes, or 0 for `null` terminated text. |
-| $(Color fg.Name) | $directionSDL.Color | the foreground color for the text. |
+| `font` | `IntPtr` | the font to render with. |
+| `text` | `byte*` | text to render, in UTF-8 encoding. |
+| `length` | `UIntPtr` | the length of the text, in bytes, or 0 for `null` terminated text. |
+| `fg` | `SDL.Color` | the foreground color for the text. |
 
 **Returns**
 
@@ -2813,10 +2813,10 @@ You can render at other quality levels with `TTF.RenderTextSolid`, `TTF.RenderTe
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to render with. |
-| $(IntPtr text.Name) | $directionIntPtr | text to render, in UTF-8 encoding. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length of the text, in bytes, or 0 for `null` terminated text. |
-| $(Color fg.Name) | $directionSDL.Color | the foreground color for the text. |
+| `font` | `IntPtr` | the font to render with. |
+| `text` | `IntPtr` | text to render, in UTF-8 encoding. |
+| `length` | `UIntPtr` | the length of the text, in bytes, or 0 for `null` terminated text. |
+| `fg` | `SDL.Color` | the foreground color for the text. |
 
 **Returns**
 
@@ -2854,10 +2854,10 @@ You can render at other quality levels with `TTF.RenderTextSolid`, `TTF.RenderTe
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to render with. |
-| $(System.String text.Name) | $directionstring | text to render, in UTF-8 encoding. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length of the text, in bytes, or 0 for `null` terminated text. |
-| $(Color fg.Name) | $directionSDL.Color | the foreground color for the text. |
+| `font` | `IntPtr` | the font to render with. |
+| `text` | `string` | text to render, in UTF-8 encoding. |
+| `length` | `UIntPtr` | the length of the text, in bytes, or 0 for `null` terminated text. |
+| `fg` | `SDL.Color` | the foreground color for the text. |
 
 **Returns**
 
@@ -2895,11 +2895,11 @@ You can render at other quality levels with `TTF.RenderTextSolidWrapped`, `TTF.R
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to render with. |
-| $(System.String text.Name) | $directionstring | text to render, in UTF-8 encoding. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length of the text, in bytes, or 0 for `null` terminated text. |
-| $(Color fg.Name) | $directionSDL.Color | the foreground color for the text. |
-| $(Int32 wrapWidth.Name) | $directionint | the maximum width of the text surface or 0 to wrap on newline characters. |
+| `font` | `IntPtr` | the font to render with. |
+| `text` | `string` | text to render, in UTF-8 encoding. |
+| `length` | `UIntPtr` | the length of the text, in bytes, or 0 for `null` terminated text. |
+| `fg` | `SDL.Color` | the foreground color for the text. |
+| `wrapWidth` | `int` | the maximum width of the text surface or 0 to wrap on newline characters. |
 
 **Returns**
 
@@ -2937,11 +2937,11 @@ You can render at other quality levels with `TTF.RenderTextSolid`, `TTF.RenderTe
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to render with. |
-| $(System.String text.Name) | $directionstring | text to render, in UTF-8 encoding. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length of the text, in bytes, or 0 for `null` terminated text. |
-| $(Color fg.Name) | $directionSDL.Color | the foreground color for the text. |
-| $(Color bg.Name) | $directionSDL.Color | the background color for the text. |
+| `font` | `IntPtr` | the font to render with. |
+| `text` | `string` | text to render, in UTF-8 encoding. |
+| `length` | `UIntPtr` | the length of the text, in bytes, or 0 for `null` terminated text. |
+| `fg` | `SDL.Color` | the foreground color for the text. |
+| `bg` | `SDL.Color` | the background color for the text. |
 
 **Returns**
 
@@ -2979,12 +2979,12 @@ You can render at other quality levels with `TTF.RenderTextSolidWrapped`, `TTF.R
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to render with. |
-| $(System.String text.Name) | $directionstring | text to render, in UTF-8 encoding. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length of the text, in bytes, or 0 for `null` terminated text. |
-| $(Color fg.Name) | $directionSDL.Color | the foreground color for the text. |
-| $(Color bg.Name) | $directionSDL.Color | the background color for the text. |
-| $(Int32 wrapWidth.Name) | $directionint | the maximum width of the text surface or 0 to wrap on newline characters. |
+| `font` | `IntPtr` | the font to render with. |
+| `text` | `string` | text to render, in UTF-8 encoding. |
+| `length` | `UIntPtr` | the length of the text, in bytes, or 0 for `null` terminated text. |
+| `fg` | `SDL.Color` | the foreground color for the text. |
+| `bg` | `SDL.Color` | the background color for the text. |
+| `wrapWidth` | `int` | the maximum width of the text surface or 0 to wrap on newline characters. |
 
 **Returns**
 
@@ -3022,11 +3022,11 @@ You can render at other quality levels with `TTF.RenderTextSolid`, `TTF.RenderTe
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to render with. |
-| $(System.String text.Name) | $directionstring | text to render, in UTF-8 encoding. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length of the text, in bytes, or 0 for `null` terminated text. |
-| $(Color fg.Name) | $directionSDL.Color | the foreground color for the text. |
-| $(Color bg.Name) | $directionSDL.Color | the background color for the text. |
+| `font` | `IntPtr` | the font to render with. |
+| `text` | `string` | text to render, in UTF-8 encoding. |
+| `length` | `UIntPtr` | the length of the text, in bytes, or 0 for `null` terminated text. |
+| `fg` | `SDL.Color` | the foreground color for the text. |
+| `bg` | `SDL.Color` | the background color for the text. |
 
 **Returns**
 
@@ -3064,12 +3064,12 @@ You can render at other quality levels with `TTF.RenderTextSolidWrapped`, `TTF.R
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to render with. |
-| $(System.String text.Name) | $directionstring | text to render, in UTF-8 encoding. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length of the text, in bytes, or 0 for `null` terminated text. |
-| $(Color fg.Name) | $directionSDL.Color | the foreground color for the text. |
-| $(Color bg.Name) | $directionSDL.Color | the background color for the text. |
-| $(Int32 wrapWidth.Name) | $directionint | the maximum width of the text surface or 0 to wrap on newline characters. |
+| `font` | `IntPtr` | the font to render with. |
+| `text` | `string` | text to render, in UTF-8 encoding. |
+| `length` | `UIntPtr` | the length of the text, in bytes, or 0 for `null` terminated text. |
+| `fg` | `SDL.Color` | the foreground color for the text. |
+| `bg` | `SDL.Color` | the background color for the text. |
+| `wrapWidth` | `int` | the maximum width of the text surface or 0 to wrap on newline characters. |
 
 **Returns**
 
@@ -3105,10 +3105,10 @@ You can render at other quality levels with `TTF.RenderTextShaded`, TTF_RenderTe
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to render with. |
-| $(Byte* text.Name) | $directionbyte* | text to render, in UTF-8 encoding. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length of the text, in bytes, or 0 for `null` terminated text. |
-| $(Color fg.Name) | $directionSDL.Color | the foreground color for the text. |
+| `font` | `IntPtr` | the font to render with. |
+| `text` | `byte*` | text to render, in UTF-8 encoding. |
+| `length` | `UIntPtr` | the length of the text, in bytes, or 0 for `null` terminated text. |
+| `fg` | `SDL.Color` | the foreground color for the text. |
 
 **Returns**
 
@@ -3146,10 +3146,10 @@ You can render at other quality levels with `TTF.RenderTextShaded`, TTF_RenderTe
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to render with. |
-| $(IntPtr text.Name) | $directionIntPtr | text to render, in UTF-8 encoding. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length of the text, in bytes, or 0 for `null` terminated text. |
-| $(Color fg.Name) | $directionSDL.Color | the foreground color for the text. |
+| `font` | `IntPtr` | the font to render with. |
+| `text` | `IntPtr` | text to render, in UTF-8 encoding. |
+| `length` | `UIntPtr` | the length of the text, in bytes, or 0 for `null` terminated text. |
+| `fg` | `SDL.Color` | the foreground color for the text. |
 
 **Returns**
 
@@ -3187,10 +3187,10 @@ You can render at other quality levels with `TTF.RenderTextShaded`, TTF_RenderTe
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to render with. |
-| $(System.String text.Name) | $directionstring | text to render, in UTF-8 encoding. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length of the text, in bytes, or 0 for `null` terminated text. |
-| $(Color fg.Name) | $directionSDL.Color | the foreground color for the text. |
+| `font` | `IntPtr` | the font to render with. |
+| `text` | `string` | text to render, in UTF-8 encoding. |
+| `length` | `UIntPtr` | the length of the text, in bytes, or 0 for `null` terminated text. |
+| `fg` | `SDL.Color` | the foreground color for the text. |
 
 **Returns**
 
@@ -3228,11 +3228,11 @@ You can render at other quality levels with `TTF.RenderTextShadedWrapped`, `TTF.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to render with. |
-| $(System.String text.Name) | $directionstring | text to render, in UTF-8 encoding. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length of the text, in bytes, or 0 for `null` terminated text. |
-| $(Color fg.Name) | $directionSDL.Color | the foreground color for the text. |
-| $(Int32 wrapLength.Name) | $directionint | the maximum width of the text surface or 0 to wrap on newline characters. |
+| `font` | `IntPtr` | the font to render with. |
+| `text` | `string` | text to render, in UTF-8 encoding. |
+| `length` | `UIntPtr` | the length of the text, in bytes, or 0 for `null` terminated text. |
+| `fg` | `SDL.Color` | the foreground color for the text. |
+| `wrapLength` | `int` | the maximum width of the text surface or 0 to wrap on newline characters. |
 
 **Returns**
 
@@ -3266,8 +3266,8 @@ This updates any TTF_Text objects using this font.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to modify. |
-| $(Direction direction.Name) | $directionTTF.Direction | the new direction for text to flow. |
+| `font` | `IntPtr` | the font to modify. |
+| `direction` | `TTF.Direction` | the new direction for text to flow. |
 
 **Returns**
 
@@ -3307,8 +3307,8 @@ The hinter setting is a single value:
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to set a new hinter setting on. |
-| $(HintingFlags hinting.Name) | $directionTTF.HintingFlags | the new hinter setting. |
+| `font` | `IntPtr` | the font to set a new hinter setting on. |
+| `hinting` | `TTF.HintingFlags` | the new hinter setting. |
 
 **Thread safety**
 
@@ -3338,8 +3338,8 @@ This updates any `TTF.TTFText` objects using this font.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to set kerning on. |
-| $(Boolean enabled.Name) | $directionbool | `true` to enable kerning, `false` to disable. |
+| `font` | `IntPtr` | the font to set kerning on. |
+| `enabled` | `bool` | `true` to enable kerning, `false` to disable. |
 
 **Thread safety**
 
@@ -3369,8 +3369,8 @@ This updates any `TTF.TTFText` objects using this font.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to specify a language for. |
-| $(System.String languageBcp47.Name) | $directionstring | a `null`-terminated string containing the desired language's BCP47 code. Or `null` to reset the value. |
+| `font` | `IntPtr` | the font to specify a language for. |
+| `languageBcp47` | `string` | a `null`-terminated string containing the desired language's BCP47 code. Or `null` to reset the value. |
 
 **Returns**
 
@@ -3402,8 +3402,8 @@ This updates any `TTF.TTFText` objects using this font.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to modify. |
-| $(Int32 lineskip.Name) | $directionint | the new line spacing for the font. |
+| `font` | `IntPtr` | the font to modify. |
+| `lineskip` | `int` | the new line spacing for the font. |
 
 **Thread safety**
 
@@ -3433,8 +3433,8 @@ This updates any `TTF.TTFText` objects using this font, and clears already-gener
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to set a new outline on. |
-| $(Int32 outline.Name) | $directionint | positive outline value, 0 to default. |
+| `font` | `IntPtr` | the font to set a new outline on. |
+| `outline` | `int` | positive outline value, 0 to default. |
 
 **Returns**
 
@@ -3468,8 +3468,8 @@ This updates any `TTF.TTFText` objects using this font.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to modify. |
-| $(UInt32 script.Name) | $directionuint | an [ISO 15924 code](https://unicode.org/iso15924/iso15924-codes.html) . |
+| `font` | `IntPtr` | the font to modify. |
+| `script` | `uint` | an [ISO 15924 code](https://unicode.org/iso15924/iso15924-codes.html) . |
 
 **Returns**
 
@@ -3505,8 +3505,8 @@ This updates any `TTF.TTFText` objects using this font, and clears already-gener
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to set SDF support on. |
-| $(Boolean enabled.Name) | $directionbool | `true` to enable SDF, `false` to disable. |
+| `font` | `IntPtr` | the font to set SDF support on. |
+| `enabled` | `bool` | `true` to enable SDF, `false` to disable. |
 
 **Returns**
 
@@ -3538,8 +3538,8 @@ This updates any `TTF.TTFText` objects using this font, and clears already-gener
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to resize. |
-| $(Single ptsize.Name) | $directionfloat | the new point size. |
+| `font` | `IntPtr` | the font to resize. |
+| `ptsize` | `float` | the new point size. |
 
 **Returns**
 
@@ -3571,10 +3571,10 @@ This updates any `TTF.TTFText` objects using this font, and clears already-gener
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to resize. |
-| $(Single ptsize.Name) | $directionfloat | the new point size. |
-| $(Int32 hdpi.Name) | $directionint | the target horizontal DPI. |
-| $(Int32 vdpi.Name) | $directionint | the target vertical DPI. |
+| `font` | `IntPtr` | the font to resize. |
+| `ptsize` | `float` | the new point size. |
+| `hdpi` | `int` | the target horizontal DPI. |
+| `vdpi` | `int` | the target vertical DPI. |
 
 **Returns**
 
@@ -3614,8 +3614,8 @@ The font styles are a set of bit flags, OR'd together:
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to set a new style on. |
-| $(FontStyleFlags style.Name) | $directionTTF.FontStyleFlags | the new style values to set, OR'd together. |
+| `font` | `IntPtr` | the font to set a new style on. |
+| `style` | `TTF.FontStyleFlags` | the new style values to set, OR'd together. |
 
 **Thread safety**
 
@@ -3643,8 +3643,8 @@ This updates any `TTF.TTFText` objects using this font.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr font.Name) | $directionIntPtr | the font to set a new wrap alignment option on. |
-| $(HorizontalAlignment align.Name) | $directionTTF.HorizontalAlignment | he new wrap alignment option. |
+| `font` | `IntPtr` | the font to set a new wrap alignment option on. |
+| `align` | `TTF.HorizontalAlignment` | he new wrap alignment option. |
 
 **Thread safety**
 
@@ -3670,8 +3670,8 @@ Sets the winding order of the vertices returned by `TTF.GetGPUTextDrawData` for 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr engine.Name) | $directionIntPtr | a TTF_TextEngine object created with `TTF.CreateGPUTextEngine`. |
-| $(GPUTextEngineWinding winding.Name) | $directionTTF.GPUTextEngineWinding | the new winding order option. |
+| `engine` | `IntPtr` | a TTF_TextEngine object created with `TTF.CreateGPUTextEngine`. |
+| `winding` | `TTF.GPUTextEngineWinding` | the new winding order option. |
 
 **Thread safety**
 
@@ -3699,11 +3699,11 @@ The default text color is white (255, 255, 255, 255).
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to modify. |
-| $(Byte r.Name) | $directionbyte | the red color value in the range of 0-255. |
-| $(Byte g.Name) | $directionbyte | the green color value in the range of 0-255. |
-| $(Byte b.Name) | $directionbyte | the blue color value in the range of 0-255. |
-| $(Byte a.Name) | $directionbyte | the alpha value in the range of 0-255. |
+| `text` | `IntPtr` | the `TTF.TTFText` to modify. |
+| `r` | `byte` | the red color value in the range of 0-255. |
+| `g` | `byte` | the green color value in the range of 0-255. |
+| `b` | `byte` | the blue color value in the range of 0-255. |
+| `a` | `byte` | the alpha value in the range of 0-255. |
 
 **Returns**
 
@@ -3735,11 +3735,11 @@ The default text color is white (1.0f, 1.0f, 1.0f, 1.0f).
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to modify. |
-| $(Single r.Name) | $directionfloat | the red color value, normally in the range of 0-1. |
-| $(Single g.Name) | $directionfloat | the green color value, normally in the range of 0-1. |
-| $(Single b.Name) | $directionfloat | the blue color value, normally in the range of 0-1. |
-| $(Single a.Name) | $directionfloat | the alpha value in the range of 0-1. |
+| `text` | `IntPtr` | the `TTF.TTFText` to modify. |
+| `r` | `float` | the red color value, normally in the range of 0-1. |
+| `g` | `float` | the green color value, normally in the range of 0-1. |
+| `b` | `float` | the blue color value, normally in the range of 0-1. |
+| `a` | `float` | the alpha value in the range of 0-1. |
 
 **Returns**
 
@@ -3771,8 +3771,8 @@ This function only supports left-to-right text shaping if SDL_ttf was not built 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the text to modify. |
-| $(Direction direction.Name) | $directionTTF.Direction | the new direction for text to flow. |
+| `text` | `IntPtr` | the text to modify. |
+| `direction` | `TTF.Direction` | the new direction for text to flow. |
 
 **Returns**
 
@@ -3802,8 +3802,8 @@ Set the text engine used by a text object. This function may cause the internal 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to modify. |
-| $(IntPtr engine.Name) | $directionIntPtr | the text engine to use for drawing. |
+| `text` | `IntPtr` | the `TTF.TTFText` to modify. |
+| `engine` | `IntPtr` | the text engine to use for drawing. |
 
 **Returns**
 
@@ -3837,8 +3837,8 @@ This function may cause the internal text representation to be rebuilt.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to modify. |
-| $(IntPtr font.Name) | $directionIntPtr | the font to use, may be `null`. |
+| `text` | `IntPtr` | the `TTF.TTFText` to modify. |
+| `font` | `IntPtr` | the font to use, may be `null`. |
 
 **Returns**
 
@@ -3866,9 +3866,9 @@ This function may cause the internal text representation to be rebuilt.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to modify. |
-| $(Int32 x.Name) | $directionint | the x offset of the upper left corner of this text in pixels. |
-| $(Int32 y.Name) | $directionint | the y offset of the upper left corner of this text in pixels. |
+| `text` | `IntPtr` | the `TTF.TTFText` to modify. |
+| `x` | `int` | the x offset of the upper left corner of this text in pixels. |
+| `y` | `int` | the y offset of the upper left corner of this text in pixels. |
 
 **Returns**
 
@@ -3900,8 +3900,8 @@ TThis returns `false` if SDL_ttf isn't built with HarfBuzz support.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | an [ISO 15924 code](https://unicode.org/iso15924/iso15924-codes.html) . |
-| $(UInt32 script.Name) | $directionuint | a script tag in the format used by HarfBuzz. |
+| `text` | `IntPtr` | an [ISO 15924 code](https://unicode.org/iso15924/iso15924-codes.html) . |
+| `script` | `uint` | a script tag in the format used by HarfBuzz. |
 
 **Returns**
 
@@ -3931,9 +3931,9 @@ Set the UTF-8 text used by a text object. This function may cause the internal t
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to modify. |
-| $(System.String string.Name) | $directionstring | the UTF-8 text to use, may be `null`. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length of the text, in bytes, or 0 for `null` terminated text. |
+| `text` | `IntPtr` | the `TTF.TTFText` to modify. |
+| `string` | `string` | the UTF-8 text to use, may be `null`. |
+| `length` | `UIntPtr` | the length of the text, in bytes, or 0 for `null` terminated text. |
 
 **Returns**
 
@@ -3967,8 +3967,8 @@ This function may cause the internal text representation to be rebuilt.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to modify. |
-| $(Boolean visible.Name) | $directionbool | `true` to show whitespace when wrapping text, `false` to hide it. |
+| `text` | `IntPtr` | the `TTF.TTFText` to modify. |
+| `visible` | `bool` | `true` to show whitespace when wrapping text, `false` to hide it. |
 
 **Returns**
 
@@ -3998,8 +3998,8 @@ Set whether wrapping is enabled on a text object. This function may cause the in
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to modify. |
-| $(Int32 wrapWidth.Name) | $directionint | the maximum width in pixels, 0 to wrap on newline characters. |
+| `text` | `IntPtr` | the `TTF.TTFText` to modify. |
+| `wrapWidth` | `int` | the maximum width in pixels, 0 to wrap on newline characters. |
 
 **Returns**
 
@@ -4029,7 +4029,7 @@ Convert from a 4 character string to a 32-bit tag.
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String string.Name) | $directionstring | the 4 character string to convert. |
+| `string` | `string` | the 4 character string to convert. |
 
 **Returns**
 
@@ -4059,9 +4059,9 @@ Convert from a 32-bit tag to a 4 character string.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 tag.Name) | $directionuint | the 32-bit tag to convert. |
-| $(System.String& string.Name) | $directionstring | a pointer filled in with the 4 character representation of the tag. |
-| $(UIntPtr size.Name) | $directionUIntPtr | the size of the buffer pointed at by string, should be at least 4. |
+| `tag` | `uint` | the 32-bit tag to convert. |
+| `string` | `out string` | a pointer filled in with the 4 character representation of the tag. |
+| `size` | `UIntPtr` | the size of the buffer pointed at by string, should be at least 4. |
 
 **Thread safety**
 
@@ -4087,7 +4087,7 @@ Return whether whitespace is shown when wrapping a text object.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to query. |
+| `text` | `IntPtr` | the `TTF.TTFText` to query. |
 
 **Returns**
 
@@ -4119,7 +4119,7 @@ This is automatically done when the layout is requested or the text is rendered,
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr text.Name) | $directionIntPtr | the `TTF.TTFText` to update. |
+| `text` | `IntPtr` | the `TTF.TTFText` to update. |
 
 **Returns**
 

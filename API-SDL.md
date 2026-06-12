@@ -37,8 +37,8 @@ If the system is waiting for the user to approve access to the camera, as some p
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr camera.Name) | $directionIntPtr | opened camera device. |
-| $(UInt64& timestampNS.Name) | $directionulong | a pointer filled in with the frame's timestamp, or 0 on error. Can be `null`. |
+| `camera` | `IntPtr` | opened camera device. |
+| `timestampNS` | `out ulong` | a pointer filled in with the frame's timestamp, or 0 on error. Can be `null`. |
 
 **Returns**
 
@@ -72,7 +72,7 @@ It is valid to acquire multiple command buffers on the same thread at once. In f
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
+| `device` | `IntPtr` | a GPU context. |
 
 **Returns**
 
@@ -108,11 +108,11 @@ The swapchain texture is managed by the implementation and must not be freed by 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command buffer. |
-| $(IntPtr window.Name) | $directionIntPtr | a window that has been claimed. |
-| $(IntPtr& swapchainTexture.Name) | $directionIntPtr | a pointer filled in with a swapchain texture handle. |
-| $(UInt32& swapchainTextureWidth.Name) | $directionuint | a pointer filled in with the swapchain texture width, may be `null`. |
-| $(UInt32& swapchainTextureHeight.Name) | $directionuint | a pointer filled in with the swapchain texture height, may be `null`. |
+| `commandBuffer` | `IntPtr` | a command buffer. |
+| `window` | `IntPtr` | a window that has been claimed. |
+| `swapchainTexture` | `out IntPtr` | a pointer filled in with a swapchain texture handle. |
+| `swapchainTextureWidth` | `out uint` | a pointer filled in with the swapchain texture width, may be `null`. |
+| `swapchainTextureHeight` | `out uint` | a pointer filled in with the swapchain texture height, may be `null`. |
 
 **Returns**
 
@@ -146,8 +146,8 @@ Note: If you don't know what this function is for, you shouldn't use it!
 
 | Name | Type | Description |
 |---|---|---|
-| $(AtomicInt& a.Name) | $directionSDL.AtomicInt | a pointer to an SDL_AtomicInt variable to be modified. |
-| $(Int32 v.Name) | $directionint | the desired value to add. |
+| `a` | `ref SDL.AtomicInt` | a pointer to an SDL_AtomicInt variable to be modified. |
+| `v` | `int` | the desired value to add. |
 
 **Returns**
 
@@ -181,8 +181,8 @@ Note: If you don't know what this function is for, you shouldn't use it!
 
 | Name | Type | Description |
 |---|---|---|
-| $(AtomicU32& a.Name) | $directionSDL.AtomicU32 | a pointer to an `SDL.AtomicU32` variable to be modified. |
-| $(Int32 v.Name) | $directionint | the desired value to add or subtract. |
+| `a` | `ref SDL.AtomicU32` | a pointer to an `SDL.AtomicU32` variable to be modified. |
+| `v` | `int` | the desired value to add or subtract. |
 
 **Returns**
 
@@ -220,8 +220,8 @@ Note: the callback is called for events posted by the user through `SDL.PushEven
 
 | Name | Type | Description |
 |---|---|---|
-| $(EventFilter filter.Name) | $directionSDL.EventFilter | an `SDL.EventFilter` function to call when an event happens. |
-| $(IntPtr userdata.Name) | $directionIntPtr | a pointer that is passed to `filter`. |
+| `filter` | `SDL.EventFilter` | an `SDL.EventFilter` function to call when an event happens. |
+| `userdata` | `IntPtr` | a pointer that is passed to `filter`. |
 
 **Returns**
 
@@ -266,7 +266,7 @@ This string shows an example of a valid mapping for a gamepad:
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String mapping.Name) | $directionstring | the mapping string. |
+| `mapping` | `string` | the mapping string. |
 
 **Returns**
 
@@ -304,7 +304,7 @@ Mappings not belonging to the current platform or with no platform field specifi
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String file.Name) | $directionstring | the mappings file to load. |
+| `file` | `string` | the mappings file to load. |
 
 **Returns**
 
@@ -344,8 +344,8 @@ This function will load the text database entirely in memory before processing i
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the data stream for the mappings to be added. |
-| $(Boolean closeio.Name) | $directionbool | if `true`, calls `SDL.CloseIO` on `src` before returning, even in the case of an error. |
+| `src` | `IntPtr` | the data stream for the mappings to be added. |
+| `closeio` | `bool` | if `true`, calls `SDL.CloseIO` on `src` before returning, even in the case of an error. |
 
 **Returns**
 
@@ -377,9 +377,9 @@ The callback function is called _during_ this function, to provide it an initial
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String name.Name) | $directionstring | the hint to watch. |
-| $(HintCallback callback.Name) | $directionSDL.HintCallback | An `SDL.HintCallback` function that will be called when the hint value changes. |
-| $(IntPtr userdata.Name) | $directionIntPtr | a pointer to pass to the callback function. |
+| `name` | `string` | the hint to watch. |
+| `callback` | `SDL.HintCallback` | An `SDL.HintCallback` function that will be called when the hint value changes. |
+| `userdata` | `IntPtr` | a pointer to pass to the callback function. |
 
 **Returns**
 
@@ -413,8 +413,8 @@ This function adds a reference to the alternate version, so you should call `SDL
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to update. |
-| $(IntPtr image.Name) | $directionIntPtr | a pointer to an alternate `SDL.Surface` to associate with this surface. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to update. |
+| `image` | `IntPtr` | a pointer to an alternate `SDL.Surface` to associate with this surface. |
 
 **Returns**
 
@@ -452,9 +452,9 @@ Timing may be inexact due to OS scheduling. Be sure to note the current time wit
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 interval.Name) | $directionuint | the timer delay, in milliseconds, passed to `callback`. |
-| $(TimerCallback callback.Name) | $directionSDL.TimerCallback | the `SDL.TimerCallback` function to call when the specified `interval` elapses. |
-| $(IntPtr userdata.Name) | $directionIntPtr | a pointer that is passed to `callback`. |
+| `interval` | `uint` | the timer delay, in milliseconds, passed to `callback`. |
+| `callback` | `SDL.TimerCallback` | the `SDL.TimerCallback` function to call when the specified `interval` elapses. |
+| `userdata` | `IntPtr` | a pointer that is passed to `callback`. |
 
 **Returns**
 
@@ -492,9 +492,9 @@ Timing may be inexact due to OS scheduling. Be sure to note the current time wit
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt64 interval.Name) | $directionulong | the timer delay, in nanoseconds, passed to `callback`. |
-| $(NSTimerCallback callback.Name) | $directionSDL.NSTimerCallback | the `SDL.TimerCallback` function to call when the specified `interval` elapses. |
-| $(IntPtr userdata.Name) | $directionIntPtr | a pointer that is passed to `callback`. |
+| `interval` | `ulong` | the timer delay, in nanoseconds, passed to `callback`. |
+| `callback` | `SDL.NSTimerCallback` | the `SDL.TimerCallback` function to call when the specified `interval` elapses. |
+| `userdata` | `IntPtr` | a pointer that is passed to `callback`. |
 
 **Returns**
 
@@ -528,10 +528,10 @@ This should be called each frame that you want semaphore synchronization. The Vu
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(UInt32 waitStageMasl.Name) | $directionuint | the VkPipelineStageFlags for the wait. |
-| $(Int64 waitSemaphore.Name) | $directionlong | a VkSempahore to wait on before rendering the current frame, or 0 if not needed. |
-| $(Int64 signalSemaphore.Name) | $directionlong | a VkSempahore that SDL will signal when rendering for the current frame is complete, or 0 if not needed. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `waitStageMasl` | `uint` | the VkPipelineStageFlags for the wait. |
+| `waitSemaphore` | `long` | a VkSempahore to wait on before rendering the current frame, or 0 if not needed. |
+| `signalSemaphore` | `long` | a VkSempahore that SDL will signal when rendering for the current frame is complete, or 0 if not needed. |
 
 **Returns**
 
@@ -567,8 +567,8 @@ The returned memory address will be a multiple of the alignment value, and the s
 
 | Name | Type | Description |
 |---|---|---|
-| $(UIntPtr alignment.Name) | $directionUIntPtr | the alignment of the memory. |
-| $(UIntPtr size.Name) | $directionUIntPtr | the size to allocate. |
+| `alignment` | `UIntPtr` | the alignment of the memory. |
+| `size` | `UIntPtr` | the size to allocate. |
 
 **Returns**
 
@@ -602,7 +602,7 @@ If `mem` is `null`, this function does nothing.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mem.Name) | $directionIntPtr | a pointer previously returned by `SDL.AlignedAlloc`, or `null`. |
+| `mem` | `IntPtr` | a pointer previously returned by `SDL.AlignedAlloc`, or `null`. |
 
 **Thread safety**
 
@@ -618,7 +618,7 @@ It is safe to call this function from any thread.
 public static SDL.AppResult AppEvent(IntPtr appstate, ref SDL.Event event);
 ```
 
-_XML-документация для этой функции отсутствует._
+_XML documentation is not available for this function._
 
 **XML member id:** `M:SDL3.SDL.AppEvent(System.IntPtr,SDL3.SDL.Event@)`
 
@@ -650,9 +650,9 @@ This function is called by SDL on the main thread.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr appstate.Name) | $directionIntPtr | a place where the app can optionally store a pointer for future use. |
-| $(Int32 argc.Name) | $directionint | the standard ANSI C main's argc; number of elements in `argv`. |
-| $(System.String[] argv.Name) | $directionstring[] | the standard ANSI C main's argv; array of command line arguments. |
+| `appstate` | `IntPtr` | a place where the app can optionally store a pointer for future use. |
+| `argc` | `int` | the standard ANSI C main's argc; number of elements in `argv`. |
+| `argv` | `string[]` | the standard ANSI C main's argv; array of command line arguments. |
 
 **Returns**
 
@@ -694,7 +694,7 @@ This function is called by SDL on the main thread.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr appstate.Name) | $directionIntPtr | an optional pointer, provided by the app in `SDL.AppInit`. |
+| `appstate` | `IntPtr` | an optional pointer, provided by the app in `SDL.AppInit`. |
 
 **Returns**
 
@@ -738,8 +738,8 @@ This function is called by SDL on the main thread.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr appstate.Name) | $directionIntPtr | an optional pointer, provided by the app in `SDL.AppInit`. |
-| $(AppResult result.Name) | $directionSDL.AppResult | the result code that terminated the app (success or failure). |
+| `appstate` | `IntPtr` | an optional pointer, provided by the app in `SDL.AppInit`. |
+| `result` | `SDL.AppResult` | the result code that terminated the app (success or failure). |
 
 **Thread safety**
 
@@ -761,8 +761,8 @@ Wraps an existing `SDL_IOStream` as a managed `System.IO.Stream`. This is useful
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr io.Name) | $directionIntPtr | A pointer to an existing `SDL_IOStream`. |
-| $(Boolean leaveOpen.Name) | $directionbool | If `true`, the underlying `SDL_IOStream` will not be closed when the returned managed stream is disposed. |
+| `io` | `IntPtr` | A pointer to an existing `SDL_IOStream`. |
+| `leaveOpen` | `bool` | If `true`, the underlying `SDL_IOStream` will not be closed when the returned managed stream is disposed. |
 
 **Returns**
 
@@ -798,8 +798,8 @@ This call is _not_ asynchronous; it will open the file before returning, under t
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String file.Name) | $directionstring | a UTF-8 string representing the filename to open. |
-| $(System.String mode.Name) | $directionstring | an ASCII string representing the mode to be used for opening the file. |
+| `file` | `string` | a UTF-8 string representing the filename to open. |
+| `mode` | `string` | an ASCII string representing the mode to be used for opening the file. |
 
 **Returns**
 
@@ -831,7 +831,7 @@ Note: If you don't know what this macro is for, you shouldn't use it!
 
 | Name | Type | Description |
 |---|---|---|
-| $(AtomicInt& a.Name) | $directionSDL.AtomicInt | a pointer to an `SDL.AtomicInt` to increment. |
+| `a` | `ref SDL.AtomicInt` | a pointer to an `SDL.AtomicInt` to increment. |
 
 **Returns**
 
@@ -863,7 +863,7 @@ Note: If you don't know what this macro is for, you shouldn't use it!
 
 | Name | Type | Description |
 |---|---|---|
-| $(AtomicInt& a.Name) | $directionSDL.AtomicInt | a pointer to an SDL_AtomicInt to increment. |
+| `a` | `ref SDL.AtomicInt` | a pointer to an SDL_AtomicInt to increment. |
 
 **Returns**
 
@@ -897,7 +897,7 @@ When no longer needed, the virtual joystick can be removed by calling `SDL.Detac
 
 | Name | Type | Description |
 |---|---|---|
-| $(VirtualJoystickDesc& desc.Name) | $directionSDL.VirtualJoystickDesc | joystick description, initialized using `SDL.InitInterface`. |
+| `desc` | `in SDL.VirtualJoystickDesc` | joystick description, initialized using `SDL.InitInterface`. |
 
 **Returns**
 
@@ -925,7 +925,7 @@ For example, `AudioBitSize(AudioFormat.AudioS16)` returns 16.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 x.Name) | $directionuint | an `SDL.AudioFormat` value. |
+| `x` | `uint` | an `SDL.AudioFormat` value. |
 
 **Returns**
 
@@ -953,7 +953,7 @@ For example, `AudioByteSize(AudioFormat.AudioS16)` returns 2.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 x.Name) | $directionuint | an `SDL.AudioFormat` value. |
+| `x` | `uint` | an `SDL.AudioFormat` value. |
 
 **Returns**
 
@@ -987,7 +987,7 @@ Physical devices can not be paused or unpaused, only logical devices created thr
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 devid.Name) | $directionuint | a device opened by `SDL.OpenAudioDevice`. |
+| `devid` | `uint` | a device opened by `SDL.OpenAudioDevice`. |
 
 **Returns**
 
@@ -1015,7 +1015,7 @@ This reports on the size of an audio sample frame: stereo Sint16 data (2 channel
 
 | Name | Type | Description |
 |---|---|---|
-| $(AudioSpec x.Name) | $directionSDL.AudioSpec | an `SDL.AudioSpec` to query. |
+| `x` | `SDL.AudioSpec` | an `SDL.AudioSpec` to query. |
 
 **Returns**
 
@@ -1043,7 +1043,7 @@ For example, `AudioIsBitEndian(AudioFormat.AudioS16LE)` returns 0.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 x.Name) | $directionuint | an `SDL.AudioFormat` value. |
+| `x` | `uint` | an `SDL.AudioFormat` value. |
 
 **Returns**
 
@@ -1071,7 +1071,7 @@ For example, `AudioIsFloat(AudioFormat.AudioS16)` returns 0.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 x.Name) | $directionuint | an `SDL.AudioFormat` value. |
+| `x` | `uint` | an `SDL.AudioFormat` value. |
 
 **Returns**
 
@@ -1099,7 +1099,7 @@ For example, `AudioIsInt(AudioFormat.AudioF32)` returns 0.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 x.Name) | $directionuint | an `SDL.AudioFormat` value. |
+| `x` | `uint` | an `SDL.AudioFormat` value. |
 
 **Returns**
 
@@ -1127,7 +1127,7 @@ For example, `AudioIsLittleEndian(AudioFormat.AudioS16BE)` returns 0.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 x.Name) | $directionuint | an `SDL.AudioFormat` value. |
+| `x` | `uint` | an `SDL.AudioFormat` value. |
 
 **Returns**
 
@@ -1155,7 +1155,7 @@ For example, `AudioIsSigned(AudioFormat.AudioU8)` returns 0.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 x.Name) | $directionuint | an `SDL.AudioFormat` value. |
+| `x` | `uint` | an `SDL.AudioFormat` value. |
 
 **Returns**
 
@@ -1183,7 +1183,7 @@ For example, `AudioIsUnsigned(AudioFormat.AudioS16)` returns 0.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 x.Name) | $directionuint | an `SDL.AudioFormat` value. |
+| `x` | `uint` | an `SDL.AudioFormat` value. |
 
 **Returns**
 
@@ -1215,7 +1215,7 @@ Unlike in SDL2, audio devices start in an _unpaused_ state, since an app has to 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the audio stream associated with the audio device to query. |
+| `stream` | `IntPtr` | the audio stream associated with the audio device to query. |
 
 **Returns**
 
@@ -1235,7 +1235,7 @@ It is safe to call this function from any thread.
 public static IntPtr BeginGPUComputePass(IntPtr commandBuffer, IntPtr storageTextureBindings, uint numStorageTextureBindings, IntPtr storageBufferBindings, uint numStorageBufferBindings);
 ```
 
-_XML-документация для этой функции отсутствует._
+_XML documentation is not available for this function._
 
 **XML member id:** `M:SDL3.SDL.BeginGPUComputePass(System.IntPtr,System.IntPtr,System.UInt32,System.IntPtr,System.UInt32)`
 
@@ -1249,11 +1249,11 @@ public static IntPtr BeginGPUComputePass(IntPtr commandBuffer, ReadOnlySpan<SDL.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr |  |
-| $(System.ReadOnlySpan`1[SDL3.SDL+GPUStorageTextureReadWriteBinding] storageTextureBindings.Name) | $directionReadOnlySpan<SDL.GPUStorageTextureReadWriteBinding> |  |
-| $(UInt32 numStorageTextureBindings.Name) | $directionuint |  |
-| $(System.ReadOnlySpan`1[SDL3.SDL+GPUStorageBufferReadWriteBinding] storageBufferBindings.Name) | $directionReadOnlySpan<SDL.GPUStorageBufferReadWriteBinding> |  |
-| $(UInt32 numStorageBufferBindings.Name) | $directionuint |  |
+| `commandBuffer` | `IntPtr` |  |
+| `storageTextureBindings` | `ReadOnlySpan<SDL.GPUStorageTextureReadWriteBinding>` |  |
+| `numStorageTextureBindings` | `uint` |  |
+| `storageBufferBindings` | `ReadOnlySpan<SDL.GPUStorageBufferReadWriteBinding>` |  |
+| `numStorageBufferBindings` | `uint` |  |
 
 **XML member id:** `M:SDL3.SDL.BeginGPUComputePass(System.IntPtr,System.ReadOnlySpan{SDL3.SDL.GPUStorageTextureReadWriteBinding},System.UInt32,System.ReadOnlySpan{SDL3.SDL.GPUStorageBufferReadWriteBinding},System.UInt32)`
 
@@ -1277,11 +1277,11 @@ A VERY IMPORTANT NOTE - Reads and writes in compute passes are NOT implicitly sy
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command buffer. |
-| $(GPUStorageTextureReadWriteBinding[] storageTextureBindings.Name) | $directionSDL.GPUStorageTextureReadWriteBinding[] | an array of writeable storage texture binding structs. |
-| $(UInt32 numStorageTextureBindings.Name) | $directionuint | the number of storage textures to bind from the array. |
-| $(GPUStorageBufferReadWriteBinding[] storageBufferBindings.Name) | $directionSDL.GPUStorageBufferReadWriteBinding[] | an array of writeable storage buffer binding structs. |
-| $(UInt32 numStorageBufferBindings.Name) | $directionuint | the number of storage buffers to bind from the array. |
+| `commandBuffer` | `IntPtr` | a command buffer. |
+| `storageTextureBindings` | `SDL.GPUStorageTextureReadWriteBinding[]` | an array of writeable storage texture binding structs. |
+| `numStorageTextureBindings` | `uint` | the number of storage textures to bind from the array. |
+| `storageBufferBindings` | `SDL.GPUStorageBufferReadWriteBinding[]` | an array of writeable storage buffer binding structs. |
+| `numStorageBufferBindings` | `uint` | the number of storage buffers to bind from the array. |
 
 **Returns**
 
@@ -1309,7 +1309,7 @@ All operations related to copying to or from buffers or textures take place insi
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command buffer. |
+| `commandBuffer` | `IntPtr` | a command buffer. |
 
 **Returns**
 
@@ -1337,10 +1337,10 @@ A render pass consists of a set of texture subresources (or depth slices in the 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command buffer. |
-| $(GPUColorTargetInfo[]& colorTargetInfos.Name) | $directionSDL.GPUColorTargetInfo[] | an array of texture subresources with corresponding clear values and load/store ops. |
-| $(UInt32 numColorTargets.Name) | $directionuint | the number of color targets in the `colorTargetInfos` array. |
-| $(GPUDepthStencilTargetInfo& depthStencilTargetInfo.Name) | $directionSDL.GPUDepthStencilTargetInfo | a texture subresource with corresponding clear value and load/store ops, may be `null`. |
+| `commandBuffer` | `IntPtr` | a command buffer. |
+| `colorTargetInfos` | `in SDL.GPUColorTargetInfo[]` | an array of texture subresources with corresponding clear values and load/store ops. |
+| `numColorTargets` | `uint` | the number of color targets in the `colorTargetInfos` array. |
+| `depthStencilTargetInfo` | `in SDL.GPUDepthStencilTargetInfo` | a texture subresource with corresponding clear value and load/store ops, may be `null`. |
 
 **Returns**
 
@@ -1368,10 +1368,10 @@ A render pass consists of a set of texture subresources (or depth slices in the 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command buffer. |
-| $(GPUColorTargetInfo[]& colorTargetInfos.Name) | $directionSDL.GPUColorTargetInfo[] | an array of texture subresources with corresponding clear values and load/store ops. |
-| $(UInt32 numColorTargets.Name) | $directionuint | the number of color targets in the `colorTargetInfos` array. |
-| $(IntPtr depthStencilTargetInfo.Name) | $directionIntPtr | a texture subresource with corresponding clear value and load/store ops, may be `null`. |
+| `commandBuffer` | `IntPtr` | a command buffer. |
+| `colorTargetInfos` | `in SDL.GPUColorTargetInfo[]` | an array of texture subresources with corresponding clear values and load/store ops. |
+| `numColorTargets` | `uint` | the number of color targets in the `colorTargetInfos` array. |
+| `depthStencilTargetInfo` | `IntPtr` | a texture subresource with corresponding clear value and load/store ops, may be `null`. |
 
 **Returns**
 
@@ -1399,10 +1399,10 @@ A render pass consists of a set of texture subresources (or depth slices in the 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command buffer. |
-| $(IntPtr colorTargetInfos.Name) | $directionIntPtr | an array of texture subresources with corresponding clear values and load/store ops. |
-| $(UInt32 numColorTargets.Name) | $directionuint | the number of color targets in the `colorTargetInfos` array. |
-| $(GPUDepthStencilTargetInfo& depthStencilTargetInfo.Name) | $directionSDL.GPUDepthStencilTargetInfo | a texture subresource with corresponding clear value and load/store ops, may be `null`. |
+| `commandBuffer` | `IntPtr` | a command buffer. |
+| `colorTargetInfos` | `IntPtr` | an array of texture subresources with corresponding clear values and load/store ops. |
+| `numColorTargets` | `uint` | the number of color targets in the `colorTargetInfos` array. |
+| `depthStencilTargetInfo` | `in SDL.GPUDepthStencilTargetInfo` | a texture subresource with corresponding clear value and load/store ops, may be `null`. |
 
 **Returns**
 
@@ -1430,10 +1430,10 @@ A render pass consists of a set of texture subresources (or depth slices in the 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command buffer. |
-| $(IntPtr colorTargetInfos.Name) | $directionIntPtr | an array of texture subresources with corresponding clear values and load/store ops. |
-| $(UInt32 numColorTargets.Name) | $directionuint | the number of color targets in the `colorTargetInfos` array. |
-| $(IntPtr depthStencilTargetInfo.Name) | $directionIntPtr | a texture subresource with corresponding clear value and load/store ops, may be `null`. |
+| `commandBuffer` | `IntPtr` | a command buffer. |
+| `colorTargetInfos` | `IntPtr` | an array of texture subresources with corresponding clear values and load/store ops. |
+| `numColorTargets` | `uint` | the number of color targets in the `colorTargetInfos` array. |
+| `depthStencilTargetInfo` | `IntPtr` | a texture subresource with corresponding clear value and load/store ops, may be `null`. |
 
 **Returns**
 
@@ -1453,10 +1453,10 @@ public static IntPtr BeginGPURenderPass(IntPtr commandBuffer, ReadOnlySpan<SDL.G
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr |  |
-| $(System.ReadOnlySpan`1[SDL3.SDL+GPUColorTargetInfo] colorTargetInfos.Name) | $directionReadOnlySpan<SDL.GPUColorTargetInfo> |  |
-| $(UInt32 numColorTargets.Name) | $directionuint |  |
-| $(GPUDepthStencilTargetInfo& depthStencilTargetInfo.Name) | $directionSDL.GPUDepthStencilTargetInfo |  |
+| `commandBuffer` | `IntPtr` |  |
+| `colorTargetInfos` | `ReadOnlySpan<SDL.GPUColorTargetInfo>` |  |
+| `numColorTargets` | `uint` |  |
+| `depthStencilTargetInfo` | `in SDL.GPUDepthStencilTargetInfo` |  |
 
 **XML member id:** `M:SDL3.SDL.BeginGPURenderPass(System.IntPtr,System.ReadOnlySpan{SDL3.SDL.GPUColorTargetInfo},System.UInt32,SDL3.SDL.GPUDepthStencilTargetInfo@)`
 
@@ -1470,10 +1470,10 @@ public static IntPtr BeginGPURenderPass(IntPtr commandBuffer, ReadOnlySpan<SDL.G
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr |  |
-| $(System.ReadOnlySpan`1[SDL3.SDL+GPUColorTargetInfo] colorTargetInfos.Name) | $directionReadOnlySpan<SDL.GPUColorTargetInfo> |  |
-| $(UInt32 numColorTargets.Name) | $directionuint |  |
-| $(IntPtr depthStencilTargetInfo.Name) | $directionIntPtr |  |
+| `commandBuffer` | `IntPtr` |  |
+| `colorTargetInfos` | `ReadOnlySpan<SDL.GPUColorTargetInfo>` |  |
+| `numColorTargets` | `uint` |  |
+| `depthStencilTargetInfo` | `IntPtr` |  |
 
 **XML member id:** `M:SDL3.SDL.BeginGPURenderPass(System.IntPtr,System.ReadOnlySpan{SDL3.SDL.GPUColorTargetInfo},System.UInt32,System.IntPtr)`
 
@@ -1495,8 +1495,8 @@ This is a convenience function, equivalent to calling `BindAudioStreams(devid, s
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 devid.Name) | $directionuint | an audio device to bind a stream to. |
-| $(IntPtr stream.Name) | $directionIntPtr | an audio stream to bind to a device. |
+| `devid` | `uint` | an audio device to bind a stream to. |
+| `stream` | `IntPtr` | an audio stream to bind to a device. |
 
 **Returns**
 
@@ -1534,9 +1534,9 @@ Binding a stream to a device will set its output format for playback devices, an
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 devid.Name) | $directionuint | an audio device to bind a stream to. |
-| $(IntPtr[] streams.Name) | $directionIntPtr[] | an array of audio streams to bind. |
-| $(Int32 numStream.Name) | $directionint | number streams listed in the `streams` array. |
+| `devid` | `uint` | an audio device to bind a stream to. |
+| `streams` | `IntPtr[]` | an array of audio streams to bind. |
+| `numStream` | `int` | number streams listed in the `streams` array. |
 
 **Returns**
 
@@ -1560,9 +1560,9 @@ public static bool BindAudioStreams(uint devid, ReadOnlySpan<IntPtr> streams, in
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 devid.Name) | $directionuint |  |
-| $(System.ReadOnlySpan`1[System.IntPtr] streams.Name) | $directionReadOnlySpan<IntPtr> |  |
-| $(Int32 numStream.Name) | $directionint |  |
+| `devid` | `uint` |  |
+| `streams` | `ReadOnlySpan<IntPtr>` |  |
+| `numStream` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.BindAudioStreams(System.UInt32,System.ReadOnlySpan{System.IntPtr},System.Int32)`
 
@@ -1582,8 +1582,8 @@ Binds a compute pipeline on a command buffer for use in compute dispatch.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr computePass.Name) | $directionIntPtr | a compute pass handle. |
-| $(IntPtr computePipeline.Name) | $directionIntPtr | a compute pipeline to bind. |
+| `computePass` | `IntPtr` | a compute pass handle. |
+| `computePipeline` | `IntPtr` | a compute pipeline to bind. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -1609,10 +1609,10 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr computePass.Name) | $directionIntPtr | a compute pass handle. |
-| $(UInt32 firstSlot.Name) | $directionuint | the compute sampler slot to begin binding from. |
-| $(IntPtr textureSamplerBindings.Name) | $directionIntPtr | an array of texture-sampler binding structs. |
-| $(UInt32 numBindings.Name) | $directionuint | the number of texture-sampler bindings to bind from the array. |
+| `computePass` | `IntPtr` | a compute pass handle. |
+| `firstSlot` | `uint` | the compute sampler slot to begin binding from. |
+| `textureSamplerBindings` | `IntPtr` | an array of texture-sampler binding structs. |
+| `numBindings` | `uint` | the number of texture-sampler bindings to bind from the array. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -1628,10 +1628,10 @@ public static void BindGPUComputeSamplers(IntPtr computePass, uint firstSlot, Re
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr computePass.Name) | $directionIntPtr |  |
-| $(UInt32 firstSlot.Name) | $directionuint |  |
-| $(System.ReadOnlySpan`1[SDL3.SDL+GPUTextureSamplerBinding] textureSamplerBindings.Name) | $directionReadOnlySpan<SDL.GPUTextureSamplerBinding> |  |
-| $(UInt32 numBindings.Name) | $directionuint |  |
+| `computePass` | `IntPtr` |  |
+| `firstSlot` | `uint` |  |
+| `textureSamplerBindings` | `ReadOnlySpan<SDL.GPUTextureSamplerBinding>` |  |
+| `numBindings` | `uint` |  |
 
 **XML member id:** `M:SDL3.SDL.BindGPUComputeSamplers(System.IntPtr,System.UInt32,System.ReadOnlySpan{SDL3.SDL.GPUTextureSamplerBinding},System.UInt32)`
 
@@ -1655,10 +1655,10 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr computePass.Name) | $directionIntPtr | a compute pass handle. |
-| $(UInt32 firstSlot.Name) | $directionuint | the compute sampler slot to begin binding from. |
-| $(GPUTextureSamplerBinding[] textureSamplerBindings.Name) | $directionSDL.GPUTextureSamplerBinding[] | an array of texture-sampler binding structs. |
-| $(UInt32 numBindings.Name) | $directionuint | the number of texture-sampler bindings to bind from the array. |
+| `computePass` | `IntPtr` | a compute pass handle. |
+| `firstSlot` | `uint` | the compute sampler slot to begin binding from. |
+| `textureSamplerBindings` | `SDL.GPUTextureSamplerBinding[]` | an array of texture-sampler binding structs. |
+| `numBindings` | `uint` | the number of texture-sampler bindings to bind from the array. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -1684,10 +1684,10 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr computePass.Name) | $directionIntPtr | a compute pass handle. |
-| $(UInt32 firstSlot.Name) | $directionuint | the compute storage buffer slot to begin binding from. |
-| $(IntPtr storageBuffers.Name) | $directionIntPtr | an array of storage buffer binding structs. |
-| $(UInt32 numBindings.Name) | $directionuint | the number of storage buffers to bind from the array. |
+| `computePass` | `IntPtr` | a compute pass handle. |
+| `firstSlot` | `uint` | the compute storage buffer slot to begin binding from. |
+| `storageBuffers` | `IntPtr` | an array of storage buffer binding structs. |
+| `numBindings` | `uint` | the number of storage buffers to bind from the array. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -1713,10 +1713,10 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr computePass.Name) | $directionIntPtr | a compute pass handle. |
-| $(UInt32 firstSlot.Name) | $directionuint | the compute storage buffer slot to begin binding from. |
-| $(IntPtr[] storageBuffers.Name) | $directionIntPtr[] | an array of storage buffer binding structs. |
-| $(UInt32 numBindings.Name) | $directionuint | the number of storage buffers to bind from the array. |
+| `computePass` | `IntPtr` | a compute pass handle. |
+| `firstSlot` | `uint` | the compute storage buffer slot to begin binding from. |
+| `storageBuffers` | `IntPtr[]` | an array of storage buffer binding structs. |
+| `numBindings` | `uint` | the number of storage buffers to bind from the array. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -1732,10 +1732,10 @@ public static void BindGPUComputeStorageBuffers(IntPtr computePass, uint firstSl
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr computePass.Name) | $directionIntPtr |  |
-| $(UInt32 firstSlot.Name) | $directionuint |  |
-| $(System.ReadOnlySpan`1[System.IntPtr] storageBuffers.Name) | $directionReadOnlySpan<IntPtr> |  |
-| $(UInt32 numBindings.Name) | $directionuint |  |
+| `computePass` | `IntPtr` |  |
+| `firstSlot` | `uint` |  |
+| `storageBuffers` | `ReadOnlySpan<IntPtr>` |  |
+| `numBindings` | `uint` |  |
 
 **XML member id:** `M:SDL3.SDL.BindGPUComputeStorageBuffers(System.IntPtr,System.UInt32,System.ReadOnlySpan{System.IntPtr},System.UInt32)`
 
@@ -1759,10 +1759,10 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr computePass.Name) | $directionIntPtr | a compute pass handle. |
-| $(UInt32 firstSlot.Name) | $directionuint | the compute storage texture slot to begin binding from. |
-| $(IntPtr storageTextures.Name) | $directionIntPtr | an array of storage textures. |
-| $(UInt32 numBindings.Name) | $directionuint | the number of storage textures to bind from the array. |
+| `computePass` | `IntPtr` | a compute pass handle. |
+| `firstSlot` | `uint` | the compute storage texture slot to begin binding from. |
+| `storageTextures` | `IntPtr` | an array of storage textures. |
+| `numBindings` | `uint` | the number of storage textures to bind from the array. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -1788,10 +1788,10 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr computePass.Name) | $directionIntPtr | a compute pass handle. |
-| $(UInt32 firstSlot.Name) | $directionuint | the compute storage texture slot to begin binding from. |
-| $(IntPtr[] storageTextures.Name) | $directionIntPtr[] | an array of storage textures. |
-| $(UInt32 numBindings.Name) | $directionuint | the number of storage textures to bind from the array. |
+| `computePass` | `IntPtr` | a compute pass handle. |
+| `firstSlot` | `uint` | the compute storage texture slot to begin binding from. |
+| `storageTextures` | `IntPtr[]` | an array of storage textures. |
+| `numBindings` | `uint` | the number of storage textures to bind from the array. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -1807,10 +1807,10 @@ public static void BindGPUComputeStorageTextures(IntPtr computePass, uint firstS
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr computePass.Name) | $directionIntPtr |  |
-| $(UInt32 firstSlot.Name) | $directionuint |  |
-| $(System.ReadOnlySpan`1[System.IntPtr] storageTextures.Name) | $directionReadOnlySpan<IntPtr> |  |
-| $(UInt32 numBindings.Name) | $directionuint |  |
+| `computePass` | `IntPtr` |  |
+| `firstSlot` | `uint` |  |
+| `storageTextures` | `ReadOnlySpan<IntPtr>` |  |
+| `numBindings` | `uint` |  |
 
 **XML member id:** `M:SDL3.SDL.BindGPUComputeStorageTextures(System.IntPtr,System.UInt32,System.ReadOnlySpan{System.IntPtr},System.UInt32)`
 
@@ -1834,10 +1834,10 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(UInt32 firstSlot.Name) | $directionuint | the fragment sampler slot to begin binding from. |
-| $(IntPtr textureSamplerBindings.Name) | $directionIntPtr | an array of texture-sampler binding structs. |
-| $(UInt32 numBindings.Name) | $directionuint | the number of texture-sampler pairs to bind from the array. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `firstSlot` | `uint` | the fragment sampler slot to begin binding from. |
+| `textureSamplerBindings` | `IntPtr` | an array of texture-sampler binding structs. |
+| `numBindings` | `uint` | the number of texture-sampler pairs to bind from the array. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -1853,10 +1853,10 @@ public static void BindGPUFragmentSamplers(IntPtr renderPass, uint firstSlot, Re
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr |  |
-| $(UInt32 firstSlot.Name) | $directionuint |  |
-| $(System.ReadOnlySpan`1[SDL3.SDL+GPUTextureSamplerBinding] textureSamplerBindings.Name) | $directionReadOnlySpan<SDL.GPUTextureSamplerBinding> |  |
-| $(UInt32 numBindings.Name) | $directionuint |  |
+| `renderPass` | `IntPtr` |  |
+| `firstSlot` | `uint` |  |
+| `textureSamplerBindings` | `ReadOnlySpan<SDL.GPUTextureSamplerBinding>` |  |
+| `numBindings` | `uint` |  |
 
 **XML member id:** `M:SDL3.SDL.BindGPUFragmentSamplers(System.IntPtr,System.UInt32,System.ReadOnlySpan{SDL3.SDL.GPUTextureSamplerBinding},System.UInt32)`
 
@@ -1880,10 +1880,10 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(UInt32 firstSlot.Name) | $directionuint | the fragment sampler slot to begin binding from. |
-| $(GPUTextureSamplerBinding[] textureSamplerBindings.Name) | $directionSDL.GPUTextureSamplerBinding[] | an array of texture-sampler binding structs. |
-| $(UInt32 numBindings.Name) | $directionuint | the number of texture-sampler pairs to bind from the array. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `firstSlot` | `uint` | the fragment sampler slot to begin binding from. |
+| `textureSamplerBindings` | `SDL.GPUTextureSamplerBinding[]` | an array of texture-sampler binding structs. |
+| `numBindings` | `uint` | the number of texture-sampler pairs to bind from the array. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -1909,10 +1909,10 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(UInt32 firstSlot.Name) | $directionuint | the fragment storage buffer slot to begin binding from. |
-| $(IntPtr storageBuffers.Name) | $directionIntPtr | an array of storage buffers. |
-| $(UInt32 numBindings.Name) | $directionuint | the number of storage buffers to bind from the array. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `firstSlot` | `uint` | the fragment storage buffer slot to begin binding from. |
+| `storageBuffers` | `IntPtr` | an array of storage buffers. |
+| `numBindings` | `uint` | the number of storage buffers to bind from the array. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -1938,10 +1938,10 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(UInt32 firstSlot.Name) | $directionuint | the fragment storage buffer slot to begin binding from. |
-| $(IntPtr[] storageBuffers.Name) | $directionIntPtr[] | an array of storage buffers. |
-| $(UInt32 numBindings.Name) | $directionuint | the number of storage buffers to bind from the array. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `firstSlot` | `uint` | the fragment storage buffer slot to begin binding from. |
+| `storageBuffers` | `IntPtr[]` | an array of storage buffers. |
+| `numBindings` | `uint` | the number of storage buffers to bind from the array. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -1957,10 +1957,10 @@ public static void BindGPUFragmentStorageBuffers(IntPtr renderPass, uint firstSl
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr |  |
-| $(UInt32 firstSlot.Name) | $directionuint |  |
-| $(System.ReadOnlySpan`1[System.IntPtr] storageBuffers.Name) | $directionReadOnlySpan<IntPtr> |  |
-| $(UInt32 numBindings.Name) | $directionuint |  |
+| `renderPass` | `IntPtr` |  |
+| `firstSlot` | `uint` |  |
+| `storageBuffers` | `ReadOnlySpan<IntPtr>` |  |
+| `numBindings` | `uint` |  |
 
 **XML member id:** `M:SDL3.SDL.BindGPUFragmentStorageBuffers(System.IntPtr,System.UInt32,System.ReadOnlySpan{System.IntPtr},System.UInt32)`
 
@@ -1984,10 +1984,10 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(UInt32 firstSlot.Name) | $directionuint | the fragment storage texture slot to begin binding from. |
-| $(IntPtr storageTextures.Name) | $directionIntPtr | an array of storage textures. |
-| $(UInt32 numBindings.Name) | $directionuint | the number of storage textures to bind from the array. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `firstSlot` | `uint` | the fragment storage texture slot to begin binding from. |
+| `storageTextures` | `IntPtr` | an array of storage textures. |
+| `numBindings` | `uint` | the number of storage textures to bind from the array. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -2013,10 +2013,10 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(UInt32 firstSlot.Name) | $directionuint | the fragment storage texture slot to begin binding from. |
-| $(IntPtr[] storageTextures.Name) | $directionIntPtr[] | an array of storage textures. |
-| $(UInt32 numBindings.Name) | $directionuint | the number of storage textures to bind from the array. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `firstSlot` | `uint` | the fragment storage texture slot to begin binding from. |
+| `storageTextures` | `IntPtr[]` | an array of storage textures. |
+| `numBindings` | `uint` | the number of storage textures to bind from the array. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -2032,10 +2032,10 @@ public static void BindGPUFragmentStorageTextures(IntPtr renderPass, uint firstS
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr |  |
-| $(UInt32 firstSlot.Name) | $directionuint |  |
-| $(System.ReadOnlySpan`1[System.IntPtr] storageTextures.Name) | $directionReadOnlySpan<IntPtr> |  |
-| $(UInt32 numBindings.Name) | $directionuint |  |
+| `renderPass` | `IntPtr` |  |
+| `firstSlot` | `uint` |  |
+| `storageTextures` | `ReadOnlySpan<IntPtr>` |  |
+| `numBindings` | `uint` |  |
 
 **XML member id:** `M:SDL3.SDL.BindGPUFragmentStorageTextures(System.IntPtr,System.UInt32,System.ReadOnlySpan{System.IntPtr},System.UInt32)`
 
@@ -2057,8 +2057,8 @@ A graphics pipeline must be bound before making any draw calls.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(IntPtr graphicsPipeline.Name) | $directionIntPtr | the graphics pipeline to bind. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `graphicsPipeline` | `IntPtr` | the graphics pipeline to bind. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -2080,9 +2080,9 @@ Binds an index buffer on a command buffer for use with subsequent draw calls.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(GPUBufferBinding& binding.Name) | $directionSDL.GPUBufferBinding | a pointer to a struct containing an index buffer and offset. |
-| $(GPUIndexElementSize indexElementSize.Name) | $directionSDL.GPUIndexElementSize | whether the index values in the buffer are 16- or 32-bit. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `binding` | `in SDL.GPUBufferBinding` | a pointer to a struct containing an index buffer and offset. |
+| `indexElementSize` | `SDL.GPUIndexElementSize` | whether the index values in the buffer are 16- or 32-bit. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -2104,10 +2104,10 @@ Binds vertex buffers on a command buffer for use with subsequent draw calls.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(UInt32 firstSlot.Name) | $directionuint | the vertex buffer slot to begin binding from. |
-| $(IntPtr bindings.Name) | $directionIntPtr | a pointer to an array of `SDL.GPUBufferBinding` structs containing vertex buffers and offset values. |
-| $(UInt32 numBindings.Name) | $directionuint | the number of bindings in the bindings array. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `firstSlot` | `uint` | the vertex buffer slot to begin binding from. |
+| `bindings` | `IntPtr` | a pointer to an array of `SDL.GPUBufferBinding` structs containing vertex buffers and offset values. |
+| `numBindings` | `uint` | the number of bindings in the bindings array. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -2123,10 +2123,10 @@ public static void BindGPUVertexBuffers(IntPtr renderPass, uint firstSlot, ReadO
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr |  |
-| $(UInt32 firstSlot.Name) | $directionuint |  |
-| $(System.ReadOnlySpan`1[SDL3.SDL+GPUBufferBinding] bindings.Name) | $directionReadOnlySpan<SDL.GPUBufferBinding> |  |
-| $(UInt32 numBindings.Name) | $directionuint |  |
+| `renderPass` | `IntPtr` |  |
+| `firstSlot` | `uint` |  |
+| `bindings` | `ReadOnlySpan<SDL.GPUBufferBinding>` |  |
+| `numBindings` | `uint` |  |
 
 **XML member id:** `M:SDL3.SDL.BindGPUVertexBuffers(System.IntPtr,System.UInt32,System.ReadOnlySpan{SDL3.SDL.GPUBufferBinding},System.UInt32)`
 
@@ -2146,10 +2146,10 @@ Binds vertex buffers on a command buffer for use with subsequent draw calls.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(UInt32 firstSlot.Name) | $directionuint | the vertex buffer slot to begin binding from. |
-| $(GPUBufferBinding[] bindings.Name) | $directionSDL.GPUBufferBinding[] | an array of `SDL.GPUBufferBinding` structs containing vertex buffers and offset values. |
-| $(UInt32 numBindings.Name) | $directionuint | the number of bindings in the bindings array. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `firstSlot` | `uint` | the vertex buffer slot to begin binding from. |
+| `bindings` | `SDL.GPUBufferBinding[]` | an array of `SDL.GPUBufferBinding` structs containing vertex buffers and offset values. |
+| `numBindings` | `uint` | the number of bindings in the bindings array. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -2175,10 +2175,10 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(UInt32 firstSlot.Name) | $directionuint | the vertex sampler slot to begin binding from. |
-| $(IntPtr textureSamplerBindings.Name) | $directionIntPtr | a pointer an array of texture-sampler binding structs. |
-| $(UInt32 numBindings.Name) | $directionuint | the number of texture-sampler pairs to bind from the array. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `firstSlot` | `uint` | the vertex sampler slot to begin binding from. |
+| `textureSamplerBindings` | `IntPtr` | a pointer an array of texture-sampler binding structs. |
+| `numBindings` | `uint` | the number of texture-sampler pairs to bind from the array. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -2194,10 +2194,10 @@ public static void BindGPUVertexSamplers(IntPtr renderPass, uint firstSlot, Read
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr |  |
-| $(UInt32 firstSlot.Name) | $directionuint |  |
-| $(System.ReadOnlySpan`1[SDL3.SDL+GPUTextureSamplerBinding] textureSamplerBindings.Name) | $directionReadOnlySpan<SDL.GPUTextureSamplerBinding> |  |
-| $(UInt32 numBindings.Name) | $directionuint |  |
+| `renderPass` | `IntPtr` |  |
+| `firstSlot` | `uint` |  |
+| `textureSamplerBindings` | `ReadOnlySpan<SDL.GPUTextureSamplerBinding>` |  |
+| `numBindings` | `uint` |  |
 
 **XML member id:** `M:SDL3.SDL.BindGPUVertexSamplers(System.IntPtr,System.UInt32,System.ReadOnlySpan{SDL3.SDL.GPUTextureSamplerBinding},System.UInt32)`
 
@@ -2221,10 +2221,10 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(UInt32 firstSlot.Name) | $directionuint | the vertex sampler slot to begin binding from. |
-| $(GPUTextureSamplerBinding[] textureSamplerBindings.Name) | $directionSDL.GPUTextureSamplerBinding[] | an array of texture-sampler binding structs. |
-| $(UInt32 numBindings.Name) | $directionuint | the number of texture-sampler pairs to bind from the array. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `firstSlot` | `uint` | the vertex sampler slot to begin binding from. |
+| `textureSamplerBindings` | `SDL.GPUTextureSamplerBinding[]` | an array of texture-sampler binding structs. |
+| `numBindings` | `uint` | the number of texture-sampler pairs to bind from the array. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -2250,10 +2250,10 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(UInt32 firstSlot.Name) | $directionuint | the vertex storage buffer slot to begin binding from. |
-| $(IntPtr[] storageBuffers.Name) | $directionIntPtr[] | an array of buffers. |
-| $(UInt32 numBindings.Name) | $directionuint | the number of buffers to bind from the array. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `firstSlot` | `uint` | the vertex storage buffer slot to begin binding from. |
+| `storageBuffers` | `IntPtr[]` | an array of buffers. |
+| `numBindings` | `uint` | the number of buffers to bind from the array. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -2269,10 +2269,10 @@ public static void BindGPUVertexStorageBuffers(IntPtr renderPass, uint firstSlot
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr |  |
-| $(UInt32 firstSlot.Name) | $directionuint |  |
-| $(System.ReadOnlySpan`1[System.IntPtr] storageBuffers.Name) | $directionReadOnlySpan<IntPtr> |  |
-| $(UInt32 numBindings.Name) | $directionuint |  |
+| `renderPass` | `IntPtr` |  |
+| `firstSlot` | `uint` |  |
+| `storageBuffers` | `ReadOnlySpan<IntPtr>` |  |
+| `numBindings` | `uint` |  |
 
 **XML member id:** `M:SDL3.SDL.BindGPUVertexStorageBuffers(System.IntPtr,System.UInt32,System.ReadOnlySpan{System.IntPtr},System.UInt32)`
 
@@ -2296,10 +2296,10 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(UInt32 firstSlot.Name) | $directionuint | the vertex storage texture slot to begin binding from. |
-| $(IntPtr[] storageTextures.Name) | $directionIntPtr[] | an array of storage textures. |
-| $(UInt32 numBindings.Name) | $directionuint | the number of storage texture to bind from the array. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `firstSlot` | `uint` | the vertex storage texture slot to begin binding from. |
+| `storageTextures` | `IntPtr[]` | an array of storage textures. |
+| `numBindings` | `uint` | the number of storage texture to bind from the array. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -2315,10 +2315,10 @@ public static void BindGPUVertexStorageTextures(IntPtr renderPass, uint firstSlo
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr |  |
-| $(UInt32 firstSlot.Name) | $directionuint |  |
-| $(System.ReadOnlySpan`1[System.IntPtr] storageTextures.Name) | $directionReadOnlySpan<IntPtr> |  |
-| $(UInt32 numBindings.Name) | $directionuint |  |
+| `renderPass` | `IntPtr` |  |
+| `firstSlot` | `uint` |  |
+| `storageTextures` | `ReadOnlySpan<IntPtr>` |  |
+| `numBindings` | `uint` |  |
 
 **XML member id:** `M:SDL3.SDL.BindGPUVertexStorageTextures(System.IntPtr,System.UInt32,System.ReadOnlySpan{System.IntPtr},System.UInt32)`
 
@@ -2338,7 +2338,7 @@ FourCC formats will report zero here, as it rarely makes sense to measure them p
 
 | Name | Type | Description |
 |---|---|---|
-| $(PixelFormat x.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` to check. |
+| `x` | `SDL.PixelFormat` | an `SDL.PixelFormat` to check. |
 
 **Returns**
 
@@ -2370,8 +2370,8 @@ This function must not be called inside of any pass.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command buffer. |
-| $(GPUBlitInfo& info.Name) | $directionSDL.GPUBlitInfo | the blit info struct containing the blit parameters. |
+| `commandBuffer` | `IntPtr` | a command buffer. |
+| `info` | `in SDL.GPUBlitInfo` | the blit info struct containing the blit parameters. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -2437,10 +2437,10 @@ source color key.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(Rect& srcrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the rectangle to be copied, or `null`to copy the entire surface. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(Rect& dstrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the x and y position in the destination surface, or `null` for (0,0). The width and height are ignored, and are copied from `srcrect`. If you want a specific width and height, you should use `SDL.BlitSurfaceScaled`. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the rectangle to be copied, or `null`to copy the entire surface. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the x and y position in the destination surface, or `null` for (0,0). The width and height are ignored, and are copied from `srcrect`. If you want a specific width and height, you should use `SDL.BlitSurfaceScaled`. |
 
 **Returns**
 
@@ -2514,10 +2514,10 @@ source color key.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(Rect& srcrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the rectangle to be copied, or `null`to copy the entire surface. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the x and y position in the destination surface, or `null` for (0,0). The width and height are ignored, and are copied from `srcrect`. If you want a specific width and height, you should use `SDL.BlitSurfaceScaled`. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the rectangle to be copied, or `null`to copy the entire surface. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `IntPtr` | the `SDL.Rect` structure representing the x and y position in the destination surface, or `null` for (0,0). The width and height are ignored, and are copied from `srcrect`. If you want a specific width and height, you should use `SDL.BlitSurfaceScaled`. |
 
 **Returns**
 
@@ -2591,10 +2591,10 @@ source color key.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the rectangle to be copied, or `null`to copy the entire surface. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(Rect& dstrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the x and y position in the destination surface, or `null` for (0,0). The width and height are ignored, and are copied from `srcrect`. If you want a specific width and height, you should use `SDL.BlitSurfaceScaled`. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `IntPtr` | the `SDL.Rect` structure representing the rectangle to be copied, or `null`to copy the entire surface. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the x and y position in the destination surface, or `null` for (0,0). The width and height are ignored, and are copied from `srcrect`. If you want a specific width and height, you should use `SDL.BlitSurfaceScaled`. |
 
 **Returns**
 
@@ -2670,10 +2670,10 @@ source color key.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the rectangle to be copied, or `null`to copy the entire surface. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the x and y position in the destination surface, or `null` for (0,0). The width and height are ignored, and are copied from `srcrect`. If you want a specific width and height, you should use `SDL.BlitSurfaceScaled`. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `IntPtr` | the `SDL.Rect` structure representing the rectangle to be copied, or `null`to copy the entire surface. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `IntPtr` | the `SDL.Rect` structure representing the x and y position in the destination surface, or `null` for (0,0). The width and height are ignored, and are copied from `srcrect`. If you want a specific width and height, you should use `SDL.BlitSurfaceScaled`. |
 
 **Returns**
 
@@ -2705,16 +2705,16 @@ The pixels in the source surface are split into a 3x3 grid, using the different 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(Rect& srcrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the rectangle to be used for the 9-grid, or `null` to use the entire surface. |
-| $(Int32 leftWidth.Name) | $directionint | the width, in pixels, of the left corners in `srcrect`. |
-| $(Int32 rightWidth.Name) | $directionint | the width, in pixels, of the right corners in `srcrect`. |
-| $(Int32 topHeight.Name) | $directionint | the height, in pixels, of the top corners in `srcrect`. |
-| $(Int32 bottomHeight.Name) | $directionint | the height, in pixels, of the bottom corners in `srcrect`. |
-| $(Single scale.Name) | $directionfloat | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or 0.0f for an unscaled blit. |
-| $(ScaleMode scaleMode.Name) | $directionSDL.ScaleMode | scale algorithm to be used. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(Rect& dstrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the rectangle to be used for the 9-grid, or `null` to use the entire surface. |
+| `leftWidth` | `int` | the width, in pixels, of the left corners in `srcrect`. |
+| `rightWidth` | `int` | the width, in pixels, of the right corners in `srcrect`. |
+| `topHeight` | `int` | the height, in pixels, of the top corners in `srcrect`. |
+| `bottomHeight` | `int` | the height, in pixels, of the bottom corners in `srcrect`. |
+| `scale` | `float` | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or 0.0f for an unscaled blit. |
+| `scaleMode` | `SDL.ScaleMode` | scale algorithm to be used. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
 
 **Returns**
 
@@ -2746,16 +2746,16 @@ The pixels in the source surface are split into a 3x3 grid, using the different 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(Rect& srcrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the rectangle to be used for the 9-grid, or `null` to use the entire surface. |
-| $(Int32 leftWidth.Name) | $directionint | the width, in pixels, of the left corners in `srcrect`. |
-| $(Int32 rightWidth.Name) | $directionint | the width, in pixels, of the right corners in `srcrect`. |
-| $(Int32 topHeight.Name) | $directionint | the height, in pixels, of the top corners in `srcrect`. |
-| $(Int32 bottomHeight.Name) | $directionint | the height, in pixels, of the bottom corners in `srcrect`. |
-| $(Single scale.Name) | $directionfloat | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or 0.0f for an unscaled blit. |
-| $(ScaleMode scaleMode.Name) | $directionSDL.ScaleMode | scale algorithm to be used. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the rectangle to be used for the 9-grid, or `null` to use the entire surface. |
+| `leftWidth` | `int` | the width, in pixels, of the left corners in `srcrect`. |
+| `rightWidth` | `int` | the width, in pixels, of the right corners in `srcrect`. |
+| `topHeight` | `int` | the height, in pixels, of the top corners in `srcrect`. |
+| `bottomHeight` | `int` | the height, in pixels, of the bottom corners in `srcrect`. |
+| `scale` | `float` | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or 0.0f for an unscaled blit. |
+| `scaleMode` | `SDL.ScaleMode` | scale algorithm to be used. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `IntPtr` | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
 
 **Returns**
 
@@ -2787,16 +2787,16 @@ The pixels in the source surface are split into a 3x3 grid, using the different 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the rectangle to be used for the 9-grid, or `null` to use the entire surface. |
-| $(Int32 leftWidth.Name) | $directionint | the width, in pixels, of the left corners in `srcrect`. |
-| $(Int32 rightWidth.Name) | $directionint | the width, in pixels, of the right corners in `srcrect`. |
-| $(Int32 topHeight.Name) | $directionint | the height, in pixels, of the top corners in `srcrect`. |
-| $(Int32 bottomHeight.Name) | $directionint | the height, in pixels, of the bottom corners in `srcrect`. |
-| $(Single scale.Name) | $directionfloat | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or 0.0f for an unscaled blit. |
-| $(ScaleMode scaleMode.Name) | $directionSDL.ScaleMode | scale algorithm to be used. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(Rect& dstrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `IntPtr` | the `SDL.Rect` structure representing the rectangle to be used for the 9-grid, or `null` to use the entire surface. |
+| `leftWidth` | `int` | the width, in pixels, of the left corners in `srcrect`. |
+| `rightWidth` | `int` | the width, in pixels, of the right corners in `srcrect`. |
+| `topHeight` | `int` | the height, in pixels, of the top corners in `srcrect`. |
+| `bottomHeight` | `int` | the height, in pixels, of the bottom corners in `srcrect`. |
+| `scale` | `float` | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or 0.0f for an unscaled blit. |
+| `scaleMode` | `SDL.ScaleMode` | scale algorithm to be used. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
 
 **Returns**
 
@@ -2828,16 +2828,16 @@ The pixels in the source surface are split into a 3x3 grid, using the different 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the rectangle to be used for the 9-grid, or `null` to use the entire surface. |
-| $(Int32 leftWidth.Name) | $directionint | the width, in pixels, of the left corners in `srcrect`. |
-| $(Int32 rightWidth.Name) | $directionint | the width, in pixels, of the right corners in `srcrect`. |
-| $(Int32 topHeight.Name) | $directionint | the height, in pixels, of the top corners in `srcrect`. |
-| $(Int32 bottomHeight.Name) | $directionint | the height, in pixels, of the bottom corners in `srcrect`. |
-| $(Single scale.Name) | $directionfloat | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or 0.0f for an unscaled blit. |
-| $(ScaleMode scaleMode.Name) | $directionSDL.ScaleMode | scale algorithm to be used. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `IntPtr` | the `SDL.Rect` structure representing the rectangle to be used for the 9-grid, or `null` to use the entire surface. |
+| `leftWidth` | `int` | the width, in pixels, of the left corners in `srcrect`. |
+| `rightWidth` | `int` | the width, in pixels, of the right corners in `srcrect`. |
+| `topHeight` | `int` | the height, in pixels, of the top corners in `srcrect`. |
+| `bottomHeight` | `int` | the height, in pixels, of the bottom corners in `srcrect`. |
+| `scale` | `float` | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or 0.0f for an unscaled blit. |
+| `scaleMode` | `SDL.ScaleMode` | scale algorithm to be used. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `IntPtr` | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
 
 **Returns**
 
@@ -2867,11 +2867,11 @@ Perform a scaled blit to a destination surface, which may be of a different form
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(Rect& srcrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(Rect& dstrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire destination surface. |
-| $(ScaleMode scaleMode.Name) | $directionSDL.ScaleMode | the `SDL.ScaleMode` to be used. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire destination surface. |
+| `scaleMode` | `SDL.ScaleMode` | the `SDL.ScaleMode` to be used. |
 
 **Returns**
 
@@ -2901,11 +2901,11 @@ Perform a scaled blit to a destination surface, which may be of a different form
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(Rect& srcrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire destination surface. |
-| $(ScaleMode scaleMode.Name) | $directionSDL.ScaleMode | the `SDL.ScaleMode` to be used. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `IntPtr` | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire destination surface. |
+| `scaleMode` | `SDL.ScaleMode` | the `SDL.ScaleMode` to be used. |
 
 **Returns**
 
@@ -2935,11 +2935,11 @@ Perform a scaled blit to a destination surface, which may be of a different form
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(Rect& dstrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire destination surface. |
-| $(ScaleMode scaleMode.Name) | $directionSDL.ScaleMode | the `SDL.ScaleMode` to be used. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `IntPtr` | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire destination surface. |
+| `scaleMode` | `SDL.ScaleMode` | the `SDL.ScaleMode` to be used. |
 
 **Returns**
 
@@ -2969,11 +2969,11 @@ Perform a scaled blit to a destination surface, which may be of a different form
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire destination surface. |
-| $(ScaleMode scaleMode.Name) | $directionSDL.ScaleMode | the `SDL.ScaleMode` to be used. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `IntPtr` | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `IntPtr` | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire destination surface. |
+| `scaleMode` | `SDL.ScaleMode` | the `SDL.ScaleMode` to be used. |
 
 **Returns**
 
@@ -3005,10 +3005,10 @@ The pixels in `srcrect` will be repeated as many times as needed to completely f
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(Rect& srcrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(Rect& dstrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
 
 **Returns**
 
@@ -3040,10 +3040,10 @@ The pixels in `srcrect` will be repeated as many times as needed to completely f
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(Rect& srcrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `IntPtr` | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
 
 **Returns**
 
@@ -3075,10 +3075,10 @@ The pixels in `srcrect` will be repeated as many times as needed to completely f
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(Rect& dstrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `IntPtr` | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
 
 **Returns**
 
@@ -3110,10 +3110,10 @@ The pixels in `srcrect` will be repeated as many times as needed to completely f
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `IntPtr` | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `IntPtr` | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
 
 **Returns**
 
@@ -3145,12 +3145,12 @@ The pixels in `srcrect` will be scaled and repeated as many times as needed to c
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(Rect& srcrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
-| $(Single scale.Name) | $directionfloat | the scale used to transform srcrect into the destination rectangle, e.g. a 32x32 texture with a scale of 2 would fill 64x64 tiles. |
-| $(ScaleMode scaleMode.Name) | $directionSDL.ScaleMode | scale algorithm to be used. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(Rect& dstrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
+| `scale` | `float` | the scale used to transform srcrect into the destination rectangle, e.g. a 32x32 texture with a scale of 2 would fill 64x64 tiles. |
+| `scaleMode` | `SDL.ScaleMode` | scale algorithm to be used. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
 
 **Returns**
 
@@ -3182,12 +3182,12 @@ The pixels in `srcrect` will be scaled and repeated as many times as needed to c
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(Rect& srcrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
-| $(Single scale.Name) | $directionfloat | the scale used to transform srcrect into the destination rectangle, e.g. a 32x32 texture with a scale of 2 would fill 64x64 tiles. |
-| $(ScaleMode scaleMode.Name) | $directionSDL.ScaleMode | scale algorithm to be used. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
+| `scale` | `float` | the scale used to transform srcrect into the destination rectangle, e.g. a 32x32 texture with a scale of 2 would fill 64x64 tiles. |
+| `scaleMode` | `SDL.ScaleMode` | scale algorithm to be used. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `IntPtr` | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
 
 **Returns**
 
@@ -3219,12 +3219,12 @@ The pixels in `srcrect` will be scaled and repeated as many times as needed to c
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
-| $(Single scale.Name) | $directionfloat | the scale used to transform srcrect into the destination rectangle, e.g. a 32x32 texture with a scale of 2 would fill 64x64 tiles. |
-| $(ScaleMode scaleMode.Name) | $directionSDL.ScaleMode | scale algorithm to be used. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(Rect& dstrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `IntPtr` | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
+| `scale` | `float` | the scale used to transform srcrect into the destination rectangle, e.g. a 32x32 texture with a scale of 2 would fill 64x64 tiles. |
+| `scaleMode` | `SDL.ScaleMode` | scale algorithm to be used. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
 
 **Returns**
 
@@ -3256,12 +3256,12 @@ The pixels in `srcrect` will be scaled and repeated as many times as needed to c
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
-| $(Single scale.Name) | $directionfloat | the scale used to transform srcrect into the destination rectangle, e.g. a 32x32 texture with a scale of 2 would fill 64x64 tiles. |
-| $(ScaleMode scaleMode.Name) | $directionSDL.ScaleMode | scale algorithm to be used. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `IntPtr` | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface. |
+| `scale` | `float` | the scale used to transform srcrect into the destination rectangle, e.g. a 32x32 texture with a scale of 2 would fill 64x64 tiles. |
+| `scaleMode` | `SDL.ScaleMode` | scale algorithm to be used. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `IntPtr` | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire surface. |
 
 **Returns**
 
@@ -3293,10 +3293,10 @@ This is a semi-private blit function and it performs low-level surface blitting,
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(Rect& srcrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the rectangle to be copied, may not be `null`. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(Rect& dstrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the target rectangle in the destination surface, may not be `null`. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the rectangle to be copied, may not be `null`. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the target rectangle in the destination surface, may not be `null`. |
 
 **Returns**
 
@@ -3328,11 +3328,11 @@ This is a semi-private function and it performs low-level surface blitting, assu
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(Rect& srcrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the rectangle to be copied, may not be `null`. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(Rect& dstrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the target rectangle in the destination surface, may not be `null`. |
-| $(ScaleMode scaleMode.Name) | $directionSDL.ScaleMode | the `SDL.ScaleMode` to be used. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the rectangle to be copied, may not be `null`. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the target rectangle in the destination surface, may not be `null`. |
+| `scaleMode` | `SDL.ScaleMode` | the `SDL.ScaleMode` to be used. |
 
 **Returns**
 
@@ -3362,7 +3362,7 @@ Restart all threads that are waiting on the condition variable.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr cond.Name) | $directionIntPtr | the condition variable to signal. |
+| `cond` | `IntPtr` | the condition variable to signal. |
 
 **Thread safety**
 
@@ -3378,7 +3378,7 @@ It is safe to call this function from any thread.
 public static uint ButtonMask(int x);
 ```
 
-_XML-документация для этой функции отсутствует._
+_XML documentation is not available for this function._
 
 **XML member id:** `M:SDL3.SDL.ButtonMask(System.Int32)`
 
@@ -3398,7 +3398,7 @@ FourCC formats do their best here, but many of them don't have a meaningful meas
 
 | Name | Type | Description |
 |---|---|---|
-| $(PixelFormat x.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` to check. |
+| `x` | `SDL.PixelFormat` | an `SDL.PixelFormat` to check. |
 
 **Returns**
 
@@ -3428,10 +3428,10 @@ Calculate the size in bytes of a texture format with dimensions.
 
 | Name | Type | Description |
 |---|---|---|
-| $(GPUTextureFormat format.Name) | $directionSDL.GPUTextureFormat | a texture format. |
-| $(UInt32 width.Name) | $directionuint | width in pixels. |
-| $(UInt32 height.Name) | $directionuint | height in pixels. |
-| $(UInt32 depthOrLayerCount.Name) | $directionuint | depth for 3D textures or layer count otherwise. |
+| `format` | `SDL.GPUTextureFormat` | a texture format. |
+| `width` | `uint` | width in pixels. |
+| `height` | `uint` | height in pixels. |
+| `depthOrLayerCount` | `uint` | depth for 3D textures or layer count otherwise. |
 
 **Returns**
 
@@ -3463,8 +3463,8 @@ If the allocation is successful, the returned pointer is guaranteed to be aligne
 
 | Name | Type | Description |
 |---|---|---|
-| $(UIntPtr nmemb.Name) | $directionUIntPtr | the number of elements in the array. |
-| $(UIntPtr size.Name) | $directionUIntPtr | the size of each element of the array. |
+| `nmemb` | `UIntPtr` | the number of elements in the array. |
+| `size` | `UIntPtr` | the size of each element of the array. |
 
 **Returns**
 
@@ -3502,7 +3502,7 @@ You must not reference the command buffer after calling this function.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command buffer. |
+| `commandBuffer` | `IntPtr` | a command buffer. |
 
 **Returns**
 
@@ -3538,7 +3538,7 @@ Please note that SDL will attempt to "auto capture" the mouse while the user is 
 
 | Name | Type | Description |
 |---|---|---|
-| $(Boolean enabled.Name) | $directionbool | `true` to enable capturing, `false` to disable. |
+| `enabled` | `bool` | `true` to enable capturing, `false` to disable. |
 
 **Returns**
 
@@ -3572,8 +3572,8 @@ The swapchain will be created with `SDL.GPUSwapchainComposition.SDR` and `SDL.GP
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(IntPtr window.Name) | $directionIntPtr | an SDL_Window. |
+| `device` | `IntPtr` | a GPU context. |
+| `window` | `IntPtr` | an SDL_Window. |
 
 **Returns**
 
@@ -3627,7 +3627,7 @@ This drops any queued data, so there will be nothing to read from the stream unt
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the audio stream to clear. |
+| `stream` | `IntPtr` | the audio stream to clear. |
 
 **Returns**
 
@@ -3681,7 +3681,7 @@ Dismiss the composition window/IME without disabling the subsystem.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to affect. |
+| `window` | `IntPtr` | the window to affect. |
 
 **Returns**
 
@@ -3735,8 +3735,8 @@ Clear a property from a group of properties.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to modify. |
-| $(System.String name.Name) | $directionstring | the name of the property to clear. |
+| `props` | `uint` | the properties to modify. |
+| `name` | `string` | the name of the property to clear. |
 
 **Returns**
 
@@ -3770,11 +3770,11 @@ If the surface is YUV, the color is assumed to be in the sRGB colorspace, otherw
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` to clear. |
-| $(Single r.Name) | $directionfloat | the red component of the pixel, normally in the range 0-1. |
-| $(Single g.Name) | $directionfloat | the green component of the pixel, normally in the range 0-1. |
-| $(Single b.Name) | $directionfloat | the blue component of the pixel, normally in the range 0-1. |
-| $(Single a.Name) | $directionfloat | the alpha component of the pixel, normally in the range 0-1. |
+| `surface` | `IntPtr` | the `SDL.Surface` to clear. |
+| `r` | `float` | the red component of the pixel, normally in the range 0-1. |
+| `g` | `float` | the green component of the pixel, normally in the range 0-1. |
+| `b` | `float` | the blue component of the pixel, normally in the range 0-1. |
+| `a` | `float` | the alpha component of the pixel, normally in the range 0-1. |
 
 **Returns**
 
@@ -3804,7 +3804,7 @@ Simulate a click on a tray entry.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr entry.Name) | $directionIntPtr | The entry to activate. |
+| `entry` | `IntPtr` | The entry to activate. |
 
 **Thread safety**
 
@@ -3842,10 +3842,10 @@ An SDL_AsyncIOQueue must be specified. The newly-created task will be added to i
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr asyncio.Name) | $directionIntPtr | a pointer to an SDL_AsyncIO structure to close. |
-| $(Boolean flush.Name) | $directionbool | `true` if data should sync to disk before the task completes. |
-| $(IntPtr queue.Name) | $directionIntPtr | a queue to add the new SDL_AsyncIO to. |
-| $(IntPtr userdata.Name) | $directionIntPtr | an app-defined pointer that will be provided with the task results. |
+| `asyncio` | `IntPtr` | a pointer to an SDL_AsyncIO structure to close. |
+| `flush` | `bool` | `true` if data should sync to disk before the task completes. |
+| `queue` | `IntPtr` | a queue to add the new SDL_AsyncIO to. |
+| `userdata` | `IntPtr` | an app-defined pointer that will be provided with the task results. |
 
 **Returns**
 
@@ -3879,7 +3879,7 @@ This function may block briefly while pending audio data is played by the hardwa
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 devid.Name) | $directionuint | an audio device id previously returned by `SDL.OpenAudioDevice`. |
+| `devid` | `uint` | an audio device id previously returned by `SDL.OpenAudioDevice`. |
 
 **Thread safety**
 
@@ -3905,7 +3905,7 @@ Use this function to shut down camera processing and close the camera device.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr camera.Name) | $directionIntPtr | opened camera device. |
+| `camera` | `IntPtr` | opened camera device. |
 
 **Thread safety**
 
@@ -3931,7 +3931,7 @@ Close a gamepad previously opened with `SDL.OpenGamepad`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | a gamepad identifier previously returned by `SDL.OpenGamepad`. |
+| `gamepad` | `IntPtr` | a gamepad identifier previously returned by `SDL.OpenGamepad`. |
 
 **Thread safety**
 
@@ -3957,7 +3957,7 @@ Close a haptic device previously opened with `SDL.OpenHaptic`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | the SDL_Haptic device to close. |
+| `haptic` | `IntPtr` | the SDL_Haptic device to close. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -3985,7 +3985,7 @@ This call flushes any buffered writes to the operating system, but there are no 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr context.Name) | $directionIntPtr | SDL_IOStream structure to close. |
+| `context` | `IntPtr` | SDL_IOStream structure to close. |
 
 **Returns**
 
@@ -4015,7 +4015,7 @@ Close a joystick previously opened with `SDL.OpenJoystick`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the joystick device to close. |
+| `joystick` | `IntPtr` | the joystick device to close. |
 
 **Thread safety**
 
@@ -4041,7 +4041,7 @@ Close a sensor previously opened with `SDL.OpenSensor`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr sensor.Name) | $directionIntPtr | the SDL_Sensor object to close. |
+| `sensor` | `IntPtr` | the SDL_Sensor object to close. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -4063,7 +4063,7 @@ Closes and frees a storage container.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr storage.Name) | $directionIntPtr | a storage container to close. |
+| `storage` | `IntPtr` | a storage container to close. |
 
 **Returns**
 
@@ -4085,7 +4085,7 @@ A macro to retrieve the chroma sample location of an `SDL.Colorspace`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Colorspace cspace.Name) | $directionSDL.Colorspace | an `SDL.Colorspace` to check. |
+| `cspace` | `SDL.Colorspace` | an `SDL.Colorspace` to check. |
 
 **Returns**
 
@@ -4111,7 +4111,7 @@ A macro to retrieve the matrix coefficients of an `SDL.Colorspace`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Colorspace cspace.Name) | $directionSDL.Colorspace | an `SDL.Colorspace` to check. |
+| `cspace` | `SDL.Colorspace` | an `SDL.Colorspace` to check. |
 
 **Returns**
 
@@ -4137,7 +4137,7 @@ A macro to retrieve the primaries of an `SDL.Colorspace`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Colorspace cspace.Name) | $directionSDL.Colorspace | an SDL_Colorspace to check. |
+| `cspace` | `SDL.Colorspace` | an SDL_Colorspace to check. |
 
 **Returns**
 
@@ -4163,7 +4163,7 @@ A macro to retrieve the range of an `SDL.Colorspace`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Colorspace cspace.Name) | $directionSDL.Colorspace | an `SDL.Colorspace` to check. |
+| `cspace` | `SDL.Colorspace` | an `SDL.Colorspace` to check. |
 
 **Returns**
 
@@ -4189,7 +4189,7 @@ A macro to retrieve the transfer characteristics of an `SDL.Colorspace`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Colorspace cspace.Name) | $directionSDL.Colorspace | an `SDL.Colorspace` to check. |
+| `cspace` | `SDL.Colorspace` | an `SDL.Colorspace` to check. |
 
 **Returns**
 
@@ -4215,7 +4215,7 @@ A macro to retrieve the type of an `SDL.Colorspace`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Colorspace cspace.Name) | $directionSDL.Colorspace | an `SDL.Colorspace` to check. |
+| `cspace` | `SDL.Colorspace` | an `SDL.Colorspace` to check. |
 
 **Returns**
 
@@ -4247,9 +4247,9 @@ Note: If you don't know what this function is for, you shouldn't use it!
 
 | Name | Type | Description |
 |---|---|---|
-| $(AtomicInt& a.Name) | $directionSDL.AtomicInt | a pointer to an `SDL.AtomicInt` variable to be modified. |
-| $(Int32 oldval.Name) | $directionint | the old value. |
-| $(Int32 newval.Name) | $directionint | the new value. |
+| `a` | `ref SDL.AtomicInt` | a pointer to an `SDL.AtomicInt` variable to be modified. |
+| `oldval` | `int` | the old value. |
+| `newval` | `int` | the new value. |
 
 **Returns**
 
@@ -4281,9 +4281,9 @@ Note: If you don't know what this function is for, you shouldn't use it!
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr& a.Name) | $directionIntPtr | a pointer to a pointer. |
-| $(IntPtr oldval.Name) | $directionIntPtr | the old pointer value. |
-| $(IntPtr newval.Name) | $directionIntPtr | the new pointer value. |
+| `a` | `ref IntPtr` | a pointer to a pointer. |
+| `oldval` | `IntPtr` | the old pointer value. |
+| `newval` | `IntPtr` | the new pointer value. |
 
 **Returns**
 
@@ -4315,9 +4315,9 @@ Note: If you don't know what this function is for, you shouldn't use it!
 
 | Name | Type | Description |
 |---|---|---|
-| $(AtomicU32& a.Name) | $directionSDL.AtomicU32 | a pointer to an `SDL.AtomicU32` variable to be modified. |
-| $(UInt32 oldval.Name) | $directionuint | the old value. |
-| $(UInt32 newval.Name) | $directionuint | the new value. |
+| `a` | `ref SDL.AtomicU32` | a pointer to an `SDL.AtomicU32` variable to be modified. |
+| `oldval` | `uint` | the old value. |
+| `newval` | `uint` | the new value. |
 
 **Returns**
 
@@ -4381,12 +4381,12 @@ Some renderers do not provide an alpha component for the default render target. 
 
 | Name | Type | Description |
 |---|---|---|
-| $(BlendFactor srcColorFactor.Name) | $directionSDL.BlendFactor | the `SDL.BlendFactor` applied to the red, green, and blue components of the source pixels. |
-| $(BlendFactor dstColorFactor.Name) | $directionSDL.BlendFactor | the `SDL.BlendFactor` applied to the red, green, and blue components of the destination pixels. |
-| $(BlendOperation colorOperation.Name) | $directionSDL.BlendOperation | the `SDL.BlendOperation` used to combine the red, green, and blue components of the source and destination pixels. |
-| $(BlendFactor srcAlphaFactor.Name) | $directionSDL.BlendFactor | the `SDL.BlendFactor` applied to the alpha component of the source pixels. |
-| $(BlendFactor dstAlphaFactor.Name) | $directionSDL.BlendFactor | the `SDL.BlendFactor` applied to the alpha component of the destination pixels. |
-| $(BlendOperation alphaOperation.Name) | $directionSDL.BlendOperation | the `SDL.BlendOperation` used to combine the alpha component of the source and destination pixels. |
+| `srcColorFactor` | `SDL.BlendFactor` | the `SDL.BlendFactor` applied to the red, green, and blue components of the source pixels. |
+| `dstColorFactor` | `SDL.BlendFactor` | the `SDL.BlendFactor` applied to the red, green, and blue components of the destination pixels. |
+| `colorOperation` | `SDL.BlendOperation` | the `SDL.BlendOperation` used to combine the red, green, and blue components of the source and destination pixels. |
+| `srcAlphaFactor` | `SDL.BlendFactor` | the `SDL.BlendFactor` applied to the alpha component of the source pixels. |
+| `dstAlphaFactor` | `SDL.BlendFactor` | the `SDL.BlendFactor` applied to the alpha component of the destination pixels. |
+| `alphaOperation` | `SDL.BlendOperation` | the `SDL.BlendOperation` used to combine the alpha component of the source and destination pixels. |
 
 **Returns**
 
@@ -4420,12 +4420,12 @@ Internally, this function creates and destroys an SDL_AudioStream on each use, s
 
 | Name | Type | Description |
 |---|---|---|
-| $(AudioSpec& srcSpec.Name) | $directionSDL.AudioSpec | the format details of the input audio. |
-| $(IntPtr srcData.Name) | $directionIntPtr | the audio data to be converted. |
-| $(Int32 srcLen.Name) | $directionint | the length of `srcData`. |
-| $(AudioSpec& dstSpec.Name) | $directionSDL.AudioSpec | the format details of the output audio. |
-| $(IntPtr& dstData.Name) | $directionIntPtr | will be filled with a pointer to converted audio data, which should be freed with `SDL.Free`. On error, it will be `null`. |
-| $(Int32& dstLen.Name) | $directionint | will be filled with the len of `dstData`. |
+| `srcSpec` | `in SDL.AudioSpec` | the format details of the input audio. |
+| `srcData` | `IntPtr` | the audio data to be converted. |
+| `srcLen` | `int` | the length of `srcData`. |
+| `dstSpec` | `in SDL.AudioSpec` | the format details of the output audio. |
+| `dstData` | `out IntPtr` | will be filled with a pointer to converted audio data, which should be freed with `SDL.Free`. On error, it will be `null`. |
+| `dstLen` | `out int` | will be filled with the len of `dstData`. |
 
 **Returns**
 
@@ -4469,8 +4469,8 @@ Once converted, coordinates may be outside the rendering area.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(Event& event.Name) | $directionSDL.Event | the event to modify. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `event` | `ref SDL.Event` | the event to modify. |
 
 **Returns**
 
@@ -4500,14 +4500,14 @@ Copy a block of pixels of one format to another format.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint | the width of the block to copy, in pixels. |
-| $(Int32 height.Name) | $directionint | the height of the block to copy, in pixels. |
-| $(PixelFormat srcFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `src` pixels format. |
-| $(Byte[] src.Name) | $directionbyte[] | a pointer to the source pixels. |
-| $(Int32 srcPitch.Name) | $directionint | the pitch of the source pixels, in bytes. |
-| $(PixelFormat dstFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `dst` pixels format. |
-| $(Byte[]& dst.Name) | $directionbyte[] | a pointer to be filled in with new pixel data. |
-| $(Int32 dstPitch.Name) | $directionint | the pitch of the destination pixels, in bytes. |
+| `width` | `int` | the width of the block to copy, in pixels. |
+| `height` | `int` | the height of the block to copy, in pixels. |
+| `srcFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `src` pixels format. |
+| `src` | `byte[]` | a pointer to the source pixels. |
+| `srcPitch` | `int` | the pitch of the source pixels, in bytes. |
+| `dstFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `dst` pixels format. |
+| `dst` | `out byte[]` | a pointer to be filled in with new pixel data. |
+| `dstPitch` | `int` | the pitch of the destination pixels, in bytes. |
 
 **Returns**
 
@@ -4537,14 +4537,14 @@ Copy a block of pixels of one format to another format.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint | the width of the block to copy, in pixels. |
-| $(Int32 height.Name) | $directionint | the height of the block to copy, in pixels. |
-| $(PixelFormat srcFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `src` pixels format. |
-| $(Byte[] src.Name) | $directionbyte[] | a pointer to the source pixels. |
-| $(Int32 srcPitch.Name) | $directionint | the pitch of the source pixels, in bytes. |
-| $(PixelFormat dstFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `dst` pixels format. |
-| $(IntPtr& dst.Name) | $directionIntPtr | a pointer to be filled in with new pixel data. |
-| $(Int32 dstPitch.Name) | $directionint | the pitch of the destination pixels, in bytes. |
+| `width` | `int` | the width of the block to copy, in pixels. |
+| `height` | `int` | the height of the block to copy, in pixels. |
+| `srcFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `src` pixels format. |
+| `src` | `byte[]` | a pointer to the source pixels. |
+| `srcPitch` | `int` | the pitch of the source pixels, in bytes. |
+| `dstFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `dst` pixels format. |
+| `dst` | `out IntPtr` | a pointer to be filled in with new pixel data. |
+| `dstPitch` | `int` | the pitch of the destination pixels, in bytes. |
 
 **Returns**
 
@@ -4574,14 +4574,14 @@ Copy a block of pixels of one format to another format.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint | the width of the block to copy, in pixels. |
-| $(Int32 height.Name) | $directionint | the height of the block to copy, in pixels. |
-| $(PixelFormat srcFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `src` pixels format. |
-| $(IntPtr src.Name) | $directionIntPtr | a pointer to the source pixels. |
-| $(Int32 srcPitch.Name) | $directionint | the pitch of the source pixels, in bytes. |
-| $(PixelFormat dstFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `dst` pixels format. |
-| $(Byte[]& dst.Name) | $directionbyte[] | a pointer to be filled in with new pixel data. |
-| $(Int32 dstPitch.Name) | $directionint | the pitch of the destination pixels, in bytes. |
+| `width` | `int` | the width of the block to copy, in pixels. |
+| `height` | `int` | the height of the block to copy, in pixels. |
+| `srcFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `src` pixels format. |
+| `src` | `IntPtr` | a pointer to the source pixels. |
+| `srcPitch` | `int` | the pitch of the source pixels, in bytes. |
+| `dstFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `dst` pixels format. |
+| `dst` | `out byte[]` | a pointer to be filled in with new pixel data. |
+| `dstPitch` | `int` | the pitch of the destination pixels, in bytes. |
 
 **Returns**
 
@@ -4611,14 +4611,14 @@ Copy a block of pixels of one format to another format.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint | the width of the block to copy, in pixels. |
-| $(Int32 height.Name) | $directionint | the height of the block to copy, in pixels. |
-| $(PixelFormat srcFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `src` pixels format. |
-| $(IntPtr src.Name) | $directionIntPtr | a pointer to the source pixels. |
-| $(Int32 srcPitch.Name) | $directionint | the pitch of the source pixels, in bytes. |
-| $(PixelFormat dstFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `dst` pixels format. |
-| $(IntPtr& dst.Name) | $directionIntPtr | a pointer to be filled in with new pixel data. |
-| $(Int32 dstPitch.Name) | $directionint | the pitch of the destination pixels, in bytes. |
+| `width` | `int` | the width of the block to copy, in pixels. |
+| `height` | `int` | the height of the block to copy, in pixels. |
+| `srcFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `src` pixels format. |
+| `src` | `IntPtr` | a pointer to the source pixels. |
+| `srcPitch` | `int` | the pitch of the source pixels, in bytes. |
+| `dstFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `dst` pixels format. |
+| `dst` | `out IntPtr` | a pointer to be filled in with new pixel data. |
+| `dstPitch` | `int` | the pitch of the destination pixels, in bytes. |
 
 **Returns**
 
@@ -4642,14 +4642,14 @@ public static bool ConvertPixels(int width, int height, SDL.PixelFormat srcForma
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint |  |
-| $(Int32 height.Name) | $directionint |  |
-| $(PixelFormat srcFormat.Name) | $directionSDL.PixelFormat |  |
-| $(IntPtr src.Name) | $directionIntPtr |  |
-| $(Int32 srcPitch.Name) | $directionint |  |
-| $(PixelFormat dstFormat.Name) | $directionSDL.PixelFormat |  |
-| $(System.Span`1[System.Byte] dst.Name) | $directionSpan<byte> |  |
-| $(Int32 dstPitch.Name) | $directionint |  |
+| `width` | `int` |  |
+| `height` | `int` |  |
+| `srcFormat` | `SDL.PixelFormat` |  |
+| `src` | `IntPtr` |  |
+| `srcPitch` | `int` |  |
+| `dstFormat` | `SDL.PixelFormat` |  |
+| `dst` | `Span<byte>` |  |
+| `dstPitch` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.ConvertPixels(System.Int32,System.Int32,SDL3.SDL.PixelFormat,System.IntPtr,System.Int32,SDL3.SDL.PixelFormat,System.Span{System.Byte},System.Int32)`
 
@@ -4663,14 +4663,14 @@ public static bool ConvertPixels(int width, int height, SDL.PixelFormat srcForma
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint |  |
-| $(Int32 height.Name) | $directionint |  |
-| $(PixelFormat srcFormat.Name) | $directionSDL.PixelFormat |  |
-| $(System.ReadOnlySpan`1[System.Byte] src.Name) | $directionReadOnlySpan<byte> |  |
-| $(Int32 srcPitch.Name) | $directionint |  |
-| $(PixelFormat dstFormat.Name) | $directionSDL.PixelFormat |  |
-| $(IntPtr dst.Name) | $directionIntPtr |  |
-| $(Int32 dstPitch.Name) | $directionint |  |
+| `width` | `int` |  |
+| `height` | `int` |  |
+| `srcFormat` | `SDL.PixelFormat` |  |
+| `src` | `ReadOnlySpan<byte>` |  |
+| `srcPitch` | `int` |  |
+| `dstFormat` | `SDL.PixelFormat` |  |
+| `dst` | `IntPtr` |  |
+| `dstPitch` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.ConvertPixels(System.Int32,System.Int32,SDL3.SDL.PixelFormat,System.ReadOnlySpan{System.Byte},System.Int32,SDL3.SDL.PixelFormat,System.IntPtr,System.Int32)`
 
@@ -4684,14 +4684,14 @@ public static bool ConvertPixels(int width, int height, SDL.PixelFormat srcForma
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint |  |
-| $(Int32 height.Name) | $directionint |  |
-| $(PixelFormat srcFormat.Name) | $directionSDL.PixelFormat |  |
-| $(System.ReadOnlySpan`1[System.Byte] src.Name) | $directionReadOnlySpan<byte> |  |
-| $(Int32 srcPitch.Name) | $directionint |  |
-| $(PixelFormat dstFormat.Name) | $directionSDL.PixelFormat |  |
-| $(System.Span`1[System.Byte] dst.Name) | $directionSpan<byte> |  |
-| $(Int32 dstPitch.Name) | $directionint |  |
+| `width` | `int` |  |
+| `height` | `int` |  |
+| `srcFormat` | `SDL.PixelFormat` |  |
+| `src` | `ReadOnlySpan<byte>` |  |
+| `srcPitch` | `int` |  |
+| `dstFormat` | `SDL.PixelFormat` |  |
+| `dst` | `Span<byte>` |  |
+| `dstPitch` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.ConvertPixels(System.Int32,System.Int32,SDL3.SDL.PixelFormat,System.ReadOnlySpan{System.Byte},System.Int32,SDL3.SDL.PixelFormat,System.Span{System.Byte},System.Int32)`
 
@@ -4711,18 +4711,18 @@ Copy a block of pixels of one format and colorspace to another format and colors
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint | the width of the block to copy, in pixels. |
-| $(Int32 height.Name) | $directionint | the height of the block to copy, in pixels. |
-| $(PixelFormat srcFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `src` pixels format. |
-| $(Colorspace srcColorspace.Name) | $directionSDL.Colorspace | an `SDL.Colorspace` value describing the colorspace of the `src` pixels. |
-| $(UInt32 srcProperties.Name) | $directionuint | an SDL_PropertiesID with additional source color properties, or 0. |
-| $(Byte[] src.Name) | $directionbyte[] | a pointer to the source pixels. |
-| $(Int32 srcPitch.Name) | $directionint | the pitch of the source pixels, in bytes. |
-| $(PixelFormat dstFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `dst` pixels format. |
-| $(Colorspace dstColorspace.Name) | $directionSDL.Colorspace | an `SDL.Colorspace` value describing the colorspace of the `dst` pixels. |
-| $(UInt32 dstProperties.Name) | $directionuint | an SDL_PropertiesID with additional destination color properties, or 0. |
-| $(Byte[]& dst.Name) | $directionbyte[] | a pointer to be filled in with new pixel data. |
-| $(Int32 dstPitch.Name) | $directionint | the pitch of the destination pixels, in bytes. |
+| `width` | `int` | the width of the block to copy, in pixels. |
+| `height` | `int` | the height of the block to copy, in pixels. |
+| `srcFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `src` pixels format. |
+| `srcColorspace` | `SDL.Colorspace` | an `SDL.Colorspace` value describing the colorspace of the `src` pixels. |
+| `srcProperties` | `uint` | an SDL_PropertiesID with additional source color properties, or 0. |
+| `src` | `byte[]` | a pointer to the source pixels. |
+| `srcPitch` | `int` | the pitch of the source pixels, in bytes. |
+| `dstFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `dst` pixels format. |
+| `dstColorspace` | `SDL.Colorspace` | an `SDL.Colorspace` value describing the colorspace of the `dst` pixels. |
+| `dstProperties` | `uint` | an SDL_PropertiesID with additional destination color properties, or 0. |
+| `dst` | `out byte[]` | a pointer to be filled in with new pixel data. |
+| `dstPitch` | `int` | the pitch of the destination pixels, in bytes. |
 
 **Returns**
 
@@ -4752,18 +4752,18 @@ Copy a block of pixels of one format and colorspace to another format and colors
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint | the width of the block to copy, in pixels. |
-| $(Int32 height.Name) | $directionint | the height of the block to copy, in pixels. |
-| $(PixelFormat srcFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `src` pixels format. |
-| $(Colorspace srcColorspace.Name) | $directionSDL.Colorspace | an `SDL.Colorspace` value describing the colorspace of the `src` pixels. |
-| $(UInt32 srcProperties.Name) | $directionuint | an SDL_PropertiesID with additional source color properties, or 0. |
-| $(Byte[] src.Name) | $directionbyte[] | a pointer to the source pixels. |
-| $(Int32 srcPitch.Name) | $directionint | the pitch of the source pixels, in bytes. |
-| $(PixelFormat dstFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `dst` pixels format. |
-| $(Colorspace dstColorspace.Name) | $directionSDL.Colorspace | an `SDL.Colorspace` value describing the colorspace of the `dst` pixels. |
-| $(UInt32 dstProperties.Name) | $directionuint | an SDL_PropertiesID with additional destination color properties, or 0. |
-| $(IntPtr& dst.Name) | $directionIntPtr | a pointer to be filled in with new pixel data. |
-| $(Int32 dstPitch.Name) | $directionint | the pitch of the destination pixels, in bytes. |
+| `width` | `int` | the width of the block to copy, in pixels. |
+| `height` | `int` | the height of the block to copy, in pixels. |
+| `srcFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `src` pixels format. |
+| `srcColorspace` | `SDL.Colorspace` | an `SDL.Colorspace` value describing the colorspace of the `src` pixels. |
+| `srcProperties` | `uint` | an SDL_PropertiesID with additional source color properties, or 0. |
+| `src` | `byte[]` | a pointer to the source pixels. |
+| `srcPitch` | `int` | the pitch of the source pixels, in bytes. |
+| `dstFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `dst` pixels format. |
+| `dstColorspace` | `SDL.Colorspace` | an `SDL.Colorspace` value describing the colorspace of the `dst` pixels. |
+| `dstProperties` | `uint` | an SDL_PropertiesID with additional destination color properties, or 0. |
+| `dst` | `out IntPtr` | a pointer to be filled in with new pixel data. |
+| `dstPitch` | `int` | the pitch of the destination pixels, in bytes. |
 
 **Returns**
 
@@ -4793,18 +4793,18 @@ Copy a block of pixels of one format and colorspace to another format and colors
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint | the width of the block to copy, in pixels. |
-| $(Int32 height.Name) | $directionint | the height of the block to copy, in pixels. |
-| $(PixelFormat srcFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `src` pixels format. |
-| $(Colorspace srcColorspace.Name) | $directionSDL.Colorspace | an `SDL.Colorspace` value describing the colorspace of the `src` pixels. |
-| $(UInt32 srcProperties.Name) | $directionuint | an SDL_PropertiesID with additional source color properties, or 0. |
-| $(IntPtr src.Name) | $directionIntPtr | a pointer to the source pixels. |
-| $(Int32 srcPitch.Name) | $directionint | the pitch of the source pixels, in bytes. |
-| $(PixelFormat dstFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `dst` pixels format. |
-| $(Colorspace dstColorspace.Name) | $directionSDL.Colorspace | an `SDL.Colorspace` value describing the colorspace of the `dst` pixels. |
-| $(UInt32 dstProperties.Name) | $directionuint | an SDL_PropertiesID with additional destination color properties, or 0. |
-| $(Byte[]& dst.Name) | $directionbyte[] | a pointer to be filled in with new pixel data. |
-| $(Int32 dstPitch.Name) | $directionint | the pitch of the destination pixels, in bytes. |
+| `width` | `int` | the width of the block to copy, in pixels. |
+| `height` | `int` | the height of the block to copy, in pixels. |
+| `srcFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `src` pixels format. |
+| `srcColorspace` | `SDL.Colorspace` | an `SDL.Colorspace` value describing the colorspace of the `src` pixels. |
+| `srcProperties` | `uint` | an SDL_PropertiesID with additional source color properties, or 0. |
+| `src` | `IntPtr` | a pointer to the source pixels. |
+| `srcPitch` | `int` | the pitch of the source pixels, in bytes. |
+| `dstFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `dst` pixels format. |
+| `dstColorspace` | `SDL.Colorspace` | an `SDL.Colorspace` value describing the colorspace of the `dst` pixels. |
+| `dstProperties` | `uint` | an SDL_PropertiesID with additional destination color properties, or 0. |
+| `dst` | `out byte[]` | a pointer to be filled in with new pixel data. |
+| `dstPitch` | `int` | the pitch of the destination pixels, in bytes. |
 
 **Returns**
 
@@ -4834,18 +4834,18 @@ Copy a block of pixels of one format and colorspace to another format and colors
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint | the width of the block to copy, in pixels. |
-| $(Int32 height.Name) | $directionint | the height of the block to copy, in pixels. |
-| $(PixelFormat srcFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `src` pixels format. |
-| $(Colorspace srcColorspace.Name) | $directionSDL.Colorspace | an `SDL.Colorspace` value describing the colorspace of the `src` pixels. |
-| $(UInt32 srcProperties.Name) | $directionuint | an SDL_PropertiesID with additional source color properties, or 0. |
-| $(IntPtr src.Name) | $directionIntPtr | a pointer to the source pixels. |
-| $(Int32 srcPitch.Name) | $directionint | the pitch of the source pixels, in bytes. |
-| $(PixelFormat dstFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `dst` pixels format. |
-| $(Colorspace dstColorspace.Name) | $directionSDL.Colorspace | an `SDL.Colorspace` value describing the colorspace of the `dst` pixels. |
-| $(UInt32 dstProperties.Name) | $directionuint | an SDL_PropertiesID with additional destination color properties, or 0. |
-| $(IntPtr& dst.Name) | $directionIntPtr | a pointer to be filled in with new pixel data. |
-| $(Int32 dstPitch.Name) | $directionint | the pitch of the destination pixels, in bytes. |
+| `width` | `int` | the width of the block to copy, in pixels. |
+| `height` | `int` | the height of the block to copy, in pixels. |
+| `srcFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `src` pixels format. |
+| `srcColorspace` | `SDL.Colorspace` | an `SDL.Colorspace` value describing the colorspace of the `src` pixels. |
+| `srcProperties` | `uint` | an SDL_PropertiesID with additional source color properties, or 0. |
+| `src` | `IntPtr` | a pointer to the source pixels. |
+| `srcPitch` | `int` | the pitch of the source pixels, in bytes. |
+| `dstFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `dst` pixels format. |
+| `dstColorspace` | `SDL.Colorspace` | an `SDL.Colorspace` value describing the colorspace of the `dst` pixels. |
+| `dstProperties` | `uint` | an SDL_PropertiesID with additional destination color properties, or 0. |
+| `dst` | `out IntPtr` | a pointer to be filled in with new pixel data. |
+| `dstPitch` | `int` | the pitch of the destination pixels, in bytes. |
 
 **Returns**
 
@@ -4869,18 +4869,18 @@ public static bool ConvertPixelsAndColorspace(int width, int height, SDL.PixelFo
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint |  |
-| $(Int32 height.Name) | $directionint |  |
-| $(PixelFormat srcFormat.Name) | $directionSDL.PixelFormat |  |
-| $(Colorspace srcColorspace.Name) | $directionSDL.Colorspace |  |
-| $(UInt32 srcProperties.Name) | $directionuint |  |
-| $(IntPtr src.Name) | $directionIntPtr |  |
-| $(Int32 srcPitch.Name) | $directionint |  |
-| $(PixelFormat dstFormat.Name) | $directionSDL.PixelFormat |  |
-| $(Colorspace dstColorspace.Name) | $directionSDL.Colorspace |  |
-| $(UInt32 dstProperties.Name) | $directionuint |  |
-| $(System.Span`1[System.Byte] dst.Name) | $directionSpan<byte> |  |
-| $(Int32 dstPitch.Name) | $directionint |  |
+| `width` | `int` |  |
+| `height` | `int` |  |
+| `srcFormat` | `SDL.PixelFormat` |  |
+| `srcColorspace` | `SDL.Colorspace` |  |
+| `srcProperties` | `uint` |  |
+| `src` | `IntPtr` |  |
+| `srcPitch` | `int` |  |
+| `dstFormat` | `SDL.PixelFormat` |  |
+| `dstColorspace` | `SDL.Colorspace` |  |
+| `dstProperties` | `uint` |  |
+| `dst` | `Span<byte>` |  |
+| `dstPitch` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.ConvertPixelsAndColorspace(System.Int32,System.Int32,SDL3.SDL.PixelFormat,SDL3.SDL.Colorspace,System.UInt32,System.IntPtr,System.Int32,SDL3.SDL.PixelFormat,SDL3.SDL.Colorspace,System.UInt32,System.Span{System.Byte},System.Int32)`
 
@@ -4894,18 +4894,18 @@ public static bool ConvertPixelsAndColorspace(int width, int height, SDL.PixelFo
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint |  |
-| $(Int32 height.Name) | $directionint |  |
-| $(PixelFormat srcFormat.Name) | $directionSDL.PixelFormat |  |
-| $(Colorspace srcColorspace.Name) | $directionSDL.Colorspace |  |
-| $(UInt32 srcProperties.Name) | $directionuint |  |
-| $(System.ReadOnlySpan`1[System.Byte] src.Name) | $directionReadOnlySpan<byte> |  |
-| $(Int32 srcPitch.Name) | $directionint |  |
-| $(PixelFormat dstFormat.Name) | $directionSDL.PixelFormat |  |
-| $(Colorspace dstColorspace.Name) | $directionSDL.Colorspace |  |
-| $(UInt32 dstProperties.Name) | $directionuint |  |
-| $(IntPtr dst.Name) | $directionIntPtr |  |
-| $(Int32 dstPitch.Name) | $directionint |  |
+| `width` | `int` |  |
+| `height` | `int` |  |
+| `srcFormat` | `SDL.PixelFormat` |  |
+| `srcColorspace` | `SDL.Colorspace` |  |
+| `srcProperties` | `uint` |  |
+| `src` | `ReadOnlySpan<byte>` |  |
+| `srcPitch` | `int` |  |
+| `dstFormat` | `SDL.PixelFormat` |  |
+| `dstColorspace` | `SDL.Colorspace` |  |
+| `dstProperties` | `uint` |  |
+| `dst` | `IntPtr` |  |
+| `dstPitch` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.ConvertPixelsAndColorspace(System.Int32,System.Int32,SDL3.SDL.PixelFormat,SDL3.SDL.Colorspace,System.UInt32,System.ReadOnlySpan{System.Byte},System.Int32,SDL3.SDL.PixelFormat,SDL3.SDL.Colorspace,System.UInt32,System.IntPtr,System.Int32)`
 
@@ -4919,18 +4919,18 @@ public static bool ConvertPixelsAndColorspace(int width, int height, SDL.PixelFo
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint |  |
-| $(Int32 height.Name) | $directionint |  |
-| $(PixelFormat srcFormat.Name) | $directionSDL.PixelFormat |  |
-| $(Colorspace srcColorspace.Name) | $directionSDL.Colorspace |  |
-| $(UInt32 srcProperties.Name) | $directionuint |  |
-| $(System.ReadOnlySpan`1[System.Byte] src.Name) | $directionReadOnlySpan<byte> |  |
-| $(Int32 srcPitch.Name) | $directionint |  |
-| $(PixelFormat dstFormat.Name) | $directionSDL.PixelFormat |  |
-| $(Colorspace dstColorspace.Name) | $directionSDL.Colorspace |  |
-| $(UInt32 dstProperties.Name) | $directionuint |  |
-| $(System.Span`1[System.Byte] dst.Name) | $directionSpan<byte> |  |
-| $(Int32 dstPitch.Name) | $directionint |  |
+| `width` | `int` |  |
+| `height` | `int` |  |
+| `srcFormat` | `SDL.PixelFormat` |  |
+| `srcColorspace` | `SDL.Colorspace` |  |
+| `srcProperties` | `uint` |  |
+| `src` | `ReadOnlySpan<byte>` |  |
+| `srcPitch` | `int` |  |
+| `dstFormat` | `SDL.PixelFormat` |  |
+| `dstColorspace` | `SDL.Colorspace` |  |
+| `dstProperties` | `uint` |  |
+| `dst` | `Span<byte>` |  |
+| `dstPitch` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.ConvertPixelsAndColorspace(System.Int32,System.Int32,SDL3.SDL.PixelFormat,SDL3.SDL.Colorspace,System.UInt32,System.ReadOnlySpan{System.Byte},System.Int32,SDL3.SDL.PixelFormat,SDL3.SDL.Colorspace,System.UInt32,System.Span{System.Byte},System.Int32)`
 
@@ -4956,8 +4956,8 @@ If the original surface has alternate images, the new surface will have a refere
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the existing `SDL.Surface` structure to convert. |
-| $(PixelFormat format.Name) | $directionSDL.PixelFormat | the new pixel format. |
+| `surface` | `IntPtr` | the existing `SDL.Surface` structure to convert. |
+| `format` | `SDL.PixelFormat` | the new pixel format. |
 
 **Returns**
 
@@ -4991,11 +4991,11 @@ If the original surface has alternate images, the new surface will have a refere
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the existing `SDL.Surface` structure to convert. |
-| $(PixelFormat format.Name) | $directionSDL.PixelFormat | the new pixel format. |
-| $(IntPtr palette.Name) | $directionIntPtr | an optional palette to use for indexed formats, may be `null`. |
-| $(Colorspace colorspace.Name) | $directionSDL.Colorspace | the new colorspace. |
-| $(UInt32 props.Name) | $directionuint | an SDL_PropertiesID with additional color properties, or 0. |
+| `surface` | `IntPtr` | the existing `SDL.Surface` structure to convert. |
+| `format` | `SDL.PixelFormat` | the new pixel format. |
+| `palette` | `IntPtr` | an optional palette to use for indexed formats, may be `null`. |
+| `colorspace` | `SDL.Colorspace` | the new colorspace. |
+| `props` | `uint` | an SDL_PropertiesID with additional color properties, or 0. |
 
 **Returns**
 
@@ -5035,8 +5035,8 @@ If the copy fails for any reason, the state of `newpath` is undefined. It might 
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String oldpath.Name) | $directionstring | the old path. |
-| $(System.String newpath.Name) | $directionstring | the new path. |
+| `oldpath` | `string` | the old path. |
+| `newpath` | `string` | the new path. |
 
 **Returns**
 
@@ -5070,11 +5070,11 @@ This function does not support copying between depth and color textures. For tho
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr copyPass.Name) | $directionIntPtr | a copy pass handle. |
-| $(GPUBufferLocation& source.Name) | $directionSDL.GPUBufferLocation | the buffer and offset to copy from. |
-| $(GPUBufferLocation& destination.Name) | $directionSDL.GPUBufferLocation | the buffer and offset to copy to. |
-| $(UInt32 size.Name) | $directionuint | the length of the buffer to copy. |
-| $(Boolean cycle.Name) | $directionbool | if `true`, cycles the destination buffer if it is already bound, otherwise overwrites the data. |
+| `copyPass` | `IntPtr` | a copy pass handle. |
+| `source` | `in SDL.GPUBufferLocation` | the buffer and offset to copy from. |
+| `destination` | `in SDL.GPUBufferLocation` | the buffer and offset to copy to. |
+| `size` | `uint` | the length of the buffer to copy. |
+| `cycle` | `bool` | if `true`, cycles the destination buffer if it is already bound, otherwise overwrites the data. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -5098,13 +5098,13 @@ This copy occurs on the GPU timeline. You may assume the copy has finished in su
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr copyPass.Name) | $directionIntPtr | a copy pass handle. |
-| $(GPUTextureLocation& source.Name) | $directionSDL.GPUTextureLocation | a source texture region. |
-| $(GPUTextureLocation& destination.Name) | $directionSDL.GPUTextureLocation | a destination texture region. |
-| $(UInt32 w.Name) | $directionuint | the width of the region to copy. |
-| $(UInt32 h.Name) | $directionuint | the height of the region to copy. |
-| $(UInt32 d.Name) | $directionuint | the depth of the region to copy. |
-| $(Boolean cycle.Name) | $directionbool | if `true`, cycles the destination texture if the destination texture is bound, otherwise overwrites the data. |
+| `copyPass` | `IntPtr` | a copy pass handle. |
+| `source` | `in SDL.GPUTextureLocation` | a source texture region. |
+| `destination` | `in SDL.GPUTextureLocation` | a destination texture region. |
+| `w` | `uint` | the width of the region to copy. |
+| `h` | `uint` | the height of the region to copy. |
+| `d` | `uint` | the depth of the region to copy. |
+| `cycle` | `bool` | if `true`, cycles the destination texture if the destination texture is bound, otherwise overwrites the data. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -5128,8 +5128,8 @@ Copy all the properties from one group of properties to another, with the except
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 src.Name) | $directionuint | the properties to copy. |
-| $(UInt32 dst.Name) | $directionuint | the destination properties. |
+| `src` | `uint` | the properties to copy. |
+| `dst` | `uint` | the destination properties. |
 
 **Returns**
 
@@ -5161,9 +5161,9 @@ Copy a file in a writable storage container.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr storage.Name) | $directionIntPtr | a storage container. |
-| $(System.String oldpath.Name) | $directionstring | the old path. |
-| $(System.String newpath.Name) | $directionstring | the new path. |
+| `storage` | `IntPtr` | a storage container. |
+| `oldpath` | `string` | the old path. |
+| `newpath` | `string` | the new path. |
 
 **Returns**
 
@@ -5183,10 +5183,10 @@ public static IntPtr CreateAnimatedCursor(ReadOnlySpan<SDL.CursorFrameInfo> fram
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.ReadOnlySpan`1[SDL3.SDL+CursorFrameInfo] frames.Name) | $directionReadOnlySpan<SDL.CursorFrameInfo> |  |
-| $(Int32 frameCount.Name) | $directionint |  |
-| $(Int32 hotX.Name) | $directionint |  |
-| $(Int32 hotY.Name) | $directionint |  |
+| `frames` | `ReadOnlySpan<SDL.CursorFrameInfo>` |  |
+| `frameCount` | `int` |  |
+| `hotX` | `int` |  |
+| `hotY` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.CreateAnimatedCursor(System.ReadOnlySpan{SDL3.SDL.CursorFrameInfo},System.Int32,System.Int32,System.Int32)`
 
@@ -5212,10 +5212,10 @@ If the underlying platform does not support animated cursors, this function will
 
 | Name | Type | Description |
 |---|---|---|
-| $(CursorFrameInfo[] frames.Name) | $directionSDL.CursorFrameInfo[] | an array of cursor images composing the animation. |
-| $(Int32 frameCount.Name) | $directionint | the number of frames in the sequence. |
-| $(Int32 hotX.Name) | $directionint | the x position of the cursor hot spot. |
-| $(Int32 hotY.Name) | $directionint | the y position of the cursor hot spot. |
+| `frames` | `SDL.CursorFrameInfo[]` | an array of cursor images composing the animation. |
+| `frameCount` | `int` | the number of frames in the sequence. |
+| `hotX` | `int` | the x position of the cursor hot spot. |
+| `hotY` | `int` | the y position of the cursor hot spot. |
 
 **Returns**
 
@@ -5277,8 +5277,8 @@ Use `SDL.CreateAudioStream` when either audio spec should be `null`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(AudioSpec& srcSpec.Name) | $directionSDL.AudioSpec | the format details of the input audio. |
-| $(AudioSpec& dstSpec.Name) | $directionSDL.AudioSpec | the format details of the output audio. |
+| `srcSpec` | `in SDL.AudioSpec` | the format details of the input audio. |
+| `dstSpec` | `in SDL.AudioSpec` | the format details of the output audio. |
 
 **Returns**
 
@@ -5312,8 +5312,8 @@ Note that `srcSpec` or `dstSpec` may be `null`, but any attempts to put or get d
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr srcSpec.Name) | $directionIntPtr | the format details of the input audio. May be `null`. |
-| $(IntPtr dstSpec.Name) | $directionIntPtr | the format details of the output audio. May be `null`. |
+| `srcSpec` | `IntPtr` | the format details of the input audio. May be `null`. |
+| `dstSpec` | `IntPtr` | the format details of the output audio. May be `null`. |
 
 **Returns**
 
@@ -5345,9 +5345,9 @@ If this function is passed a surface with alternate representations added with `
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | an `SDL.Surface` structure representing the cursor image. |
-| $(Int32 hotX.Name) | $directionint | the x position of the cursor hot spot. |
-| $(Int32 hotY.Name) | $directionint | the y position of the cursor hot spot. |
+| `surface` | `IntPtr` | an `SDL.Surface` structure representing the cursor image. |
+| `hotX` | `int` | the x position of the cursor hot spot. |
+| `hotY` | `int` | the y position of the cursor hot spot. |
 
 **Returns**
 
@@ -5417,12 +5417,12 @@ Also, `SDL.CreateSystemCursor` is available, which provides several readily-avai
 
 | Name | Type | Description |
 |---|---|---|
-| $(Byte[] data.Name) | $directionbyte[] | the color value for each pixel of the cursor. |
-| $(Byte[] mask.Name) | $directionbyte[] | the mask value for each pixel of the cursor. |
-| $(Int32 w.Name) | $directionint | the width of the cursor. |
-| $(Int32 h.Name) | $directionint | the height of the cursor. |
-| $(Int32 hotX.Name) | $directionint | the x-axis offset from the left of the cursor image to the mouse x position, in the range of 0 to `w` - 1. |
-| $(Int32 hotY.Name) | $directionint | the y-axis offset from the top of the cursor image to the mouse y position, in the range of 0 to `h` - 1. |
+| `data` | `byte[]` | the color value for each pixel of the cursor. |
+| `mask` | `byte[]` | the mask value for each pixel of the cursor. |
+| `w` | `int` | the width of the cursor. |
+| `h` | `int` | the height of the cursor. |
+| `hotX` | `int` | the x-axis offset from the left of the cursor image to the mouse x position, in the range of 0 to `w` - 1. |
+| `hotY` | `int` | the y-axis offset from the top of the cursor image to the mouse y position, in the range of 0 to `h` - 1. |
 
 **Returns**
 
@@ -5446,12 +5446,12 @@ public static IntPtr CreateCursor(ReadOnlySpan<byte> data, ReadOnlySpan<byte> ma
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.ReadOnlySpan`1[System.Byte] data.Name) | $directionReadOnlySpan<byte> |  |
-| $(System.ReadOnlySpan`1[System.Byte] mask.Name) | $directionReadOnlySpan<byte> |  |
-| $(Int32 w.Name) | $directionint |  |
-| $(Int32 h.Name) | $directionint |  |
-| $(Int32 hotX.Name) | $directionint |  |
-| $(Int32 hotY.Name) | $directionint |  |
+| `data` | `ReadOnlySpan<byte>` |  |
+| `mask` | `ReadOnlySpan<byte>` |  |
+| `w` | `int` |  |
+| `h` | `int` |  |
+| `hotX` | `int` |  |
+| `hotY` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.CreateCursor(System.ReadOnlySpan{System.Byte},System.ReadOnlySpan{System.Byte},System.Int32,System.Int32,System.Int32,System.Int32)`
 
@@ -5475,7 +5475,7 @@ If parent directories are missing, it will also create them. Note that if this f
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String path.Name) | $directionstring | the path of the directory to create. |
+| `path` | `string` | the path of the directory to create. |
 
 **Returns**
 
@@ -5505,7 +5505,7 @@ Create a set of environment variables
 
 | Name | Type | Description |
 |---|---|---|
-| $(Boolean populated.Name) | $directionbool | `true` to initialize it from the C runtime environment, `false` to create an empty environment. |
+| `populated` | `bool` | `true` to initialize it from the C runtime environment, `false` to create an empty environment. |
 
 **Returns**
 
@@ -5547,8 +5547,8 @@ There are optional properties that can be provided through `props`. These are th
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU Context. |
-| $(GPUBufferCreateInfo& createinfo.Name) | $directionSDL.GPUBufferCreateInfo | a struct describing the state of the buffer to create. |
+| `device` | `IntPtr` | a GPU Context. |
+| `createinfo` | `in SDL.GPUBufferCreateInfo` | a struct describing the state of the buffer to create. |
 
 **Returns**
 
@@ -5591,8 +5591,8 @@ For MSL/metallib, use the following order:
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU Context. |
-| $(GPUComputePipelineCreateInfo& createinfo.Name) | $directionSDL.GPUComputePipelineCreateInfo | a struct describing the state of the compute pipeline to create. |
+| `device` | `IntPtr` | a GPU Context. |
+| `createinfo` | `in SDL.GPUComputePipelineCreateInfo` | a struct describing the state of the compute pipeline to create. |
 
 **Returns**
 
@@ -5623,9 +5623,9 @@ Creates a GPU context. The GPU driver name can be one of the following:
 
 | Name | Type | Description |
 |---|---|---|
-| $(GPUShaderFormat formatFlags.Name) | $directionSDL.GPUShaderFormat | a bitflag indicating which shader formats the app is able to provide. |
-| $(Boolean debugMode.Name) | $directionbool | enable debug mode properties and validations. |
-| $(System.String name.Name) | $directionstring | the preferred GPU driver, or `null` to let SDL pick the optimal driver. |
+| `formatFlags` | `SDL.GPUShaderFormat` | a bitflag indicating which shader formats the app is able to provide. |
+| `debugMode` | `bool` | enable debug mode properties and validations. |
+| `name` | `string` | the preferred GPU driver, or `null` to let SDL pick the optimal driver. |
 
 **Returns**
 
@@ -5682,7 +5682,7 @@ With the Metal backend:
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to use. |
+| `props` | `uint` | the properties to use. |
 
 **Returns**
 
@@ -5708,8 +5708,8 @@ Creates a pipeline object to be used in a graphics workflow.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU Context. |
-| $(GPUGraphicsPipelineCreateInfo& createinfo.Name) | $directionSDL.GPUGraphicsPipelineCreateInfo | a struct describing the state of the graphics pipeline to create. |
+| `device` | `IntPtr` | a GPU Context. |
+| `createinfo` | `in SDL.GPUGraphicsPipelineCreateInfo` | a struct describing the state of the graphics pipeline to create. |
 
 **Returns**
 
@@ -5739,8 +5739,8 @@ The window to use is passed in as a parameter. If this is `null`, then this will
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | the window where rendering is displayed, or `null` to create an offscreen renderer. |
-| $(IntPtr window.Name) | $directionIntPtr | a bitflag indicating which shader formats the app is able to provide. |
+| `device` | `IntPtr` | the window where rendering is displayed, or `null` to create an offscreen renderer. |
+| `window` | `IntPtr` | a bitflag indicating which shader formats the app is able to provide. |
 
 **Returns**
 
@@ -5770,8 +5770,8 @@ Create custom GPU render state.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer to use. |
-| $(IntPtr createinfo.Name) | $directionIntPtr | a struct describing the GPU render state to create. |
+| `renderer` | `IntPtr` | the renderer to use. |
+| `createinfo` | `IntPtr` | a struct describing the GPU render state to create. |
 
 **Returns**
 
@@ -5803,8 +5803,8 @@ Creates a sampler object to be used when binding textures in a graphics workflow
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU Context. |
-| $(GPUSamplerCreateInfo& createinfo.Name) | $directionSDL.GPUSamplerCreateInfo | a struct describing the state of the sampler to create. |
+| `device` | `IntPtr` | a GPU Context. |
+| `createinfo` | `in SDL.GPUSamplerCreateInfo` | a struct describing the state of the sampler to create. |
 
 **Returns**
 
@@ -5865,8 +5865,8 @@ There are optional properties that can be provided through `props`. These are th
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU Context. |
-| $(GPUShaderCreateInfo& createinfo.Name) | $directionSDL.GPUShaderCreateInfo | a struct describing the state of the shader to create. |
+| `device` | `IntPtr` | a GPU Context. |
+| `createinfo` | `in SDL.GPUShaderCreateInfo` | a struct describing the state of the shader to create. |
 
 **Returns**
 
@@ -5909,8 +5909,8 @@ There are optional properties that can be provided through `SDL.GPUTextureCreate
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU Context. |
-| $(GPUTextureCreateInfo& createinfo.Name) | $directionSDL.GPUTextureCreateInfo | a struct describing the state of the texture to create. |
+| `device` | `IntPtr` | a GPU Context. |
+| `createinfo` | `in SDL.GPUTextureCreateInfo` | a struct describing the state of the texture to create. |
 
 **Returns**
 
@@ -5938,8 +5938,8 @@ Download buffers can be particularly expensive to create, so it is good practice
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU Context. |
-| $(GPUTransferBufferCreateInfo& createinfo.Name) | $directionSDL.GPUTransferBufferCreateInfo | a struct describing the state of the transfer buffer to create. |
+| `device` | `IntPtr` | a GPU Context. |
+| `createinfo` | `in SDL.GPUTransferBufferCreateInfo` | a struct describing the state of the transfer buffer to create. |
 
 **Returns**
 
@@ -5965,8 +5965,8 @@ Create a new haptic effect on a specified device.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | an SDL_Haptic device to create the effect on. |
-| $(HapticEffect& effect.Name) | $directionSDL.HapticEffect | an `SDL.HapticEffect` structure containing the properties of the effect to create. |
+| `haptic` | `IntPtr` | an SDL_Haptic device to create the effect on. |
+| `effect` | `in SDL.HapticEffect` | an `SDL.HapticEffect` structure containing the properties of the effect to create. |
 
 **Returns**
 
@@ -6024,7 +6024,7 @@ The palette entries are initialized to white.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 ncolors.Name) | $directionint | represents the number of color entries in the color palette. |
+| `ncolors` | `int` | represents the number of color entries in the color palette. |
 
 **Returns**
 
@@ -6082,12 +6082,12 @@ If a parent window is hidden or destroyed, any child popup windows will be recur
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr parent.Name) | $directionIntPtr | the parent of the window, must not be `null`. |
-| $(Int32 offsetX.Name) | $directionint | the x position of the popup window relative to the origin of the parent. |
-| $(Int32 offsetY.Name) | $directionint | the y position of the popup window relative to the origin of the parent window. |
-| $(Int32 w.Name) | $directionint | the width of the window. |
-| $(Int32 h.Name) | $directionint | the height of the window. |
-| $(WindowFlags flags.Name) | $directionSDL.WindowFlags | `SDL.WindowFlags.Tooltip` or `SDL.WindowFlags.PopupMenu`, and zero or more additional `SDL.WindowFlags` OR'd together. |
+| `parent` | `IntPtr` | the parent of the window, must not be `null`. |
+| `offsetX` | `int` | the x position of the popup window relative to the origin of the parent. |
+| `offsetY` | `int` | the y position of the popup window relative to the origin of the parent window. |
+| `w` | `int` | the width of the window. |
+| `h` | `int` | the height of the window. |
+| `flags` | `SDL.WindowFlags` | `SDL.WindowFlags.Tooltip` or `SDL.WindowFlags.PopupMenu`, and zero or more additional `SDL.WindowFlags` OR'd together. |
 
 **Returns**
 
@@ -6126,8 +6126,8 @@ See `SDL.CreateProcessWithProperties` for more details.
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String[] args.Name) | $directionstring[] | the path and arguments for the new process. |
-| $(Boolean pipeStdio.Name) | $directionbool | `true` to create pipes to the process's standard input and from the process's standard output, `false` for the process to have no input and inherit the application's standard output. |
+| `args` | `string[]` | the path and arguments for the new process. |
+| `pipeStdio` | `bool` | `true` to create pipes to the process's standard input and from the process's standard output, `false` for the process to have no input and inherit the application's standard output. |
 
 **Returns**
 
@@ -6173,7 +6173,7 @@ On POSIX platforms, wait() and waitpid(-1, ...) should not be called, and SIGCHL
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to use. |
+| `props` | `uint` | the properties to use. |
 
 **Returns**
 
@@ -6235,8 +6235,8 @@ By default the rendering size matches the window size in pixels, but you can cal
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window where rendering is displayed. |
-| $(System.String name.Name) | $directionstring | the name of the rendering driver to initialize, or `null` to let SDL choose one. |
+| `window` | `IntPtr` | the window where rendering is displayed. |
+| `name` | `string` | the name of the rendering driver to initialize, or `null` to let SDL choose one. |
 
 **Returns**
 
@@ -6287,7 +6287,7 @@ With the vulkan renderer:
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to use. |
+| `props` | `uint` | the properties to use. |
 
 **Returns**
 
@@ -6353,7 +6353,7 @@ This function creates a new semaphore and initializes it with the value `initial
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 initialValue.Name) | $directionuint | the starting value of the semaphore. |
+| `initialValue` | `uint` | the starting value of the semaphore. |
 
 **Returns**
 
@@ -6385,7 +6385,7 @@ Two other API which can be used to create SDL_Renderer: `SDL.CreateRenderer` and
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure representing the surface where rendering is done. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure representing the surface where rendering is done. |
 
 **Returns**
 
@@ -6415,8 +6415,8 @@ Create a directory in a writable storage container.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr storage.Name) | $directionIntPtr | a storage container. |
-| $(System.String path.Name) | $directionstring | the path of the directory to create. |
+| `storage` | `IntPtr` | a storage container. |
+| `path` | `string` | the path of the directory to create. |
 
 **Returns**
 
@@ -6444,9 +6444,9 @@ The pixels of the new surface are initialized to zero.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint | the width of the surface. |
-| $(Int32 height.Name) | $directionint | the height of the surface. |
-| $(PixelFormat format.Name) | $directionSDL.PixelFormat | the `SDL.PixelFormat` for the new surface's pixel format. |
+| `width` | `int` | the width of the surface. |
+| `height` | `int` | the height of the surface. |
+| `format` | `SDL.PixelFormat` | the `SDL.PixelFormat` for the new surface's pixel format. |
 
 **Returns**
 
@@ -6482,11 +6482,11 @@ You may pass `null` for pixels and 0 for pitch to create a surface that you will
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint | the width of the surface. |
-| $(Int32 height.Name) | $directionint | the height of the surface. |
-| $(PixelFormat format.Name) | $directionSDL.PixelFormat | the `SDL.PixelFormat` for the new surface's pixel format. |
-| $(IntPtr pixels.Name) | $directionIntPtr | a pointer to existing pixel data. |
-| $(Int32 pitch.Name) | $directionint | the number of bytes between each row, including padding. |
+| `width` | `int` | the width of the surface. |
+| `height` | `int` | the height of the surface. |
+| `format` | `SDL.PixelFormat` | the `SDL.PixelFormat` for the new surface's pixel format. |
+| `pixels` | `IntPtr` | a pointer to existing pixel data. |
+| `pitch` | `int` | the number of bytes between each row, including padding. |
 
 **Returns**
 
@@ -6522,7 +6522,7 @@ If this function is called for a surface that already has a palette, a new palet
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to update. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to update. |
 
 **Returns**
 
@@ -6552,7 +6552,7 @@ Create a system cursor.
 
 | Name | Type | Description |
 |---|---|---|
-| $(SystemCursor id.Name) | $directionSDL.SystemCursor | an `SDL.SystemCursor` enum value. |
+| `id` | `SDL.SystemCursor` | an `SDL.SystemCursor` enum value. |
 
 **Returns**
 
@@ -6582,11 +6582,11 @@ Create a texture for a rendering context.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(PixelFormat format.Name) | $directionSDL.PixelFormat | one of the enumerated values in `SDL.PixelFormat`. |
-| $(TextureAccess access.Name) | $directionSDL.TextureAccess | one of the enumerated values in `SDL.TextureAccess` |
-| $(Int32 w.Name) | $directionint | the width of the texture in pixels. |
-| $(Int32 h.Name) | $directionint | the height of the texture in pixels. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `format` | `SDL.PixelFormat` | one of the enumerated values in `SDL.PixelFormat`. |
+| `access` | `SDL.TextureAccess` | one of the enumerated values in `SDL.TextureAccess` |
+| `w` | `int` | the width of the texture in pixels. |
+| `h` | `int` | the height of the texture in pixels. |
 
 **Returns**
 
@@ -6626,8 +6626,8 @@ The pixel format of the created texture may be different from the pixel format o
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure containing pixel data used to fill the texture. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure containing pixel data used to fill the texture. |
 
 **Returns**
 
@@ -6702,8 +6702,8 @@ With the GPU renderer:
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(UInt32 props.Name) | $directionuint | the properties to use. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `props` | `uint` | the properties to use. |
 
 **Returns**
 
@@ -6742,9 +6742,9 @@ Usually, apps should just call this function the same way on every platform and 
 
 | Name | Type | Description |
 |---|---|---|
-| $(ThreadFunction fn.Name) | $directionSDL.ThreadFunction | the `SDL.ThreadFunction` function to call in the new thread. |
-| $(System.String name.Name) | $directionstring | the name of the thread. |
-| $(IntPtr data.Name) | $directionIntPtr | a pointer that is passed to `fn`. |
+| `fn` | `SDL.ThreadFunction` | the `SDL.ThreadFunction` function to call in the new thread. |
+| `name` | `string` | the name of the thread. |
+| `data` | `IntPtr` | a pointer that is passed to `fn`. |
 
 **Returns**
 
@@ -6774,11 +6774,11 @@ The actual entry point for SDL_CreateThread.
 
 | Name | Type | Description |
 |---|---|---|
-| $(ThreadFunction fn.Name) | $directionSDL.ThreadFunction | the `SDL.ThreadFunction` function to call in the new thread |
-| $(System.String name.Name) | $directionstring | the name of the thread |
-| $(IntPtr data.Name) | $directionIntPtr | a pointer that is passed to `fn` |
-| $(IntPtr pfnBeginThread.Name) | $directionIntPtr | the C runtime's _beginthreadex (or whatnot). Can be `null`. |
-| $(IntPtr pfnEndThread.Name) | $directionIntPtr | the C runtime's _endthreadex (or whatnot). Can be `null`. |
+| `fn` | `SDL.ThreadFunction` | the `SDL.ThreadFunction` function to call in the new thread |
+| `name` | `string` | the name of the thread |
+| `data` | `IntPtr` | a pointer that is passed to `fn` |
+| `pfnBeginThread` | `IntPtr` | the C runtime's _beginthreadex (or whatnot). Can be `null`. |
+| `pfnEndThread` | `IntPtr` | the C runtime's _endthreadex (or whatnot). Can be `null`. |
 
 **Returns**
 
@@ -6830,7 +6830,7 @@ Usually, apps should just call this function the same way on every platform and 
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to use. |
+| `props` | `uint` | the properties to use. |
 
 **Returns**
 
@@ -6860,9 +6860,9 @@ The actual entry point for `SDL.CreateThreadWithProperties`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to use |
-| $(IntPtr pfnBeginThread.Name) | $directionIntPtr | the C runtime's _beginthreadex (or whatnot). Can be `null`. |
-| $(IntPtr pfnEndThread.Name) | $directionIntPtr | the C runtime's _endthreadex (or whatnot). Can be `null`. |
+| `props` | `uint` | the properties to use |
+| `pfnBeginThread` | `IntPtr` | the C runtime's _beginthreadex (or whatnot). Can be `null`. |
+| `pfnEndThread` | `IntPtr` | the C runtime's _endthreadex (or whatnot). Can be `null`. |
 
 **Returns**
 
@@ -6896,8 +6896,8 @@ Using tray icons require the video subsystem.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr icon.Name) | $directionIntPtr | a surface to be used as icon. May be `null`. |
-| $(System.String tooltip.Name) | $directionstring | a tooltip to be displayed when the mouse hovers the icon in UTF-8 encoding. Not supported on all platforms. May be `null`. |
+| `icon` | `IntPtr` | a surface to be used as icon. May be `null`. |
+| `tooltip` | `string` | a tooltip to be displayed when the mouse hovers the icon in UTF-8 encoding. Not supported on all platforms. May be `null`. |
 
 **Returns**
 
@@ -6933,7 +6933,7 @@ A menu does not need to be destroyed; it will be destroyed with the tray.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr tray.Name) | $directionIntPtr | the tray to bind the menu to. |
+| `tray` | `IntPtr` | the tray to bind the menu to. |
 
 **Returns**
 
@@ -6969,7 +6969,7 @@ A menu does not need to be destroyed; it will be destroyed with the tray.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr entry.Name) | $directionIntPtr | the tray entry to bind the menu to. |
+| `entry` | `IntPtr` | the tray entry to bind the menu to. |
 
 **Returns**
 
@@ -7042,10 +7042,10 @@ On non-Apple devices, SDL requires you to either not link to the Vulkan loader o
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String title.Name) | $directionstring | the title of the window, in UTF-8 encoding. |
-| $(Int32 w.Name) | $directionint | the width of the window. |
-| $(Int32 h.Name) | $directionint | the height of the window. |
-| $(WindowFlags flags.Name) | $directionSDL.WindowFlags | 0, or one or more `SDL.WindowFlags` OR'd together. |
+| `title` | `string` | the title of the window, in UTF-8 encoding. |
+| `w` | `int` | the width of the window. |
+| `h` | `int` | the height of the window. |
+| `flags` | `SDL.WindowFlags` | 0, or one or more `SDL.WindowFlags` OR'd together. |
 
 **Returns**
 
@@ -7075,12 +7075,12 @@ Create a window and default renderer.
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String title.Name) | $directionstring | the title of the window, in UTF-8 encoding. |
-| $(Int32 width.Name) | $directionint | the width of the window. |
-| $(Int32 height.Name) | $directionint | the height of the window. |
-| $(WindowFlags windowFlags.Name) | $directionSDL.WindowFlags | the flags used to create the window (see `SDL.CreateWindow`). |
-| $(IntPtr& window.Name) | $directionIntPtr | a pointer filled with the window, or `null` on error. |
-| $(IntPtr& renderer.Name) | $directionIntPtr | a pointer filled with the renderer, or `null` on error. |
+| `title` | `string` | the title of the window, in UTF-8 encoding. |
+| `width` | `int` | the width of the window. |
+| `height` | `int` | the height of the window. |
+| `windowFlags` | `SDL.WindowFlags` | the flags used to create the window (see `SDL.CreateWindow`). |
+| `window` | `out IntPtr` | a pointer filled with the window, or `null` on error. |
+| `renderer` | `out IntPtr` | a pointer filled with the renderer, or `null` on error. |
 
 **Returns**
 
@@ -7175,7 +7175,7 @@ If this window is being created to be used with an SDL_Renderer, you should not 
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to use. |
+| `props` | `uint` | the properties to use. |
 
 **Returns**
 
@@ -7231,8 +7231,8 @@ This function ignores the day_of_week member of the `SDL.DateTime` struct, so it
 
 | Name | Type | Description |
 |---|---|---|
-| $(DateTime& dt.Name) | $directionSDL.DateTime | the source `SDL.DateTime`. |
-| $(Int64& ticks.Name) | $directionlong | the resulting SDL_Time. |
+| `dt` | `in SDL.DateTime` | the source `SDL.DateTime`. |
+| `ticks` | `out long` | the resulting SDL_Time. |
 
 **Returns**
 
@@ -7266,10 +7266,10 @@ DefineAudioFormat(1, 0, 0, 32)
 
 | Name | Type | Description |
 |---|---|---|
-| $(Boolean signed.Name) | $directionbool | 1 for signed data, 0 for unsigned data. |
-| $(Boolean bigendian.Name) | $directionbool | 1 for bigendian data, 0 for littleendian data. |
-| $(Boolean flt.Name) | $directionbool | 1 for floating point data, 0 for integer data. |
-| $(Int32 size.Name) | $directionint | number of bits per sample. |
+| `signed` | `bool` | 1 for signed data, 0 for unsigned data. |
+| `bigendian` | `bool` | 1 for bigendian data, 0 for littleendian data. |
+| `flt` | `bool` | 1 for floating point data, 0 for integer data. |
+| `size` | `int` | number of bits per sample. |
 
 **Returns**
 
@@ -7306,12 +7306,12 @@ ChromaLocation.None)
 
 | Name | Type | Description |
 |---|---|---|
-| $(ColorType type.Name) | $directionSDL.ColorType | the type of the new format, probably an `SDL.ColorType` value. |
-| $(ColorRange range.Name) | $directionSDL.ColorRange | the range of the new format, probably a `SDL.ColorRange` value. |
-| $(ColorPrimaries primaries.Name) | $directionSDL.ColorPrimaries | the primaries of the new format, probably an `SDL.ColorPrimaries` value. |
-| $(TransferCharacteristics transfer.Name) | $directionSDL.TransferCharacteristics | the transfer characteristics of the new format, probably an `SDL.TransferCharacteristics` value. |
-| $(MatrixCoefficients matrix.Name) | $directionSDL.MatrixCoefficients | the matrix coefficients of the new format, probably an `SDL.MatrixCoefficients` value. |
-| $(ChromaLocation chroma.Name) | $directionSDL.ChromaLocation | the chroma sample location of the new format, probably an `SDL.ChromaLocation` value. |
+| `type` | `SDL.ColorType` | the type of the new format, probably an `SDL.ColorType` value. |
+| `range` | `SDL.ColorRange` | the range of the new format, probably a `SDL.ColorRange` value. |
+| `primaries` | `SDL.ColorPrimaries` | the primaries of the new format, probably an `SDL.ColorPrimaries` value. |
+| `transfer` | `SDL.TransferCharacteristics` | the transfer characteristics of the new format, probably an `SDL.TransferCharacteristics` value. |
+| `matrix` | `SDL.MatrixCoefficients` | the matrix coefficients of the new format, probably an `SDL.MatrixCoefficients` value. |
+| `chroma` | `SDL.ChromaLocation` | the chroma sample location of the new format, probably an `SDL.ChromaLocation` value. |
 
 **Returns**
 
@@ -7343,11 +7343,11 @@ DefinePixelFormat(PixelType.Packed32, PackedOrder.RGBA, PackedLayout.Layout8888,
 
 | Name | Type | Description |
 |---|---|---|
-| $(PixelType type.Name) | $directionSDL.PixelType | the type of the new format, probably a `SDL.PixelType` value. |
-| $(Byte order.Name) | $directionbyte | the order of the new format, probably a `SDL.BitmapOrder`, `SDL.PackedOrder`, or `SDL.ArrayOrder` value. |
-| $(PackedLayout layout.Name) | $directionSDL.PackedLayout | the layout of the new format, probably an `SDL.PackedLayout` value or zero. |
-| $(Byte bits.Name) | $directionbyte | the number of bits per pixel of the new format. |
-| $(Byte bytes.Name) | $directionbyte | the number of bytes per pixel of the new format. |
+| `type` | `SDL.PixelType` | the type of the new format, probably a `SDL.PixelType` value. |
+| `order` | `byte` | the order of the new format, probably a `SDL.BitmapOrder`, `SDL.PackedOrder`, or `SDL.ArrayOrder` value. |
+| `layout` | `SDL.PackedLayout` | the layout of the new format, probably an `SDL.PackedLayout` value or zero. |
+| `bits` | `byte` | the number of bits per pixel of the new format. |
+| `bytes` | `byte` | the number of bytes per pixel of the new format. |
 
 **Returns**
 
@@ -7379,10 +7379,10 @@ DefinePixelFourCC('Y', 'V', '1', '2')
 
 | Name | Type | Description |
 |---|---|---|
-| $(Char a.Name) | $directionchar | the first character of the FourCC code. |
-| $(Char b.Name) | $directionchar | the second character of the FourCC code. |
-| $(Char c.Name) | $directionchar | the third character of the FourCC code. |
-| $(Char d.Name) | $directionchar | the fourth character of the FourCC code. |
+| `a` | `char` | the first character of the FourCC code. |
+| `b` | `char` | the second character of the FourCC code. |
+| `c` | `char` | the third character of the FourCC code. |
+| `d` | `char` | the fourth character of the FourCC code. |
 
 **Returns**
 
@@ -7414,7 +7414,7 @@ This function waits a specified number of milliseconds before returning. It wait
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 ms.Name) | $directionuint | the number of milliseconds to delay. |
+| `ms` | `uint` | the number of milliseconds to delay. |
 
 **Thread safety**
 
@@ -7442,7 +7442,7 @@ This function waits a specified number of nanoseconds before returning. It waits
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt64 ns.Name) | $directionulong | the number of nanoseconds to delay. |
+| `ns` | `ulong` | the number of nanoseconds to delay. |
 
 **Thread safety**
 
@@ -7470,7 +7470,7 @@ This function waits a specified number of nanoseconds before returning. It will 
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt64 ns.Name) | $directionulong | the number of nanoseconds to delay. |
+| `ns` | `ulong` | the number of nanoseconds to delay. |
 
 **Thread safety**
 
@@ -7504,7 +7504,7 @@ Do not destroy a queue that still has threads waiting on it through `SDL.WaitAsy
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr queue.Name) | $directionIntPtr | the task queue to destroy. |
+| `queue` | `IntPtr` | the task queue to destroy. |
 
 **Thread safety**
 
@@ -7534,7 +7534,7 @@ If this stream was bound to an audio device, it is unbound during this call. If 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the audio stream to destroy. |
+| `stream` | `IntPtr` | the audio stream to destroy. |
 
 **Thread safety**
 
@@ -7560,7 +7560,7 @@ Destroy a condition variable.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr cond.Name) | $directionIntPtr | the condition variable to destroy. |
+| `cond` | `IntPtr` | the condition variable to destroy. |
 
 **Thread safety**
 
@@ -7588,7 +7588,7 @@ Use this function to free cursor resources created with `SDL.CreateCursor`, `SDL
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr cursor.Name) | $directionIntPtr | the cursor to free. |
+| `cursor` | `IntPtr` | the cursor to free. |
 
 **Thread safety**
 
@@ -7614,7 +7614,7 @@ Destroy a set of environment variables.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr env.Name) | $directionIntPtr | the environment to destroy. |
+| `env` | `IntPtr` | the environment to destroy. |
 
 **Thread safety**
 
@@ -7640,7 +7640,7 @@ Destroys a GPU context previously returned by SDL_CreateGPUDevice.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU Context to destroy. |
+| `device` | `IntPtr` | a GPU Context to destroy. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -7662,7 +7662,7 @@ Destroy custom GPU render state.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr state.Name) | $directionIntPtr | state the state to destroy. |
+| `state` | `IntPtr` | state the state to destroy. |
 
 **Thread safety**
 
@@ -7690,8 +7690,8 @@ This will stop the effect if it's running. Effects are automatically destroyed w
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | the SDL_Haptic device to destroy the effect on. |
-| $(Int32 effect.Name) | $directionint | the ID of the haptic effect to destroy. |
+| `haptic` | `IntPtr` | the SDL_Haptic device to destroy the effect on. |
+| `effect` | `int` | the ID of the haptic effect to destroy. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -7715,7 +7715,7 @@ This function must be called on any mutex that is no longer needed. Failure to d
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mutex.Name) | $directionIntPtr | the mutex to destroy. |
+| `mutex` | `IntPtr` | the mutex to destroy. |
 
 **Thread safety**
 
@@ -7741,7 +7741,7 @@ Free a palette created with `SDL.CreatePalette`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr palette.Name) | $directionIntPtr | the `SDL.Palette` structure to be freed. |
+| `palette` | `IntPtr` | the `SDL.Palette` structure to be freed. |
 
 **Thread safety**
 
@@ -7769,7 +7769,7 @@ Note that this does not stop the process, just destroys the SDL object used to t
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr process.Name) | $directionIntPtr | The process object to destroy. |
+| `process` | `IntPtr` | The process object to destroy. |
 
 **Thread safety**
 
@@ -7797,7 +7797,7 @@ All properties are deleted and their cleanup functions will be called, if any.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to destroy. |
+| `props` | `uint` | the properties to destroy. |
 
 **Thread safety**
 
@@ -7823,7 +7823,7 @@ Destroy the rendering context for a window and free all associated textures.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
+| `renderer` | `IntPtr` | the rendering context. |
 
 **Thread safety**
 
@@ -7851,7 +7851,7 @@ This function must be called on any read/write lock that is no longer needed. Fa
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr rwlock.Name) | $directionIntPtr | the rwlock to destroy. |
+| `rwlock` | `IntPtr` | the rwlock to destroy. |
 
 **Thread safety**
 
@@ -7879,7 +7879,7 @@ It is not safe to destroy a semaphore if there are threads currently waiting on 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr sem.Name) | $directionIntPtr | the semaphore to destroy. |
+| `sem` | `IntPtr` | the semaphore to destroy. |
 
 **Thread safety**
 
@@ -7907,7 +7907,7 @@ It is safe to pass `null` to this function.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` to free. |
+| `surface` | `IntPtr` | the `SDL.Surface` to free. |
 
 **Thread safety**
 
@@ -7935,7 +7935,7 @@ Passing `null` or an otherwise invalid texture will set the SDL error message to
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to destroy. |
+| `texture` | `IntPtr` | the texture to destroy. |
 
 **Thread safety**
 
@@ -7963,7 +7963,7 @@ This also destroys all associated menus and entries.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr tray.Name) | $directionIntPtr | the tray icon to be destroyed. |
+| `tray` | `IntPtr` | the tray icon to be destroyed. |
 
 **Thread safety**
 
@@ -7993,7 +7993,7 @@ Note that on some platforms, the visible window may not actually be removed from
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to destroy. |
+| `window` | `IntPtr` | the window to destroy. |
 
 **Thread safety**
 
@@ -8019,7 +8019,7 @@ Destroy the surface associated with the window.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to update. |
+| `window` | `IntPtr` | the window to update. |
 
 **Returns**
 
@@ -8061,7 +8061,7 @@ It is safe to pass `null` to this function; it is a no-op.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr thread.Name) | $directionIntPtr | the SDL_Thread pointer that was returned from the `SDL.CreateThread` call that started this thread. |
+| `thread` | `IntPtr` | the SDL_Thread pointer that was returned from the `SDL.CreateThread` call that started this thread. |
 
 **Thread safety**
 
@@ -8087,7 +8087,7 @@ Detach a virtual joystick.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the joystick instance ID, previously returned from `SDL.AttachVirtualJoystick`. |
+| `instanceId` | `uint` | the joystick instance ID, previously returned from `SDL.AttachVirtualJoystick`. |
 
 **Returns**
 
@@ -8151,10 +8151,10 @@ A VERY IMPORTANT NOTE If you dispatch multiple times in a compute pass, and the 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr computePass.Name) | $directionIntPtr | a compute pass handle. |
-| $(UInt32 groupcountX.Name) | $directionuint | number of local workgroups to dispatch in the X dimension. |
-| $(UInt32 groupcountY.Name) | $directionuint | number of local workgroups to dispatch in the Y dimension. |
-| $(UInt32 groupcountZ.Name) | $directionuint | number of local workgroups to dispatch in the Z dimension. |
+| `computePass` | `IntPtr` | a compute pass handle. |
+| `groupcountX` | `uint` | number of local workgroups to dispatch in the X dimension. |
+| `groupcountY` | `uint` | number of local workgroups to dispatch in the Y dimension. |
+| `groupcountZ` | `uint` | number of local workgroups to dispatch in the Z dimension. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -8180,9 +8180,9 @@ A VERY IMPORTANT NOTE If you dispatch multiple times in a compute pass, and the 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr computePass.Name) | $directionIntPtr | a compute pass handle. |
-| $(IntPtr buffer.Name) | $directionIntPtr | a buffer containing dispatch parameters. |
-| $(UInt32 offset.Name) | $directionuint | the offset to start reading from the dispatch buffer. |
+| `computePass` | `IntPtr` | a compute pass handle. |
+| `buffer` | `IntPtr` | a buffer containing dispatch parameters. |
+| `offset` | `uint` | the offset to start reading from the dispatch buffer. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -8206,9 +8206,9 @@ This data is not guaranteed to be copied until the command buffer fence is signa
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr copyPass.Name) | $directionIntPtr | a copy pass handle. |
-| $(GPUTextureRegion& source.Name) | $directionSDL.GPUTextureRegion | the source buffer with offset and size. |
-| $(GPUTransferBufferLocation& destination.Name) | $directionSDL.GPUTransferBufferLocation | the destination transfer buffer with offset. |
+| `copyPass` | `IntPtr` | a copy pass handle. |
+| `source` | `in SDL.GPUTextureRegion` | the source buffer with offset and size. |
+| `destination` | `in SDL.GPUTransferBufferLocation` | the destination transfer buffer with offset. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -8232,9 +8232,9 @@ This data is not guaranteed to be copied until the command buffer fence is signa
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr copyPass.Name) | $directionIntPtr | a copy pass handle. |
-| $(GPUTextureRegion& source.Name) | $directionSDL.GPUTextureRegion | the source texture region. |
-| $(GPUTextureTransferInfo& destination.Name) | $directionSDL.GPUTextureTransferInfo | the destination transfer buffer with image layout information. |
+| `copyPass` | `IntPtr` | a copy pass handle. |
+| `source` | `in SDL.GPUTextureRegion` | the source texture region. |
+| `destination` | `in SDL.GPUTextureTransferInfo` | the destination transfer buffer with image layout information. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -8260,12 +8260,12 @@ Note that the `firstIndex` and `firstInstance` parameters are NOT compatible wit
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(UInt32 numIndices.Name) | $directionuint | the number of indices to draw per instance. |
-| $(UInt32 numInstances.Name) | $directionuint | the number of instances to draw. |
-| $(UInt32 firstIndex.Name) | $directionuint | the starting index within the index buffer. |
-| $(Int32 vertexOffset.Name) | $directionint | value added to vertex index before indexing into the vertex buffer. |
-| $(UInt32 firstInstance.Name) | $directionuint | the ID of the first instance to draw. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `numIndices` | `uint` | the number of indices to draw per instance. |
+| `numInstances` | `uint` | the number of instances to draw. |
+| `firstIndex` | `uint` | the starting index within the index buffer. |
+| `vertexOffset` | `int` | value added to vertex index before indexing into the vertex buffer. |
+| `firstInstance` | `uint` | the ID of the first instance to draw. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -8289,10 +8289,10 @@ The buffer must consist of tightly-packed draw parameter sets that each match th
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(IntPtr buffer.Name) | $directionIntPtr | a buffer containing draw parameters. |
-| $(UInt32 offset.Name) | $directionuint | the offset to start reading from the draw buffer. |
-| $(UInt32 drawCount.Name) | $directionuint | the number of draw parameter sets that should be read from the draw buffer. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `buffer` | `IntPtr` | a buffer containing draw parameters. |
+| `offset` | `uint` | the offset to start reading from the draw buffer. |
+| `drawCount` | `uint` | the number of draw parameter sets that should be read from the draw buffer. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -8318,11 +8318,11 @@ Note that the `firstVertex` and `firstInstance` parameters are NOT compatible wi
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(UInt32 numVertices.Name) | $directionuint | the number of vertices to draw. |
-| $(UInt32 numInstances.Name) | $directionuint | the number of instances that will be drawn. |
-| $(UInt32 firstVertex.Name) | $directionuint | the index of the first vertex to draw. |
-| $(UInt32 firstInstance.Name) | $directionuint | the ID of the first instance to draw. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `numVertices` | `uint` | the number of vertices to draw. |
+| `numInstances` | `uint` | the number of instances that will be drawn. |
+| `firstVertex` | `uint` | the index of the first vertex to draw. |
+| `firstInstance` | `uint` | the ID of the first instance to draw. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -8346,10 +8346,10 @@ The buffer must consist of tightly-packed draw parameter sets that each match th
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(IntPtr buffer.Name) | $directionIntPtr | a buffer containing draw parameters. |
-| $(UInt32 offset.Name) | $directionuint | the offset to start reading from the draw buffer. |
-| $(UInt32 drawCount.Name) | $directionuint | the number of draw parameter sets that should be read from the draw buffer. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `buffer` | `IntPtr` | a buffer containing draw parameters. |
+| `offset` | `uint` | the offset to start reading from the draw buffer. |
+| `drawCount` | `uint` | the number of draw parameter sets that should be read from the draw buffer. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -8375,7 +8375,7 @@ The returned surface should be freed with `SDL.DestroySurface`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the surface to duplicate. |
+| `surface` | `IntPtr` | the surface to duplicate. |
 
 **Returns**
 
@@ -8455,7 +8455,7 @@ If an EGL library is loaded, this function allows applications to get entry poin
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String proc.Name) | $directionstring | the name of an EGL function. |
+| `proc` | `string` | the name of an EGL function. |
 
 **Returns**
 
@@ -8485,7 +8485,7 @@ Get the EGL surface associated with the window.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
+| `window` | `IntPtr` | the window to query. |
 
 **Returns**
 
@@ -8519,10 +8519,10 @@ NOTE: These callback pointers will be reset after `SDL.GLResetAttributes`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(EGLAttribArrayCallback platformAttribCallback.Name) | $directionSDL.EGLAttribArrayCallback | callback for attributes to pass to eglGetPlatformDisplay. May be `null`. |
-| $(EGLIntArrayCallback surfaceAttribCallback.Name) | $directionSDL.EGLIntArrayCallback | callback for attributes to pass to eglCreateSurface. May be `null`. |
-| $(EGLIntArrayCallback contextAttribCallback.Name) | $directionSDL.EGLIntArrayCallback | callback for attributes to pass to eglCreateContext. May be `null`. |
-| $(IntPtr userdata.Name) | $directionIntPtr | a pointer that is passed to the callbacks. |
+| `platformAttribCallback` | `SDL.EGLAttribArrayCallback` | callback for attributes to pass to eglGetPlatformDisplay. May be `null`. |
+| `surfaceAttribCallback` | `SDL.EGLIntArrayCallback` | callback for attributes to pass to eglCreateSurface. May be `null`. |
+| `contextAttribCallback` | `SDL.EGLIntArrayCallback` | callback for attributes to pass to eglCreateContext. May be `null`. |
+| `userdata` | `IntPtr` | a pointer that is passed to the callbacks. |
 
 **Thread safety**
 
@@ -8574,7 +8574,7 @@ All bound compute state on the command buffer is unset. The compute pass handle 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr computePass.Name) | $directionIntPtr | a compute pass handle. |
+| `computePass` | `IntPtr` | a compute pass handle. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -8596,7 +8596,7 @@ Ends the current copy pass.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr copyPass.Name) | $directionIntPtr | a copy pass handle. |
+| `copyPass` | `IntPtr` | a copy pass handle. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -8620,7 +8620,7 @@ All bound graphics state on the render pass command buffer is unset. The render 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
+| `renderPass` | `IntPtr` | a render pass handle. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -8646,12 +8646,12 @@ Not all platforms use this, it's actual use is hidden in a magic header-only lib
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 argc.Name) | $directionint | standard Unix main argc. |
-| $(System.String[] argv.Name) | $directionstring[] | standard Unix main argv. |
-| $(AppInitFunc appinit.Name) | $directionSDL.AppInitFunc | the application's `SDL.AppInit` function. |
-| $(AppIterateFunc appiter.Name) | $directionSDL.AppIterateFunc | the application's `SDL.AppIterate` function. |
-| $(AppEventFunc appevent.Name) | $directionSDL.AppEventFunc | the application's `SDL.AppEvent` function. |
-| $(AppQuitFunc appquit.Name) | $directionSDL.AppQuitFunc | the application's `SDL.AppQuit` function. |
+| `argc` | `int` | standard Unix main argc. |
+| `argv` | `string[]` | standard Unix main argv. |
+| `appinit` | `SDL.AppInitFunc` | the application's `SDL.AppInit` function. |
+| `appiter` | `SDL.AppIterateFunc` | the application's `SDL.AppIterate` function. |
+| `appevent` | `SDL.AppEventFunc` | the application's `SDL.AppEvent` function. |
+| `appquit` | `SDL.AppQuitFunc` | the application's `SDL.AppQuit` function. |
 
 **Returns**
 
@@ -8685,9 +8685,9 @@ This will return `false` if there was a system problem in general, or if a callb
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String path.Name) | $directionstring | the path of the directory to enumerate. |
-| $(EnumerateDirectoryCallback callback.Name) | $directionSDL.EnumerateDirectoryCallback | a function that is called for each entry in the directory. |
-| $(IntPtr userdata.Name) | $directionIntPtr | a pointer that is passed to `callback`. |
+| `path` | `string` | the path of the directory to enumerate. |
+| `callback` | `SDL.EnumerateDirectoryCallback` | a function that is called for each entry in the directory. |
+| `userdata` | `IntPtr` | a pointer that is passed to `callback`. |
 
 **Returns**
 
@@ -8715,9 +8715,9 @@ The callback function is called for each property in the group of properties. Th
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to query. |
-| $(EnumeratePropertiesCallback callback.Name) | $directionSDL.EnumeratePropertiesCallback | the function to call for each property. |
-| $(IntPtr userdata.Name) | $directionIntPtr | a pointer that is passed to `callback`. |
+| `props` | `uint` | the properties to query. |
+| `callback` | `SDL.EnumeratePropertiesCallback` | the function to call for each property. |
+| `userdata` | `IntPtr` | a pointer that is passed to `callback`. |
 
 **Returns**
 
@@ -8753,10 +8753,10 @@ If `path` is `null`, this is treated as a request to enumerate the root of the s
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr storage.Name) | $directionIntPtr | a storage container. |
-| $(System.String path.Name) | $directionstring | the path of the directory to enumerate, or `null` for the root |
-| $(EnumerateDirectoryCallback callback.Name) | $directionSDL.EnumerateDirectoryCallback | a function that is called for each entry in the directory. |
-| $(IntPtr userdata.Name) | $directionIntPtr | a pointer that is passed to `callback`. |
+| `storage` | `IntPtr` | a storage container. |
+| `path` | `string` | the path of the directory to enumerate, or `null` for the root |
+| `callback` | `SDL.EnumerateDirectoryCallback` | a function that is called for each entry in the directory. |
+| `userdata` | `IntPtr` | a pointer that is passed to `callback`. |
 
 **Returns**
 
@@ -8782,7 +8782,7 @@ Query the state of processing events by type.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 type.Name) | $directionuint | the type of event; see `SDL.EventType` for details. |
+| `type` | `uint` | the type of event; see `SDL.EventType` for details. |
 
 **Returns**
 
@@ -8816,9 +8816,9 @@ If there is a clip rectangle set on the destination (set via `SDL.SetSurfaceClip
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the drawing target. |
-| $(Rect& rect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the rectangle to fill, or `null` to fill the entire surface. |
-| $(UInt32 color.Name) | $directionuint | the color to fill with. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the drawing target. |
+| `rect` | `in SDL.Rect` | the `SDL.Rect` structure representing the rectangle to fill, or `null` to fill the entire surface. |
+| `color` | `uint` | the color to fill with. |
 
 **Returns**
 
@@ -8852,9 +8852,9 @@ If there is a clip rectangle set on the destination (set via `SDL.SetSurfaceClip
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the drawing target. |
-| $(IntPtr rect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the rectangle to fill, or `null` to fill the entire surface. |
-| $(UInt32 color.Name) | $directionuint | the color to fill with. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the drawing target. |
+| `rect` | `IntPtr` | the `SDL.Rect` structure representing the rectangle to fill, or `null` to fill the entire surface. |
+| `color` | `uint` | the color to fill with. |
 
 **Returns**
 
@@ -8878,10 +8878,10 @@ public static bool FillSurfaceRects(IntPtr dst, ReadOnlySpan<SDL.Rect> rects, in
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dst.Name) | $directionIntPtr |  |
-| $(System.ReadOnlySpan`1[SDL3.SDL+Rect] rects.Name) | $directionReadOnlySpan<SDL.Rect> |  |
-| $(Int32 count.Name) | $directionint |  |
-| $(UInt32 color.Name) | $directionuint |  |
+| `dst` | `IntPtr` |  |
+| `rects` | `ReadOnlySpan<SDL.Rect>` |  |
+| `count` | `int` |  |
+| `color` | `uint` |  |
 
 **XML member id:** `M:SDL3.SDL.FillSurfaceRects(System.IntPtr,System.ReadOnlySpan{SDL3.SDL.Rect},System.Int32,System.UInt32)`
 
@@ -8905,10 +8905,10 @@ If there is a clip rectangle set on the destination (set via `SDL.SetSurfaceClip
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the drawing target. |
-| $(Rect[] rects.Name) | $directionSDL.Rect[] | an array of `SDL.Rect` representing the rectangles to fill. |
-| $(Int32 count.Name) | $directionint | the number of rectangles in the array. |
-| $(UInt32 color.Name) | $directionuint | the color to fill with. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the drawing target. |
+| `rects` | `SDL.Rect[]` | an array of `SDL.Rect` representing the rectangles to fill. |
+| `count` | `int` | the number of rectangles in the array. |
+| `color` | `uint` | the color to fill with. |
 
 **Returns**
 
@@ -8940,8 +8940,8 @@ See `SDL.SetEventFilter` for more information. Unlike `SDL.SetEventFilter`, this
 
 | Name | Type | Description |
 |---|---|---|
-| $(EventFilter filter.Name) | $directionSDL.EventFilter | the `SDL.EventFilter` function to call when an event happens. |
-| $(IntPtr userdata.Name) | $directionIntPtr | a pointer that is passed to `filter`. |
+| `filter` | `SDL.EventFilter` | the `SDL.EventFilter` function to call when an event happens. |
+| `userdata` | `IntPtr` | a pointer that is passed to `filter`. |
 
 **Thread safety**
 
@@ -8967,8 +8967,8 @@ Request a window to demand attention from the user.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to be flashed. |
-| $(FlashOperation operation.Name) | $directionSDL.FlashOperation | the operation to perform. |
+| `window` | `IntPtr` | the window to be flashed. |
+| `operation` | `SDL.FlashOperation` | the operation to perform. |
 
 **Returns**
 
@@ -8998,8 +8998,8 @@ Flip a surface vertically or horizontally.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the surface to flip. |
-| $(FlipMode flip.Name) | $directionSDL.FlipMode | the direction to flip. |
+| `surface` | `IntPtr` | the surface to flip. |
+| `flip` | `SDL.FlipMode` | the direction to flip. |
 
 **Returns**
 
@@ -9031,7 +9031,7 @@ It is legal to add more data to a stream after flushing, but there may be audio 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the audio stream to flush. |
+| `stream` | `IntPtr` | the audio stream to flush. |
 
 **Returns**
 
@@ -9069,7 +9069,7 @@ If you have user events with custom data that needs to be freed, you should use 
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 type.Name) | $directionuint | the type of event to be cleared; see `SDL.EventType` for details. |
+| `type` | `uint` | the type of event to be cleared; see `SDL.EventType` for details. |
 
 **Thread safety**
 
@@ -9101,8 +9101,8 @@ This function only affects currently queued events. If you want to make sure tha
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 minType.Name) | $directionuint | the low end of event type to be cleared, inclusive; see `SDL.EventType` for details. |
-| $(UInt32 maxType.Name) | $directionuint | the high end of event type to be cleared, inclusive; see `SDL.EventType` for details. |
+| `minType` | `uint` | the low end of event type to be cleared, inclusive; see `SDL.EventType` for details. |
+| `maxType` | `uint` | the high end of event type to be cleared, inclusive; see `SDL.EventType` for details. |
 
 **Thread safety**
 
@@ -9130,7 +9130,7 @@ This function makes sure that any buffered data is written to the stream. Normal
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr context.Name) | $directionIntPtr | SDL_IOStream structure to flush. |
+| `context` | `IntPtr` | SDL_IOStream structure to flush. |
 
 **Returns**
 
@@ -9170,7 +9170,7 @@ This means you do not need to save state in your rendering code to protect the S
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
+| `renderer` | `IntPtr` | the rendering context. |
 
 **Returns**
 
@@ -9190,7 +9190,7 @@ This function should only be called on the main thread.
 public static uint FourCC(char a, char b, char c, char d);
 ```
 
-_XML-документация для этой функции отсутствует._
+_XML documentation is not available for this function._
 
 **XML member id:** `M:SDL3.SDL.FourCC(System.Char,System.Char,System.Char,System.Char)`
 
@@ -9214,7 +9214,7 @@ If `mem` is `null`, this function does nothing.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mem.Name) | $directionIntPtr | a pointer to allocated memory, or `null`. |
+| `mem` | `IntPtr` | a pointer to allocated memory, or `null`. |
 
 **Thread safety**
 
@@ -9240,7 +9240,7 @@ Check if a gamepad has been opened and is currently connected.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | a gamepad identifier previously returned by `SDL.OpenGamepad`. |
+| `gamepad` | `IntPtr` | a gamepad identifier previously returned by `SDL.OpenGamepad`. |
 
 **Returns**
 
@@ -9294,8 +9294,8 @@ This merely reports whether the gamepad's mapping defined this axis, as that is 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | a gamepad. |
-| $(GamepadAxis axis.Name) | $directionSDL.GamepadAxis | an axis enum value (an `SDL.GamepadAxis` value). |
+| `gamepad` | `IntPtr` | a gamepad. |
+| `axis` | `SDL.GamepadAxis` | an axis enum value (an `SDL.GamepadAxis` value). |
 
 **Returns**
 
@@ -9327,8 +9327,8 @@ This merely reports whether the gamepad's mapping defined this button, as that i
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | a gamepad. |
-| $(GamepadButton button.Name) | $directionSDL.GamepadButton | a button enum value (an `SDL.GamepadButton` value). |
+| `gamepad` | `IntPtr` | a gamepad. |
+| `button` | `SDL.GamepadButton` | a button enum value (an `SDL.GamepadButton` value). |
 
 **Returns**
 
@@ -9358,8 +9358,8 @@ Return whether a gamepad has a particular sensor.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad to query. |
-| $(SensorType type.Name) | $directionSDL.SensorType | the type of sensor to query. |
+| `gamepad` | `IntPtr` | the gamepad to query. |
+| `type` | `SDL.SensorType` | the type of sensor to query. |
 
 **Returns**
 
@@ -9389,8 +9389,8 @@ Query whether sensor data reporting is enabled for a gamepad.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepd.Name) | $directionIntPtr | the gamepad to query. |
-| $(SensorType type.Name) | $directionSDL.SensorType | the type of sensor to query. |
+| `gamepd` | `IntPtr` | the gamepad to query. |
+| `type` | `SDL.SensorType` | the type of sensor to query. |
 
 **Returns**
 
@@ -9424,7 +9424,7 @@ This function MUST be called from the application's render thread.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | device a GPU context. |
+| `device` | `IntPtr` | device a GPU context. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -9468,7 +9468,7 @@ This function MUST be called from the application's render thread.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | device a GPU context. |
+| `device` | `IntPtr` | device a GPU context. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -9492,8 +9492,8 @@ This function must not be called inside of any pass.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command_buffer. |
-| $(IntPtr texture.Name) | $directionIntPtr | a texture with more than 1 mip level. |
+| `commandBuffer` | `IntPtr` | a command_buffer. |
+| `texture` | `IntPtr` | a texture with more than 1 mip level. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -9734,7 +9734,7 @@ This returns metadata previously set using `SDL.SetAppMetadata` or `SDL.SetAppMe
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String name.Name) | $directionstring | the name of the metadata property to get. |
+| `name` | `string` | the name of the metadata property to get. |
 
 **Returns**
 
@@ -9768,7 +9768,7 @@ The parameter `puserdata` is a pointer to a void*, which will store the "userdat
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr puserdata.Name) | $directionIntPtr | pointer which is filled with the "userdata" pointer that was passed to `SDL.SetAssertionHandler`. |
+| `puserdata` | `IntPtr` | pointer which is filled with the "userdata" pointer that was passed to `SDL.SetAssertionHandler`. |
 
 **Returns**
 
@@ -9842,8 +9842,8 @@ It is safe for multiple threads to call this function on the same queue at once;
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr queue.Name) | $directionIntPtr | the async I/O task queue to query. |
-| $(AsyncIOOutcome& outcome.Name) | $directionSDL.AsyncIOOutcome | details of a finished task will be written here. May not be `null`. |
+| `queue` | `IntPtr` | the async I/O task queue to query. |
+| `outcome` | `out SDL.AsyncIOOutcome` | details of a finished task will be written here. May not be `null`. |
 
 **Returns**
 
@@ -9875,7 +9875,7 @@ This call is _not_ asynchronous; it assumes that obtaining this info is a non-bl
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr asyncio.Name) | $directionIntPtr | the SDL_AsyncIO to get the size of the data stream from. |
+| `asyncio` | `IntPtr` | the SDL_AsyncIO to get the size of the data stream from. |
 
 **Returns**
 
@@ -9907,7 +9907,7 @@ Note: If you don't know what this function is for, you shouldn't use it!
 
 | Name | Type | Description |
 |---|---|---|
-| $(AtomicInt& a.Name) | $directionSDL.AtomicInt | a pointer to an `SDL.AtomicInt` variable. |
+| `a` | `ref SDL.AtomicInt` | a pointer to an `SDL.AtomicInt` variable. |
 
 **Returns**
 
@@ -9939,7 +9939,7 @@ Note: If you don't know what this function is for, you shouldn't use it!
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr& a.Name) | $directionIntPtr | a pointer to a pointer. |
+| `a` | `ref IntPtr` | a pointer to a pointer. |
 
 **Returns**
 
@@ -9971,7 +9971,7 @@ Note: If you don't know what this function is for, you shouldn't use it!
 
 | Name | Type | Description |
 |---|---|---|
-| $(AtomicU32& a.Name) | $directionSDL.AtomicU32 | a pointer to an `SDL.AtomicU32` variable. |
+| `a` | `ref SDL.AtomicU32` | a pointer to an `SDL.AtomicU32` variable. |
 
 **Returns**
 
@@ -10001,8 +10001,8 @@ Audio devices usually have no remapping applied. This is represented by returnin
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 devid.Name) | $directionuint | the instance ID of the device to query. |
-| $(Int32& count.Name) | $directionint | On output, set to number of channels in the map. Can be `null`. |
+| `devid` | `uint` | the instance ID of the device to query. |
+| `count` | `out int` | On output, set to number of channels in the map. Can be `null`. |
 
 **Returns**
 
@@ -10042,9 +10042,9 @@ Buffer size is only important if you need low-level control over the audio playb
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 devid.Name) | $directionuint | the instance ID of the device to query. |
-| $(AudioSpec& spec.Name) | $directionSDL.AudioSpec | on return, will be filled with device details. |
-| $(Int32& sampleFrames.Name) | $directionint | pointer to store device buffer size, in sample frames. Can be `null`. |
+| `devid` | `uint` | the instance ID of the device to query. |
+| `spec` | `out SDL.AudioSpec` | on return, will be filled with device details. |
+| `sampleFrames` | `out int` | pointer to store device buffer size, in sample frames. Can be `null`. |
 
 **Returns**
 
@@ -10080,7 +10080,7 @@ Physical devices may not have their gain changed, only logical devices, and this
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 devid.Name) | $directionuint | the audio device to query. |
+| `devid` | `uint` | the audio device to query. |
 
 **Returns**
 
@@ -10110,7 +10110,7 @@ Get the human-readable name of a specific audio device. WARNING: this function w
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 devid.Name) | $directionuint | the instance ID of the device to query. |
+| `devid` | `uint` | the instance ID of the device to query. |
 
 **Returns**
 
@@ -10144,7 +10144,7 @@ The names of drivers are all simple, low-ASCII identifiers, like "alsa", "coreau
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 index.Name) | $directionint | the index of the audio driver; the value ranges from 0 to `SDL.GetNumAudioDrivers` - 1. |
+| `index` | `int` | the index of the audio driver; the value ranges from 0 to `SDL.GetNumAudioDrivers` - 1. |
 
 **Returns**
 
@@ -10174,7 +10174,7 @@ Get the human readable name of an audio format.
 
 | Name | Type | Description |
 |---|---|---|
-| $(AudioFormat format.Name) | $directionSDL.AudioFormat | the audio format to query. |
+| `format` | `SDL.AudioFormat` | the audio format to query. |
 
 **Returns**
 
@@ -10210,7 +10210,7 @@ If this function returns `null`, to signify an error, `count` will be set to zer
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& count.Name) | $directionint | a pointer filled in with the number of devices returned, may be `null`. |
+| `count` | `out int` | a pointer filled in with the number of devices returned, may be `null`. |
 
 **Returns**
 
@@ -10246,7 +10246,7 @@ If this function returns `null`, to signify an error, `count` will be set to zer
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& count.Name) | $directionint | a pointer filled in with the number of devices returned, may be `null`. |
+| `count` | `out int` | a pointer filled in with the number of devices returned, may be `null`. |
 
 **Returns**
 
@@ -10280,7 +10280,7 @@ If the stream has so much data that it would overflow an int, the return value i
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the audio stream to query. |
+| `stream` | `IntPtr` | the audio stream to query. |
 
 **Returns**
 
@@ -10314,9 +10314,9 @@ Note that any conversion and resampling necessary is done during this call, and 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the stream the audio is being requested from. |
-| $(Byte[] buf.Name) | $directionbyte[] | a buffer to fill with audio data. |
-| $(Int32 len.Name) | $directionint | the maximum number of bytes to fill. |
+| `stream` | `IntPtr` | the stream the audio is being requested from. |
+| `buf` | `byte[]` | a buffer to fill with audio data. |
+| `len` | `int` | the maximum number of bytes to fill. |
 
 **Returns**
 
@@ -10350,9 +10350,9 @@ Note that any conversion and resampling necessary is done during this call, and 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the stream the audio is being requested from. |
-| $(IntPtr buf.Name) | $directionIntPtr | a buffer to fill with audio data. |
-| $(Int32 len.Name) | $directionint | the maximum number of bytes to fill. |
+| `stream` | `IntPtr` | the stream the audio is being requested from. |
+| `buf` | `IntPtr` | a buffer to fill with audio data. |
+| `len` | `int` | the maximum number of bytes to fill. |
 
 **Returns**
 
@@ -10376,9 +10376,9 @@ public static int GetAudioStreamData(IntPtr stream, Span<byte> buf, int len);
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr |  |
-| $(System.Span`1[System.Byte] buf.Name) | $directionSpan<byte> |  |
-| $(Int32 len.Name) | $directionint |  |
+| `stream` | `IntPtr` |  |
+| `buf` | `Span<byte>` |  |
+| `len` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.GetAudioStreamData(System.IntPtr,System.Span{System.Byte},System.Int32)`
 
@@ -10402,7 +10402,7 @@ If not bound, or invalid, this returns zero, which is not a valid device ID.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the audio stream to query. |
+| `stream` | `IntPtr` | the audio stream to query. |
 
 **Returns**
 
@@ -10432,9 +10432,9 @@ Query the current format of an audio stream.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the SDL_AudioStream to query. |
-| $(AudioSpec& srcSpec.Name) | $directionSDL.AudioSpec | where to store the input audio format; ignored if `null`. |
-| $(AudioSpec& dstSpec.Name) | $directionSDL.AudioSpec | where to store the output audio format; ignored if `null`. |
+| `stream` | `IntPtr` | the SDL_AudioStream to query. |
+| `srcSpec` | `out SDL.AudioSpec` | where to store the input audio format; ignored if `null`. |
+| `dstSpec` | `out SDL.AudioSpec` | where to store the output audio format; ignored if `null`. |
 
 **Returns**
 
@@ -10464,7 +10464,7 @@ Get the frequency ratio of an audio stream.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the SDL_AudioStream to query. |
+| `stream` | `IntPtr` | the SDL_AudioStream to query. |
 
 **Returns**
 
@@ -10498,7 +10498,7 @@ Audio streams default to a gain of 1.0f (no change in output).
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the SDL_AudioStream to query. |
+| `stream` | `IntPtr` | the SDL_AudioStream to query. |
 
 **Returns**
 
@@ -10532,8 +10532,8 @@ Audio streams default to no remapping applied. This is represented by returning 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the SDL_AudioStream to query. |
-| $(Int32& count.Name) | $directionint | On output, set to number of channels in the map. Can be `null`. |
+| `stream` | `IntPtr` | the SDL_AudioStream to query. |
+| `count` | `out int` | On output, set to number of channels in the map. Can be `null`. |
 
 **Returns**
 
@@ -10567,8 +10567,8 @@ Audio streams default to no remapping applied. This is represented by returning 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the SDL_AudioStream to query. |
-| $(Int32& count.Name) | $directionint | On output, set to number of channels in the map. Can be `null`. |
+| `stream` | `IntPtr` | the SDL_AudioStream to query. |
+| `count` | `out int` | On output, set to number of channels in the map. Can be `null`. |
 
 **Returns**
 
@@ -10602,7 +10602,7 @@ The application can hang any data it wants here, but the following properties ar
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the SDL_AudioStream to query. |
+| `stream` | `IntPtr` | the SDL_AudioStream to query. |
 
 **Returns**
 
@@ -10640,7 +10640,7 @@ If the stream has so much data that it would overflow an int, the return value i
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the audio stream to query. |
+| `stream` | `IntPtr` | the audio stream to query. |
 
 **Returns**
 
@@ -10711,9 +10711,9 @@ You can use `SDL.GetPropertyType` to query whether the property exists and is a 
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to query. |
-| $(System.String name.Name) | $directionstring | the name of the property to query. |
-| $(Boolean defaultValue.Name) | $directionbool | the default value of the property. |
+| `props` | `uint` | the properties to query. |
+| `name` | `string` | the name of the property to query. |
+| `defaultValue` | `bool` | the default value of the property. |
 
 **Returns**
 
@@ -10747,7 +10747,7 @@ The names of drivers are all simple, low-ASCII identifiers, like "v4l2", "coreme
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 index.Name) | $directionint | the index of the camera driver; the value ranges from 0 to `SDL.GetNumCameraDrivers` - 1. |
+| `index` | `int` | the index of the camera driver; the value ranges from 0 to `SDL.GetNumCameraDrivers` - 1. |
 
 **Returns**
 
@@ -10781,8 +10781,8 @@ If the system is waiting for the user to approve access to the camera, as some p
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr camera.Name) | $directionIntPtr | opened camera device. |
-| $(CameraSpec& spec.Name) | $directionSDL.CameraSpec | the `SDL.CameraSpec` to be initialized by this function. |
+| `camera` | `IntPtr` | opened camera device. |
+| `spec` | `out SDL.CameraSpec` | the `SDL.CameraSpec` to be initialized by this function. |
 
 **Returns**
 
@@ -10812,7 +10812,7 @@ Get the instance ID of an opened camera.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr camera.Name) | $directionIntPtr | an SDL_Camera to query. |
+| `camera` | `IntPtr` | an SDL_Camera to query. |
 
 **Returns**
 
@@ -10842,7 +10842,7 @@ Get the human-readable device name for a camera.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the camera device instance ID. |
+| `instanceId` | `uint` | the camera device instance ID. |
 
 **Returns**
 
@@ -10880,7 +10880,7 @@ If a camera is declined, there's nothing to be done but call `SDL.CloseCamera` t
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr camera.Name) | $directionIntPtr | the opened camera device to query. |
+| `camera` | `IntPtr` | the opened camera device to query. |
 
 **Returns**
 
@@ -10912,7 +10912,7 @@ Most platforms will report `SDL.CameraPosition.Unknown`, but mobile devices, lik
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the camera device instance ID. |
+| `instanceId` | `uint` | the camera device instance ID. |
 
 **Returns**
 
@@ -10942,7 +10942,7 @@ Get the properties associated with an opened camera.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr camera.Name) | $directionIntPtr | the SDL_Camera obtained from `SDL.OpenCamera`. |
+| `camera` | `IntPtr` | the SDL_Camera obtained from `SDL.OpenCamera`. |
 
 **Returns**
 
@@ -10972,7 +10972,7 @@ Get a list of currently connected camera devices.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& count.Name) | $directionint | a pointer filled in with the number of cameras returned, may be `null`. |
+| `count` | `out int` | a pointer filled in with the number of cameras returned, may be `null`. |
 
 **Returns**
 
@@ -11010,8 +11010,8 @@ Note that it's legal for a camera to supply an empty list. This is what will hap
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the camera device instance ID. |
-| $(Int32& count.Name) | $directionint | a pointer filled in with the number of elements in the list, may be `null`. |
+| `instanceId` | `uint` | the camera device instance ID. |
+| `count` | `out int` | a pointer filled in with the number of elements in the list, may be `null`. |
 
 **Returns**
 
@@ -11043,8 +11043,8 @@ The size of text data does not include the terminator, but the text is guarantee
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String mimeType.Name) | $directionstring | the mime type to read from the clipboard. |
-| $(UIntPtr& size.Name) | $directionUIntPtr | a pointer filled in with the length of the returned data. |
+| `mimeType` | `string` | the mime type to read from the clipboard. |
+| `size` | `out UIntPtr` | a pointer filled in with the length of the returned data. |
 
 **Returns**
 
@@ -11074,7 +11074,7 @@ Retrieve the list of mime types available in the clipboard.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UIntPtr& numMimeTypes.Name) | $directionUIntPtr | a pointer filled with the number of mime types, may be `null`. |
+| `numMimeTypes` | `out UIntPtr` | a pointer filled with the number of mime types, may be `null`. |
 
 **Returns**
 
@@ -11132,12 +11132,12 @@ The available display modes are scanned and `closest` is filled in with the clos
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 displayID.Name) | $directionuint | the instance ID of the display to query. |
-| $(Int32 w.Name) | $directionint | the width in pixels of the desired display mode. |
-| $(Int32 h.Name) | $directionint | the height in pixels of the desired display mode. |
-| $(Single refreshRate.Name) | $directionfloat | the refresh rate of the desired display mode, or 0.0f for the desktop refresh rate. |
-| $(Boolean includeHighDensityModes.Name) | $directionbool | boolean to include high density modes in the search. |
-| $(DisplayMode& closest.Name) | $directionSDL.DisplayMode | a pointer filled in with the closest display mode equal to or larger than the desired mode. |
+| `displayID` | `uint` | the instance ID of the display to query. |
+| `w` | `int` | the width in pixels of the desired display mode. |
+| `h` | `int` | the height in pixels of the desired display mode. |
+| `refreshRate` | `float` | the refresh rate of the desired display mode, or 0.0f for the desktop refresh rate. |
+| `includeHighDensityModes` | `bool` | boolean to include high density modes in the search. |
+| `closest` | `out SDL.DisplayMode` | a pointer filled in with the closest display mode equal to or larger than the desired mode. |
 
 **Returns**
 
@@ -11277,7 +11277,7 @@ There's a difference between this function and `SDL.GetDesktopDisplayMode` when 
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 displayID.Name) | $directionuint | the instance ID of the display to query. |
+| `displayID` | `uint` | the instance ID of the display to query. |
 
 **Returns**
 
@@ -11307,7 +11307,7 @@ Get the orientation of a display.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 displayID.Name) | $directionuint | the instance ID of the display to query. |
+| `displayID` | `uint` | the instance ID of the display to query. |
 
 **Returns**
 
@@ -11341,9 +11341,9 @@ Rendering target or not, the output will be adjusted by the current logical pres
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(Int32& w.Name) | $directionint | a pointer filled in with the current width. |
-| $(Int32& h.Name) | $directionint | a pointer filled in with the current height. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `w` | `out int` | a pointer filled in with the current width. |
+| `h` | `out int` | a pointer filled in with the current height. |
 
 **Returns**
 
@@ -11401,7 +11401,7 @@ Gets the current value of the system realtime clock in nanoseconds since Jan 1, 
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int64& ticks.Name) | $directionlong | the SDL_Time to hold the returned tick count. |
+| `ticks` | `out long` | the SDL_Time to hold the returned tick count. |
 
 **Returns**
 
@@ -11485,8 +11485,8 @@ This might be a "slow" call that has to query the operating system. It's best to
 
 | Name | Type | Description |
 |---|---|---|
-| $(DateFormat& dateFormat.Name) | $directionSDL.DateFormat | a pointer to the `SDL.DateFormat` to hold the returned date format, may be `null`. |
-| $(TimeFormat& timeFormat.Name) | $directionSDL.TimeFormat | a pointer to the `SDL.TimeFormat` to hold the returned time format, may be `null`. |
+| `dateFormat` | `out SDL.DateFormat` | a pointer to the `SDL.DateFormat` to hold the returned date format, may be `null`. |
+| `timeFormat` | `out SDL.TimeFormat` | a pointer to the `SDL.TimeFormat` to hold the returned time format, may be `null`. |
 
 **Returns**
 
@@ -11516,9 +11516,9 @@ Get the day of week for a calendar date.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 year.Name) | $directionint | the year component of the date. |
-| $(Int32 month.Name) | $directionint | the month component of the date. |
-| $(Int32 day.Name) | $directionint | the day component of the date. |
+| `year` | `int` | the year component of the date. |
+| `month` | `int` | the month component of the date. |
+| `day` | `int` | the day component of the date. |
 
 **Returns**
 
@@ -11548,9 +11548,9 @@ Get the day of year for a calendar date.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 year.Name) | $directionint | the year component of the date. |
-| $(Int32 month.Name) | $directionint | the month component of the date. |
-| $(Int32 day.Name) | $directionint | the day component of the date. |
+| `year` | `int` | the year component of the date. |
+| `month` | `int` | the month component of the date. |
+| `day` | `int` | the day component of the date. |
 
 **Returns**
 
@@ -11580,8 +11580,8 @@ Get the number of days in a month for a given year.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 year.Name) | $directionint | the year. |
-| $(Int32 month.Name) | $directionint | the month [1-12]. |
+| `year` | `int` | the year. |
+| `month` | `int` | the month [1-12]. |
 
 **Returns**
 
@@ -11687,8 +11687,8 @@ Get default texture scale mode of the given renderer.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer to get data from. |
-| $(ScaleMode& scaleMode.Name) | $directionSDL.ScaleMode | a `SDL.ScaleMode` filled with current default scale mode. See `SDL.SetDefaultTextureScaleMode` for the meaning of the value. |
+| `renderer` | `IntPtr` | the renderer to get data from. |
+| `scaleMode` | `out SDL.ScaleMode` | a `SDL.ScaleMode` filled with current default scale mode. See `SDL.SetDefaultTextureScaleMode` for the meaning of the value. |
 
 **Returns**
 
@@ -11720,7 +11720,7 @@ There's a difference between this function and `SDL.GetCurrentDisplayMode` when 
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 displayID.Name) | $directionuint | the instance ID of the display to query. |
+| `displayID` | `uint` | the instance ID of the display to query. |
 
 **Returns**
 
@@ -11752,7 +11752,7 @@ The returned adapter index can be passed to `IDirect3D9::CreateDevice` and contr
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 displayID.Name) | $directionuint | the instance of the display to query. |
+| `displayID` | `uint` | the instance of the display to query. |
 
 **Returns**
 
@@ -11780,8 +11780,8 @@ The primary display is often located at (0,0), but may be placed at a different 
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 displayID.Name) | $directionuint | the instance ID of the display to query. |
-| $(Rect& rect.Name) | $directionSDL.Rect | the `SDL.Rect` structure filled in with the display bounds. |
+| `displayID` | `uint` | the instance ID of the display to query. |
+| `rect` | `out SDL.Rect` | the `SDL.Rect` structure filled in with the display bounds. |
 
 **Returns**
 
@@ -11815,7 +11815,7 @@ After window creation, `SDL.GetWindowDisplayScale` should be used to query the c
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 displayID.Name) | $directionuint | the instance ID of the display to query. |
+| `displayID` | `uint` | the instance ID of the display to query. |
 
 **Returns**
 
@@ -11845,7 +11845,7 @@ Get the display containing a point.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Point point.Name) | $directionSDL.Point | the point to query. |
+| `point` | `SDL.Point` | the point to query. |
 
 **Returns**
 
@@ -11875,7 +11875,7 @@ Get the display primarily containing a rect.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Rect rect.Name) | $directionSDL.Rect | the rect to query. |
+| `rect` | `SDL.Rect` | the rect to query. |
 
 **Returns**
 
@@ -11905,7 +11905,7 @@ Get the display associated with a window.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
+| `window` | `IntPtr` | the window to query. |
 
 **Returns**
 
@@ -11935,7 +11935,7 @@ Get the name of a display in UTF-8 encoding.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 displayID.Name) | $directionuint | the instance ID of the display to query. |
+| `displayID` | `uint` | the instance ID of the display to query. |
 
 **Returns**
 
@@ -11978,7 +11978,7 @@ On Windows:
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 displayID.Name) | $directionuint | displayID the instance ID of the display to query. |
+| `displayID` | `uint` | displayID the instance ID of the display to query. |
 
 **Returns**
 
@@ -12008,7 +12008,7 @@ Get a list of currently connected displays.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& count.Name) | $directionint | a pointer filled in with the number of displays returned, may be `null`. |
+| `count` | `out int` | a pointer filled in with the number of displays returned, may be `null`. |
 
 **Returns**
 
@@ -12042,8 +12042,8 @@ Setting a window to be fullscreen generally bypasses these unusable areas, so th
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 displayID.Name) | $directionuint | the instance ID of the display to query. |
-| $(Rect& rect.Name) | $directionSDL.Rect | the `SDL.Rect` structure filled in with the display bounds. |
+| `displayID` | `uint` | the instance ID of the display to query. |
+| `rect` | `out SDL.Rect` | the `SDL.Rect` structure filled in with the display bounds. |
 
 **Returns**
 
@@ -12075,9 +12075,9 @@ The DXGI Adapter and Output indices can be passed to `EnumAdapters` and `EnumOut
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 displayID.Name) | $directionuint | the instance of the display to query. |
-| $(Int32& adapterIndex.Name) | $directionint | a pointer to be filled in with the adapter index. |
-| $(Int32& outputIndex.Name) | $directionint | a pointer to be filled in with the output index. |
+| `displayID` | `uint` | the instance of the display to query. |
+| `adapterIndex` | `out int` | a pointer to be filled in with the adapter index. |
+| `outputIndex` | `out int` | a pointer to be filled in with the output index. |
 
 **Returns**
 
@@ -12133,8 +12133,8 @@ This function uses SDL's cached copy of the environment and is thread-safe.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr env.Name) | $directionIntPtr | the environment to query. |
-| $(System.String name.Name) | $directionstring | the name of the variable to get. |
+| `env` | `IntPtr` | the environment to query. |
+| `name` | `string` | the name of the variable to get. |
 
 **Returns**
 
@@ -12164,7 +12164,7 @@ Get all variables in the environment.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr env.Name) | $directionIntPtr | the environment to query. |
+| `env` | `IntPtr` | the environment to query. |
 
 **Returns**
 
@@ -12237,9 +12237,9 @@ The returned value follows the same rules as SDL_snprintf(): `buf` will always b
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr& event.Name) | $directionIntPtr | an event to describe. May be `null`. |
-| $(Byte[] buf.Name) | $directionbyte[] | the buffer to fill with the description string. May be `null`. |
-| $(Int32 buflen.Name) | $directionint | the maximum bytes that can be written to `buf`. |
+| `event` | `in IntPtr` | an event to describe. May be `null`. |
+| `buf` | `byte[]` | the buffer to fill with the description string. May be `null`. |
+| `buflen` | `int` | the maximum bytes that can be written to `buf`. |
 
 **Returns**
 
@@ -12263,9 +12263,9 @@ public static int GetEventDescription(in IntPtr event, Span<byte> buf, int bufle
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr& event.Name) | $directionIntPtr |  |
-| $(System.Span`1[System.Byte] buf.Name) | $directionSpan<byte> |  |
-| $(Int32 buflen.Name) | $directionint |  |
+| `event` | `in IntPtr` |  |
+| `buf` | `Span<byte>` |  |
+| `buflen` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.GetEventDescription(System.IntPtr@,System.Span{System.Byte},System.Int32)`
 
@@ -12294,9 +12294,9 @@ The returned value follows the same rules as SDL_snprintf(): `buf` will always b
 
 | Name | Type | Description |
 |---|---|---|
-| $(Event& event.Name) | $directionSDL.Event | an event to describe. May be `null`. |
-| $(Byte[] buf.Name) | $directionbyte[] | the buffer to fill with the description string. May be `null`. |
-| $(Int32 buflen.Name) | $directionint | the maximum bytes that can be written to `buf`. |
+| `event` | `in SDL.Event` | an event to describe. May be `null`. |
+| `buf` | `byte[]` | the buffer to fill with the description string. May be `null`. |
+| `buflen` | `int` | the maximum bytes that can be written to `buf`. |
 
 **Returns**
 
@@ -12320,9 +12320,9 @@ public static int GetEventDescription(in SDL.Event event, Span<byte> buf, int bu
 
 | Name | Type | Description |
 |---|---|---|
-| $(Event& event.Name) | $directionSDL.Event |  |
-| $(System.Span`1[System.Byte] buf.Name) | $directionSpan<byte> |  |
-| $(Int32 buflen.Name) | $directionint |  |
+| `event` | `in SDL.Event` |  |
+| `buf` | `Span<byte>` |  |
+| `buflen` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.GetEventDescription(SDL3.SDL.Event@,System.Span{System.Byte},System.Int32)`
 
@@ -12344,8 +12344,8 @@ This function can be used to "chain" filters, by saving the existing filter befo
 
 | Name | Type | Description |
 |---|---|---|
-| $(EventFilter& filter.Name) | $directionSDL.EventFilter | the current callback function will be stored here. |
-| $(IntPtr& userdata.Name) | $directionIntPtr | the pointer that is passed to the current event filter will be stored here. |
+| `filter` | `out SDL.EventFilter` | the current callback function will be stored here. |
+| `userdata` | `out IntPtr` | the pointer that is passed to the current event filter will be stored here. |
 
 **Returns**
 
@@ -12377,9 +12377,9 @@ You can use `SDL.GetPropertyType` to query whether the property exists and is a 
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to query. |
-| $(System.String name.Name) | $directionstring | the name of the property to query. |
-| $(Single defaultValue.Name) | $directionfloat | the default value of the property. |
+| `props` | `uint` | the properties to query. |
+| `name` | `string` | the name of the property to query. |
+| `defaultValue` | `float` | the default value of the property. |
 
 **Returns**
 
@@ -12418,8 +12418,8 @@ The display modes are sorted in this priority:
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 displayID.Name) | $directionuint | the instance ID of the display to query. |
-| $(Int32& count.Name) | $directionint | a pointer filled in with the number of display modes returned, may be `null`. |
+| `displayID` | `uint` | the instance ID of the display to query. |
+| `count` | `out int` | a pointer filled in with the number of display modes returned, may be `null`. |
 
 **Returns**
 
@@ -12449,8 +12449,8 @@ Return the sfSymbolsName for a given axis on a gamepad on Apple platforms.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad to query. |
-| $(GamepadAxis axis.Name) | $directionSDL.GamepadAxis | an axis on the gamepad. |
+| `gamepad` | `IntPtr` | the gamepad to query. |
+| `axis` | `SDL.GamepadAxis` | an axis on the gamepad. |
 
 **Returns**
 
@@ -12480,8 +12480,8 @@ Return the sfSymbolsName for a given button on a gamepad on Apple platforms.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad to query. |
-| $(GamepadButton button.Name) | $directionSDL.GamepadButton | a button on the gamepad. |
+| `gamepad` | `IntPtr` | the gamepad to query. |
+| `button` | `SDL.GamepadButton` | a button on the gamepad. |
 
 **Returns**
 
@@ -12519,8 +12519,8 @@ Note that for invalid gamepads or axes, this will return 0. Zero is also a valid
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | a gamepad. |
-| $(GamepadAxis axis.Name) | $directionSDL.GamepadAxis | an axis index (one of the `SDL.GamepadAxis` values). |
+| `gamepad` | `IntPtr` | a gamepad. |
+| `axis` | `SDL.GamepadAxis` | an axis index (one of the `SDL.GamepadAxis` values). |
 
 **Returns**
 
@@ -12554,7 +12554,7 @@ Note specially that "righttrigger" and "lefttrigger" map to `SDL.GamepadAxis.Rig
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String str.Name) | $directionstring | string representing a SDL_Gamepad axis. |
+| `str` | `string` | string representing a SDL_Gamepad axis. |
 
 **Returns**
 
@@ -12584,8 +12584,8 @@ Get the SDL joystick layer bindings for a gamepad.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | a gamepad. |
-| $(Int32& count.Name) | $directionint | a pointer filled in with the number of bindings returned. |
+| `gamepad` | `IntPtr` | a gamepad. |
+| `count` | `out int` | a pointer filled in with the number of bindings returned. |
 
 **Returns**
 
@@ -12615,8 +12615,8 @@ Get the current state of a button on a gamepad.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | a gamepad. |
-| $(GamepadButton button.Name) | $directionSDL.GamepadButton | a button index (one of the SDL_GamepadButton values). |
+| `gamepad` | `IntPtr` | a gamepad. |
+| `button` | `SDL.GamepadButton` | a button index (one of the SDL_GamepadButton values). |
 
 **Returns**
 
@@ -12648,7 +12648,7 @@ This function is called internally to translate SDL_Gamepad mapping strings for 
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String str.Name) | $directionstring | string representing a SDL_Gamepad button. |
+| `str` | `string` | string representing a SDL_Gamepad button. |
 
 **Returns**
 
@@ -12678,8 +12678,8 @@ Get the label of a button on a gamepad.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | a gamepad. |
-| $(GamepadButton button.Name) | $directionSDL.GamepadButton | a button index (one of the `SDL.GamepadButton` values). |
+| `gamepad` | `IntPtr` | a gamepad. |
+| `button` | `SDL.GamepadButton` | a button index (one of the `SDL.GamepadButton` values). |
 
 **Returns**
 
@@ -12709,8 +12709,8 @@ Get the label of a button on a gamepad.
 
 | Name | Type | Description |
 |---|---|---|
-| $(GamepadType type.Name) | $directionSDL.GamepadType | the type of gamepad to check. |
-| $(GamepadButton button.Name) | $directionSDL.GamepadButton | a button index (one of the `SDL.GamepadButton` values). |
+| `type` | `SDL.GamepadType` | the type of gamepad to check. |
+| `button` | `SDL.GamepadButton` | a button index (one of the `SDL.GamepadButton` values). |
 
 **Returns**
 
@@ -12740,7 +12740,7 @@ Get the connection state of a gamepad.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad object to query. |
+| `gamepad` | `IntPtr` | the gamepad object to query. |
 
 **Returns**
 
@@ -12772,7 +12772,7 @@ If the firmware version isn't available this function returns 0.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad object to query. |
+| `gamepad` | `IntPtr` | the gamepad object to query. |
 
 **Returns**
 
@@ -12802,7 +12802,7 @@ Get the SDL_Gamepad associated with a joystick instance ID, if it has been opene
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceID.Name) | $directionuint | the joystick instance ID of the gamepad. |
+| `instanceID` | `uint` | the joystick instance ID of the gamepad. |
 
 **Returns**
 
@@ -12832,7 +12832,7 @@ Get the SDL_Gamepad associated with a player index.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 playerIndex.Name) | $directionint | the player index, which different from the instance ID. |
+| `playerIndex` | `int` | the player index, which different from the instance ID. |
 
 **Returns**
 
@@ -12864,7 +12864,7 @@ This can be called before any gamepads are opened.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceID.Name) | $directionuint | the joystick instance ID. |
+| `instanceID` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -12894,7 +12894,7 @@ Get the instance ID of an opened gamepad.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | a gamepad identifier previously returned by `SDL.OpenGamepad`. |
+| `gamepad` | `IntPtr` | a gamepad identifier previously returned by `SDL.OpenGamepad`. |
 
 **Returns**
 
@@ -12928,7 +12928,7 @@ The pointer returned is owned by the SDL_Gamepad. You should not call `SDL.Close
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad object that you want to get a joystick from. |
+| `gamepad` | `IntPtr` | the gamepad object that you want to get a joystick from. |
 
 **Returns**
 
@@ -12960,7 +12960,7 @@ Details about mappings are discussed with `SDL.AddGamepadMapping`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad you want to get the current mapping for. |
+| `gamepad` | `IntPtr` | the gamepad you want to get the current mapping for. |
 
 **Returns**
 
@@ -12990,7 +12990,7 @@ Get the gamepad mapping string for a given GUID.
 
 | Name | Type | Description |
 |---|---|---|
-| $(GUID guid.Name) | $directionSDL.GUID | a structure containing the GUID for which a mapping is desired. |
+| `guid` | `SDL.GUID` | a structure containing the GUID for which a mapping is desired. |
 
 **Returns**
 
@@ -13018,7 +13018,7 @@ This can be called before any gamepads are opened.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the joystick instance ID. |
+| `instanceId` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -13048,7 +13048,7 @@ Get the current gamepad mappings.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& count.Name) | $directionint | a pointer filled in with the number of mappings returned, can be `null`. |
+| `count` | `out int` | a pointer filled in with the number of mappings returned, can be `null`. |
 
 **Returns**
 
@@ -13078,7 +13078,7 @@ Get the implementation-dependent name for an opened gamepad.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | a gamepad identifier previously returned by `SDL.OpenGamepad`. |
+| `gamepad` | `IntPtr` | a gamepad identifier previously returned by `SDL.OpenGamepad`. |
 
 **Returns**
 
@@ -13110,7 +13110,7 @@ This can be called before any gamepads are opened.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the joystick instance ID. |
+| `instanceId` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -13140,7 +13140,7 @@ Get the implementation-dependent path for an opened gamepad.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | a gamepad identifier previously returned by `SDL.OpenGamepad`. |
+| `gamepad` | `IntPtr` | a gamepad identifier previously returned by `SDL.OpenGamepad`. |
 
 **Returns**
 
@@ -13172,7 +13172,7 @@ This can be called before any gamepads are opened.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the joystick instance ID. |
+| `instanceId` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -13204,7 +13204,7 @@ For XInput gamepads this returns the XInput user index.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad object to query. |
+| `gamepad` | `IntPtr` | the gamepad object to query. |
 
 **Returns**
 
@@ -13236,7 +13236,7 @@ This can be called before any gamepads are opened.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceID.Name) | $directionuint | the joystick instance ID. |
+| `instanceID` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -13268,8 +13268,8 @@ You should never take a battery status as absolute truth. Batteries (especially 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad object to query. |
-| $(Int32& percent.Name) | $directionint | a pointer filled in with the percentage of battery life left, between 0 and 100, or `null` to ignore. This will be filled in with -1 we can't determine a value or there is no battery. |
+| `gamepad` | `IntPtr` | the gamepad object to query. |
+| `percent` | `out int` | a pointer filled in with the percentage of battery life left, between 0 and 100, or `null` to ignore. This will be filled in with -1 we can't determine a value or there is no battery. |
 
 **Returns**
 
@@ -13301,7 +13301,7 @@ If the product ID isn't available this function returns 0.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad object to query. |
+| `gamepad` | `IntPtr` | the gamepad object to query. |
 
 **Returns**
 
@@ -13333,7 +13333,7 @@ This can be called before any gamepads are opened. If the product ID isn't avail
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceID.Name) | $directionuint | the joystick instance ID. |
+| `instanceID` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -13365,7 +13365,7 @@ If the product version isn't available this function returns 0.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad object to query. |
+| `gamepad` | `IntPtr` | the gamepad object to query. |
 
 **Returns**
 
@@ -13397,7 +13397,7 @@ This can be called before any gamepads are opened. If the product version isn't 
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceID.Name) | $directionuint | the joystick instance ID. |
+| `instanceID` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -13437,7 +13437,7 @@ The following read-only properties are provided by SDL:
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | a gamepad identifier previously returned by `SDL.OpenGamepad`. |
+| `gamepad` | `IntPtr` | a gamepad identifier previously returned by `SDL.OpenGamepad`. |
 
 **Returns**
 
@@ -13463,7 +13463,7 @@ Get a list of currently connected gamepads.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& count.Name) | $directionint | a pointer filled in with the number of gamepads returned, may be `null`. |
+| `count` | `out int` | a pointer filled in with the number of gamepads returned, may be `null`. |
 
 **Returns**
 
@@ -13495,10 +13495,10 @@ The number of values and interpretation of the data is sensor dependent. See the
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad to query. |
-| $(SensorType type.Name) | $directionSDL.SensorType | the type of sensor to query. |
-| $(Single[]& data.Name) | $directionfloat[] | a pointer filled with the current sensor state. |
-| $(Int32 numValues.Name) | $directionint | the number of values to write to data. |
+| `gamepad` | `IntPtr` | the gamepad to query. |
+| `type` | `SDL.SensorType` | the type of sensor to query. |
+| `data` | `out float[]` | a pointer filled with the current sensor state. |
+| `numValues` | `int` | the number of values to write to data. |
 
 **Returns**
 
@@ -13522,10 +13522,10 @@ public static bool GetGamepadSensorData(IntPtr gamepad, SDL.SensorType type, Spa
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr |  |
-| $(SensorType type.Name) | $directionSDL.SensorType |  |
-| $(System.Span`1[System.Single] data.Name) | $directionSpan<float> |  |
-| $(Int32 numValues.Name) | $directionint |  |
+| `gamepad` | `IntPtr` |  |
+| `type` | `SDL.SensorType` |  |
+| `data` | `Span<float>` |  |
+| `numValues` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.GetGamepadSensorData(System.IntPtr,SDL3.SDL.SensorType,System.Span{System.Single},System.Int32)`
 
@@ -13545,8 +13545,8 @@ Get the data rate (number of events per second) of a gamepad sensor.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad to query. |
-| $(SensorType type.Name) | $directionSDL.SensorType | the type of sensor to query. |
+| `gamepad` | `IntPtr` | the gamepad to query. |
+| `type` | `SDL.SensorType` | the type of sensor to query. |
 
 **Returns**
 
@@ -13578,7 +13578,7 @@ Returns the serial number of the gamepad, or `null` if it is not available.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad object to query. |
+| `gamepad` | `IntPtr` | the gamepad object to query. |
 
 **Returns**
 
@@ -13610,7 +13610,7 @@ Returns an InputHandle_t for the gamepad that can be used with Steam Input API: 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad object to query. |
+| `gamepad` | `IntPtr` | the gamepad object to query. |
 
 **Returns**
 
@@ -13640,7 +13640,7 @@ Convert from an SDL_GamepadAxis enum to a string.
 
 | Name | Type | Description |
 |---|---|---|
-| $(GamepadAxis axis.Name) | $directionSDL.GamepadAxis | an enum value for a given `SDL.GamepadAxis`. |
+| `axis` | `SDL.GamepadAxis` | an enum value for a given `SDL.GamepadAxis`. |
 
 **Returns**
 
@@ -13670,7 +13670,7 @@ Convert from an `SDL.GamepadButton` enum to a string.
 
 | Name | Type | Description |
 |---|---|---|
-| $(GamepadButton button.Name) | $directionSDL.GamepadButton | an enum value for a given `SDL.GamepadButton`. |
+| `button` | `SDL.GamepadButton` | an enum value for a given `SDL.GamepadButton`. |
 
 **Returns**
 
@@ -13700,7 +13700,7 @@ Convert from an `SDL.GamepadType` enum to a string.
 
 | Name | Type | Description |
 |---|---|---|
-| $(GamepadType type.Name) | $directionSDL.GamepadType | an enum value for a given `SDL.GamepadType`. |
+| `type` | `SDL.GamepadType` | an enum value for a given `SDL.GamepadType`. |
 
 **Returns**
 
@@ -13730,13 +13730,13 @@ Get the current state of a finger on a touchpad on a gamepad.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | a gamepad. |
-| $(Int32 touchpad.Name) | $directionint | a touchpad. |
-| $(Int32 finger.Name) | $directionint | a finger. |
-| $(Boolean& down.Name) | $directionbool | a pointer filled with `true` if the finger is down, `false` otherwise, may be `null`. |
-| $(Single& x.Name) | $directionfloat | a pointer filled with the x position, normalized 0 to 1, with the origin in the upper left, may be `null`. |
-| $(Single& y.Name) | $directionfloat | a pointer filled with the y position, normalized 0 to 1, with the origin in the upper left, may be `null`. |
-| $(Single& pressure.Name) | $directionfloat | a pointer filled with pressure value, may be `null`. |
+| `gamepad` | `IntPtr` | a gamepad. |
+| `touchpad` | `int` | a touchpad. |
+| `finger` | `int` | a finger. |
+| `down` | `out bool` | a pointer filled with `true` if the finger is down, `false` otherwise, may be `null`. |
+| `x` | `out float` | a pointer filled with the x position, normalized 0 to 1, with the origin in the upper left, may be `null`. |
+| `y` | `out float` | a pointer filled with the y position, normalized 0 to 1, with the origin in the upper left, may be `null`. |
+| `pressure` | `out float` | a pointer filled with pressure value, may be `null`. |
 
 **Returns**
 
@@ -13766,7 +13766,7 @@ Get the type of an opened gamepad.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad object to query. |
+| `gamepad` | `IntPtr` | the gamepad object to query. |
 
 **Returns**
 
@@ -13798,7 +13798,7 @@ This can be called before any gamepads are opened.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceID.Name) | $directionuint | the joystick instance ID. |
+| `instanceID` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -13830,7 +13830,7 @@ This function is called internally to translate SDL_Gamepad mapping strings for 
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String str.Name) | $directionstring | string representing a `SDL.GamepadType` type. |
+| `str` | `string` | string representing a `SDL.GamepadType` type. |
 
 **Returns**
 
@@ -13862,7 +13862,7 @@ If the vendor ID isn't available this function returns 0.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad object to query. |
+| `gamepad` | `IntPtr` | the gamepad object to query. |
 
 **Returns**
 
@@ -13894,7 +13894,7 @@ This can be called before any gamepads are opened. If the vendor ID isn't availa
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceID.Name) | $directionuint | the joystick instance ID. |
+| `instanceID` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -13926,7 +13926,7 @@ This is effectively a synchronous version of XUserAddAsync, which always prefers
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr& outUserHandle.Name) | $directionIntPtr | a pointer to be filled in with the default user handle. |
+| `outUserHandle` | `out IntPtr` | a pointer to be filled in with the default user handle. |
 
 **Returns**
 
@@ -13954,7 +13954,7 @@ Once you are done with the task queue, you should call XTaskQueueCloseHandle to 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr& outTaskQueue.Name) | $directionIntPtr | a pointer to be filled in with task queue handle. |
+| `outTaskQueue` | `out IntPtr` | a pointer to be filled in with task queue handle. |
 
 **Returns**
 
@@ -13986,8 +13986,8 @@ This function can be useful if you need to track the mouse outside of a specific
 
 | Name | Type | Description |
 |---|---|---|
-| $(Single& x.Name) | $directionfloat | a pointer to receive the platform-cursor's x-position from the desktop's top left corner, can be `null` if unused. |
-| $(Single& y.Name) | $directionfloat | a pointer to receive the platform-cursor's y-position from the desktop's top left corner, can be `null` if unused. |
+| `x` | `out float` | a pointer to receive the platform-cursor's x-position from the desktop's top left corner, can be `null` if unused. |
+| `y` | `out float` | a pointer to receive the platform-cursor's y-position from the desktop's top left corner, can be `null` if unused. |
 
 **Returns**
 
@@ -14041,7 +14041,7 @@ Returns the name of the backend used to create this GPU context.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context to query. |
+| `device` | `IntPtr` | a GPU context to query. |
 
 **Returns**
 
@@ -14129,7 +14129,7 @@ Driver Branch: promo490_3_Google
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context to query. |
+| `device` | `IntPtr` | a GPU context to query. |
 
 **Returns**
 
@@ -14163,7 +14163,7 @@ The names of drivers are all simple, low-ASCII identifiers, like "vulkan", "meta
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 index.Name) | $directionint | the index of a GPU driver. |
+| `index` | `int` | the index of a GPU driver. |
 
 **Returns**
 
@@ -14189,7 +14189,7 @@ Return the GPU device used by a renderer.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
+| `renderer` | `IntPtr` | the rendering context. |
 
 **Returns**
 
@@ -14219,7 +14219,7 @@ Returns the supported shader formats for this GPU context.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context to query. |
+| `device` | `IntPtr` | a GPU context to query. |
 
 **Returns**
 
@@ -14247,8 +14247,8 @@ Note that this format can change if the swapchain parameters change.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(IntPtr window.Name) | $directionIntPtr | an SDL_Window that has been claimed. |
+| `device` | `IntPtr` | a GPU context. |
+| `window` | `IntPtr` | an SDL_Window that has been claimed. |
 
 **Returns**
 
@@ -14300,8 +14300,8 @@ Device must support the `SDL.HAPTIC_STATUS` feature.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | the SDL_Haptic device to query for the effect status on. |
-| $(Int32 effect.Name) | $directionint | the ID of the haptic effect to query its status. |
+| `haptic` | `IntPtr` | the SDL_Haptic device to query for the effect status on. |
+| `effect` | `int` | the ID of the haptic effect to query its status. |
 
 **Returns**
 
@@ -14327,7 +14327,7 @@ Get the haptic device's supported features in bitwise manner.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | the SDL_Haptic device to query. |
+| `haptic` | `IntPtr` | the SDL_Haptic device to query. |
 
 **Returns**
 
@@ -14353,7 +14353,7 @@ Get the SDL_Haptic associated with an instance ID, if it has been opened.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 instanceId.Name) | $directionint | the instance ID to get the SDL_Haptic for. |
+| `instanceId` | `int` | the instance ID to get the SDL_Haptic for. |
 
 **Returns**
 
@@ -14379,7 +14379,7 @@ Get the instance ID of an opened haptic device.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | the SDL_Haptic device to query. |
+| `haptic` | `IntPtr` | the SDL_Haptic device to query. |
 
 **Returns**
 
@@ -14405,7 +14405,7 @@ Get the implementation dependent name of a haptic device.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | the SDL_Haptic obtained from `SDL.OpenJoystick`. |
+| `haptic` | `IntPtr` | the SDL_Haptic obtained from `SDL.OpenJoystick`. |
 
 **Returns**
 
@@ -14433,7 +14433,7 @@ This can be called before any haptic devices are opened.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 instanceId.Name) | $directionint | the haptic device instance ID. |
+| `instanceId` | `int` | the haptic device instance ID. |
 
 **Returns**
 
@@ -14459,7 +14459,7 @@ Get a list of currently connected haptic devices.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& count.Name) | $directionint | a pointer filled in with the number of haptic devices returned, may be `null`. |
+| `count` | `out int` | a pointer filled in with the number of haptic devices returned, may be `null`. |
 
 **Returns**
 
@@ -14485,7 +14485,7 @@ Get the value of a hint.
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String name.Name) | $directionstring | name the hint to query. |
+| `name` | `string` | name the hint to query. |
 
 **Returns**
 
@@ -14515,8 +14515,8 @@ Get the boolean value of a hint variable.
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String name.Name) | $directionstring | the name of the hint to get the boolean value from. |
-| $(Boolean defaultValue.Name) | $directionbool | the value to return if the hint does not exist. |
+| `name` | `string` | the name of the hint to get the boolean value from. |
+| `defaultValue` | `bool` | the value to return if the hint does not exist. |
 
 **Returns**
 
@@ -14546,7 +14546,7 @@ Get the properties associated with an SDL_IOStream.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr context.Name) | $directionIntPtr | a pointer to an SDL_IOStream structure. |
+| `context` | `IntPtr` | a pointer to an SDL_IOStream structure. |
 
 **Returns**
 
@@ -14572,7 +14572,7 @@ Use this function to get the size of the data stream in an SDL_IOStream.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr context.Name) | $directionIntPtr | the SDL_IOStream to get the size of the data stream from. |
+| `context` | `IntPtr` | the SDL_IOStream to get the size of the data stream from. |
 
 **Returns**
 
@@ -14606,7 +14606,7 @@ An SDL_IOStream's status is only expected to change after a `SDL.ReadIO` or `SDL
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr context.Name) | $directionIntPtr | the SDL_IOStream to query. |
+| `context` | `IntPtr` | the SDL_IOStream to query. |
 
 **Returns**
 
@@ -14640,8 +14640,8 @@ The value returned by `SDL.GetJoystickAxis` is a signed integer (-32768 to 32767
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | an SDL_Joystick structure containing joystick information. |
-| $(Int32 axis.Name) | $directionint | the axis to query; the axis indices start at index 0. |
+| `joystick` | `IntPtr` | an SDL_Joystick structure containing joystick information. |
+| `axis` | `int` | the axis to query; the axis indices start at index 0. |
 
 **Returns**
 
@@ -14675,9 +14675,9 @@ The axis indices start at index 0.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | an SDL_Joystick structure containing joystick information. |
-| $(Int32 axis.Name) | $directionint | the axis to query; the axis indices start at index 0. |
-| $(Int16& state.Name) | $directionshort | upon return, the initial value is supplied here. |
+| `joystick` | `IntPtr` | an SDL_Joystick structure containing joystick information. |
+| `axis` | `int` | the axis to query; the axis indices start at index 0. |
+| `state` | `out short` | upon return, the initial value is supplied here. |
 
 **Returns**
 
@@ -14711,10 +14711,10 @@ Most joysticks do not have trackballs.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the SDL_Joystick to query. |
-| $(Int32 ball.Name) | $directionint | the ball index to query; ball indices start at index 0. |
-| $(Int32& dx.Name) | $directionint | stores the difference in the x axis position since the last poll. |
-| $(Int32& dy.Name) | $directionint | stores the difference in the y axis position since the last poll. |
+| `joystick` | `IntPtr` | the SDL_Joystick to query. |
+| `ball` | `int` | the ball index to query; ball indices start at index 0. |
+| `dx` | `out int` | stores the difference in the x axis position since the last poll. |
+| `dy` | `out int` | stores the difference in the y axis position since the last poll. |
 
 **Returns**
 
@@ -14744,8 +14744,8 @@ Get the current state of a button on a joystick.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | an SDL_Joystick structure containing joystick information. |
-| $(Int32 button.Name) | $directionint | the button index to get the state from; indices start at index 0. |
+| `joystick` | `IntPtr` | an SDL_Joystick structure containing joystick information. |
+| `button` | `int` | the button index to get the state from; indices start at index 0. |
 
 **Returns**
 
@@ -14775,7 +14775,7 @@ Get the connection state of a joystick.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the joystick to query. |
+| `joystick` | `IntPtr` | the joystick to query. |
 
 **Returns**
 
@@ -14807,7 +14807,7 @@ If the firmware version isn't available this function returns 0.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
+| `joystick` | `IntPtr` | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
 
 **Returns**
 
@@ -14837,7 +14837,7 @@ Get the SDL_Joystick associated with an instance ID, if it has been opened.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the instance ID to get the SDL_Joystick for. |
+| `instanceId` | `uint` | the instance ID to get the SDL_Joystick for. |
 
 **Returns**
 
@@ -14867,7 +14867,7 @@ Get the SDL_Joystick associated with a player index.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 playerIndex.Name) | $directionint | the player index to get the SDL_Joystick for. |
+| `playerIndex` | `int` | the player index to get the SDL_Joystick for. |
 
 **Returns**
 
@@ -14899,7 +14899,7 @@ This function requires an open joystick.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
+| `joystick` | `IntPtr` | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
 
 **Returns**
 
@@ -14931,7 +14931,7 @@ This can be called before any joysticks are opened.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the joystick instance ID. |
+| `instanceId` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -14961,11 +14961,11 @@ Get the device information encoded in a `SDL.GUID` structure.
 
 | Name | Type | Description |
 |---|---|---|
-| $(GUID guid.Name) | $directionSDL.GUID | the `SDL.GUID` you wish to get info about. |
-| $(Int16& vendor.Name) | $directionshort | a pointer filled in with the device VID, or 0 if not available. |
-| $(Int16& product.Name) | $directionshort | a pointer filled in with the device PID, or 0 if not available. |
-| $(Int16& version.Name) | $directionshort | a pointer filled in with the device version, or 0 if not available. |
-| $(Int16& crc16.Name) | $directionshort | a pointer filled in with a CRC used to distinguish different products with the same VID/PID, or 0 if not available. |
+| `guid` | `SDL.GUID` | the `SDL.GUID` you wish to get info about. |
+| `vendor` | `out short` | a pointer filled in with the device VID, or 0 if not available. |
+| `product` | `out short` | a pointer filled in with the device PID, or 0 if not available. |
+| `version` | `out short` | a pointer filled in with the device version, or 0 if not available. |
+| `crc16` | `out short` | a pointer filled in with a CRC used to distinguish different products with the same VID/PID, or 0 if not available. |
 
 **Thread safety**
 
@@ -14993,8 +14993,8 @@ The returned value will be one of the `SDL_HAT_*` values.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | an SDL_Joystick structure containing joystick information. |
-| $(Int32 hat.Name) | $directionint | the hat index to get the state from; indices start at index 0. |
+| `joystick` | `IntPtr` | an SDL_Joystick structure containing joystick information. |
+| `hat` | `int` | the hat index to get the state from; indices start at index 0. |
 
 **Returns**
 
@@ -15024,7 +15024,7 @@ Get the instance ID of an opened joystick.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | an SDL_Joystick structure containing joystick information. |
+| `joystick` | `IntPtr` | an SDL_Joystick structure containing joystick information. |
 
 **Returns**
 
@@ -15054,7 +15054,7 @@ Get the implementation dependent name of a joystick.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
+| `joystick` | `IntPtr` | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
 
 **Returns**
 
@@ -15086,7 +15086,7 @@ This can be called before any joysticks are opened.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the joystick instance ID. |
+| `instanceId` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -15116,7 +15116,7 @@ Get the implementation dependent path of a joystick.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
+| `joystick` | `IntPtr` | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
 
 **Returns**
 
@@ -15148,7 +15148,7 @@ This can be called before any joysticks are opened.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the joystick instance ID. |
+| `instanceId` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -15180,7 +15180,7 @@ For XInput controllers this returns the XInput user index. Many joysticks will n
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
+| `joystick` | `IntPtr` | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
 
 **Returns**
 
@@ -15212,7 +15212,7 @@ This can be called before any joysticks are opened.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the joystick instance ID. |
+| `instanceId` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -15244,8 +15244,8 @@ You should never take a battery status as absolute truth. Batteries (especially 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the joystick to query. |
-| $(Int32& percent.Name) | $directionint | a pointer filled in with the percentage of battery life left, between 0 and 100, or `null` to ignore. This will be filled in with -1 we can't determine a value or there is no battery. |
+| `joystick` | `IntPtr` | the joystick to query. |
+| `percent` | `out int` | a pointer filled in with the percentage of battery life left, between 0 and 100, or `null` to ignore. This will be filled in with -1 we can't determine a value or there is no battery. |
 
 **Returns**
 
@@ -15277,7 +15277,7 @@ If the product ID isn't available this function returns 0.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
+| `joystick` | `IntPtr` | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
 
 **Returns**
 
@@ -15309,7 +15309,7 @@ This can be called before any joysticks are opened. If the product ID isn't avai
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the joystick instance ID. |
+| `instanceId` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -15341,7 +15341,7 @@ If the product version isn't available this function returns 0.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
+| `joystick` | `IntPtr` | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
 
 **Returns**
 
@@ -15373,7 +15373,7 @@ This can be called before any joysticks are opened. If the product version isn't
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the joystick instance ID. |
+| `instanceId` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -15411,7 +15411,7 @@ The following read-only properties are provided by SDL:
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
+| `joystick` | `IntPtr` | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
 
 **Returns**
 
@@ -15441,7 +15441,7 @@ Get a list of currently connected joysticks.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& count.Name) | $directionint | a pointer filled in with the number of joysticks returned, may be `null`. |
+| `count` | `out int` | a pointer filled in with the number of joysticks returned, may be `null`. |
 
 **Returns**
 
@@ -15469,7 +15469,7 @@ Returns the serial number of the joystick, or `null` if it is not available.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
+| `joystick` | `IntPtr` | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
 
 **Returns**
 
@@ -15499,7 +15499,7 @@ Get the type of an opened joystick.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
+| `joystick` | `IntPtr` | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
 
 **Returns**
 
@@ -15531,7 +15531,7 @@ This can be called before any joysticks are opened.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the joystick instance ID. |
+| `instanceId` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -15563,7 +15563,7 @@ If the vendor ID isn't available this function returns 0.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
+| `joystick` | `IntPtr` | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
 
 **Returns**
 
@@ -15595,7 +15595,7 @@ This can be called before any joysticks are opened. If the vendor ID isn't avail
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the joystick instance ID. |
+| `instanceId` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -15651,7 +15651,7 @@ This function returns "" if the keyboard doesn't have a name.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the keyboard instance ID. |
+| `instanceId` | `uint` | the keyboard instance ID. |
 
 **Returns**
 
@@ -15683,7 +15683,7 @@ Note that this will include any device or virtual driver that includes keyboard 
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& count.Name) | $directionint | a pointer filled in with the number of keyboards returned, may be `null`. |
+| `count` | `out int` | a pointer filled in with the number of keyboards returned, may be `null`. |
 
 **Returns**
 
@@ -15723,7 +15723,7 @@ Note: This function doesn't take into account whether shift has been pressed or 
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& numkeys.Name) | $directionint | if non-`null`, receives the length of the returned array. |
+| `numkeys` | `out int` | if non-`null`, receives the length of the returned array. |
 
 **Returns**
 
@@ -15753,7 +15753,7 @@ Get a key code from a human-readable name.
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String name.Name) | $directionstring | the human-readable key name. |
+| `name` | `string` | the human-readable key name. |
 
 **Returns**
 
@@ -15785,9 +15785,9 @@ If you want to get the keycode as it would be delivered in key events, including
 
 | Name | Type | Description |
 |---|---|---|
-| $(Scancode scancode.Name) | $directionSDL.Scancode | the desired `SDL.Scancode` to query. |
-| $(Keymod modstate.Name) | $directionSDL.Keymod | the modifier state to use when translating the scancode to a keycode. |
-| $(Boolean keyEvent.Name) | $directionbool | `true` if the keycode will be used in key events. |
+| `scancode` | `SDL.Scancode` | the desired `SDL.Scancode` to query. |
+| `modstate` | `SDL.Keymod` | the modifier state to use when translating the scancode to a keycode. |
+| `keyEvent` | `bool` | `true` if the keycode will be used in key events. |
 
 **Returns**
 
@@ -15821,7 +15821,7 @@ Letters will be presented in their uppercase form, if applicable.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Keycode key.Name) | $directionSDL.Keycode | the desired `SDL.Keycode` to query. |
+| `key` | `SDL.Keycode` | the desired `SDL.Keycode` to query. |
 
 **Returns**
 
@@ -15851,8 +15851,8 @@ Get the current log output function.
 
 | Name | Type | Description |
 |---|---|---|
-| $(LogOutputFunction& callback.Name) | $directionSDL.LogOutputFunction | an `SDL.LogOutputFunction` filled in with the current log callback. |
-| $(IntPtr& userdata.Name) | $directionIntPtr | a pointer filled in with the pointer that is passed to `callback`. |
+| `callback` | `out SDL.LogOutputFunction` | an `SDL.LogOutputFunction` filled in with the current log callback. |
+| `userdata` | `out IntPtr` | a pointer filled in with the pointer that is passed to `callback`. |
 
 **Thread safety**
 
@@ -15878,7 +15878,7 @@ Get the priority of a particular log category.
 
 | Name | Type | Description |
 |---|---|---|
-| $(LogCategory category.Name) | $directionSDL.LogCategory | the category to query. |
+| `category` | `SDL.LogCategory` | the category to query. |
 
 **Returns**
 
@@ -15908,12 +15908,12 @@ Convert one of the enumerated pixel formats to a bpp value and RGBA masks.
 
 | Name | Type | Description |
 |---|---|---|
-| $(PixelFormat format.Name) | $directionSDL.PixelFormat | one of the `SDL.PixelFormat` values. |
-| $(Int32& bpp.Name) | $directionint | a bits per pixel value; usually 15, 16, or 32. |
-| $(UInt32& rmask.Name) | $directionuint | a pointer filled in with the red mask for the format. |
-| $(UInt32& gmask.Name) | $directionuint | a pointer filled in with the green mask for the format. |
-| $(UInt32& bmask.Name) | $directionuint | a pointer filled in with the blue mask for the format. |
-| $(UInt32& amask.Name) | $directionuint | a pointer filled in with the alpha mask for the format. |
+| `format` | `SDL.PixelFormat` | one of the `SDL.PixelFormat` values. |
+| `bpp` | `ref int` | a bits per pixel value; usually 15, 16, or 32. |
+| `rmask` | `ref uint` | a pointer filled in with the red mask for the format. |
+| `gmask` | `ref uint` | a pointer filled in with the green mask for the format. |
+| `bmask` | `ref uint` | a pointer filled in with the blue mask for the format. |
+| `amask` | `ref uint` | a pointer filled in with the alpha mask for the format. |
 
 **Returns**
 
@@ -15945,7 +15945,7 @@ On some platforms this isn't fully supported, and therefore is an approximation.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | the SDL_Haptic device to query. |
+| `haptic` | `IntPtr` | the SDL_Haptic device to query. |
 
 **Returns**
 
@@ -15973,7 +15973,7 @@ This is not supported on all platforms, but will always return a value.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | the SDL_Haptic device to query maximum playing effects. |
+| `haptic` | `IntPtr` | the SDL_Haptic device to query maximum playing effects. |
 
 **Returns**
 
@@ -15999,10 +15999,10 @@ Get the current set of SDL memory functions.
 
 | Name | Type | Description |
 |---|---|---|
-| $(MallocFunc& mallocFunc.Name) | $directionSDL.MallocFunc | filled with malloc function. |
-| $(CallocFunc& callocFunc.Name) | $directionSDL.CallocFunc | filled with calloc function. |
-| $(ReallocFunc& reallocFunc.Name) | $directionSDL.ReallocFunc | filled with realloc function. |
-| $(FreeFunc& freeFunc.Name) | $directionSDL.FreeFunc | filled with free function. |
+| `mallocFunc` | `out SDL.MallocFunc` | filled with malloc function. |
+| `callocFunc` | `out SDL.CallocFunc` | filled with calloc function. |
+| `reallocFunc` | `out SDL.ReallocFunc` | filled with realloc function. |
+| `freeFunc` | `out SDL.FreeFunc` | filled with free function. |
 
 **Thread safety**
 
@@ -16030,7 +16030,7 @@ Note that this will include any device or virtual driver that includes mouse fun
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& count.Name) | $directionint | a pointer filled in with the number of mice returned, may be `null`. |
+| `count` | `out int` | a pointer filled in with the number of mice returned, may be `null`. |
 
 **Returns**
 
@@ -16110,7 +16110,7 @@ This function returns "" if the mouse doesn't have a name.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the mouse instance ID. |
+| `instanceId` | `uint` | the mouse instance ID. |
 
 **Returns**
 
@@ -16144,8 +16144,8 @@ To query the platform for immediate asynchronous state, use `SDL.GetGlobalMouseS
 
 | Name | Type | Description |
 |---|---|---|
-| $(Single& x.Name) | $directionfloat | a pointer to receive the SDL-cursor's x-position from the focused window's top left corner, can be `null` if unused. |
-| $(Single& y.Name) | $directionfloat | a pointer to receive the SDL-cursor's y-position from the focused window's top left corner, can be `null` if unused. |
+| `x` | `out float` | a pointer to receive the SDL-cursor's x-position from the focused window's top left corner, can be `null` if unused. |
+| `y` | `out float` | a pointer to receive the SDL-cursor's y-position from the focused window's top left corner, can be `null` if unused. |
 
 **Returns**
 
@@ -16175,7 +16175,7 @@ Get the orientation of a display when it is unrotated.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 displayID.Name) | $directionuint | the instance ID of the display to query. |
+| `displayID` | `uint` | the instance ID of the display to query. |
 
 **Returns**
 
@@ -16259,9 +16259,9 @@ You can use `SDL.GetPropertyType` to query whether the property exists and is a 
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to query. |
-| $(System.String name.Name) | $directionstring | the name of the property to query. |
-| $(Int64 defaultValue.Name) | $directionlong | the default value of the property. |
+| `props` | `uint` | the properties to query. |
+| `name` | `string` | the name of the property to query. |
+| `defaultValue` | `long` | the default value of the property. |
 
 **Returns**
 
@@ -16319,8 +16319,8 @@ Get the number of supported simultaneous fingers on a touchpad on a game gamepad
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | a gamepad. |
-| $(Int32 touchpad.Name) | $directionint | a touchpad. |
+| `gamepad` | `IntPtr` | a gamepad. |
+| `touchpad` | `int` | a touchpad. |
 
 **Returns**
 
@@ -16350,7 +16350,7 @@ Get the number of touchpads on a gamepad.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | a gamepad. |
+| `gamepad` | `IntPtr` | a gamepad. |
 
 **Returns**
 
@@ -16402,7 +16402,7 @@ The number of haptic axes might be useful if working with the `SDL.HapticDirecti
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | the SDL_Haptic device to query. |
+| `haptic` | `IntPtr` | the SDL_Haptic device to query. |
 
 **Returns**
 
@@ -16430,7 +16430,7 @@ Often, the directional pad on a game controller will either look like 4 separate
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | an SDL_Joystick structure containing joystick information. |
+| `joystick` | `IntPtr` | an SDL_Joystick structure containing joystick information. |
 
 **Returns**
 
@@ -16464,7 +16464,7 @@ Most joysticks do not have trackballs.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | an SDL_Joystick structure containing joystick information. |
+| `joystick` | `IntPtr` | an SDL_Joystick structure containing joystick information. |
 
 **Returns**
 
@@ -16494,7 +16494,7 @@ Get the number of buttons on a joystick.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | an SDL_Joystick structure containing joystick information. |
+| `joystick` | `IntPtr` | an SDL_Joystick structure containing joystick information. |
 
 **Returns**
 
@@ -16524,7 +16524,7 @@ Get the number of POV hats on a joystick.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | an SDL_Joystick structure containing joystick information. |
+| `joystick` | `IntPtr` | an SDL_Joystick structure containing joystick information. |
 
 **Returns**
 
@@ -16632,10 +16632,10 @@ This is what `SDL.Malloc` and friends will use by default, if there has been no 
 
 | Name | Type | Description |
 |---|---|---|
-| $(MallocFunc& mallocFunc.Name) | $directionSDL.MallocFunc | filled with malloc function. |
-| $(CallocFunc& callocFunc.Name) | $directionSDL.CallocFunc | filled with calloc function. |
-| $(ReallocFunc& reallocFunc.Name) | $directionSDL.ReallocFunc | filled with realloc function. |
-| $(FreeFunc& freeFunc.Name) | $directionSDL.FreeFunc | filled with free function. |
+| `mallocFunc` | `out SDL.MallocFunc` | filled with malloc function. |
+| `callocFunc` | `out SDL.CallocFunc` | filled with calloc function. |
+| `reallocFunc` | `out SDL.ReallocFunc` | filled with realloc function. |
+| `freeFunc` | `out SDL.FreeFunc` | filled with free function. |
 
 **Thread safety**
 
@@ -16663,8 +16663,8 @@ Symlinks, on filesystems that support them, are always followed, so you will alw
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String path.Name) | $directionstring | the path to query. |
-| $(PathInfo& info.Name) | $directionSDL.PathInfo | a pointer filled in with information about the path, or `null` to check for the existence of a file. |
+| `path` | `string` | the path to query. |
+| `info` | `out SDL.PathInfo` | a pointer filled in with information about the path, or `null` to check for the existence of a file. |
 
 **Returns**
 
@@ -16694,7 +16694,7 @@ Get the device type of the given pen. Many platforms do not supply this informat
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the pen instance ID. |
+| `instanceId` | `uint` | the pen instance ID. |
 
 **Returns**
 
@@ -16778,7 +16778,7 @@ Returned structure may come from a shared global cache (i.e. not newly allocated
 
 | Name | Type | Description |
 |---|---|---|
-| $(PixelFormat format.Name) | $directionSDL.PixelFormat | one of the `SDL.PixelFormat` values. |
+| `format` | `SDL.PixelFormat` | one of the `SDL.PixelFormat` values. |
 
 **Returns**
 
@@ -16810,11 +16810,11 @@ This will return `SDL.PixelFormat.Unknown` if the conversion wasn't possible.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 bpp.Name) | $directionint | a bits per pixel value; usually 15, 16, or 32. |
-| $(UInt32 rmask.Name) | $directionuint | the red mask for the format. |
-| $(UInt32 gmask.Name) | $directionuint | the green mask for the format. |
-| $(UInt32 bmask.Name) | $directionuint | the blue mask for the format. |
-| $(UInt32 amask.Name) | $directionuint | the alpha mask for the format. |
+| `bpp` | `int` | a bits per pixel value; usually 15, 16, or 32. |
+| `rmask` | `uint` | the red mask for the format. |
+| `gmask` | `uint` | the green mask for the format. |
+| `bmask` | `uint` | the blue mask for the format. |
+| `amask` | `uint` | the alpha mask for the format. |
 
 **Returns**
 
@@ -16844,7 +16844,7 @@ Get the GPU texture format corresponding to an SDL pixel format.
 
 | Name | Type | Description |
 |---|---|---|
-| $(PixelFormat format.Name) | $directionSDL.PixelFormat | a pixel format. |
+| `format` | `SDL.PixelFormat` | a pixel format. |
 
 **Returns**
 
@@ -16868,7 +16868,7 @@ Get the SDL pixel format corresponding to a GPU texture format.
 
 | Name | Type | Description |
 |---|---|---|
-| $(GPUTextureFormat format.Name) | $directionSDL.GPUTextureFormat | a texture format. |
+| `format` | `SDL.GPUTextureFormat` | a texture format. |
 
 **Returns**
 
@@ -16894,7 +16894,7 @@ Get the human readable name of a pixel format.
 
 | Name | Type | Description |
 |---|---|---|
-| $(PixelFormat format.Name) | $directionSDL.PixelFormat | the pixel format to query. |
+| `format` | `SDL.PixelFormat` | the pixel format to query. |
 
 **Returns**
 
@@ -16922,7 +16922,7 @@ This is usually a value from the `SDL.PixelType` enumeration.
 
 | Name | Type | Description |
 |---|---|---|
-| $(PixelFormat x.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` to check. |
+| `x` | `SDL.PixelFormat` | an `SDL.PixelFormat` to check. |
 
 **Returns**
 
@@ -16986,9 +16986,9 @@ By convention, the names of properties that SDL exposes on objects will start wi
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to query. |
-| $(System.String name.Name) | $directionstring | the name of the property to query. |
-| $(IntPtr defaultValue.Name) | $directionIntPtr | the default value of the property. |
+| `props` | `uint` | the properties to query. |
+| `name` | `string` | the name of the property to query. |
+| `defaultValue` | `IntPtr` | the default value of the property. |
 
 **Returns**
 
@@ -17026,8 +17026,8 @@ On some platforms, retrieving power supply details might be expensive. If you wa
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& seconds.Name) | $directionint | a pointer filled in with the seconds of battery life left, or `null` to ignore. This will be filled in with -1 if we can't determine a value or there is no battery. |
-| $(Int32& percent.Name) | $directionint | a pointer filled in with the percentage of battery life left, between 0 and 100, or `null` to ignore. This will be filled in with -1 when we can't determine a value or there is no battery |
+| `seconds` | `out int` | a pointer filled in with the seconds of battery life left, or `null` to ignore. This will be filled in with -1 if we can't determine a value or there is no battery. |
+| `percent` | `out int` | a pointer filled in with the percentage of battery life left, between 0 and 100, or `null` to ignore. This will be filled in with -1 when we can't determine a value or there is no battery |
 
 **Returns**
 
@@ -17067,7 +17067,7 @@ This might be a "slow" call that has to query the operating system. It's best to
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& count.Name) | $directionint | a pointer filled in with the number of locales returned, may be `null`. |
+| `count` | `out int` | a pointer filled in with the number of locales returned, may be `null`. |
 
 **Returns**
 
@@ -17125,8 +17125,8 @@ The returned path is guaranteed to end with a path separator ('\\' on Windows, '
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String org.Name) | $directionstring | the name of your organization. |
-| $(System.String app.Name) | $directionstring | the name of your application. |
+| `org` | `string` | the name of your organization. |
+| `app` | `string` | the name of your application. |
 
 **Returns**
 
@@ -17210,7 +17210,7 @@ Writing to this stream can return less data than expected if the process hasn't 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr process.Name) | $directionIntPtr | The process to get the input stream for. |
+| `process` | `IntPtr` | The process to get the input stream for. |
 
 **Returns**
 
@@ -17244,7 +17244,7 @@ Reading from this stream can return 0 with `SDL.GetIOStatus` returning SDL_IO_ST
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr process.Name) | $directionIntPtr | The process to get the output stream for. |
+| `process` | `IntPtr` | The process to get the output stream for. |
 
 **Returns**
 
@@ -17282,7 +17282,7 @@ The following read-only properties are provided by SDL:
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr process.Name) | $directionIntPtr | the process to query. |
+| `process` | `IntPtr` | the process to query. |
 
 **Returns**
 
@@ -17312,8 +17312,8 @@ Get the type of a property in a group of properties.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to query. |
-| $(System.String name.Name) | $directionstring | the name of the property to query. |
+| `props` | `uint` | the properties to query. |
+| `name` | `string` | the name of the property to query. |
 
 **Returns**
 
@@ -17343,7 +17343,7 @@ Get the type of an opened gamepad, ignoring any mapping override.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad object to query. |
+| `gamepad` | `IntPtr` | the gamepad object to query. |
 
 **Returns**
 
@@ -17375,7 +17375,7 @@ This can be called before any gamepads are opened.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceID.Name) | $directionuint | the joystick instance ID. |
+| `instanceID` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -17407,11 +17407,11 @@ This function is used to clip a line segment to a rectangle. A line segment cont
 
 | Name | Type | Description |
 |---|---|---|
-| $(Rect& rect.Name) | $directionSDL.Rect | an `SDL.Rect` structure representing the rectangle to intersect. |
-| $(Int32& x1.Name) | $directionint | a pointer to the starting X-coordinate of the line. |
-| $(Int32& y1.Name) | $directionint | a pointer to the starting Y-coordinate of the line. |
-| $(Int32& x2.Name) | $directionint | a pointer to the ending X-coordinate of the line. |
-| $(Int32& y2.Name) | $directionint | a pointer to the ending Y-coordinate of the line. |
+| `rect` | `in SDL.Rect` | an `SDL.Rect` structure representing the rectangle to intersect. |
+| `x1` | `ref int` | a pointer to the starting X-coordinate of the line. |
+| `y1` | `ref int` | a pointer to the starting Y-coordinate of the line. |
+| `x2` | `ref int` | a pointer to the ending X-coordinate of the line. |
+| `y2` | `ref int` | a pointer to the ending Y-coordinate of the line. |
 
 **Returns**
 
@@ -17439,11 +17439,11 @@ This function is used to clip a line segment to a rectangle. A line segment cont
 
 | Name | Type | Description |
 |---|---|---|
-| $(FRect& rect.Name) | $directionSDL.FRect | an `SDL.FRect` structure representing the rectangle to intersect. |
-| $(Single& x1.Name) | $directionfloat | a pointer to the starting X-coordinate of the line. |
-| $(Single& y1.Name) | $directionfloat | a pointer to the starting Y-coordinate of the line. |
-| $(Single& x2.Name) | $directionfloat | a pointer to the ending X-coordinate of the line. |
-| $(Single& y2.Name) | $directionfloat | a pointer to the ending Y-coordinate of the line. |
+| `rect` | `in SDL.FRect` | an `SDL.FRect` structure representing the rectangle to intersect. |
+| `x1` | `ref float` | a pointer to the starting X-coordinate of the line. |
+| `y1` | `ref float` | a pointer to the starting Y-coordinate of the line. |
+| `x2` | `ref float` | a pointer to the ending X-coordinate of the line. |
+| `y2` | `ref float` | a pointer to the ending Y-coordinate of the line. |
 
 **Returns**
 
@@ -17467,10 +17467,10 @@ public static bool GetRectEnclosingPoints(ReadOnlySpan<SDL.Point> points, int co
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.ReadOnlySpan`1[SDL3.SDL+Point] points.Name) | $directionReadOnlySpan<SDL.Point> |  |
-| $(Int32 count.Name) | $directionint |  |
-| $(Rect& clip.Name) | $directionSDL.Rect |  |
-| $(Rect& result.Name) | $directionSDL.Rect |  |
+| `points` | `ReadOnlySpan<SDL.Point>` |  |
+| `count` | `int` |  |
+| `clip` | `in SDL.Rect` |  |
+| `result` | `out SDL.Rect` |  |
 
 **XML member id:** `M:SDL3.SDL.GetRectEnclosingPoints(System.ReadOnlySpan{SDL3.SDL.Point},System.Int32,SDL3.SDL.Rect@,SDL3.SDL.Rect@)`
 
@@ -17484,10 +17484,10 @@ public static bool GetRectEnclosingPoints(ReadOnlySpan<SDL.Point> points, int co
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.ReadOnlySpan`1[SDL3.SDL+Point] points.Name) | $directionReadOnlySpan<SDL.Point> |  |
-| $(Int32 count.Name) | $directionint |  |
-| $(IntPtr clip.Name) | $directionIntPtr |  |
-| $(Rect& result.Name) | $directionSDL.Rect |  |
+| `points` | `ReadOnlySpan<SDL.Point>` |  |
+| `count` | `int` |  |
+| `clip` | `IntPtr` |  |
+| `result` | `out SDL.Rect` |  |
 
 **XML member id:** `M:SDL3.SDL.GetRectEnclosingPoints(System.ReadOnlySpan{SDL3.SDL.Point},System.Int32,System.IntPtr,SDL3.SDL.Rect@)`
 
@@ -17509,10 +17509,10 @@ If `clip` is not `null` then only points inside of the clipping rectangle are co
 
 | Name | Type | Description |
 |---|---|---|
-| $(Point[] points.Name) | $directionSDL.Point[] | an array of `SDL.Point` structures representing points to be enclosed. |
-| $(Int32 count.Name) | $directionint | the number of structures in the `points` array. |
-| $(Rect& clip.Name) | $directionSDL.Rect | an `SDL.Rect` used for clipping or `null` to enclose all points. |
-| $(Rect& result.Name) | $directionSDL.Rect | an `SDL.Rect` structure filled in with the minimal enclosing rectangle. |
+| `points` | `SDL.Point[]` | an array of `SDL.Point` structures representing points to be enclosed. |
+| `count` | `int` | the number of structures in the `points` array. |
+| `clip` | `in SDL.Rect` | an `SDL.Rect` used for clipping or `null` to enclose all points. |
+| `result` | `out SDL.Rect` | an `SDL.Rect` structure filled in with the minimal enclosing rectangle. |
 
 **Returns**
 
@@ -17544,10 +17544,10 @@ If `clip` is not `null` then only points inside of the clipping rectangle are co
 
 | Name | Type | Description |
 |---|---|---|
-| $(Point[] points.Name) | $directionSDL.Point[] | an array of `SDL.Point` structures representing points to be enclosed. |
-| $(Int32 count.Name) | $directionint | the number of structures in the `points` array. |
-| $(IntPtr clip.Name) | $directionIntPtr | an `SDL.Rect` used for clipping or `null` to enclose all points. |
-| $(Rect& result.Name) | $directionSDL.Rect | an `SDL.Rect` structure filled in with the minimal enclosing rectangle. |
+| `points` | `SDL.Point[]` | an array of `SDL.Point` structures representing points to be enclosed. |
+| `count` | `int` | the number of structures in the `points` array. |
+| `clip` | `IntPtr` | an `SDL.Rect` used for clipping or `null` to enclose all points. |
+| `result` | `out SDL.Rect` | an `SDL.Rect` structure filled in with the minimal enclosing rectangle. |
 
 **Returns**
 
@@ -17571,10 +17571,10 @@ public static bool GetRectEnclosingPointsFloat(ReadOnlySpan<SDL.FPoint> points, 
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.ReadOnlySpan`1[SDL3.SDL+FPoint] points.Name) | $directionReadOnlySpan<SDL.FPoint> |  |
-| $(Int32 count.Name) | $directionint |  |
-| $(FRect& clip.Name) | $directionSDL.FRect |  |
-| $(FRect& result.Name) | $directionSDL.FRect |  |
+| `points` | `ReadOnlySpan<SDL.FPoint>` |  |
+| `count` | `int` |  |
+| `clip` | `in SDL.FRect` |  |
+| `result` | `out SDL.FRect` |  |
 
 **XML member id:** `M:SDL3.SDL.GetRectEnclosingPointsFloat(System.ReadOnlySpan{SDL3.SDL.FPoint},System.Int32,SDL3.SDL.FRect@,SDL3.SDL.FRect@)`
 
@@ -17588,10 +17588,10 @@ public static bool GetRectEnclosingPointsFloat(ReadOnlySpan<SDL.FPoint> points, 
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.ReadOnlySpan`1[SDL3.SDL+FPoint] points.Name) | $directionReadOnlySpan<SDL.FPoint> |  |
-| $(Int32 count.Name) | $directionint |  |
-| $(IntPtr clip.Name) | $directionIntPtr |  |
-| $(FRect& result.Name) | $directionSDL.FRect |  |
+| `points` | `ReadOnlySpan<SDL.FPoint>` |  |
+| `count` | `int` |  |
+| `clip` | `IntPtr` |  |
+| `result` | `out SDL.FRect` |  |
 
 **XML member id:** `M:SDL3.SDL.GetRectEnclosingPointsFloat(System.ReadOnlySpan{SDL3.SDL.FPoint},System.Int32,System.IntPtr,SDL3.SDL.FRect@)`
 
@@ -17613,10 +17613,10 @@ If `clip` is not `null` then only points inside of the clipping rectangle are co
 
 | Name | Type | Description |
 |---|---|---|
-| $(FPoint[] points.Name) | $directionSDL.FPoint[] | an array of `SDL.FPoint` structures representing points to be enclosed. |
-| $(Int32 count.Name) | $directionint | the number of structures in the `points` array. |
-| $(FRect& clip.Name) | $directionSDL.FRect | an `SDL.FRect` used for clipping or `null` to enclose all points. |
-| $(FRect& result.Name) | $directionSDL.FRect | an `SDL.FRect` structure filled in with the minimal enclosing rectangle. |
+| `points` | `SDL.FPoint[]` | an array of `SDL.FPoint` structures representing points to be enclosed. |
+| `count` | `int` | the number of structures in the `points` array. |
+| `clip` | `in SDL.FRect` | an `SDL.FRect` used for clipping or `null` to enclose all points. |
+| `result` | `out SDL.FRect` | an `SDL.FRect` structure filled in with the minimal enclosing rectangle. |
 
 **Returns**
 
@@ -17648,10 +17648,10 @@ If `clip` is not `null` then only points inside of the clipping rectangle are co
 
 | Name | Type | Description |
 |---|---|---|
-| $(FPoint[] points.Name) | $directionSDL.FPoint[] | an array of `SDL.FPoint` structures representing points to be enclosed. |
-| $(Int32 count.Name) | $directionint | the number of structures in the `points` array. |
-| $(IntPtr clip.Name) | $directionIntPtr | an `SDL.FRect` used for clipping or `null` to enclose all points. |
-| $(FRect& result.Name) | $directionSDL.FRect | an `SDL.FRect` structure filled in with the minimal enclosing rectangle. |
+| `points` | `SDL.FPoint[]` | an array of `SDL.FPoint` structures representing points to be enclosed. |
+| `count` | `int` | the number of structures in the `points` array. |
+| `clip` | `IntPtr` | an `SDL.FRect` used for clipping or `null` to enclose all points. |
+| `result` | `out SDL.FRect` | an `SDL.FRect` structure filled in with the minimal enclosing rectangle. |
 
 **Returns**
 
@@ -17683,9 +17683,9 @@ If `result` is `null` then this function will return `false`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Rect& a.Name) | $directionSDL.Rect | an `SDL.Rect` structure representing the first rectangle. |
-| $(Rect& b.Name) | $directionSDL.Rect | an `SDL.Rect` structure representing the second rectangle. |
-| $(Rect& result.Name) | $directionSDL.Rect | an `SDL.Rect` structure filled in with the intersection of rectangles `a` and `b`. |
+| `a` | `in SDL.Rect` | an `SDL.Rect` structure representing the first rectangle. |
+| `b` | `in SDL.Rect` | an `SDL.Rect` structure representing the second rectangle. |
+| `result` | `out SDL.Rect` | an `SDL.Rect` structure filled in with the intersection of rectangles `a` and `b`. |
 
 **Returns**
 
@@ -17717,9 +17717,9 @@ If `result` is `null` then this function will return `false`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(FRect& a.Name) | $directionSDL.FRect | an `SDL.FRect` structure representing the first rectangle. |
-| $(FRect& b.Name) | $directionSDL.FRect | an `SDL.FRect` structure representing the second rectangle. |
-| $(FRect& result.Name) | $directionSDL.FRect | an `SDL.FRect` structure filled in with the intersection of rectangles `a` and `b`. |
+| `a` | `in SDL.FRect` | an `SDL.FRect` structure representing the first rectangle. |
+| `b` | `in SDL.FRect` | an `SDL.FRect` structure representing the second rectangle. |
+| `result` | `out SDL.FRect` | an `SDL.FRect` structure filled in with the intersection of rectangles `a` and `b`. |
 
 **Returns**
 
@@ -17749,9 +17749,9 @@ Calculate the union of two rectangles.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Rect& a.Name) | $directionSDL.Rect | an `SDL.Rect` structure representing the first rectangle. |
-| $(Rect& b.Name) | $directionSDL.Rect | an `SDL.Rect` structure representing the second rectangle. |
-| $(Rect& result.Name) | $directionSDL.Rect | an `SDL.Rect` structure filled in with the union of rectangles `A` and `B`. |
+| `a` | `in SDL.Rect` | an `SDL.Rect` structure representing the first rectangle. |
+| `b` | `in SDL.Rect` | an `SDL.Rect` structure representing the second rectangle. |
+| `result` | `out SDL.Rect` | an `SDL.Rect` structure filled in with the union of rectangles `A` and `B`. |
 
 **Returns**
 
@@ -17781,9 +17781,9 @@ Calculate the union of two rectangles with float precision.
 
 | Name | Type | Description |
 |---|---|---|
-| $(FRect& a.Name) | $directionSDL.FRect | an `SDL.FRect` structure representing the first rectangle. |
-| $(FRect& b.Name) | $directionSDL.FRect | an `SDL.FRect` structure representing the second rectangle. |
-| $(FRect& result.Name) | $directionSDL.FRect | an `SDL.FRect` structure filled in with the union of rectangles `A` and `B`. |
+| `a` | `in SDL.FRect` | an `SDL.FRect` structure representing the first rectangle. |
+| `b` | `in SDL.FRect` | an `SDL.FRect` structure representing the second rectangle. |
+| `result` | `out SDL.FRect` | an `SDL.FRect` structure filled in with the union of rectangles `A` and `B`. |
 
 **Returns**
 
@@ -17823,8 +17823,8 @@ This function is useful for reducing overhead by processing relative mouse input
 
 | Name | Type | Description |
 |---|---|---|
-| $(Single& x.Name) | $directionfloat | a pointer to receive the x mouse delta accumulated since last call, can be `null` if unused. |
-| $(Single& y.Name) | $directionfloat | a pointer to receive the y mouse delta accumulated since last call, can be `null` if unused. |
+| `x` | `out float` | a pointer to receive the x mouse delta accumulated since last call, can be `null` if unused. |
+| `y` | `out float` | a pointer to receive the y mouse delta accumulated since last call, can be `null` if unused. |
 
 **Returns**
 
@@ -17854,8 +17854,8 @@ Get the clip rectangle for the current target. Each render target has its own cl
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(Rect& rect.Name) | $directionSDL.Rect | an `SDL.Rect` structure filled in with the current clipping area or an empty rectangle if clipping is disabled. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `rect` | `out SDL.Rect` | an `SDL.Rect` structure filled in with the current clipping area or an empty rectangle if clipping is disabled. |
 
 **Returns**
 
@@ -17885,8 +17885,8 @@ Get the color scale used for render operations.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(Single& scale.Name) | $directionfloat | a pointer filled in with the current color scale value. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `scale` | `out float` | a pointer filled in with the current color scale value. |
 
 **Returns**
 
@@ -17916,8 +17916,8 @@ Get the blend mode used for drawing operations.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(BlendMode& blendMode.Name) | $directionSDL.BlendMode | a pointer filled in with the current `SDL.BlendMode`. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `blendMode` | `out SDL.BlendMode` | a pointer filled in with the current `SDL.BlendMode`. |
 
 **Returns**
 
@@ -17947,11 +17947,11 @@ Get the color used for drawing operations (Rect, Line and Clear).
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(Byte& r.Name) | $directionbyte | a pointer filled in with the red value used to draw on the rendering target. |
-| $(Byte& g.Name) | $directionbyte | a pointer filled in with the green value used to draw on the rendering target. |
-| $(Byte& b.Name) | $directionbyte | a pointer filled in with the blue value used to draw on the rendering target. |
-| $(Byte& a.Name) | $directionbyte | a pointer filled in with the alpha value used to draw on the rendering target; usually `SDL.AlphaOpaque` (255). |
+| `renderer` | `IntPtr` | the rendering context. |
+| `r` | `out byte` | a pointer filled in with the red value used to draw on the rendering target. |
+| `g` | `out byte` | a pointer filled in with the green value used to draw on the rendering target. |
+| `b` | `out byte` | a pointer filled in with the blue value used to draw on the rendering target. |
+| `a` | `out byte` | a pointer filled in with the alpha value used to draw on the rendering target; usually `SDL.AlphaOpaque` (255). |
 
 **Returns**
 
@@ -17981,11 +17981,11 @@ Get the color used for drawing operations (Rect, Line and Clear).
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(Single& r.Name) | $directionfloat | a pointer filled in with the red value used to draw on the rendering target. |
-| $(Single& g.Name) | $directionfloat | a pointer filled in with the green value used to draw on the rendering target. |
-| $(Single& b.Name) | $directionfloat | a pointer filled in with the blue value used to draw on the rendering target. |
-| $(Single& a.Name) | $directionfloat | a pointer filled in with the alpha value used to draw on the rendering target. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `r` | `out float` | a pointer filled in with the red value used to draw on the rendering target. |
+| `g` | `out float` | a pointer filled in with the green value used to draw on the rendering target. |
+| `b` | `out float` | a pointer filled in with the blue value used to draw on the rendering target. |
+| `a` | `out float` | a pointer filled in with the alpha value used to draw on the rendering target. |
 
 **Returns**
 
@@ -18019,7 +18019,7 @@ The names of drivers are all simple, low-ASCII identifiers, like "opengl", "dire
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 index.Name) | $directionint | the index of the rendering driver; the value ranges from 0 to `SDL.GetNumRenderDrivers` - 1. |
+| `index` | `int` | the index of the rendering driver; the value ranges from 0 to `SDL.GetNumRenderDrivers` - 1. |
 
 **Returns**
 
@@ -18049,7 +18049,7 @@ Get the renderer associated with a window.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
+| `window` | `IntPtr` | the window to query. |
 
 **Returns**
 
@@ -18079,7 +18079,7 @@ Get the renderer that created an SDL_Texture.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to query. |
+| `texture` | `IntPtr` | the texture to query. |
 
 **Returns**
 
@@ -18109,7 +18109,7 @@ Get the name of a renderer.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
+| `renderer` | `IntPtr` | the rendering context. |
 
 **Returns**
 
@@ -18174,7 +18174,7 @@ With the vulkan renderer:
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
+| `renderer` | `IntPtr` | the rendering context. |
 
 **Returns**
 
@@ -18208,10 +18208,10 @@ Each render target has its own logical presentation state. This function gets th
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(Int32& w.Name) | $directionint | an int filled with the logical presentation width. |
-| $(Int32& h.Name) | $directionint | an int filled with the logical presentation height. |
-| $(RendererLogicalPresentation& mode.Name) | $directionSDL.RendererLogicalPresentation | a variable filled with the logical presentation mode being used. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `w` | `out int` | an int filled with the logical presentation width. |
+| `h` | `out int` | an int filled with the logical presentation height. |
+| `mode` | `out SDL.RendererLogicalPresentation` | a variable filled with the logical presentation mode being used. |
 
 **Returns**
 
@@ -18245,8 +18245,8 @@ Each render target has its own logical presentation state. This function gets th
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(FRect& rect.Name) | $directionSDL.FRect | a pointer filled in with the final presentation rectangle, may be `null`. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `rect` | `out SDL.FRect` | a pointer filled in with the final presentation rectangle, may be `null`. |
 
 **Returns**
 
@@ -18280,7 +18280,7 @@ This will return `null` if Metal refuses to give SDL a drawable to render to, wh
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer to query. |
+| `renderer` | `IntPtr` | the renderer to query. |
 
 **Returns**
 
@@ -18312,7 +18312,7 @@ This function returns `void *`, so SDL doesn't have to include Metal's headers, 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer to query. |
+| `renderer` | `IntPtr` | the renderer to query. |
 
 **Returns**
 
@@ -18346,9 +18346,9 @@ For the output size of the current rendering target, with logical size adjustmen
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(Int32& w.Name) | $directionint | a pointer filled in with the width in pixels. |
-| $(Int32& h.Name) | $directionint | a pointer filled in with the height in pixels. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `w` | `out int` | a pointer filled in with the width in pixels. |
+| `h` | `out int` | a pointer filled in with the height in pixels. |
 
 **Returns**
 
@@ -18380,8 +18380,8 @@ Some devices have portions of the screen which are partially obscured or not int
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(Rect& rect.Name) | $directionSDL.Rect | a pointer filled in with the area that is safe for interactive content. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `rect` | `out SDL.Rect` | a pointer filled in with the area that is safe for interactive content. |
 
 **Returns**
 
@@ -18411,9 +18411,9 @@ Get the drawing scale for the current target. Each render target has its own sca
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(Single& scalex.Name) | $directionfloat | a pointer filled in with the horizontal scaling factor. |
-| $(Single& scaley.Name) | $directionfloat | a pointer filled in with the vertical scaling factor. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `scalex` | `out float` | a pointer filled in with the horizontal scaling factor. |
+| `scaley` | `out float` | a pointer filled in with the vertical scaling factor. |
 
 **Returns**
 
@@ -18445,7 +18445,7 @@ The default render target is the window for which the renderer was created, and 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
+| `renderer` | `IntPtr` | the rendering context. |
 
 **Returns**
 
@@ -18475,9 +18475,9 @@ Get the texture addressing mode used in `SDL.RenderGeometry`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(TextureAddressMode& umode.Name) | $directionSDL.TextureAddressMode | a pointer filled in with the `SDL.TextureAddressMode` to use for horizontal texture coordinates in `SDL.RenderGeometry`, may be `null`. |
-| $(TextureAddressMode& vmode.Name) | $directionSDL.TextureAddressMode | a pointer filled in with the `SDL.TextureAddressMode` to use for vertical texture coordinates in `SDL.RenderGeometry`, may be `null`. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `umode` | `out SDL.TextureAddressMode` | a pointer filled in with the `SDL.TextureAddressMode` to use for horizontal texture coordinates in `SDL.RenderGeometry`, may be `null`. |
+| `vmode` | `out SDL.TextureAddressMode` | a pointer filled in with the `SDL.TextureAddressMode` to use for vertical texture coordinates in `SDL.RenderGeometry`, may be `null`. |
 
 **Returns**
 
@@ -18507,8 +18507,8 @@ Get the drawing area for the current target. Each render target has its own view
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(Rect& rect.Name) | $directionSDL.Rect | an `SDL.Rect` structure filled in with the current drawing area. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `rect` | `out SDL.Rect` | an `SDL.Rect` structure filled in with the current drawing area. |
 
 **Returns**
 
@@ -18538,8 +18538,8 @@ Get VSync of the given renderer.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer to toggle. |
-| $(Int32& vsync.Name) | $directionint | an int filled with the current vertical refresh sync interval. See `SDL.SetRenderVSync` for the meaning of the value. |
+| `renderer` | `IntPtr` | the renderer to toggle. |
+| `vsync` | `out int` | an int filled with the current vertical refresh sync interval. See `SDL.SetRenderVSync` for the meaning of the value. |
 
 **Returns**
 
@@ -18569,7 +18569,7 @@ Get the window associated with a renderer.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer to query. |
+| `renderer` | `IntPtr` | the renderer to query. |
 
 **Returns**
 
@@ -18633,12 +18633,12 @@ This function uses the entire 8-bit [0..255] range when converting color compone
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 pixelvalue.Name) | $directionuint | a pixel value. |
-| $(PixelFormatDetails& format.Name) | $directionSDL.PixelFormatDetails | a pointer to `SDL.PixelFormatDetails` describing the pixel format. |
-| $(Palette& palette.Name) | $directionSDL.Palette | an optional palette for indexed formats, may be `null`. |
-| $(Byte& r.Name) | $directionbyte | a pointer filled in with the red component, may be `null`. |
-| $(Byte& g.Name) | $directionbyte | a pointer filled in with the green component, may be `null`. |
-| $(Byte& b.Name) | $directionbyte | a pointer filled in with the blue component, may be `null`. |
+| `pixelvalue` | `uint` | a pixel value. |
+| `format` | `in SDL.PixelFormatDetails` | a pointer to `SDL.PixelFormatDetails` describing the pixel format. |
+| `palette` | `in SDL.Palette` | an optional palette for indexed formats, may be `null`. |
+| `r` | `out byte` | a pointer filled in with the red component, may be `null`. |
+| `g` | `out byte` | a pointer filled in with the green component, may be `null`. |
+| `b` | `out byte` | a pointer filled in with the blue component, may be `null`. |
 
 **Thread safety**
 
@@ -18666,12 +18666,12 @@ This function uses the entire 8-bit [0..255] range when converting color compone
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 pixelvalue.Name) | $directionuint | a pixel value. |
-| $(PixelFormatDetails& format.Name) | $directionSDL.PixelFormatDetails | a pointer to `SDL.PixelFormatDetails` describing the pixel format. |
-| $(IntPtr palette.Name) | $directionIntPtr | an optional palette for indexed formats, may be `null`. |
-| $(Byte& r.Name) | $directionbyte | a pointer filled in with the red component, may be `null`. |
-| $(Byte& g.Name) | $directionbyte | a pointer filled in with the green component, may be `null`. |
-| $(Byte& b.Name) | $directionbyte | a pointer filled in with the blue component, may be `null`. |
+| `pixelvalue` | `uint` | a pixel value. |
+| `format` | `in SDL.PixelFormatDetails` | a pointer to `SDL.PixelFormatDetails` describing the pixel format. |
+| `palette` | `IntPtr` | an optional palette for indexed formats, may be `null`. |
+| `r` | `out byte` | a pointer filled in with the red component, may be `null`. |
+| `g` | `out byte` | a pointer filled in with the green component, may be `null`. |
+| `b` | `out byte` | a pointer filled in with the blue component, may be `null`. |
 
 **Thread safety**
 
@@ -18701,13 +18701,13 @@ If the format has no alpha component, the alpha will be returned as 0xff (100% o
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 pixelvalue.Name) | $directionuint | a pixel value. |
-| $(PixelFormatDetails& format.Name) | $directionSDL.PixelFormatDetails | a pointer to `SDL.PixelFormatDetails` describing the pixel format. |
-| $(Palette& palette.Name) | $directionSDL.Palette | an optional palette for indexed formats, may be `null`. |
-| $(Byte& r.Name) | $directionbyte | a pointer filled in with the red component, may be `null`. |
-| $(Byte& g.Name) | $directionbyte | a pointer filled in with the green component, may be `null`. |
-| $(Byte& b.Name) | $directionbyte | a pointer filled in with the blue component, may be `null`. |
-| $(Byte& a.Name) | $directionbyte | a pointer filled in with the alpha component, may be `null`. |
+| `pixelvalue` | `uint` | a pixel value. |
+| `format` | `in SDL.PixelFormatDetails` | a pointer to `SDL.PixelFormatDetails` describing the pixel format. |
+| `palette` | `in SDL.Palette` | an optional palette for indexed formats, may be `null`. |
+| `r` | `out byte` | a pointer filled in with the red component, may be `null`. |
+| `g` | `out byte` | a pointer filled in with the green component, may be `null`. |
+| `b` | `out byte` | a pointer filled in with the blue component, may be `null`. |
+| `a` | `out byte` | a pointer filled in with the alpha component, may be `null`. |
 
 **Thread safety**
 
@@ -18737,13 +18737,13 @@ If the format has no alpha component, the alpha will be returned as 0xff (100% o
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 pixelvalue.Name) | $directionuint | a pixel value. |
-| $(PixelFormatDetails& format.Name) | $directionSDL.PixelFormatDetails | a pointer to `SDL.PixelFormatDetails` describing the pixel format. |
-| $(IntPtr palette.Name) | $directionIntPtr | an optional palette for indexed formats, may be `null`. |
-| $(Byte& r.Name) | $directionbyte | a pointer filled in with the red component, may be `null`. |
-| $(Byte& g.Name) | $directionbyte | a pointer filled in with the green component, may be `null`. |
-| $(Byte& b.Name) | $directionbyte | a pointer filled in with the blue component, may be `null`. |
-| $(Byte& a.Name) | $directionbyte | a pointer filled in with the alpha component, may be `null`. |
+| `pixelvalue` | `uint` | a pixel value. |
+| `format` | `in SDL.PixelFormatDetails` | a pointer to `SDL.PixelFormatDetails` describing the pixel format. |
+| `palette` | `IntPtr` | an optional palette for indexed formats, may be `null`. |
+| `r` | `out byte` | a pointer filled in with the red component, may be `null`. |
+| `g` | `out byte` | a pointer filled in with the green component, may be `null`. |
+| `b` | `out byte` | a pointer filled in with the blue component, may be `null`. |
+| `a` | `out byte` | a pointer filled in with the alpha component, may be `null`. |
 
 **Thread safety**
 
@@ -18791,8 +18791,8 @@ Note that there may be multiple scancode+modifier states that can generate this 
 
 | Name | Type | Description |
 |---|---|---|
-| $(Keycode key.Name) | $directionSDL.Keycode | the desired `SDL.Keycode` to query. |
-| $(Keymod& modstate.Name) | $directionSDL.Keymod | a pointer to the modifier state that would be used when the scancode generates this key, may be `null`. |
+| `key` | `SDL.Keycode` | the desired `SDL.Keycode` to query. |
+| `modstate` | `out SDL.Keymod` | a pointer to the modifier state that would be used when the scancode generates this key, may be `null`. |
 
 **Returns**
 
@@ -18822,7 +18822,7 @@ Get a scancode from a human-readable name.
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String name.Name) | $directionstring | the human-readable scancode name. |
+| `name` | `string` | the human-readable scancode name. |
 
 **Returns**
 
@@ -18854,7 +18854,7 @@ Warning: The returned name is by design not stable across platforms, e.g. the na
 
 | Name | Type | Description |
 |---|---|---|
-| $(Scancode scancode.Name) | $directionSDL.Scancode | the desired SDL_Scancode to query. |
+| `scancode` | `SDL.Scancode` | the desired SDL_Scancode to query. |
 
 **Returns**
 
@@ -18884,7 +18884,7 @@ Get the current value of a semaphore.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr sem.Name) | $directionIntPtr | the semaphore to query. |
+| `sem` | `IntPtr` | the semaphore to query. |
 
 **Returns**
 
@@ -18916,9 +18916,9 @@ The number of values and interpretation of the data is sensor dependent.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr sensor.Name) | $directionIntPtr | the SDL_Sensor object to query. |
-| $(Single& data.Name) | $directionfloat | a pointer filled with the current sensor state. |
-| $(Int32 numValues.Name) | $directionint | the number of values to write to data. |
+| `sensor` | `IntPtr` | the SDL_Sensor object to query. |
+| `data` | `out float` | a pointer filled with the current sensor state. |
+| `numValues` | `int` | the number of values to write to data. |
 
 **Returns**
 
@@ -18944,7 +18944,7 @@ Return the SDL_Sensor associated with an instance ID.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 instanceID.Name) | $directionint | the sensor instance ID. |
+| `instanceID` | `int` | the sensor instance ID. |
 
 **Returns**
 
@@ -18970,7 +18970,7 @@ Get the instance ID of a sensor.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr sensor.Name) | $directionIntPtr | the SDL_Sensor object to inspect. |
+| `sensor` | `IntPtr` | the SDL_Sensor object to inspect. |
 
 **Returns**
 
@@ -18996,7 +18996,7 @@ Get the implementation dependent name of a sensor.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr sensor.Name) | $directionIntPtr | the SDL_Sensor object. |
+| `sensor` | `IntPtr` | the SDL_Sensor object. |
 
 **Returns**
 
@@ -19024,7 +19024,7 @@ This can be called before any sensors are opened.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 instanceId.Name) | $directionint | the sensor instance ID. |
+| `instanceId` | `int` | the sensor instance ID. |
 
 **Returns**
 
@@ -19050,7 +19050,7 @@ Get the platform dependent type of a sensor.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr sensor.Name) | $directionIntPtr | the SDL_Sensor object to inspect. |
+| `sensor` | `IntPtr` | the SDL_Sensor object to inspect. |
 
 **Returns**
 
@@ -19078,7 +19078,7 @@ This can be called before any sensors are opened.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 instanceID.Name) | $directionint | the sensor instance ID. |
+| `instanceID` | `int` | the sensor instance ID. |
 
 **Returns**
 
@@ -19104,7 +19104,7 @@ Get the properties associated with a sensor.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr sensor.Name) | $directionIntPtr | the SDL_Sensor object. |
+| `sensor` | `IntPtr` | the SDL_Sensor object. |
 
 **Returns**
 
@@ -19130,7 +19130,7 @@ Get a list of currently connected sensors.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& count.Name) | $directionint | a pointer filled in with the number of sensors returned, may be `null`. |
+| `count` | `out int` | a pointer filled in with the number of sensors returned, may be `null`. |
 
 **Returns**
 
@@ -19156,7 +19156,7 @@ Get the type of a sensor.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr sensor.Name) | $directionIntPtr | the SDL_Sensor object to inspect. |
+| `sensor` | `IntPtr` | the SDL_Sensor object to inspect. |
 
 **Returns**
 
@@ -19184,7 +19184,7 @@ This can be called before any sensors are opened.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 instanceID.Name) | $directionint | the sensor instance ID. |
+| `instanceID` | `int` | the sensor instance ID. |
 
 **Returns**
 
@@ -19212,7 +19212,7 @@ The value returned by this function can be used as the second argument to memset
 
 | Name | Type | Description |
 |---|---|---|
-| $(AudioFormat format.Name) | $directionSDL.AudioFormat | the audio data format to query. |
+| `format` | `SDL.AudioFormat` | the audio data format to query. |
 
 **Returns**
 
@@ -19268,9 +19268,9 @@ Query the size of a file within a storage container.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr storage.Name) | $directionIntPtr | a storage container to query. |
-| $(System.String path.Name) | $directionstring | the relative path of the file to query. |
-| $(UInt64& length.Name) | $directionulong | a pointer to be filled with the file's length. |
+| `storage` | `IntPtr` | a storage container to query. |
+| `path` | `string` | the relative path of the file to query. |
+| `length` | `out ulong` | a pointer to be filled with the file's length. |
 
 **Returns**
 
@@ -19296,9 +19296,9 @@ Get information about a filesystem path in a storage container.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr storage.Name) | $directionIntPtr | a storage container. |
-| $(System.String path.Name) | $directionstring | the path to query. |
-| $(PathInfo& info.Name) | $directionSDL.PathInfo | a pointer filled in with information about the path, or `null` to check for the existence of a file. |
+| `storage` | `IntPtr` | a storage container. |
+| `path` | `string` | the path to query. |
+| `info` | `out SDL.PathInfo` | a pointer filled in with information about the path, or `null` to check for the existence of a file. |
 
 **Returns**
 
@@ -19324,7 +19324,7 @@ Queries the remaining space in a storage container.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr storage.Name) | $directionIntPtr | a storage container to query. |
+| `storage` | `IntPtr` | a storage container to query. |
 
 **Returns**
 
@@ -19350,9 +19350,9 @@ Get a string property from a group of properties.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to query. |
-| $(System.String name.Name) | $directionstring | the name of the property to query. |
-| $(System.String defaultValue.Name) | $directionstring | the default value of the property. |
+| `props` | `uint` | the properties to query. |
+| `name` | `string` | the name of the property to query. |
+| `defaultValue` | `string` | the default value of the property. |
 
 **Returns**
 
@@ -19382,8 +19382,8 @@ Get the additional alpha value used in blit operations.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to query. |
-| $(Byte& alpha.Name) | $directionbyte | a pointer filled in with the current alpha value. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to query. |
+| `alpha` | `out byte` | a pointer filled in with the current alpha value. |
 
 **Returns**
 
@@ -19413,8 +19413,8 @@ Get the blend mode used for blit operations.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to query. |
-| $(BlendMode& blendMode.Name) | $directionSDL.BlendMode | a pointer filled in with the current `SDL.BlendMode`. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to query. |
+| `blendMode` | `out SDL.BlendMode` | a pointer filled in with the current `SDL.BlendMode`. |
 
 **Returns**
 
@@ -19446,8 +19446,8 @@ When `surface` is the destination of a blit, only the area within the clip recta
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure representing the surface to be clipped. |
-| $(Rect& rect.Name) | $directionSDL.Rect | an `SDL.Rect` structure filled in with the clipping rectangle for the surface. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure representing the surface to be clipped. |
+| `rect` | `out SDL.Rect` | an `SDL.Rect` structure filled in with the clipping rectangle for the surface. |
 
 **Returns**
 
@@ -19481,8 +19481,8 @@ If the surface doesn't have color key enabled this function returns `false`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to query. |
-| $(UInt32& key.Name) | $directionuint | a pointer filled in with the transparent pixel. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to query. |
+| `key` | `out uint` | a pointer filled in with the transparent pixel. |
 
 **Returns**
 
@@ -19512,10 +19512,10 @@ Get the additional color value multiplied into blit operations.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to query. |
-| $(Byte& r.Name) | $directionbyte | a pointer filled in with the current red color value. |
-| $(Byte& g.Name) | $directionbyte | a pointer filled in with the current green color value. |
-| $(Byte& b.Name) | $directionbyte | a pointer filled in with the current blue color value. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to query. |
+| `r` | `out byte` | a pointer filled in with the current red color value. |
+| `g` | `out byte` | a pointer filled in with the current green color value. |
+| `b` | `out byte` | a pointer filled in with the current blue color value. |
 
 **Returns**
 
@@ -19547,7 +19547,7 @@ The colorspace defaults to `SDL.Colorspace.SRGBLinear` for floating point format
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to query. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to query. |
 
 **Returns**
 
@@ -19581,8 +19581,8 @@ Freeing the array of surfaces does not affect the surfaces in the array. They ar
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to query. |
-| $(Int32& count.Name) | $directionint | a pointer filled in with the number of surface pointers returned, may be `null`. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to query. |
+| `count` | `out int` | a pointer filled in with the number of surface pointers returned, may be `null`. |
 
 **Returns**
 
@@ -19612,7 +19612,7 @@ Get the palette used by a surface.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to query. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to query. |
 
 **Returns**
 
@@ -19648,7 +19648,7 @@ The following properties are understood by SDL:
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to query. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to query. |
 
 **Returns**
 
@@ -19754,9 +19754,9 @@ This returns the values previously set by `SDL.SetTextInputArea`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window for which to query the text input area. |
-| $(Rect& rect.Name) | $directionSDL.Rect | a pointer to an `SDL.Rect` filled in with the text input area, may be `null`. |
-| $(Int32& cursor.Name) | $directionint | a pointer to the offset of the current cursor location relative to `rect->x`, may be `null`. |
+| `window` | `IntPtr` | the window for which to query the text input area. |
+| `rect` | `out SDL.Rect` | a pointer to an `SDL.Rect` filled in with the text input area, may be `null`. |
+| `cursor` | `out int` | a pointer to the offset of the current cursor location relative to `rect->x`, may be `null`. |
 
 **Returns**
 
@@ -19786,8 +19786,8 @@ Get the additional alpha value multiplied into render copy operations.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to query. |
-| $(Byte& alpha.Name) | $directionbyte | a pointer filled in with the current alpha value. |
+| `texture` | `IntPtr` | the texture to query. |
+| `alpha` | `out byte` | a pointer filled in with the current alpha value. |
 
 **Returns**
 
@@ -19817,8 +19817,8 @@ Get the additional alpha value multiplied into render copy operations.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to query. |
-| $(Single& alpha.Name) | $directionfloat | a pointer filled in with the current alpha value. |
+| `texture` | `IntPtr` | the texture to query. |
+| `alpha` | `out float` | a pointer filled in with the current alpha value. |
 
 **Returns**
 
@@ -19848,8 +19848,8 @@ Get the blend mode used for texture copy operations.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to query. |
-| $(BlendMode& blendMode.Name) | $directionSDL.BlendMode | a pointer filled in with the current `SDL.BlendMode`. |
+| `texture` | `IntPtr` | the texture to query. |
+| `blendMode` | `out SDL.BlendMode` | a pointer filled in with the current `SDL.BlendMode`. |
 
 **Returns**
 
@@ -19879,10 +19879,10 @@ Get the additional color value multiplied into render copy operations.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to query. |
-| $(Byte& r.Name) | $directionbyte | a pointer filled in with the current red color value. |
-| $(Byte& g.Name) | $directionbyte | a pointer filled in with the current green color value. |
-| $(Byte& b.Name) | $directionbyte | a pointer filled in with the current blue color value. |
+| `texture` | `IntPtr` | the texture to query. |
+| `r` | `out byte` | a pointer filled in with the current red color value. |
+| `g` | `out byte` | a pointer filled in with the current green color value. |
+| `b` | `out byte` | a pointer filled in with the current blue color value. |
 
 **Returns**
 
@@ -19912,10 +19912,10 @@ Get the additional color value multiplied into render copy operations.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to query. |
-| $(Single& r.Name) | $directionfloat | a pointer filled in with the current red color value. |
-| $(Single& g.Name) | $directionfloat | a pointer filled in with the current green color value. |
-| $(Single& b.Name) | $directionfloat | a pointer filled in with the current blue color value. |
+| `texture` | `IntPtr` | the texture to query. |
+| `r` | `out float` | a pointer filled in with the current red color value. |
+| `g` | `out float` | a pointer filled in with the current green color value. |
+| `b` | `out float` | a pointer filled in with the current blue color value. |
 
 **Returns**
 
@@ -19945,7 +19945,7 @@ Get the palette used by a texture.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to query. |
+| `texture` | `IntPtr` | the texture to query. |
 
 **Returns**
 
@@ -20024,7 +20024,7 @@ With the gpu renderer:
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to query. |
+| `texture` | `IntPtr` | the texture to query. |
 
 **Returns**
 
@@ -20054,8 +20054,8 @@ Get the scale mode used for texture scale operations.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to query. |
-| $(ScaleMode& scaleMode.Name) | $directionSDL.ScaleMode | a pointer filled in with the current scale mode. |
+| `texture` | `IntPtr` | the texture to query. |
+| `scaleMode` | `out SDL.ScaleMode` | a pointer filled in with the current scale mode. |
 
 **Returns**
 
@@ -20085,9 +20085,9 @@ Get the size of a texture, as floating point values.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to query. |
-| $(Single& w.Name) | $directionfloat | a pointer filled in with the width of the texture in pixels. This argument can be `null` if you don't need this information. |
-| $(Single& h.Name) | $directionfloat | a pointer filled in with the height of the texture in pixels. This argument can be `null` if you don't need this information. |
+| `texture` | `IntPtr` | the texture to query. |
+| `w` | `out float` | a pointer filled in with the width of the texture in pixels. This argument can be `null` if you don't need this information. |
+| `h` | `out float` | a pointer filled in with the height of the texture in pixels. This argument can be `null` if you don't need this information. |
 
 **Returns**
 
@@ -20119,7 +20119,7 @@ This thread identifier is as reported by the underlying operating system. If SDL
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr thread.Name) | $directionIntPtr | the thread to query. |
+| `thread` | `IntPtr` | the thread to query. |
 
 **Returns**
 
@@ -20149,7 +20149,7 @@ Get the thread name as it was specified in `SDL.CreateThread`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr thread.Name) | $directionIntPtr | the thread to query. |
+| `thread` | `IntPtr` | the thread to query. |
 
 **Returns**
 
@@ -20175,7 +20175,7 @@ Get the current state of a thread.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr thread.Name) | $directionIntPtr | the thread to query. |
+| `thread` | `IntPtr` | the thread to query. |
 
 **Returns**
 
@@ -20253,7 +20253,7 @@ Get the current thread's value associated with a thread local storage ID.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr id.Name) | $directionIntPtr | a pointer to the thread local storage ID, may not be `null`. |
+| `id` | `IntPtr` | a pointer to the thread local storage ID, may not be `null`. |
 
 **Returns**
 
@@ -20283,7 +20283,7 @@ Get the touch device name as reported from the driver.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt64 touchID.Name) | $directionulong | the touch device instance ID. |
+| `touchID` | `ulong` | the touch device instance ID. |
 
 **Returns**
 
@@ -20311,7 +20311,7 @@ On some platforms SDL first sees the touch device if it was actually used. There
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& count.Name) | $directionint | a pointer filled in with the number of devices returned, may be `null`. |
+| `count` | `out int` | a pointer filled in with the number of devices returned, may be `null`. |
 
 **Returns**
 
@@ -20337,7 +20337,7 @@ Get the type of the given touch device.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt64 touchID.Name) | $directionulong | the ID of a touch device. |
+| `touchID` | `ulong` | the ID of a touch device. |
 
 **Returns**
 
@@ -20363,8 +20363,8 @@ Get a list of active fingers for a given touch device.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt64 touchID.Name) | $directionulong | the ID of a touch device. |
-| $(Int32& count.Name) | $directionint | a pointer filled in with the number of fingers returned, can be `null`. |
+| `touchID` | `ulong` | the ID of a touch device. |
+| `count` | `out int` | a pointer filled in with the number of fingers returned, can be `null`. |
 
 **Returns**
 
@@ -20390,8 +20390,8 @@ Returns a list of entries in the menu, in order.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr menu.Name) | $directionIntPtr | The menu to get entries from. |
-| $(Int32& size.Name) | $directionint | An optional pointer to obtain the number of entries in the menu. |
+| `menu` | `IntPtr` | The menu to get entries from. |
+| `size` | `out int` | An optional pointer to obtain the number of entries in the menu. |
 
 **Returns**
 
@@ -20423,7 +20423,7 @@ The entry must have been created with the `SDL.TrayEntryFlags.CheckBox` flag.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr entry.Name) | $directionIntPtr | the entry to be read. |
+| `entry` | `IntPtr` | the entry to be read. |
 
 **Returns**
 
@@ -20453,7 +20453,7 @@ Gets whether or not an entry is enabled.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr entry.Name) | $directionIntPtr | the entry to be read. |
+| `entry` | `IntPtr` | the entry to be read. |
 
 **Returns**
 
@@ -20485,7 +20485,7 @@ If the returned value is `null`, the entry is a separator.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr entry.Name) | $directionIntPtr | the entry to be read. |
+| `entry` | `IntPtr` | the entry to be read. |
 
 **Returns**
 
@@ -20515,7 +20515,7 @@ Gets the menu contianing a certain tray entry.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr entry.Name) | $directionIntPtr | the entry for which to get the parent menu. |
+| `entry` | `IntPtr` | the entry for which to get the parent menu. |
 
 **Returns**
 
@@ -20551,7 +20551,7 @@ A menu does not need to be destroyed; it will be destroyed with the tray.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr tray.Name) | $directionIntPtr | the tray entry to bind the menu to. |
+| `tray` | `IntPtr` | the tray entry to bind the menu to. |
 
 **Returns**
 
@@ -20583,7 +20583,7 @@ Either this function or `SDL.GetTrayMenuParentTray` will return non-`null` for a
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr menu.Name) | $directionIntPtr | the menu for which to get the parent entry. |
+| `menu` | `IntPtr` | the menu for which to get the parent entry. |
 
 **Returns**
 
@@ -20615,7 +20615,7 @@ Either this function or `SDL.GetTrayMenuParentEntry` will return non-`null` for 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr menu.Name) | $directionIntPtr | the menu for which to get the parent enttrayry. |
+| `menu` | `IntPtr` | the menu for which to get the parent enttrayry. |
 
 **Returns**
 
@@ -20651,7 +20651,7 @@ A menu does not need to be destroyed; it will be destroyed with the tray.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr entry.Name) | $directionIntPtr | the tray entry to bind the menu to. |
+| `entry` | `IntPtr` | the tray entry to bind the menu to. |
 
 **Returns**
 
@@ -20689,7 +20689,7 @@ If `null` is returned, the error may be obtained with `SDL.GetError`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Folder folder.Name) | $directionSDL.Folder | the type of folder to find. |
+| `folder` | `SDL.Folder` | the type of folder to find. |
 
 **Returns**
 
@@ -20753,7 +20753,7 @@ The names of drivers are all simple, low-ASCII identifiers, like `"cocoa"`, `"x1
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 index.Name) | $directionint | the index of a video driver. |
+| `index` | `int` | the index of a video driver. |
 
 **Returns**
 
@@ -20783,9 +20783,9 @@ Get the aspect ratio of a window's client area.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query the width and height from. |
-| $(Single& minAspect.Name) | $directionfloat | a pointer filled in with the minimum aspect ratio of the window, may be `null`. |
-| $(Single& maxAspect.Name) | $directionfloat | a pointer filled in with the maximum aspect ratio of the window, may be `null`. |
+| `window` | `IntPtr` | the window to query the width and height from. |
+| `minAspect` | `out float` | a pointer filled in with the minimum aspect ratio of the window, may be `null`. |
+| `maxAspect` | `out float` | a pointer filled in with the maximum aspect ratio of the window, may be `null`. |
 
 **Returns**
 
@@ -20821,11 +20821,11 @@ This function also returns `false` if getting the information is not supported.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query the size values of the border (decorations) from. |
-| $(Int32& top.Name) | $directionint | pointer to variable for storing the size of the top border; `null` is permitted. |
-| $(Int32& left.Name) | $directionint | pointer to variable for storing the size of the left border; `null` is permitted. |
-| $(Int32& bottom.Name) | $directionint | pointer to variable for storing the size of the bottom border; `null` is permitted. |
-| $(Int32& right.Name) | $directionint | pointer to variable for storing the size of the right border; `null` is permitted. |
+| `window` | `IntPtr` | the window to query the size values of the border (decorations) from. |
+| `top` | `out int` | pointer to variable for storing the size of the top border; `null` is permitted. |
+| `left` | `out int` | pointer to variable for storing the size of the left border; `null` is permitted. |
+| `bottom` | `out int` | pointer to variable for storing the size of the bottom border; `null` is permitted. |
+| `right` | `out int` | pointer to variable for storing the size of the right border; `null` is permitted. |
 
 **Returns**
 
@@ -20859,7 +20859,7 @@ Conceptually this value corresponds to the scale display setting, and is updated
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
+| `window` | `IntPtr` | the window to query. |
 
 **Returns**
 
@@ -20889,7 +20889,7 @@ Get the window flags.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
+| `window` | `IntPtr` | the window to query. |
 
 **Returns**
 
@@ -20919,7 +20919,7 @@ Get window associated with an event.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Event& event.Name) | $directionSDL.Event | an event containing a `windowID`. |
+| `event` | `in SDL.Event` | an event containing a `windowID`. |
 
 **Returns**
 
@@ -20951,7 +20951,7 @@ The numeric ID is what `SDL.WindowEvent` references, and is necessary to map the
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 id.Name) | $directionuint | the ID of the window. |
+| `id` | `uint` | the ID of the window. |
 
 **Returns**
 
@@ -20981,7 +20981,7 @@ Query the display mode to use when a window is visible at fullscreen.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | window the window to query. |
+| `window` | `IntPtr` | window the window to query. |
 
 **Returns**
 
@@ -21013,8 +21013,8 @@ Data returned should be freed with `SDL.Free`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
-| $(UIntPtr& size.Name) | $directionUIntPtr | the size of the ICC profile. |
+| `window` | `IntPtr` | the window to query. |
+| `size` | `out UIntPtr` | the size of the ICC profile. |
 
 **Returns**
 
@@ -21040,7 +21040,7 @@ The numeric ID is what `SDL.WindowEvent` references, and is necessary to map the
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
+| `window` | `IntPtr` | the window to query. |
 
 **Returns**
 
@@ -21070,7 +21070,7 @@ Get a window's keyboard grab mode.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
+| `window` | `IntPtr` | the window to query. |
 
 **Returns**
 
@@ -21100,9 +21100,9 @@ Get the maximum size of a window's client area.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
-| $(Int32& w.Name) | $directionint | a pointer filled in with the maximum width of the window, may be `null`. |
-| $(Int32& h.Name) | $directionint | a pointer filled in with the maximum height of the window, may be `null`. |
+| `window` | `IntPtr` | the window to query. |
+| `w` | `out int` | a pointer filled in with the maximum width of the window, may be `null`. |
+| `h` | `out int` | a pointer filled in with the maximum height of the window, may be `null`. |
 
 **Returns**
 
@@ -21132,9 +21132,9 @@ Get the minimum size of a window's client area.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
-| $(Int32& w.Name) | $directionint | a pointer filled in with the minimum width of the window, may be `null`. |
-| $(Int32& h.Name) | $directionint | a pointer filled in with the minimum height of the window, may be `null`. |
+| `window` | `IntPtr` | the window to query. |
+| `w` | `out int` | a pointer filled in with the minimum width of the window, may be `null`. |
+| `h` | `out int` | a pointer filled in with the minimum height of the window, may be `null`. |
 
 **Returns**
 
@@ -21164,7 +21164,7 @@ Get a window's mouse grab mode.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
+| `window` | `IntPtr` | the window to query. |
 
 **Returns**
 
@@ -21194,7 +21194,7 @@ Get the mouse confinement rectangle of a window.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
+| `window` | `IntPtr` | the window to query. |
 
 **Returns**
 
@@ -21226,7 +21226,7 @@ If transparency isn't supported on this platform, opacity will be returned as 1.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to get the current opacity value from. |
+| `window` | `IntPtr` | the window to get the current opacity value from. |
 
 **Returns**
 
@@ -21256,7 +21256,7 @@ Get parent of a window.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
+| `window` | `IntPtr` | the window to query. |
 
 **Returns**
 
@@ -21288,7 +21288,7 @@ This is a ratio of pixel size to window size. For example, if the window is 1920
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
+| `window` | `IntPtr` | the window to query. |
 
 **Returns**
 
@@ -21318,7 +21318,7 @@ Get the pixel format associated with the window.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
+| `window` | `IntPtr` | the window to query. |
 
 **Returns**
 
@@ -21352,9 +21352,9 @@ If you do not need the value for one of the positions a `null` may be passed in 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
-| $(Int32& x.Name) | $directionint | a pointer filled in with the x position of the window, may be `null`. |
-| $(Int32& y.Name) | $directionint | a pointer filled in with the y position of the window, may be `null`. |
+| `window` | `IntPtr` | the window to query. |
+| `x` | `out int` | a pointer filled in with the x position of the window, may be `null`. |
+| `y` | `out int` | a pointer filled in with the y position of the window, may be `null`. |
 
 **Returns**
 
@@ -21384,7 +21384,7 @@ Get the state of the progress bar for the given window’s taskbar icon.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to get the current progress state from. |
+| `window` | `IntPtr` | the window to get the current progress state from. |
 
 **Returns**
 
@@ -21414,7 +21414,7 @@ Get the value of the progress bar for the given window’s taskbar icon.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to get the current progress value from. |
+| `window` | `IntPtr` | the window to get the current progress value from. |
 
 **Returns**
 
@@ -21513,7 +21513,7 @@ On Emscripten:
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
+| `window` | `IntPtr` | the window to query. |
 
 **Returns**
 
@@ -21543,7 +21543,7 @@ Query whether relative mouse mode is enabled for a window.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
+| `window` | `IntPtr` | the window to query. |
 
 **Returns**
 
@@ -21573,7 +21573,7 @@ Get a list of valid windows.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& count.Name) | $directionint | a pointer filled in with the number of windows returned, may be `null`. |
+| `count` | `out int` | a pointer filled in with the number of windows returned, may be `null`. |
 
 **Returns**
 
@@ -21605,8 +21605,8 @@ Some devices have portions of the screen which are partially obscured or not int
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
-| $(Rect& rect.Name) | $directionSDL.Rect | a pointer filled in with the client area that is safe for interactive content. |
+| `window` | `IntPtr` | the window to query. |
+| `rect` | `out SDL.Rect` | a pointer filled in with the client area that is safe for interactive content. |
 
 **Returns**
 
@@ -21638,9 +21638,9 @@ The window pixel size may differ from its window coordinate size if the window i
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query the width and height from. |
-| $(Int32& w.Name) | $directionint | a pointer filled in with the width of the window, may be `null` |
-| $(Int32& h.Name) | $directionint | a pointer filled in with the height of the window, may be `null`. |
+| `window` | `IntPtr` | the window to query the width and height from. |
+| `w` | `out int` | a pointer filled in with the width of the window, may be `null` |
+| `h` | `out int` | a pointer filled in with the height of the window, may be `null`. |
 
 **Returns**
 
@@ -21670,9 +21670,9 @@ Get the size of a window's client area, in pixels.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window from which the drawable size should be queried. |
-| $(Int32& w.Name) | $directionint | a pointer to variable for storing the width in pixels, may be `null`. |
-| $(Int32& h.Name) | $directionint | a pointer to variable for storing the height in pixels, may be `null`. |
+| `window` | `IntPtr` | the window from which the drawable size should be queried. |
+| `w` | `out int` | a pointer to variable for storing the width in pixels, may be `null`. |
+| `h` | `out int` | a pointer to variable for storing the height in pixels, may be `null`. |
 
 **Returns**
 
@@ -21710,7 +21710,7 @@ This function is affected by `SDL.Hints.FramebufferAcceleration`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
+| `window` | `IntPtr` | the window to query. |
 
 **Returns**
 
@@ -21740,8 +21740,8 @@ Get VSync for the window surface.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
-| $(Int32& vsync.Name) | $directionint | an int filled with the current vertical refresh sync interval. See `SDL.SetWindowSurfaceVSync` for the meaning of the value. |
+| `window` | `IntPtr` | the window to query. |
+| `vsync` | `out int` | an int filled with the current vertical refresh sync interval. See `SDL.SetWindowSurfaceVSync` for the meaning of the value. |
 
 **Returns**
 
@@ -21771,7 +21771,7 @@ Get the title of a window.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
+| `window` | `IntPtr` | the window to query. |
 
 **Returns**
 
@@ -21809,7 +21809,7 @@ SDL_GLContext is opaque to the application.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to associate with the context. |
+| `window` | `IntPtr` | the window to associate with the context. |
 
 **Returns**
 
@@ -21839,7 +21839,7 @@ Delete an OpenGL context.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the OpenGL context to be deleted. |
+| `window` | `IntPtr` | the OpenGL context to be deleted. |
 
 **Returns**
 
@@ -21873,7 +21873,7 @@ While it's probably not a massive overhead, this function is not an O(1) operati
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String extension.Name) | $directionstring | the name of the extension to check. |
+| `extension` | `string` | the name of the extension to check. |
 
 **Returns**
 
@@ -21903,8 +21903,8 @@ Get the actual value for an attribute from the current context.
 
 | Name | Type | Description |
 |---|---|---|
-| $(GLAttr attr.Name) | $directionSDL.GLAttr | an `SDL.GLAttr` enum value specifying the OpenGL attribute to get. |
-| $(Int32& value.Name) | $directionint | a pointer filled in with the current value of `attr`. |
+| `attr` | `SDL.GLAttr` | an `SDL.GLAttr` enum value specifying the OpenGL attribute to get. |
+| `value` | `out int` | a pointer filled in with the current value of `attr`. |
 
 **Returns**
 
@@ -21990,7 +21990,7 @@ If the GL library is loaded at runtime with `SDL.GLLoadLibrary`, then all GL fun
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String proc.Name) | $directionstring | the name of an OpenGL function. |
+| `proc` | `string` | the name of an OpenGL function. |
 
 **Returns**
 
@@ -22022,7 +22022,7 @@ If the system can't determine the swap interval, or there isn't a valid current 
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& interval.Name) | $directionint | output interval value. 0 if there is no vertical retrace synchronization, 1 if the buffer swap is synchronized with the vertical retrace, and -1 if late swaps happen immediately instead of waiting for the next retrace. |
+| `interval` | `out int` | output interval value. 0 if there is no vertical retrace synchronization, 1 if the buffer swap is synchronized with the vertical retrace, and -1 if late swaps happen immediately instead of waiting for the next retrace. |
 
 **Returns**
 
@@ -22056,7 +22056,7 @@ If you do this, you need to retrieve all of the GL functions used in your progra
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String path.Name) | $directionstring | the platform dependent OpenGL library name, or `null` to open the default OpenGL library. |
+| `path` | `string` | the platform dependent OpenGL library name, or `null` to open the default OpenGL library. |
 
 **Returns**
 
@@ -22088,8 +22088,8 @@ The context must have been created with a compatible window.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to associate with the context. |
-| $(IntPtr context.Name) | $directionIntPtr | the OpenGL context to associate with the window. |
+| `window` | `IntPtr` | the window to associate with the context. |
+| `context` | `IntPtr` | the OpenGL context to associate with the window. |
 
 **Returns**
 
@@ -22123,10 +22123,10 @@ The returned array is always `null`-terminated, for your iterating convenience, 
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String path.Name) | $directionstring | the path of the directory to enumerate. |
-| $(System.String pattern.Name) | $directionstring | the pattern that files in the directory must match. Can be `null`. |
-| $(GlobFlags flags.Name) | $directionSDL.GlobFlags | `SDL.GlobFlags` bitflags that affect this search. |
-| $(Int32& count.Name) | $directionint | on return, will be set to the number of items in the returned array. Can be `null`. |
+| `path` | `string` | the path of the directory to enumerate. |
+| `pattern` | `string` | the pattern that files in the directory must match. Can be `null`. |
+| `flags` | `SDL.GlobFlags` | `SDL.GlobFlags` bitflags that affect this search. |
+| `count` | `out int` | on return, will be set to the number of items in the returned array. Can be `null`. |
 
 **Returns**
 
@@ -22164,11 +22164,11 @@ If `path` is `null`, this is treated as a request to enumerate the root of the s
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr storage.Name) | $directionIntPtr | a storage container. |
-| $(System.String path.Name) | $directionstring | the path of the directory to enumerate, or `null` for the root. |
-| $(System.String pattern.Name) | $directionstring | the pattern that files in the directory must match. Can be `null`. |
-| $(GlobFlags flags.Name) | $directionSDL.GlobFlags | `SDL.GlobFlags` bitflags that affect this search. |
-| $(Int32& count.Name) | $directionint | on return, will be set to the number of items in the returned array. Can be `null`. |
+| `storage` | `IntPtr` | a storage container. |
+| `path` | `string` | the path of the directory to enumerate, or `null` for the root. |
+| `pattern` | `string` | the pattern that files in the directory must match. Can be `null`. |
+| `flags` | `SDL.GlobFlags` | `SDL.GlobFlags` bitflags that affect this search. |
+| `count` | `out int` | on return, will be set to the number of items in the returned array. Can be `null`. |
 
 **Returns**
 
@@ -22218,8 +22218,8 @@ Set an OpenGL window attribute before window creation. This function sets the Op
 
 | Name | Type | Description |
 |---|---|---|
-| $(GLAttr attr.Name) | $directionSDL.GLAttr | an enum value specifying the OpenGL attribute to set. |
-| $(Int32 value.Name) | $directionint | the desired value for the attribute. |
+| `attr` | `SDL.GLAttr` | an enum value specifying the OpenGL attribute to set. |
+| `value` | `int` | the desired value for the attribute. |
 
 **Returns**
 
@@ -22255,7 +22255,7 @@ Read more on the Khronos wiki: https://www.khronos.org/opengl/wiki/Swap_Interval
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 interval.Name) | $directionint | 0 for immediate updates, 1 for updates synchronized with the vertical retrace, -1 for adaptive vsync. |
+| `interval` | `int` | 0 for immediate updates, 1 for updates synchronized with the vertical retrace, -1 for adaptive vsync. |
 
 **Returns**
 
@@ -22289,7 +22289,7 @@ On macOS, make sure you bind 0 to the draw framebuffer before swapping the windo
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to change. |
+| `window` | `IntPtr` | the window to change. |
 
 **Returns**
 
@@ -22339,7 +22339,7 @@ Checks for GPU runtime support.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to use. |
+| `props` | `uint` | the properties to use. |
 
 **Returns**
 
@@ -22365,8 +22365,8 @@ Checks for GPU runtime support.
 
 | Name | Type | Description |
 |---|---|---|
-| $(GPUShaderFormat formatFlags.Name) | $directionSDL.GPUShaderFormat | a bitflag indicating which shader formats the app is able to provide. |
-| $(System.String name.Name) | $directionstring | the preferred GPU driver, or `null` to let SDL pick the optimal driver. |
+| `formatFlags` | `SDL.GPUShaderFormat` | a bitflag indicating which shader formats the app is able to provide. |
+| `name` | `string` | the preferred GPU driver, or `null` to let SDL pick the optimal driver. |
 
 **Returns**
 
@@ -22392,7 +22392,7 @@ Obtains the texel block size for a texture format.
 
 | Name | Type | Description |
 |---|---|---|
-| $(GPUTextureFormat format.Name) | $directionSDL.GPUTextureFormat | the texture format you want to know the texel size of. |
+| `format` | `SDL.GPUTextureFormat` | the texture format you want to know the texel size of. |
 
 **Returns**
 
@@ -22418,10 +22418,10 @@ Determines whether a texture format is supported for a given type and usage.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(GPUTextureFormat format.Name) | $directionSDL.GPUTextureFormat | the texture format to check. |
-| $(GPUTextureType type.Name) | $directionSDL.GPUTextureType | the type of texture (2D, 3D, Cube). |
-| $(GPUTextureUsageFlags usage.Name) | $directionSDL.GPUTextureUsageFlags | a bitmask of all usage scenarios to check. |
+| `device` | `IntPtr` | a GPU context. |
+| `format` | `SDL.GPUTextureFormat` | the texture format to check. |
+| `type` | `SDL.GPUTextureType` | the type of texture (2D, 3D, Cube). |
+| `usage` | `SDL.GPUTextureUsageFlags` | a bitmask of all usage scenarios to check. |
 
 **Returns**
 
@@ -22434,7 +22434,7 @@ whether the texture format is supported for this type and usage.
 ### `SDL.GPUTextureSupportsSampleCount`
 
 ```csharp
-public static bool GPUTextureSupportsSampleCount(IntPtr device, SDL.GPUTextureFormat format, SDL.GPUSampleCount sampleСount);
+public static bool GPUTextureSupportsSampleCount(IntPtr device, SDL.GPUTextureFormat format, SDL.GPUSampleCount sampleCount);
 ```
 
 **SDL declaration**
@@ -22447,9 +22447,9 @@ Determines if a sample count for a texture format is supported.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(GPUTextureFormat format.Name) | $directionSDL.GPUTextureFormat | the texture format to check. |
-| $(GPUSampleCount sampleСount.Name) | $directionSDL.GPUSampleCount | the sample count to check. |
+| `device` | `IntPtr` | a GPU context. |
+| `format` | `SDL.GPUTextureFormat` | the texture format to check. |
+| `sampleCount` | `SDL.GPUSampleCount` | the sample count to check. |
 
 **Returns**
 
@@ -22475,9 +22475,9 @@ Get an ASCII string representation for a given `SDL.GUID`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(GUID guid.Name) | $directionSDL.GUID | the `SDL.GUID` you wish to convert to string. |
-| $(Byte[] pszGUID.Name) | $directionbyte[] | buffer in which to write the ASCII string. |
-| $(Int32 cbGUID.Name) | $directionint | the size of pszGUID, should be at least 33 bytes. |
+| `guid` | `SDL.GUID` | the `SDL.GUID` you wish to convert to string. |
+| `pszGUID` | `byte[]` | buffer in which to write the ASCII string. |
+| `cbGUID` | `int` | the size of pszGUID, should be at least 33 bytes. |
 
 **Thread safety**
 
@@ -22497,9 +22497,9 @@ public static void GUIDToString(SDL.GUID guid, Span<byte> pszGUID, int cbGUID);
 
 | Name | Type | Description |
 |---|---|---|
-| $(GUID guid.Name) | $directionSDL.GUID |  |
-| $(System.Span`1[System.Byte] pszGUID.Name) | $directionSpan<byte> |  |
-| $(Int32 cbGUID.Name) | $directionint |  |
+| `guid` | `SDL.GUID` |  |
+| `pszGUID` | `Span<byte>` |  |
+| `cbGUID` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.GUIDToString(SDL3.SDL.GUID,System.Span{System.Byte},System.Int32)`
 
@@ -22519,8 +22519,8 @@ Check to see if an effect is supported by a haptic device.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | the SDL_Haptic device to query. |
-| $(HapticEffect& effect.Name) | $directionSDL.HapticEffect | the desired effect to query. |
+| `haptic` | `IntPtr` | the SDL_Haptic device to query. |
+| `effect` | `in SDL.HapticEffect` | the desired effect to query. |
 
 **Returns**
 
@@ -22546,7 +22546,7 @@ Check whether rumble is supported on a haptic device.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | haptic device to check for rumble support. |
+| `haptic` | `IntPtr` | haptic device to check for rumble support. |
 
 **Returns**
 
@@ -22704,7 +22704,7 @@ Query whether there is data in the clipboard for the provided mime type.
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String mimeType.Name) | $directionstring | the mime type to check for data. |
+| `mimeType` | `string` | the mime type to check for data. |
 
 **Returns**
 
@@ -22760,7 +22760,7 @@ If you need to check for a range of event types, use `SDL.HasEvents` instead.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 type.Name) | $directionuint | the type of event to be queried; see `SDL.EventType` for details. |
+| `type` | `uint` | the type of event to be queried; see `SDL.EventType` for details. |
 
 **Returns**
 
@@ -22792,8 +22792,8 @@ If you need to check for a single event type, use `SDL.HasEvent` instead.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 minType.Name) | $directionuint | the low end of event type to be queried, inclusive; see `SDL.EventType` for details. |
-| $(UInt32 maxType.Name) | $directionuint | the high end of event type to be queried, inclusive; see `SDL.EventType` for details. |
+| `minType` | `uint` | the low end of event type to be queried, inclusive; see `SDL.EventType` for details. |
+| `maxType` | `uint` | the high end of event type to be queried, inclusive; see `SDL.EventType` for details. |
 
 **Returns**
 
@@ -23047,8 +23047,8 @@ Return whether a property exists in a group of properties.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to query. |
-| $(System.String name.Name) | $directionstring | the name of the property to query. |
+| `props` | `uint` | the properties to query. |
+| `name` | `string` | the name of the property to query. |
 
 **Returns**
 
@@ -23080,8 +23080,8 @@ If either pointer is `null` the function will return `false`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Rect& a.Name) | $directionSDL.Rect | an `SDL.Rect` structure representing the first rectangle. |
-| $(Rect& b.Name) | $directionSDL.Rect | an `SDL.Rect` structure representing the second rectangle. |
+| `a` | `in SDL.Rect` | an `SDL.Rect` structure representing the first rectangle. |
+| `b` | `in SDL.Rect` | an `SDL.Rect` structure representing the second rectangle. |
 
 **Returns**
 
@@ -23113,8 +23113,8 @@ If either pointer is `null` the function will return `false`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(FRect& a.Name) | $directionSDL.FRect | an `SDL.FRect` structure representing the first rectangle. |
-| $(FRect& b.Name) | $directionSDL.FRect | an `SDL.FRect` structure representing the second rectangle. |
+| `a` | `in SDL.FRect` | an `SDL.FRect` structure representing the first rectangle. |
+| `b` | `in SDL.FRect` | an `SDL.FRect` structure representing the second rectangle. |
 
 **Returns**
 
@@ -23298,7 +23298,7 @@ Start or stop a BLE scan on iOS and tvOS to pair Steam Controllers.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Boolean active.Name) | $directionbool | `true` to start the scan, `false` to stop the scan. |
+| `active` | `bool` | `true` to start the scan, `false` to stop the scan. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -23320,7 +23320,7 @@ Close a HID device.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr | a device handle returned from `SDL.HIDOpen`. |
+| `dev` | `IntPtr` | a device handle returned from `SDL.HIDOpen`. |
 
 **Returns**
 
@@ -23398,8 +23398,8 @@ By default SDL will only enumerate controllers, to reduce risk of hanging or cra
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt16 vendorId.Name) | $directionushort | the Vendor ID (VID) of the types of device to open, or 0 to match any vendor. |
-| $(UInt16 productId.Name) | $directionushort | the Product ID (PID) of the types of device to open, or 0 to match any product. |
+| `vendorId` | `ushort` | the Vendor ID (VID) of the types of device to open, or 0 to match any vendor. |
+| `productId` | `ushort` | the Product ID (PID) of the types of device to open, or 0 to match any product. |
 
 **Returns**
 
@@ -23423,7 +23423,7 @@ Hide a window.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to hide. |
+| `window` | `IntPtr` | the window to hide. |
 
 **Returns**
 
@@ -23477,7 +23477,7 @@ This function frees a linked list created by `SDL.HIDEnumerate`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr devs.Name) | $directionIntPtr | pointer to a list of struct_device returned from `SDL.HIDEnumerate`. |
+| `devs` | `IntPtr` | pointer to a list of struct_device returned from `SDL.HIDEnumerate`. |
 
 **XML member id:** `M:SDL3.SDL.HIDFreeEnumeration(System.IntPtr)`
 
@@ -23497,7 +23497,7 @@ Get the device info from a HID device.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr | a device handle returned from `SDL.HIDOpen`. |
+| `dev` | `IntPtr` | a device handle returned from `SDL.HIDOpen`. |
 
 **Returns**
 
@@ -23525,9 +23525,9 @@ Set the first byte of `data` to the Report ID of the report to be read. Make sur
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr | a device handle returned from `SDL.HIDOpen`. |
-| $(Byte[]& data.Name) | $directionbyte[] | a buffer to put the read data into, including the Report ID. Set the first byte of `data` to the Report ID of the report to be read, or set it to zero if your device does not use numbered reports. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the number of bytes to read, including an extra byte for the report ID. The buffer can be longer than the actual report. |
+| `dev` | `IntPtr` | a device handle returned from `SDL.HIDOpen`. |
+| `data` | `out byte[]` | a buffer to put the read data into, including the Report ID. Set the first byte of `data` to the Report ID of the report to be read, or set it to zero if your device does not use numbered reports. |
+| `length` | `UIntPtr` | the number of bytes to read, including an extra byte for the report ID. The buffer can be longer than the actual report. |
 
 **Returns**
 
@@ -23547,9 +23547,9 @@ public static int HIDGetFeatureReport(IntPtr dev, Span<byte> data, UIntPtr lengt
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr |  |
-| $(System.Span`1[System.Byte] data.Name) | $directionSpan<byte> |  |
-| $(UIntPtr length.Name) | $directionUIntPtr |  |
+| `dev` | `IntPtr` |  |
+| `data` | `Span<byte>` |  |
+| `length` | `UIntPtr` |  |
 
 **XML member id:** `M:SDL3.SDL.HIDGetFeatureReport(System.IntPtr,System.Span{System.Byte},System.UIntPtr)`
 
@@ -23569,10 +23569,10 @@ Get a string from a HID device, based on its string index.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr | a device handle returned from `SDL.HIDOpen`. |
-| $(Int32 stringIndex.Name) | $directionint | the index of the string to get. |
-| $(System.String& string.Name) | $directionstring | a wide string buffer to put the data into. |
-| $(UIntPtr maxlen.Name) | $directionUIntPtr | the length of the buffer in multiples of wchar_t. |
+| `dev` | `IntPtr` | a device handle returned from `SDL.HIDOpen`. |
+| `stringIndex` | `int` | the index of the string to get. |
+| `string` | `out string` | a wide string buffer to put the data into. |
+| `maxlen` | `UIntPtr` | the length of the buffer in multiples of wchar_t. |
 
 **Returns**
 
@@ -23600,9 +23600,9 @@ Set the first byte of `data` to the Report ID of the report to be read. Make sur
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr | a device handle returned from `SDL.HIDOpen`. |
-| $(Byte[]& data.Name) | $directionbyte[] | a buffer to put the read data into, including the Report ID. Set the first byte of `data` to the Report ID of the report to be read, or set it to zero if your device does not use numbered reports. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the number of bytes to read, including an extra byte for the report ID. The buffer can be longer than the actual report. |
+| `dev` | `IntPtr` | a device handle returned from `SDL.HIDOpen`. |
+| `data` | `out byte[]` | a buffer to put the read data into, including the Report ID. Set the first byte of `data` to the Report ID of the report to be read, or set it to zero if your device does not use numbered reports. |
+| `length` | `UIntPtr` | the number of bytes to read, including an extra byte for the report ID. The buffer can be longer than the actual report. |
 
 **Returns**
 
@@ -23622,9 +23622,9 @@ public static int HidGetInputReport(IntPtr dev, Span<byte> data, UIntPtr length)
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr |  |
-| $(System.Span`1[System.Byte] data.Name) | $directionSpan<byte> |  |
-| $(UIntPtr length.Name) | $directionUIntPtr |  |
+| `dev` | `IntPtr` |  |
+| `data` | `Span<byte>` |  |
+| `length` | `UIntPtr` |  |
 
 **XML member id:** `M:SDL3.SDL.HidGetInputReport(System.IntPtr,System.Span{System.Byte},System.UIntPtr)`
 
@@ -23644,9 +23644,9 @@ Get The Manufacturer String from a HID device.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr | a device handle returned from `SDL.HIDOpen`. |
-| $(System.String& string.Name) | $directionstring | a wide string buffer to put the data into. |
-| $(UIntPtr maxlen.Name) | $directionUIntPtr | the length of the buffer in multiples of wchar_t. |
+| `dev` | `IntPtr` | a device handle returned from `SDL.HIDOpen`. |
+| `string` | `out string` | a wide string buffer to put the data into. |
+| `maxlen` | `UIntPtr` | the length of the buffer in multiples of wchar_t. |
 
 **Returns**
 
@@ -23672,9 +23672,9 @@ Get The Product String from a HID device.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr | a device handle returned from `SDL.HIDOpen`. |
-| $(System.String& string.Name) | $directionstring | a wide string buffer to put the data into. |
-| $(UIntPtr maxlen.Name) | $directionUIntPtr | the length of the buffer in multiples of wchar_t. |
+| `dev` | `IntPtr` | a device handle returned from `SDL.HIDOpen`. |
+| `string` | `out string` | a wide string buffer to put the data into. |
+| `maxlen` | `UIntPtr` | the length of the buffer in multiples of wchar_t. |
 
 **Returns**
 
@@ -23702,7 +23702,7 @@ The following read-only properties are provided by SDL:
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr | a device handle returned from SDL_hid_open(). |
+| `dev` | `IntPtr` | a device handle returned from SDL_hid_open(). |
 
 **Returns**
 
@@ -23726,9 +23726,9 @@ Get a report descriptor from a HID device.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr | User has to provide a preallocated buffer where descriptor will be copied to. The recommended size for a preallocated buffer is 4096 bytes. |
-| $(Byte[] buf.Name) | $directionbyte[] | a device handle returned from `SDL.HIDOpen`. |
-| $(UIntPtr bufSize.Name) | $directionUIntPtr | the buffer to copy descriptor into. |
+| `dev` | `IntPtr` | User has to provide a preallocated buffer where descriptor will be copied to. The recommended size for a preallocated buffer is 4096 bytes. |
+| `buf` | `byte[]` | a device handle returned from `SDL.HIDOpen`. |
+| `bufSize` | `UIntPtr` | the buffer to copy descriptor into. |
 
 **Returns**
 
@@ -23748,9 +23748,9 @@ public static int HIDGetReportDescriptor(IntPtr dev, Span<byte> buf, UIntPtr buf
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr |  |
-| $(System.Span`1[System.Byte] buf.Name) | $directionSpan<byte> |  |
-| $(UIntPtr bufSize.Name) | $directionUIntPtr |  |
+| `dev` | `IntPtr` |  |
+| `buf` | `Span<byte>` |  |
+| `bufSize` | `UIntPtr` |  |
 
 **XML member id:** `M:SDL3.SDL.HIDGetReportDescriptor(System.IntPtr,System.Span{System.Byte},System.UIntPtr)`
 
@@ -23770,9 +23770,9 @@ Get The Serial Number String from a HID device.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr | a device handle returned from `SDL.HIDOpen`. |
-| $(System.String& string.Name) | $directionstring | a wide string buffer to put the data into. |
-| $(UIntPtr maxlen.Name) | $directionUIntPtr | the length of the buffer in multiples of wchar_t. |
+| `dev` | `IntPtr` | a device handle returned from `SDL.HIDOpen`. |
+| `string` | `out string` | a wide string buffer to put the data into. |
+| `maxlen` | `UIntPtr` | the length of the buffer in multiples of wchar_t. |
 
 **Returns**
 
@@ -23824,9 +23824,9 @@ If `serialNumber` is `null`, the first device with the specified VID and PID is 
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt16 vendorId.Name) | $directionushort | the Vendor ID (VID) of the device to open. |
-| $(UInt16 productId.Name) | $directionushort | the Product ID (PID) of the device to open. |
-| $(System.String serialNumber.Name) | $directionstring | the Serial Number of the device to open (Optionally `null`). |
+| `vendorId` | `ushort` | the Vendor ID (VID) of the device to open. |
+| `productId` | `ushort` | the Product ID (PID) of the device to open. |
+| `serialNumber` | `string` | the Serial Number of the device to open (Optionally `null`). |
 
 **Returns**
 
@@ -23854,7 +23854,7 @@ The path name be determined by calling `SDL.HIDEnumerate`, or a platform-specifi
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String path.Name) | $directionstring | the path name of the device to open. |
+| `path` | `string` | the path name of the device to open. |
 
 **Returns**
 
@@ -23882,9 +23882,9 @@ Input reports are returned to the host through the INTERRUPT IN endpoint. The fi
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr | a device handle returned from `SDL.HIDOpen`. |
-| $(Byte[]& data.Name) | $directionbyte[] | a buffer to put the read data into. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the number of bytes to read. For devices with multiple reports, make sure to read an extra byte for the report number. |
+| `dev` | `IntPtr` | a device handle returned from `SDL.HIDOpen`. |
+| `data` | `out byte[]` | a buffer to put the read data into. |
+| `length` | `UIntPtr` | the number of bytes to read. For devices with multiple reports, make sure to read an extra byte for the report number. |
 
 **Returns**
 
@@ -23904,9 +23904,9 @@ public static int HIDRead(IntPtr dev, Span<byte> data, UIntPtr length);
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr |  |
-| $(System.Span`1[System.Byte] data.Name) | $directionSpan<byte> |  |
-| $(UIntPtr length.Name) | $directionUIntPtr |  |
+| `dev` | `IntPtr` |  |
+| `data` | `Span<byte>` |  |
+| `length` | `UIntPtr` |  |
 
 **XML member id:** `M:SDL3.SDL.HIDRead(System.IntPtr,System.Span{System.Byte},System.UIntPtr)`
 
@@ -23928,10 +23928,10 @@ Input reports are returned to the host through the INTERRUPT IN endpoint. The fi
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr | a device handle returned from `SDL.HIDOpen`. |
-| $(Byte[]& data.Name) | $directionbyte[] | a buffer to put the read data into. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the number of bytes to read. For devices with multiple reports, make sure to read an extra byte for the report number. |
-| $(Int32 milliseconds.Name) | $directionint | timeout in milliseconds or -1 for blocking wait. |
+| `dev` | `IntPtr` | a device handle returned from `SDL.HIDOpen`. |
+| `data` | `out byte[]` | a buffer to put the read data into. |
+| `length` | `UIntPtr` | the number of bytes to read. For devices with multiple reports, make sure to read an extra byte for the report number. |
+| `milliseconds` | `int` | timeout in milliseconds or -1 for blocking wait. |
 
 **Returns**
 
@@ -23951,10 +23951,10 @@ public static int HIDReadTimeout(IntPtr dev, Span<byte> data, UIntPtr length, in
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr |  |
-| $(System.Span`1[System.Byte] data.Name) | $directionSpan<byte> |  |
-| $(UIntPtr length.Name) | $directionUIntPtr |  |
-| $(Int32 milliseconds.Name) | $directionint |  |
+| `dev` | `IntPtr` |  |
+| `data` | `Span<byte>` |  |
+| `length` | `UIntPtr` |  |
+| `milliseconds` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.HIDReadTimeout(System.IntPtr,System.Span{System.Byte},System.UIntPtr,System.Int32)`
 
@@ -23976,9 +23976,9 @@ Feature reports are sent over the Control endpoint as a Set_Report transfer. The
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr | a device handle returned from `SDL.HIDOpen`. |
-| $(Byte[] data.Name) | $directionbyte[] | the data to send, including the report number as the first byte. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length in bytes of the data to send, including the report number. |
+| `dev` | `IntPtr` | a device handle returned from `SDL.HIDOpen`. |
+| `data` | `byte[]` | the data to send, including the report number as the first byte. |
+| `length` | `UIntPtr` | the length in bytes of the data to send, including the report number. |
 
 **Returns**
 
@@ -23998,9 +23998,9 @@ public static int HIDSendFeatureReport(IntPtr dev, ReadOnlySpan<byte> data, UInt
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr |  |
-| $(System.ReadOnlySpan`1[System.Byte] data.Name) | $directionReadOnlySpan<byte> |  |
-| $(UIntPtr length.Name) | $directionUIntPtr |  |
+| `dev` | `IntPtr` |  |
+| `data` | `ReadOnlySpan<byte>` |  |
+| `length` | `UIntPtr` |  |
 
 **XML member id:** `M:SDL3.SDL.HIDSendFeatureReport(System.IntPtr,System.ReadOnlySpan{System.Byte},System.UIntPtr)`
 
@@ -24024,8 +24024,8 @@ Nonblocking can be turned on and off at any time.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr | a device handle returned from `SDL.HIDOpen`. |
-| $(Int32 nonblock.Name) | $directionint | enable or not the nonblocking reads - 1 to enable nonblocking - 0 to disable nonblocking. |
+| `dev` | `IntPtr` | a device handle returned from `SDL.HIDOpen`. |
+| `nonblock` | `int` | enable or not the nonblocking reads - 1 to enable nonblocking - 0 to disable nonblocking. |
 
 **Returns**
 
@@ -24053,9 +24053,9 @@ The first byte of `data` must contain the Report ID. For devices which only supp
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr | a device handle returned from `SDL.HIDOpenPath`. |
-| $(Byte[] data.Name) | $directionbyte[] | the data to send, including the report number as the first byte. |
-| $(UIntPtr length.Name) | $directionUIntPtr | the length in bytes of the data to send. |
+| `dev` | `IntPtr` | a device handle returned from `SDL.HIDOpenPath`. |
+| `data` | `byte[]` | the data to send, including the report number as the first byte. |
+| `length` | `UIntPtr` | the length in bytes of the data to send. |
 
 **Returns**
 
@@ -24075,9 +24075,9 @@ public static int HIDWrite(IntPtr dev, ReadOnlySpan<byte> data, UIntPtr length);
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dev.Name) | $directionIntPtr |  |
-| $(System.ReadOnlySpan`1[System.Byte] data.Name) | $directionReadOnlySpan<byte> |  |
-| $(UIntPtr length.Name) | $directionUIntPtr |  |
+| `dev` | `IntPtr` |  |
+| `data` | `ReadOnlySpan<byte>` |  |
+| `length` | `UIntPtr` |  |
 
 **XML member id:** `M:SDL3.SDL.HIDWrite(System.IntPtr,System.ReadOnlySpan{System.Byte},System.UIntPtr)`
 
@@ -24117,7 +24117,7 @@ Consider reporting some basic metadata about your application before calling `SD
 
 | Name | Type | Description |
 |---|---|---|
-| $(InitFlags flags.Name) | $directionSDL.InitFlags | subsystem initialization flags. |
+| `flags` | `SDL.InitFlags` | subsystem initialization flags. |
 
 **Returns**
 
@@ -24147,7 +24147,7 @@ Initialize a haptic device for simple rumble playback.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | the haptic device to initialize for simple rumble playback. |
+| `haptic` | `IntPtr` | the haptic device to initialize for simple rumble playback. |
 
 **Returns**
 
@@ -24193,7 +24193,7 @@ stream = SDL_OpenIO(&iface, NULL);
 
 | Name | Type | Description |
 |---|---|---|
-| $(IOStreamInterface& iface.Name) | $directionSDL.IOStreamInterface |  |
+| `iface` | `ref SDL.IOStreamInterface` |  |
 
 **Thread safety**
 
@@ -24239,7 +24239,7 @@ stream = SDL_OpenIO(&iface, NULL);
 
 | Name | Type | Description |
 |---|---|---|
-| $(StorageInterface& iface.Name) | $directionSDL.StorageInterface |  |
+| `iface` | `ref SDL.StorageInterface` |  |
 
 **Thread safety**
 
@@ -24285,7 +24285,7 @@ stream = SDL_OpenIO(&iface, NULL);
 
 | Name | Type | Description |
 |---|---|---|
-| $(VirtualJoystickDesc& iface.Name) | $directionSDL.VirtualJoystickDesc |  |
+| `iface` | `ref SDL.VirtualJoystickDesc` |  |
 
 **Thread safety**
 
@@ -24311,7 +24311,7 @@ Compatibility function to initialize the SDL library.
 
 | Name | Type | Description |
 |---|---|---|
-| $(InitFlags flags.Name) | $directionSDL.InitFlags | any of the flags used by `SDL.Init`; see `SDL.Init` for details. |
+| `flags` | `SDL.InitFlags` | any of the flags used by `SDL.Init`; see `SDL.Init` for details. |
 
 **Returns**
 
@@ -24349,8 +24349,8 @@ On Direct3D 12, using `SDL.InsertGPUDebugLabel` requires WinPixEventRuntime.dll 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command buffer. |
-| $(System.String text.Name) | $directionstring | a UTF-8 string constant to insert as the label. |
+| `commandBuffer` | `IntPtr` | a command buffer. |
+| `text` | `string` | a UTF-8 string constant to insert as the label. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -24376,10 +24376,10 @@ An entry does not need to be destroyed; it will be destroyed with the tray.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr menu.Name) | $directionIntPtr | the menu to append the entry to. |
-| $(Int32 pos.Name) | $directionint | the desired position for the new entry. Entries at or following this place will be moved. If pos is -1, the entry is appended. |
-| $(System.String label.Name) | $directionstring | the text to be displayed on the entry, in UTF-8 encoding, or `null` for a separator. |
-| $(TrayEntryFlags flags.Name) | $directionSDL.TrayEntryFlags | a combination of flags, some of which are mandatory. |
+| `menu` | `IntPtr` | the menu to append the entry to. |
+| `pos` | `int` | the desired position for the new entry. Entries at or following this place will be moved. If pos is -1, the entry is appended. |
+| `label` | `string` | the text to be displayed on the entry, in UTF-8 encoding, or `null` for a separator. |
+| `flags` | `SDL.TrayEntryFlags` | a combination of flags, some of which are mandatory. |
 
 **Returns**
 
@@ -24423,7 +24423,7 @@ return true;
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String param.Name) | $directionstring |  |
+| `param` | `string` |  |
 
 **Thread safety**
 
@@ -24465,8 +24465,8 @@ Additionally, the following properties are recognized:
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mem.Name) | $directionIntPtr | a pointer to a read-only buffer to feed an SDL_IOStream stream. |
-| $(UIntPtr size.Name) | $directionUIntPtr | the buffer size, in bytes. |
+| `mem` | `IntPtr` | a pointer to a read-only buffer to feed an SDL_IOStream stream. |
+| `size` | `UIntPtr` | the buffer size, in bytes. |
 
 **Returns**
 
@@ -24544,8 +24544,8 @@ The following properties may be set at creation time by SDL:
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String file.Name) | $directionstring | a UTF-8 string representing the filename to open. |
-| $(System.String mode.Name) | $directionstring | an ASCII string representing the mode to be used for opening the file. |
+| `file` | `string` | a UTF-8 string representing the filename to open. |
+| `mode` | `string` | an ASCII string representing the mode to be used for opening the file. |
 
 **Returns**
 
@@ -24589,8 +24589,8 @@ Additionally, the following properties are recognized:
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mem.Name) | $directionIntPtr | a pointer to a buffer to feed an SDL_IOStream stream. |
-| $(UIntPtr size.Name) | $directionUIntPtr | the buffer size, in bytes. |
+| `mem` | `IntPtr` | a pointer to a buffer to feed an SDL_IOStream stream. |
+| `size` | `UIntPtr` | the buffer size, in bytes. |
 
 **Returns**
 
@@ -24612,9 +24612,9 @@ Creates an `SDL_IOStream` over the contents of a managed `System.IO.Stream`. The
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.IO.Stream stream.Name) | $directionSystem.IO.Stream | The source stream. Reading starts from the current `System.IO.Stream.Position`. |
-| $(Int32 maxBytes.Name) | $directionint | Maximum allowed number of bytes to read from (memory safety guard). |
-| $(Boolean closeIoOnDispose.Name) | $directionbool | If `true`, `SDL.CloseIO` will be called for the created `SDL_IOStream` when the returned object is disposed. This is typically the correct choice when passing `closeio:false` to SDL APIs that read from the I/O stream. |
+| `stream` | `System.IO.Stream` | The source stream. Reading starts from the current `System.IO.Stream.Position`. |
+| `maxBytes` | `int` | Maximum allowed number of bytes to read from (memory safety guard). |
+| `closeIoOnDispose` | `bool` | If `true`, `SDL.CloseIO` will be called for the created `SDL_IOStream` when the returned object is disposed. This is typically the correct choice when passing `closeio:false` to SDL APIs that read from the I/O stream. |
 
 **Returns**
 
@@ -24628,7 +24628,7 @@ An owner object that holds the created `SDL_IOStream` and keeps the backing buff
 public static UIntPtr IOprintf(IntPtr context, string fmt);
 ```
 
-_XML-документация для этой функции отсутствует._
+_XML documentation is not available for this function._
 
 **XML member id:** `M:SDL3.SDL.IOprintf(System.IntPtr,System.String)`
 
@@ -24638,7 +24638,7 @@ _XML-документация для этой функции отсутству�
 public static UIntPtr IOvprintf(IntPtr context, string fmt, string[] ap);
 ```
 
-_XML-документация для этой функции отсутствует._
+_XML documentation is not available for this function._
 
 **XML member id:** `M:SDL3.SDL.IOvprintf(System.IntPtr,System.String,System.String[])`
 
@@ -24664,7 +24664,7 @@ This function may return either `true` or `false` for invalid device IDs.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 devid.Name) | $directionuint | the device ID to query. |
+| `devid` | `uint` | the device ID to query. |
 
 **Returns**
 
@@ -24696,7 +24696,7 @@ This function may return either `true` or `false` for invalid device IDs.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 devid.Name) | $directionuint | the device ID to query. |
+| `devid` | `uint` | the device ID to query. |
 
 **Returns**
 
@@ -24746,7 +24746,7 @@ A macro to determine if an `SDL.Colorspace` has a full range.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Colorspace cspace.Name) | $directionSDL.Colorspace | an SDL_Colorspace to check. |
+| `cspace` | `SDL.Colorspace` | an SDL_Colorspace to check. |
 
 **Returns**
 
@@ -24772,7 +24772,7 @@ A macro to determine if an `SDL.Colorspace` has a limited range.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Colorspace cspace.Name) | $directionSDL.Colorspace | an `SDL.Colorspace` to check. |
+| `cspace` | `SDL.Colorspace` | an `SDL.Colorspace` to check. |
 
 **Returns**
 
@@ -24798,7 +24798,7 @@ A macro to determine if an `SDL.Colorspace` uses BT2020_NCL matrix coefficients.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Colorspace cspace.Name) | $directionSDL.Colorspace | an `SDL.Colorspace` to check. |
+| `cspace` | `SDL.Colorspace` | an `SDL.Colorspace` to check. |
 
 **Returns**
 
@@ -24826,7 +24826,7 @@ Note that this macro double-evaluates its parameter, so do not use expressions w
 
 | Name | Type | Description |
 |---|---|---|
-| $(Colorspace cspace.Name) | $directionSDL.Colorspace | an `SDL.Colorspace` to check. |
+| `cspace` | `SDL.Colorspace` | an `SDL.Colorspace` to check. |
 
 **Returns**
 
@@ -24852,7 +24852,7 @@ A macro to determine if an `SDL.Colorspace` uses BT709 matrix coefficients.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Colorspace cspace.Name) | $directionSDL.Colorspace | an `SDL.Colorspace` to check. |
+| `cspace` | `SDL.Colorspace` | an `SDL.Colorspace` to check. |
 
 **Returns**
 
@@ -24906,7 +24906,7 @@ Check if the given joystick is supported by the gamepad interface.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the joystick instance ID. |
+| `instanceId` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -24936,7 +24936,7 @@ Query if a joystick has haptic features.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the SDL_Joystick to test for haptic capabilities. |
+| `joystick` | `IntPtr` | the SDL_Joystick to test for haptic capabilities. |
 
 **Returns**
 
@@ -24962,7 +24962,7 @@ Query whether or not a joystick is virtual.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the joystick instance ID. |
+| `instanceId` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -25036,7 +25036,7 @@ Note that this macro double-evaluates its parameter, so do not use expressions w
 
 | Name | Type | Description |
 |---|---|---|
-| $(PixelFormat x.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` to check. |
+| `x` | `SDL.PixelFormat` | an `SDL.PixelFormat` to check. |
 
 **Returns**
 
@@ -25064,7 +25064,7 @@ Note that this macro double-evaluates its parameter, so do not use expressions w
 
 | Name | Type | Description |
 |---|---|---|
-| $(PixelFormat x.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` to check. |
+| `x` | `SDL.PixelFormat` | an `SDL.PixelFormat` to check. |
 
 **Returns**
 
@@ -25092,7 +25092,7 @@ Note that this macro double-evaluates its parameter, so do not use expressions w
 
 | Name | Type | Description |
 |---|---|---|
-| $(PixelFormat x.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` to check. |
+| `x` | `SDL.PixelFormat` | an `SDL.PixelFormat` to check. |
 
 **Returns**
 
@@ -25120,7 +25120,7 @@ Note that this macro double-evaluates its parameter, so do not use expressions w
 
 | Name | Type | Description |
 |---|---|---|
-| $(PixelFormat x.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` to check. |
+| `x` | `SDL.PixelFormat` | an `SDL.PixelFormat` to check. |
 
 **Returns**
 
@@ -25150,7 +25150,7 @@ Note that this macro double-evaluates its parameter, so do not use expressions w
 
 | Name | Type | Description |
 |---|---|---|
-| $(PixelFormat x.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` to check. |
+| `x` | `SDL.PixelFormat` | an `SDL.PixelFormat` to check. |
 
 **Returns**
 
@@ -25178,7 +25178,7 @@ Note that this macro double-evaluates its parameter, so do not use expressions w
 
 | Name | Type | Description |
 |---|---|---|
-| $(PixelFormat x.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` to check. |
+| `x` | `SDL.PixelFormat` | an `SDL.PixelFormat` to check. |
 
 **Returns**
 
@@ -25206,7 +25206,7 @@ Note that this macro double-evaluates its parameter, so do not use expressions w
 
 | Name | Type | Description |
 |---|---|---|
-| $(PixelFormat x.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` to check. |
+| `x` | `SDL.PixelFormat` | an `SDL.PixelFormat` to check. |
 
 **Returns**
 
@@ -25288,7 +25288,7 @@ Get the status of a specified joystick.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the joystick to query. |
+| `joystick` | `IntPtr` | the joystick to query. |
 
 **Returns**
 
@@ -25342,8 +25342,8 @@ Stop a process.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr process.Name) | $directionIntPtr | The process to stop. |
-| $(Boolean force.Name) | $directionbool | `true` to terminate the process immediately, `false` to try to stop the process gracefully. In general you should try to stop the process gracefully first as terminating a process may leave it with half-written data or in some other unstable state. |
+| `process` | `IntPtr` | The process to stop. |
+| `force` | `bool` | `true` to terminate the process immediately, `false` to try to stop the process gracefully. In general you should try to stop the process gracefully first as terminating a process may leave it with half-written data or in some other unstable state. |
 
 **Returns**
 
@@ -25375,7 +25375,7 @@ The new surface should be freed with `SDL.DestroySurface`. Not doing so will res
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String file.Name) | $directionstring | the BMP file to load. |
+| `file` | `string` | the BMP file to load. |
 
 **Returns**
 
@@ -25407,8 +25407,8 @@ The new surface should be freed with `SDL.DestroySurface`. Not doing so will res
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the data stream for the surface. |
-| $(Boolean closeio.Name) | $directionbool | if `true`, calls `SDL.CloseIO` on `src` before returning, even in the case of an error. |
+| `src` | `IntPtr` | the data stream for the surface. |
+| `closeio` | `bool` | if `true`, calls `SDL.CloseIO` on `src` before returning, even in the case of an error. |
 
 **Returns**
 
@@ -25442,8 +25442,8 @@ The data should be freed with `SDL.Free`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String file.Name) | $directionstring | the path to read all available data from. |
-| $(UIntPtr& datasize.Name) | $directionUIntPtr | if not `null`, will store the number of bytes read. |
+| `file` | `string` | the path to read all available data from. |
+| `datasize` | `out UIntPtr` | if not `null`, will store the number of bytes read. |
 
 **Returns**
 
@@ -25481,9 +25481,9 @@ An SDL_AsyncIOQueue must be specified. The newly-created task will be added to i
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String file.Name) | $directionstring | the path to read all available data from. |
-| $(IntPtr queue.Name) | $directionIntPtr | a queue to add the new SDL_AsyncIO to. |
-| $(IntPtr userdata.Name) | $directionIntPtr | an app-defined pointer that will be provided with the task results. |
+| `file` | `string` | the path to read all available data from. |
+| `queue` | `IntPtr` | a queue to add the new SDL_AsyncIO to. |
+| `userdata` | `IntPtr` | an app-defined pointer that will be provided with the task results. |
 
 **Returns**
 
@@ -25517,9 +25517,9 @@ The data should be freed with `SDL.Free`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the SDL_IOStream to read all available data from. |
-| $(UIntPtr& datasize.Name) | $directionUIntPtr | a pointer filled in with the number of bytes read, may be `null`. |
-| $(Boolean closeio.Name) | $directionbool | if `true`, calls `SDL.CloseIO` on `src` before returning, even in the case of an error. |
+| `src` | `IntPtr` | the SDL_IOStream to read all available data from. |
+| `datasize` | `out UIntPtr` | a pointer filled in with the number of bytes read, may be `null`. |
+| `closeio` | `bool` | if `true`, calls `SDL.CloseIO` on `src` before returning, even in the case of an error. |
 
 **Returns**
 
@@ -25557,8 +25557,8 @@ If the requested function doesn't exist, `null` is returned.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr handle.Name) | $directionIntPtr | a valid shared object handle returned by `SDL.LoadObject`. |
-| $(System.String name.Name) | $directionstring | the name of the function to look up. |
+| `handle` | `IntPtr` | a valid shared object handle returned by `SDL.LoadObject`. |
+| `name` | `string` | the name of the function to look up. |
 
 **Returns**
 
@@ -25588,7 +25588,7 @@ Dynamically load a shared object.
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String sofile.Name) | $directionstring | a system-dependent name of the object file. |
+| `sofile` | `string` | a system-dependent name of the object file. |
 
 **Returns**
 
@@ -25620,7 +25620,7 @@ The new surface should be freed with `SDL.DestroySurface`. Not doing so will res
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String file.Name) | $directionstring | the PNG file to load. |
+| `file` | `string` | the PNG file to load. |
 
 **Returns**
 
@@ -25652,8 +25652,8 @@ The new surface should be freed with `SDL.DestroySurface`. Not doing so will res
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the data stream for the surface. |
-| $(Boolean closeio.Name) | $directionbool | if `true`, calls `SDL.CloseIO` on `src` before returning, even in the case of an error. |
+| `src` | `IntPtr` | the data stream for the surface. |
+| `closeio` | `bool` | if `true`, calls `SDL.CloseIO` on `src` before returning, even in the case of an error. |
 
 **Returns**
 
@@ -25683,7 +25683,7 @@ Load a BMP, PNG or JPEG image from a file. The new surface should be freed with 
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String file.Name) | $directionstring | the file to load. |
+| `file` | `string` | the file to load. |
 
 **Returns**
 
@@ -25715,8 +25715,8 @@ The new surface should be freed with `SDL.DestroySurface`. Not doing so will res
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the data stream for the surface. |
-| $(Boolean closeio.Name) | $directionbool | if `true`, calls `SDL.CloseIO` on `src` before returning, even in the case of an error. |
+| `src` | `IntPtr` | the data stream for the surface. |
+| `closeio` | `bool` | if `true`, calls `SDL.CloseIO` on `src` before returning, even in the case of an error. |
 
 **Returns**
 
@@ -25752,10 +25752,10 @@ LoadWAVIO(IOFromFile(path, "rb"), true, spec, audio_buf, audio_len);
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String path.Name) | $directionstring | the file path of the WAV file to open. |
-| $(AudioSpec& spec.Name) | $directionSDL.AudioSpec | a pointer to an `SDL.AudioSpec` that will be set to the WAVE data's format details on successful return. |
-| $(IntPtr& audioBuf.Name) | $directionIntPtr | a pointer filled with the audio data, allocated by the function. |
-| $(UInt32& audioLen.Name) | $directionuint | a pointer filled with the length of the audio data buffer in bytes. |
+| `path` | `string` | the file path of the WAV file to open. |
+| `spec` | `out SDL.AudioSpec` | a pointer to an `SDL.AudioSpec` that will be set to the WAVE data's format details on successful return. |
+| `audioBuf` | `out IntPtr` | a pointer filled with the audio data, allocated by the function. |
+| `audioLen` | `out uint` | a pointer filled with the length of the audio data buffer in bytes. |
 
 **Returns**
 
@@ -25815,11 +25815,11 @@ LoadWAV("sample.wav", out var spec, out var buf, out var len);
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the data source for the WAVE data. |
-| $(Boolean closeio.Name) | $directionbool | if `true`, calls `SDL.CloseIO` on `src` before returning, even in the case of an error. |
-| $(AudioSpec& spec.Name) | $directionSDL.AudioSpec | a pointer to an `SDL.AudioSpec` that will be set to the WAVE data's format details on successful return. |
-| $(IntPtr& audioBuf.Name) | $directionIntPtr | a pointer filled with the audio data, allocated by the function. |
-| $(UInt32& audioLen.Name) | $directionuint | a pointer filled with the length of the audio data buffer in bytes. |
+| `src` | `IntPtr` | the data source for the WAVE data. |
+| `closeio` | `bool` | if `true`, calls `SDL.CloseIO` on `src` before returning, even in the case of an error. |
+| `spec` | `out SDL.AudioSpec` | a pointer to an `SDL.AudioSpec` that will be set to the WAVE data's format details on successful return. |
+| `audioBuf` | `out IntPtr` | a pointer filled with the audio data, allocated by the function. |
+| `audioLen` | `out uint` | a pointer filled with the length of the audio data buffer in bytes. |
 
 **Returns**
 
@@ -25859,7 +25859,7 @@ As this is just a wrapper over SDL_LockMutex for an internal lock; it has all th
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the audio stream to lock. |
+| `stream` | `IntPtr` | the audio stream to lock. |
 
 **Returns**
 
@@ -25917,7 +25917,7 @@ This function does not fail; if mutex is `null`, it will return immediately havi
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mutex.Name) | $directionIntPtr | the mutex to lock. |
+| `mutex` | `IntPtr` | the mutex to lock. |
 
 **Thread safety**
 
@@ -25947,7 +25947,7 @@ The lock is automatically taken when setting individual properties, this functio
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to lock. |
+| `props` | `uint` | the properties to lock. |
 
 **Returns**
 
@@ -25987,7 +25987,7 @@ This function does not fail; if rwlock is `null`, it will return immediately hav
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr rwlock.Name) | $directionIntPtr | the read/write lock to lock. |
+| `rwlock` | `IntPtr` | the read/write lock to lock. |
 
 **Thread safety**
 
@@ -26021,7 +26021,7 @@ This function does not fail; if rwlock is `null`, it will return immediately hav
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr rwlock.Name) | $directionIntPtr | the read/write lock to lock. |
+| `rwlock` | `IntPtr` | the read/write lock to lock. |
 
 **Thread safety**
 
@@ -26049,7 +26049,7 @@ Please note that spinlocks are dangerous if you don't know what you're doing. Pl
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& lock.Name) | $directionint | a pointer to a lock variable. |
+| `lock` | `ref int` | a pointer to a lock variable. |
 
 **Thread safety**
 
@@ -26079,7 +26079,7 @@ Not all surfaces require locking. If `MustLock(surface)` evaluates to 0, then yo
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to be locked. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to be locked. |
 
 **Returns**
 
@@ -26113,10 +26113,10 @@ You must use `SDL.UnlockTexture` to unlock the pixels and apply any changes.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to lock for access, which was created with `SDL.TextureAccess.Streaming`. |
-| $(Rect& rect.Name) | $directionSDL.Rect | an `SDL.Rect` structure representing the area to lock for access; `null` to lock the entire texture. |
-| $(IntPtr& pixels.Name) | $directionIntPtr | this is filled in with a pointer to the locked pixels, appropriately offset by the locked area. |
-| $(Int32& pitch.Name) | $directionint | this is filled in with the pitch of the locked pixels; the pitch is the length of one row in bytes. |
+| `texture` | `IntPtr` | the texture to lock for access, which was created with `SDL.TextureAccess.Streaming`. |
+| `rect` | `in SDL.Rect` | an `SDL.Rect` structure representing the area to lock for access; `null` to lock the entire texture. |
+| `pixels` | `out IntPtr` | this is filled in with a pointer to the locked pixels, appropriately offset by the locked area. |
+| `pitch` | `out int` | this is filled in with the pitch of the locked pixels; the pitch is the length of one row in bytes. |
 
 **Returns**
 
@@ -26150,10 +26150,10 @@ You must use `SDL.UnlockTexture` to unlock the pixels and apply any changes.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to lock for access, which was created with `SDL.TextureAccess.Streaming`. |
-| $(IntPtr rect.Name) | $directionIntPtr | an `SDL.Rect` structure representing the area to lock for access; `null` to lock the entire texture. |
-| $(IntPtr& pixels.Name) | $directionIntPtr | this is filled in with a pointer to the locked pixels, appropriately offset by the locked area. |
-| $(Int32& pitch.Name) | $directionint | this is filled in with the pitch of the locked pixels; the pitch is the length of one row in bytes. |
+| `texture` | `IntPtr` | the texture to lock for access, which was created with `SDL.TextureAccess.Streaming`. |
+| `rect` | `IntPtr` | an `SDL.Rect` structure representing the area to lock for access; `null` to lock the entire texture. |
+| `pixels` | `out IntPtr` | this is filled in with a pointer to the locked pixels, appropriately offset by the locked area. |
+| `pitch` | `out int` | this is filled in with the pitch of the locked pixels; the pitch is the length of one row in bytes. |
 
 **Returns**
 
@@ -26191,9 +26191,9 @@ The returned surface is freed internally after calling `SDL.UnlockTexture` or `S
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to lock for access, which must be created with `SDL.TextureAccess.Streaming`. |
-| $(Rect& rect.Name) | $directionSDL.Rect | a pointer to the rectangle to lock for access. If the rect is `null`, the entire texture will be locked. |
-| $(IntPtr& surface.Name) | $directionIntPtr | a pointer to an SDL surface of size rect. Don't assume any specific pixel content. |
+| `texture` | `IntPtr` | the texture to lock for access, which must be created with `SDL.TextureAccess.Streaming`. |
+| `rect` | `in SDL.Rect` | a pointer to the rectangle to lock for access. If the rect is `null`, the entire texture will be locked. |
+| `surface` | `out IntPtr` | a pointer to an SDL surface of size rect. Don't assume any specific pixel content. |
 
 **Returns**
 
@@ -26231,9 +26231,9 @@ The returned surface is freed internally after calling `SDL.UnlockTexture` or `S
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to lock for access, which must be created with `SDL.TextureAccess.Streaming`. |
-| $(IntPtr rect.Name) | $directionIntPtr | a pointer to the rectangle to lock for access. If the rect is `null`, the entire texture will be locked. |
-| $(IntPtr& surface.Name) | $directionIntPtr | a pointer to an SDL surface of size rect. Don't assume any specific pixel content. |
+| `texture` | `IntPtr` | the texture to lock for access, which must be created with `SDL.TextureAccess.Streaming`. |
+| `rect` | `IntPtr` | a pointer to the rectangle to lock for access. If the rect is `null`, the entire texture will be locked. |
+| `surface` | `out IntPtr` | a pointer to an SDL surface of size rect. Don't assume any specific pixel content. |
 
 **Returns**
 
@@ -26263,7 +26263,7 @@ Log a message with `SDL.LogCategory.Application` and `SDL.LogPriority.Info`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String fmt.Name) | $directionstring | a printf() style message format string. |
+| `fmt` | `string` | a printf() style message format string. |
 
 **Thread safety**
 
@@ -26289,8 +26289,8 @@ Log a message with `SDL.LogPriority.Critical`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(LogCategory category.Name) | $directionSDL.LogCategory | the category of the message. |
-| $(System.String fmt.Name) | $directionstring | a printf() style message format string. |
+| `category` | `SDL.LogCategory` | the category of the message. |
+| `fmt` | `string` | a printf() style message format string. |
 
 **Thread safety**
 
@@ -26316,8 +26316,8 @@ Log a message with `SDL.LogPriority.Debug`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(LogCategory category.Name) | $directionSDL.LogCategory | the category of the message. |
-| $(System.String message.Name) | $directionstring | a printf() style message format string. |
+| `category` | `SDL.LogCategory` | the category of the message. |
+| `message` | `string` | a printf() style message format string. |
 
 **Thread safety**
 
@@ -26343,8 +26343,8 @@ Log a message with `SDL.LogPriority.Error`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(LogCategory category.Name) | $directionSDL.LogCategory | the category of the message. |
-| $(System.String fmt.Name) | $directionstring | a printf() style message format string. |
+| `category` | `SDL.LogCategory` | the category of the message. |
+| `fmt` | `string` | a printf() style message format string. |
 
 **Thread safety**
 
@@ -26370,8 +26370,8 @@ Log a message with `SDL.LogPriority.Info`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(LogCategory category.Name) | $directionSDL.LogCategory | the category of the message. |
-| $(System.String fmt.Name) | $directionstring | a printf() style message format string. |
+| `category` | `SDL.LogCategory` | the category of the message. |
+| `fmt` | `string` | a printf() style message format string. |
 
 **Thread safety**
 
@@ -26397,9 +26397,9 @@ Log a message with the specified category and priority.
 
 | Name | Type | Description |
 |---|---|---|
-| $(LogCategory category.Name) | $directionSDL.LogCategory | the category of the message. |
-| $(LogPriority priority.Name) | $directionSDL.LogPriority | the priority of the message. |
-| $(System.String fmt.Name) | $directionstring | the priority of the message. |
+| `category` | `SDL.LogCategory` | the category of the message. |
+| `priority` | `SDL.LogPriority` | the priority of the message. |
+| `fmt` | `string` | the priority of the message. |
 
 **Thread safety**
 
@@ -26425,10 +26425,10 @@ Log a message with the specified category and priority.
 
 | Name | Type | Description |
 |---|---|---|
-| $(LogCategory category.Name) | $directionSDL.LogCategory | the category of the message. |
-| $(LogPriority priority.Name) | $directionSDL.LogPriority | the priority of the message. |
-| $(System.String fmt.Name) | $directionstring | a printf() style message format string. |
-| $(System.String[] ap.Name) | $directionstring[] | a variable argument list. |
+| `category` | `SDL.LogCategory` | the category of the message. |
+| `priority` | `SDL.LogPriority` | the priority of the message. |
+| `fmt` | `string` | a printf() style message format string. |
+| `ap` | `string[]` | a variable argument list. |
 
 **Thread safety**
 
@@ -26454,8 +26454,8 @@ Log a message with `SDL.LogPriority.Trace`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(LogCategory category.Name) | $directionSDL.LogCategory | the category of the message. |
-| $(System.String fmt.Name) | $directionstring | a printf() style message format string. |
+| `category` | `SDL.LogCategory` | the category of the message. |
+| `fmt` | `string` | a printf() style message format string. |
 
 **Thread safety**
 
@@ -26481,8 +26481,8 @@ Log a message with `SDL.LogPriority.Verbose`,
 
 | Name | Type | Description |
 |---|---|---|
-| $(LogCategory category.Name) | $directionSDL.LogCategory | the category of the message. |
-| $(System.String fmt.Name) | $directionstring | a printf() style message format string. |
+| `category` | `SDL.LogCategory` | the category of the message. |
+| `fmt` | `string` | a printf() style message format string. |
 
 **Thread safety**
 
@@ -26508,8 +26508,8 @@ Log a message with `SDL.LogPriority.Warn`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(LogCategory category.Name) | $directionSDL.LogCategory | the category of the message. |
-| $(System.String fmt.Name) | $directionstring | a printf() style message format string. |
+| `category` | `SDL.LogCategory` | the category of the message. |
+| `fmt` | `string` | a printf() style message format string. |
 
 **Thread safety**
 
@@ -26541,8 +26541,8 @@ Program startup is a surprisingly complex topic. Please see [README/main-functio
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 argc.Name) | $directionint | an ANSI-C style main function's argc. |
-| $(System.String[] argv.Name) | $directionstring[] | an ANSI-C style main function's argv. |
+| `argc` | `int` | an ANSI-C style main function's argc. |
+| `argv` | `string[]` | an ANSI-C style main function's argv. |
 
 **Returns**
 
@@ -26580,7 +26580,7 @@ If the allocation is successful, the returned pointer is guaranteed to be aligne
 
 | Name | Type | Description |
 |---|---|---|
-| $(UIntPtr size.Name) | $directionUIntPtr | the size to allocate. |
+| `size` | `UIntPtr` | the size to allocate. |
 
 **Returns**
 
@@ -26612,9 +26612,9 @@ You must unmap the transfer buffer before encoding upload commands. The memory i
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(IntPtr transferBuffer.Name) | $directionIntPtr | a transfer buffer. |
-| $(Boolean cycle.Name) | $directionbool | if `true`, cycles the transfer buffer if it is already bound. |
+| `device` | `IntPtr` | a GPU context. |
+| `transferBuffer` | `IntPtr` | a transfer buffer. |
+| `cycle` | `bool` | if `true`, cycles the transfer buffer if it is already bound. |
 
 **Returns**
 
@@ -26648,11 +26648,11 @@ If the pixel format bpp (color depth) is less than 32-bpp then the unused upper 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr format.Name) | $directionIntPtr | a pointer to `SDL.PixelFormatDetails` describing the pixel format. |
-| $(IntPtr palette.Name) | $directionIntPtr | an optional palette for indexed formats, may be `null`. |
-| $(Byte r.Name) | $directionbyte | the red component of the pixel in the range 0-255. |
-| $(Byte g.Name) | $directionbyte | the green component of the pixel in the range 0-255. |
-| $(Byte b.Name) | $directionbyte | the blue component of the pixel in the range 0-255. |
+| `format` | `IntPtr` | a pointer to `SDL.PixelFormatDetails` describing the pixel format. |
+| `palette` | `IntPtr` | an optional palette for indexed formats, may be `null`. |
+| `r` | `byte` | the red component of the pixel in the range 0-255. |
+| `g` | `byte` | the green component of the pixel in the range 0-255. |
+| `b` | `byte` | the blue component of the pixel in the range 0-255. |
 
 **Returns**
 
@@ -26688,12 +26688,12 @@ If the pixel format bpp (color depth) is less than 32-bpp then the unused upper 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr format.Name) | $directionIntPtr | a pointer to `SDL.PixelFormatDetails` describing the pixel format. |
-| $(IntPtr palette.Name) | $directionIntPtr | an optional palette for indexed formats, may be `null`. |
-| $(Byte r.Name) | $directionbyte | the red component of the pixel in the range 0-255. |
-| $(Byte g.Name) | $directionbyte | the green component of the pixel in the range 0-255. |
-| $(Byte b.Name) | $directionbyte | the blue component of the pixel in the range 0-255. |
-| $(Byte a.Name) | $directionbyte | the alpha component of the pixel in the range 0-255. |
+| `format` | `IntPtr` | a pointer to `SDL.PixelFormatDetails` describing the pixel format. |
+| `palette` | `IntPtr` | an optional palette for indexed formats, may be `null`. |
+| `r` | `byte` | the red component of the pixel in the range 0-255. |
+| `g` | `byte` | the green component of the pixel in the range 0-255. |
+| `b` | `byte` | the blue component of the pixel in the range 0-255. |
+| `a` | `byte` | the alpha component of the pixel in the range 0-255. |
 
 **Returns**
 
@@ -26731,10 +26731,10 @@ If the pixel format bpp (color depth) is less than 32-bpp then the unused upper 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the surface to use for the pixel format and palette. |
-| $(Byte r.Name) | $directionbyte | the red component of the pixel in the range 0-255. |
-| $(Byte g.Name) | $directionbyte | the green component of the pixel in the range 0-255. |
-| $(Byte b.Name) | $directionbyte | the blue component of the pixel in the range 0-255. |
+| `surface` | `IntPtr` | the surface to use for the pixel format and palette. |
+| `r` | `byte` | the red component of the pixel in the range 0-255. |
+| `g` | `byte` | the green component of the pixel in the range 0-255. |
+| `b` | `byte` | the blue component of the pixel in the range 0-255. |
 
 **Returns**
 
@@ -26772,11 +26772,11 @@ If the pixel format bpp (color depth) is less than 32-bpp then the unused upper 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the surface to use for the pixel format and palette. |
-| $(Byte r.Name) | $directionbyte | the red component of the pixel in the range 0-255. |
-| $(Byte g.Name) | $directionbyte | the green component of the pixel in the range 0-255. |
-| $(Byte b.Name) | $directionbyte | the blue component of the pixel in the range 0-255. |
-| $(Byte a.Name) | $directionbyte | the alpha component of the pixel in the range 0-255. |
+| `surface` | `IntPtr` | the surface to use for the pixel format and palette. |
+| `r` | `byte` | the red component of the pixel in the range 0-255. |
+| `g` | `byte` | the green component of the pixel in the range 0-255. |
+| `b` | `byte` | the blue component of the pixel in the range 0-255. |
+| `a` | `byte` | the alpha component of the pixel in the range 0-255. |
 
 **Returns**
 
@@ -26814,7 +26814,7 @@ When maximizing a window, whether the constraints set via `SDL.SetWindowMaximumS
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to maximize. |
+| `window` | `IntPtr` | the window to maximize. |
 
 **Returns**
 
@@ -26946,9 +26946,9 @@ Despite `c` being an `int` instead of a `char`, this only operates on bytes; `c`
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dst.Name) | $directionIntPtr | the destination memory region. Must not be `null`. |
-| $(Int32 c.Name) | $directionint | the byte value to set. |
-| $(UIntPtr len.Name) | $directionUIntPtr | the length, in bytes, to set in `dst`. |
+| `dst` | `IntPtr` | the destination memory region. Must not be `null`. |
+| `c` | `int` | the byte value to set. |
+| `len` | `UIntPtr` | the length, in bytes, to set in `dst`. |
 
 **Returns**
 
@@ -26982,7 +26982,7 @@ The returned handle can be casted directly to a NSView or UIView. To access the 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window. |
+| `window` | `IntPtr` | the window. |
 
 **Returns**
 
@@ -27014,7 +27014,7 @@ This should be called before `SDL.DestroyWindow`, if `SDL.MetalCreateView` was c
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr view.Name) | $directionIntPtr | the SDL_MetalView object. |
+| `view` | `IntPtr` | the SDL_MetalView object. |
 
 **Thread safety**
 
@@ -27040,7 +27040,7 @@ Get a pointer to the backing CAMetalLayer for the given view.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr view.Name) | $directionIntPtr | the SDL_MetalView object. |
+| `view` | `IntPtr` | the SDL_MetalView object. |
 
 **Returns**
 
@@ -27076,7 +27076,7 @@ When the window state changes, an `SDL.EventType.WindowMinimized` event will be 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to minimize. |
+| `window` | `IntPtr` | the window to minimize. |
 
 **Returns**
 
@@ -27114,11 +27114,11 @@ It is a common misconception that this function is required to write audio data 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dst.Name) | $directionIntPtr | the destination for the mixed audio. |
-| $(IntPtr src.Name) | $directionIntPtr | the source audio buffer to be mixed. |
-| $(AudioFormat format.Name) | $directionSDL.AudioFormat | the `SDL.AudioFormat` structure representing the desired audio format. |
-| $(UInt32 len.Name) | $directionuint | the length of the audio buffer in bytes. |
-| $(Single volume.Name) | $directionfloat | ranges from 0.0 - 1.0, and should be set to 1.0 for full audio volume. |
+| `dst` | `IntPtr` | the destination for the mixed audio. |
+| `src` | `IntPtr` | the source audio buffer to be mixed. |
+| `format` | `SDL.AudioFormat` | the `SDL.AudioFormat` structure representing the desired audio format. |
+| `len` | `uint` | the length of the audio buffer in bytes. |
+| `volume` | `float` | ranges from 0.0 - 1.0, and should be set to 1.0 for full audio volume. |
 
 **Returns**
 
@@ -27150,7 +27150,7 @@ This only converts whole numbers, not fractional milliseconds.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt64 ms.Name) | $directionulong | the number of milliseconds to convert. |
+| `ms` | `ulong` | the number of milliseconds to convert. |
 
 **Returns**
 
@@ -27176,7 +27176,7 @@ Evaluates to `true` if the surface needs to be locked before access.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Surface s.Name) | $directionSDL.Surface |  |
+| `s` | `SDL.Surface` |  |
 
 **Since:** This macro is available since SDL 3.2.0
 
@@ -27200,7 +27200,7 @@ This performs a division, so the results can be dramatically different if `ns` i
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt64 ns.Name) | $directionulong | the number of nanoseconds to convert. |
+| `ns` | `ulong` | the number of nanoseconds to convert. |
 
 **Returns**
 
@@ -27232,7 +27232,7 @@ This performs a division, so the results can be dramatically different if `ns` i
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt64 ns.Name) | $directionulong | the number of nanoseconds to convert. |
+| `ns` | `ulong` | the number of nanoseconds to convert. |
 
 **Returns**
 
@@ -27264,7 +27264,7 @@ This performs a division, so the results can be dramatically different if `ns` i
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt64 ns.Name) | $directionulong | the number of nanoseconds to convert. |
+| `ns` | `ulong` | the number of nanoseconds to convert. |
 
 **Returns**
 
@@ -27466,8 +27466,8 @@ When done with an audio device, possibly at the end of the app's life, one shoul
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 devid.Name) | $directionuint | the device instance id to open, or `SDL.AudioDeviceDefaultPlayback` or `SDL.AudioDeviceDefaultRecording` for the most reasonable default device. |
-| $(AudioSpec& spec.Name) | $directionSDL.AudioSpec | the requested device configuration. Can be `null` to use reasonable defaults. |
+| `devid` | `uint` | the device instance id to open, or `SDL.AudioDeviceDefaultPlayback` or `SDL.AudioDeviceDefaultRecording` for the most reasonable default device. |
+| `spec` | `in SDL.AudioSpec` | the requested device configuration. Can be `null` to use reasonable defaults. |
 
 **Returns**
 
@@ -27515,8 +27515,8 @@ When done with an audio device, possibly at the end of the app's life, one shoul
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 devid.Name) | $directionuint | the device instance id to open, or `SDL.AudioDeviceDefaultPlayback` or `SDL.AudioDeviceDefaultRecording` for the most reasonable default device. |
-| $(IntPtr spec.Name) | $directionIntPtr | the requested device configuration. Can be `null` to use reasonable defaults. |
+| `devid` | `uint` | the device instance id to open, or `SDL.AudioDeviceDefaultPlayback` or `SDL.AudioDeviceDefaultRecording` for the most reasonable default device. |
+| `spec` | `IntPtr` | the requested device configuration. Can be `null` to use reasonable defaults. |
 
 **Returns**
 
@@ -27564,10 +27564,10 @@ Destroying the returned stream with `SDL.DestroyAudioStream` will also close the
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 devid.Name) | $directionuint | an audio device to open, or `SDL.AudioDeviceDefaultPlayback` or `SDL.AudioDeviceDefaultRecording`. |
-| $(AudioSpec& spec.Name) | $directionSDL.AudioSpec | the audio stream's data format. Can be `null`. |
-| $(AudioStreamCallback callback.Name) | $directionSDL.AudioStreamCallback | a callback where the app will provide new data for playback, or receive new data for recording. Can be `null`, in which case the app will need to call `SDL.PutAudioStreamData` or `SDL.GetAudioStreamData` as necessary. |
-| $(IntPtr userdata.Name) | $directionIntPtr | app-controlled pointer passed to callback. Can be `null`. Ignored if callback is `null`. |
+| `devid` | `uint` | an audio device to open, or `SDL.AudioDeviceDefaultPlayback` or `SDL.AudioDeviceDefaultRecording`. |
+| `spec` | `in SDL.AudioSpec` | the audio stream's data format. Can be `null`. |
+| `callback` | `SDL.AudioStreamCallback` | a callback where the app will provide new data for playback, or receive new data for recording. Can be `null`, in which case the app will need to call `SDL.PutAudioStreamData` or `SDL.GetAudioStreamData` as necessary. |
+| `userdata` | `IntPtr` | app-controlled pointer passed to callback. Can be `null`. Ignored if callback is `null`. |
 
 **Returns**
 
@@ -27615,10 +27615,10 @@ Destroying the returned stream with `SDL.DestroyAudioStream` will also close the
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 devid.Name) | $directionuint | an audio device to open, or `SDL.AudioDeviceDefaultPlayback` or `SDL.AudioDeviceDefaultRecording`. |
-| $(IntPtr spec.Name) | $directionIntPtr | the audio stream's data format. Can be `null`. |
-| $(AudioStreamCallback callback.Name) | $directionSDL.AudioStreamCallback | a callback where the app will provide new data for playback, or receive new data for recording. Can be `null`, in which case the app will need to call `SDL.PutAudioStreamData` or `SDL.GetAudioStreamData` as necessary. |
-| $(IntPtr userdata.Name) | $directionIntPtr | app-controlled pointer passed to callback. Can be `null`. Ignored if callback is `null`. |
+| `devid` | `uint` | an audio device to open, or `SDL.AudioDeviceDefaultPlayback` or `SDL.AudioDeviceDefaultRecording`. |
+| `spec` | `IntPtr` | the audio stream's data format. Can be `null`. |
+| `callback` | `SDL.AudioStreamCallback` | a callback where the app will provide new data for playback, or receive new data for recording. Can be `null`, in which case the app will need to call `SDL.PutAudioStreamData` or `SDL.GetAudioStreamData` as necessary. |
+| `userdata` | `IntPtr` | app-controlled pointer passed to callback. Can be `null`. Ignored if callback is `null`. |
 
 **Returns**
 
@@ -27658,8 +27658,8 @@ Note that the camera is not usable until the user approves its use! On some plat
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the camera device instance ID. |
-| $(CameraSpec& spec.Name) | $directionSDL.CameraSpec | the desired format for data the device will provide. Can be `null`. |
+| `instanceId` | `uint` | the camera device instance ID. |
+| `spec` | `in SDL.CameraSpec` | the desired format for data the device will provide. Can be `null`. |
 
 **Returns**
 
@@ -27699,8 +27699,8 @@ Note that the camera is not usable until the user approves its use! On some plat
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the camera device instance ID. |
-| $(IntPtr spec.Name) | $directionIntPtr | the desired format for data the device will provide. Can be `null`. |
+| `instanceId` | `uint` | the camera device instance ID. |
+| `spec` | `IntPtr` | the desired format for data the device will provide. Can be `null`. |
 
 **Returns**
 
@@ -27732,7 +27732,7 @@ This is provided for development and tools. Portable applications should use `SD
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String path.Name) | $directionstring | the base path prepended to all storage paths, or `null` for no base path. |
+| `path` | `string` | the base path prepended to all storage paths, or `null` for no base path. |
 
 **Returns**
 
@@ -27758,7 +27758,7 @@ Open a gamepad for use.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceID.Name) | $directionuint | the joystick instance ID. |
+| `instanceID` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -27792,7 +27792,7 @@ When opening a haptic device, its gain will be set to maximum and autocenter wil
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 instanceId.Name) | $directionint | the haptic device instance ID. |
+| `instanceId` | `int` | the haptic device instance ID. |
 
 **Returns**
 
@@ -27822,7 +27822,7 @@ When opened from a joystick you should first close the haptic device before clos
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the SDL_Joystick to create a haptic device from. |
+| `joystick` | `IntPtr` | the SDL_Joystick to create a haptic device from. |
 
 **Returns**
 
@@ -27872,8 +27872,8 @@ This function makes a copy of `iface` and the caller does not need to keep it ar
 
 | Name | Type | Description |
 |---|---|---|
-| $(IOStreamInterface& iface.Name) | $directionSDL.IOStreamInterface | the interface that implements this SDL_IOStream, initialized using `SDL.InitInterface`. |
-| $(IntPtr userdata.Name) | $directionIntPtr | the pointer that will be passed to the interface functions. |
+| `iface` | `in SDL.IOStreamInterface` | the interface that implements this SDL_IOStream, initialized using `SDL.InitInterface`. |
+| `userdata` | `IntPtr` | the pointer that will be passed to the interface functions. |
 
 **Returns**
 
@@ -27901,7 +27901,7 @@ The joystick subsystem must be initialized before a joystick can be opened for u
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceId.Name) | $directionuint | the joystick instance ID. |
+| `instanceId` | `uint` | the joystick instance ID. |
 
 **Returns**
 
@@ -27931,7 +27931,7 @@ Open a sensor for use.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 instanceID.Name) | $directionint | the sensor instance ID. |
+| `instanceID` | `int` | the sensor instance ID. |
 
 **Returns**
 
@@ -27961,8 +27961,8 @@ This function makes a copy of `iface` and the caller does not need to keep it ar
 
 | Name | Type | Description |
 |---|---|---|
-| $(StorageInterface& iface.Name) | $directionSDL.StorageInterface | the interface that implements this storage, initialized using `SDL.InitInterface`. |
-| $(IntPtr userdata.Name) | $directionIntPtr | the pointer that will be passed to the interface functions. |
+| `iface` | `in SDL.StorageInterface` | the interface that implements this storage, initialized using `SDL.InitInterface`. |
+| `userdata` | `IntPtr` | the pointer that will be passed to the interface functions. |
 
 **Returns**
 
@@ -27988,8 +27988,8 @@ Opens up a read-only container for the application's filesystem. By default, `SD
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String override.Name) | $directionstring | a path to override the backend's default title root. |
-| $(UInt32 props.Name) | $directionuint | a property list that may contain backend-specific information. |
+| `override` | `string` | a path to override the backend's default title root. |
+| `props` | `uint` | a property list that may contain backend-specific information. |
 
 **Returns**
 
@@ -28023,7 +28023,7 @@ All this to say: this function can be useful, but you should definitely test it 
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String url.Name) | $directionstring | a valid URL/URI to open. Use `file:///full/path/to/file` for local files, if supported. |
+| `url` | `string` | a valid URL/URI to open. Use `file:///full/path/to/file` for local files, if supported. |
 
 **Returns**
 
@@ -28055,9 +28055,9 @@ While title storage can generally be kept open throughout runtime, user storage 
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String org.Name) | $directionstring | the name of your organization. |
-| $(System.String app.Name) | $directionstring | the name of your application. |
-| $(UInt32 props.Name) | $directionuint | a property list that may contain backend-specific information. |
+| `org` | `string` | the name of your organization. |
+| `app` | `string` | the name of your application. |
+| `props` | `uint` | a property list that may contain backend-specific information. |
 
 **Returns**
 
@@ -28119,7 +28119,7 @@ Physical devices can not be paused or unpaused, only logical devices created thr
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 devid.Name) | $directionuint | a device opened by `SDL.OpenAudioDevice`. |
+| `devid` | `uint` | a device opened by `SDL.OpenAudioDevice`. |
 
 **Returns**
 
@@ -28153,7 +28153,7 @@ Pausing a device can be useful to halt all audio without unbinding all the audio
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the audio stream associated with the audio device to pause. |
+| `stream` | `IntPtr` | the audio stream associated with the audio device to pause. |
 
 **Returns**
 
@@ -28187,7 +28187,7 @@ Do not modify the effects nor add new ones while the device is paused. That can 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | the SDL_Haptic device to pause. |
+| `haptic` | `IntPtr` | the SDL_Haptic device to pause. |
 
 **Returns**
 
@@ -28221,11 +28221,11 @@ You may have to call `SDL.PumpEvents` before calling this function. Otherwise, t
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr events.Name) | $directionIntPtr | destination buffer for the retrieved events, may be `null` to leave the events in the queue and return the number of events that would have been stored. |
-| $(Int32 numevents.Name) | $directionint | if action is `SDL.EventAction.AddEvent`, the number of events to add back to the event queue; if action is `SDL.EventAction.PeekEvent` or `SDL.EventAction.GetEvent`, the maximum number of events to retrieve. |
-| $(EventAction action.Name) | $directionSDL.EventAction | action to take; see Remarks for details. |
-| $(UInt32 minType.Name) | $directionuint | minimum value of the event type to be considered; `SDL.EventType.First` is a safe choice. |
-| $(UInt32 maxType.Name) | $directionuint | maximum value of the event type to be considered; `SDL.EventType.Last` is a safe choice. |
+| `events` | `IntPtr` | destination buffer for the retrieved events, may be `null` to leave the events in the queue and return the number of events that would have been stored. |
+| `numevents` | `int` | if action is `SDL.EventAction.AddEvent`, the number of events to add back to the event queue; if action is `SDL.EventAction.PeekEvent` or `SDL.EventAction.GetEvent`, the maximum number of events to retrieve. |
+| `action` | `SDL.EventAction` | action to take; see Remarks for details. |
+| `minType` | `uint` | minimum value of the event type to be considered; `SDL.EventType.First` is a safe choice. |
+| `maxType` | `uint` | maximum value of the event type to be considered; `SDL.EventType.Last` is a safe choice. |
 
 **Returns**
 
@@ -28263,11 +28263,11 @@ You may have to call `SDL.PumpEvents` before calling this function. Otherwise, t
 
 | Name | Type | Description |
 |---|---|---|
-| $(Event[] events.Name) | $directionSDL.Event[] | destination buffer for the retrieved events, may be `null` to leave the events in the queue and return the number of events that would have been stored. |
-| $(Int32 numevents.Name) | $directionint | if action is `SDL.EventAction.AddEvent`, the number of events to add back to the event queue; if action is `SDL.EventAction.PeekEvent` or `SDL.EventAction.GetEvent`, the maximum number of events to retrieve. |
-| $(EventAction action.Name) | $directionSDL.EventAction | action to take; see [[#action\|Remarks]] for details. |
-| $(UInt32 minType.Name) | $directionuint | minimum value of the event type to be considered; `SDL.EventType.First` is a safe choice. |
-| $(UInt32 maxType.Name) | $directionuint | maximum value of the event type to be considered; `SDL.EventType.Last` is a safe choice. |
+| `events` | `SDL.Event[]` | destination buffer for the retrieved events, may be `null` to leave the events in the queue and return the number of events that would have been stored. |
+| `numevents` | `int` | if action is `SDL.EventAction.AddEvent`, the number of events to add back to the event queue; if action is `SDL.EventAction.PeekEvent` or `SDL.EventAction.GetEvent`, the maximum number of events to retrieve. |
+| `action` | `SDL.EventAction` | action to take; see [[#action\|Remarks]] for details. |
+| `minType` | `uint` | minimum value of the event type to be considered; `SDL.EventType.First` is a safe choice. |
+| `maxType` | `uint` | maximum value of the event type to be considered; `SDL.EventType.Last` is a safe choice. |
 
 **Returns**
 
@@ -28291,11 +28291,11 @@ public static int PeepEvents(Span<SDL.Event> events, int numevents, SDL.EventAct
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.Span`1[SDL3.SDL+Event] events.Name) | $directionSpan<SDL.Event> |  |
-| $(Int32 numevents.Name) | $directionint |  |
-| $(EventAction action.Name) | $directionSDL.EventAction |  |
-| $(UInt32 minType.Name) | $directionuint |  |
-| $(UInt32 maxType.Name) | $directionuint |  |
+| `events` | `Span<SDL.Event>` |  |
+| `numevents` | `int` |  |
+| `action` | `SDL.EventAction` |  |
+| `minType` | `uint` |  |
+| `maxType` | `uint` |  |
 
 **XML member id:** `M:SDL3.SDL.PeepEvents(System.Span{SDL3.SDL.Event},System.Int32,SDL3.SDL.EventAction,System.UInt32,System.UInt32)`
 
@@ -28313,7 +28313,7 @@ This macro is generally not needed directly by an app, which should use specific
 
 | Name | Type | Description |
 |---|---|---|
-| $(PixelFormat x.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` to check. |
+| `x` | `SDL.PixelFormat` | an `SDL.PixelFormat` to check. |
 
 **Returns**
 
@@ -28341,7 +28341,7 @@ This is usually a value from the `SDL.PackedLayout` enumeration, or zero if a la
 
 | Name | Type | Description |
 |---|---|---|
-| $(PixelFormat x.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` to check. |
+| `x` | `SDL.PixelFormat` | an `SDL.PixelFormat` to check. |
 
 **Returns**
 
@@ -28369,7 +28369,7 @@ This is usually a value from the `SDL.BitmapOrder`, `SDL.PackedOrder`, or `SDL.A
 
 | Name | Type | Description |
 |---|---|---|
-| $(PixelFormat x.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` to check. |
+| `x` | `SDL.PixelFormat` | an `SDL.PixelFormat` to check. |
 
 **Returns**
 
@@ -28399,9 +28399,9 @@ Run a simple rumble effect on a haptic device.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | the haptic device to play the rumble effect on. |
-| $(Single strength.Name) | $directionfloat | strength of the rumble to play as a 0-1 float value. |
-| $(UInt32 length.Name) | $directionuint | length of the rumble to play in milliseconds. |
+| `haptic` | `IntPtr` | the haptic device to play the rumble effect on. |
+| `strength` | `float` | strength of the rumble to play as a 0-1 float value. |
+| `length` | `uint` | length of the rumble to play in milliseconds. |
 
 **Returns**
 
@@ -28423,8 +28423,8 @@ Converts a block of unmanaged memory pointed to by an `System.IntPtr` into an ar
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr pointer.Name) | $directionIntPtr | A pointer to the start of the unmanaged memory block containing the array of pointers. If is `System.IntPtr.Zero`, the method returns . |
-| $(Int32 size.Name) | $directionint | The number of `System.IntPtr` elements in the array. If is 0, the method returns an empty array. |
+| `pointer` | `IntPtr` | A pointer to the start of the unmanaged memory block containing the array of pointers. If is `System.IntPtr.Zero`, the method returns . |
+| `size` | `int` | The number of `System.IntPtr` elements in the array. If is 0, the method returns an empty array. |
 
 **Returns**
 
@@ -28452,7 +28452,7 @@ Converts a unmanaged pointer to an UTF-8 string
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr pointer.Name) | $directionIntPtr |  |
+| `pointer` | `IntPtr` |  |
 
 **XML member id:** `M:SDL3.SDL.PointerToString(System.IntPtr)`
 
@@ -28468,8 +28468,8 @@ Converts an unmanaged array of pointers to `null`-terminated UTF-8 strings, repr
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr pointer.Name) | $directionIntPtr | A pointer to the start of an unmanaged array of pointers, where each pointer refers to a `null`-terminated UTF-8 string. The size of the array is determined by the parameter. If is `System.IntPtr.Zero`, the method returns . |
-| $(Int32 size.Name) | $directionint | The number of strings in the unmanaged array. If is zero, the method returns an empty array. |
+| `pointer` | `IntPtr` | A pointer to the start of an unmanaged array of pointers, where each pointer refers to a `null`-terminated UTF-8 string. The size of the array is determined by the parameter. If is `System.IntPtr.Zero`, the method returns . |
+| `size` | `int` | The number of strings in the unmanaged array. If is zero, the method returns an empty array. |
 
 **Returns**
 
@@ -28499,7 +28499,7 @@ Converts an unmanaged array of `null`-terminated UTF-8 strings, represented as a
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr pointer.Name) | $directionIntPtr | A pointer to the start of an unmanaged array of pointers, where each pointer refers to a `null`-terminated UTF-8 string. The array is terminated by a `System.IntPtr.Zero`. If is `System.IntPtr.Zero`, the method returns . |
+| `pointer` | `IntPtr` | A pointer to the start of an unmanaged array of pointers, where each pointer refers to a `null`-terminated UTF-8 string. The array is terminated by a `System.IntPtr.Zero`. If is `System.IntPtr.Zero`, the method returns . |
 
 **Returns**
 
@@ -28529,7 +28529,7 @@ Converts a pointer to a structure of type .
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr pointer.Name) | $directionIntPtr | The `System.IntPtr` representing the memory address of the structure. |
+| `pointer` | `IntPtr` | The `System.IntPtr` representing the memory address of the structure. |
 
 **Returns**
 
@@ -28553,8 +28553,8 @@ Converts an unmanaged array of pointers (or raw memory) to a managed array of st
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr pointer.Name) | $directionIntPtr | A pointer to the start of an unmanaged block of memory. This block should contain a sequence of structures or a series of pointers to structures. If is `System.IntPtr.Zero` or invalid, the method will return . |
-| $(Int32 count.Name) | $directionint | The number of structures in the unmanaged memory block. If is zero, the method will return an empty array. If is negative, the method will return . |
+| `pointer` | `IntPtr` | A pointer to the start of an unmanaged block of memory. This block should contain a sequence of structures or a series of pointers to structures. If is `System.IntPtr.Zero` or invalid, the method will return . |
+| `count` | `int` | The number of structures in the unmanaged memory block. If is zero, the method will return an empty array. If is negative, the method will return . |
 
 **Returns**
 
@@ -28586,8 +28586,8 @@ Note that this is a forced-inline function in a header, and not a public API fun
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.Nullable`1[SDL3.SDL+Point]& p.Name) | $directionSDL.Point? | the point to test. |
-| $(System.Nullable`1[SDL3.SDL+Rect]& r.Name) | $directionSDL.Rect? | the rectangle to test. |
+| `p` | `in SDL.Point?` | the point to test. |
+| `r` | `in SDL.Rect?` | the rectangle to test. |
 
 **Returns**
 
@@ -28621,8 +28621,8 @@ Note that this is a forced-inline function in a header, and not a public API fun
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.Nullable`1[SDL3.SDL+FPoint]& p.Name) | $directionSDL.FPoint? | the point to test. |
-| $(System.Nullable`1[SDL3.SDL+FRect]& r.Name) | $directionSDL.FRect? | the rectangle to test. |
+| `p` | `in SDL.FPoint?` | the point to test. |
+| `r` | `in SDL.FRect?` | the rectangle to test. |
 
 **Returns**
 
@@ -28671,7 +28671,7 @@ Note that Windows (and possibly other platforms) has a quirk about how it handle
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr event.Name) | $directionIntPtr | the `SDL.Event` structure to be filled with the next event from the queue, or `null`. |
+| `event` | `IntPtr` | the `SDL.Event` structure to be filled with the next event from the queue, or `null`. |
 
 **Returns**
 
@@ -28722,7 +28722,7 @@ Note that Windows (and possibly other platforms) has a quirk about how it handle
 
 | Name | Type | Description |
 |---|---|---|
-| $(Event& event.Name) | $directionSDL.Event | the `SDL.Event` structure to be filled with the next event from the queue, or `null`. |
+| `event` | `out SDL.Event` | the `SDL.Event` structure to be filled with the next event from the queue, or `null`. |
 
 **Returns**
 
@@ -28752,7 +28752,7 @@ Ends the most-recently pushed debug group. On Direct3D 12, using `SDL.PopGPUDebu
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command buffer. |
+| `commandBuffer` | `IntPtr` | a command buffer. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -28776,15 +28776,15 @@ This is safe to use with src == dst, but not for other overlapping areas.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint | the width of the block to convert, in pixels. |
-| $(Int32 height.Name) | $directionint | the height of the block to convert, in pixels. |
-| $(PixelFormat srcFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `src` pixels format. |
-| $(Byte[] src.Name) | $directionbyte[] | a pointer to the source pixels. |
-| $(Int32 srcPitch.Name) | $directionint | the pitch of the source pixels, in bytes. |
-| $(PixelFormat dstFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `dst` pixels format. |
-| $(IntPtr dst.Name) | $directionIntPtr | a pointer to be filled in with premultiplied pixel data. |
-| $(Int32 dstPitch.Name) | $directionint | the pitch of the destination pixels, in bytes. |
-| $(Boolean linear.Name) | $directionbool | `true` to convert from sRGB to linear space for the alpha multiplication, `false` to do multiplication in sRGB space. |
+| `width` | `int` | the width of the block to convert, in pixels. |
+| `height` | `int` | the height of the block to convert, in pixels. |
+| `srcFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `src` pixels format. |
+| `src` | `byte[]` | a pointer to the source pixels. |
+| `srcPitch` | `int` | the pitch of the source pixels, in bytes. |
+| `dstFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `dst` pixels format. |
+| `dst` | `IntPtr` | a pointer to be filled in with premultiplied pixel data. |
+| `dstPitch` | `int` | the pitch of the destination pixels, in bytes. |
+| `linear` | `bool` | `true` to convert from sRGB to linear space for the alpha multiplication, `false` to do multiplication in sRGB space. |
 
 **Returns**
 
@@ -28816,15 +28816,15 @@ This is safe to use with src == dst, but not for other overlapping areas.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint | the width of the block to convert, in pixels. |
-| $(Int32 height.Name) | $directionint | the height of the block to convert, in pixels. |
-| $(PixelFormat srcFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `src` pixels format. |
-| $(Byte[] src.Name) | $directionbyte[] | a pointer to the source pixels. |
-| $(Int32 srcPitch.Name) | $directionint | the pitch of the source pixels, in bytes. |
-| $(PixelFormat dstFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `dst` pixels format. |
-| $(Byte[]& dst.Name) | $directionbyte[] | a pointer to be filled in with premultiplied pixel data. |
-| $(Int32 dstPitch.Name) | $directionint | the pitch of the destination pixels, in bytes. |
-| $(Boolean linear.Name) | $directionbool | `true` to convert from sRGB to linear space for the alpha multiplication, `false` to do multiplication in sRGB space. |
+| `width` | `int` | the width of the block to convert, in pixels. |
+| `height` | `int` | the height of the block to convert, in pixels. |
+| `srcFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `src` pixels format. |
+| `src` | `byte[]` | a pointer to the source pixels. |
+| `srcPitch` | `int` | the pitch of the source pixels, in bytes. |
+| `dstFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `dst` pixels format. |
+| `dst` | `out byte[]` | a pointer to be filled in with premultiplied pixel data. |
+| `dstPitch` | `int` | the pitch of the destination pixels, in bytes. |
+| `linear` | `bool` | `true` to convert from sRGB to linear space for the alpha multiplication, `false` to do multiplication in sRGB space. |
 
 **Returns**
 
@@ -28856,15 +28856,15 @@ This is safe to use with src == dst, but not for other overlapping areas.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint | the width of the block to convert, in pixels. |
-| $(Int32 height.Name) | $directionint | the height of the block to convert, in pixels. |
-| $(PixelFormat srcFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `src` pixels format. |
-| $(IntPtr src.Name) | $directionIntPtr | a pointer to the source pixels. |
-| $(Int32 srcPitch.Name) | $directionint | the pitch of the source pixels, in bytes. |
-| $(PixelFormat dstFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `dst` pixels format. |
-| $(IntPtr dst.Name) | $directionIntPtr | a pointer to be filled in with premultiplied pixel data. |
-| $(Int32 dstPitch.Name) | $directionint | the pitch of the destination pixels, in bytes. |
-| $(Boolean linear.Name) | $directionbool | `true` to convert from sRGB to linear space for the alpha multiplication, `false` to do multiplication in sRGB space. |
+| `width` | `int` | the width of the block to convert, in pixels. |
+| `height` | `int` | the height of the block to convert, in pixels. |
+| `srcFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `src` pixels format. |
+| `src` | `IntPtr` | a pointer to the source pixels. |
+| `srcPitch` | `int` | the pitch of the source pixels, in bytes. |
+| `dstFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `dst` pixels format. |
+| `dst` | `IntPtr` | a pointer to be filled in with premultiplied pixel data. |
+| `dstPitch` | `int` | the pitch of the destination pixels, in bytes. |
+| `linear` | `bool` | `true` to convert from sRGB to linear space for the alpha multiplication, `false` to do multiplication in sRGB space. |
 
 **Returns**
 
@@ -28896,15 +28896,15 @@ This is safe to use with src == dst, but not for other overlapping areas.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint | the width of the block to convert, in pixels. |
-| $(Int32 height.Name) | $directionint | the height of the block to convert, in pixels. |
-| $(PixelFormat srcFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `src` pixels format. |
-| $(IntPtr src.Name) | $directionIntPtr | a pointer to the source pixels. |
-| $(Int32 srcPitch.Name) | $directionint | the pitch of the source pixels, in bytes. |
-| $(PixelFormat dstFormat.Name) | $directionSDL.PixelFormat | an `SDL.PixelFormat` value of the `dst` pixels format. |
-| $(Byte[]& dst.Name) | $directionbyte[] | a pointer to be filled in with premultiplied pixel data. |
-| $(Int32 dstPitch.Name) | $directionint | the pitch of the destination pixels, in bytes. |
-| $(Boolean linear.Name) | $directionbool | `true` to convert from sRGB to linear space for the alpha multiplication, `false` to do multiplication in sRGB space. |
+| `width` | `int` | the width of the block to convert, in pixels. |
+| `height` | `int` | the height of the block to convert, in pixels. |
+| `srcFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `src` pixels format. |
+| `src` | `IntPtr` | a pointer to the source pixels. |
+| `srcPitch` | `int` | the pitch of the source pixels, in bytes. |
+| `dstFormat` | `SDL.PixelFormat` | an `SDL.PixelFormat` value of the `dst` pixels format. |
+| `dst` | `out byte[]` | a pointer to be filled in with premultiplied pixel data. |
+| `dstPitch` | `int` | the pitch of the destination pixels, in bytes. |
+| `linear` | `bool` | `true` to convert from sRGB to linear space for the alpha multiplication, `false` to do multiplication in sRGB space. |
 
 **Returns**
 
@@ -28928,15 +28928,15 @@ public static bool PremultiplyAlpha(int width, int height, SDL.PixelFormat srcFo
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint |  |
-| $(Int32 height.Name) | $directionint |  |
-| $(PixelFormat srcFormat.Name) | $directionSDL.PixelFormat |  |
-| $(IntPtr src.Name) | $directionIntPtr |  |
-| $(Int32 srcPitch.Name) | $directionint |  |
-| $(PixelFormat dstFormat.Name) | $directionSDL.PixelFormat |  |
-| $(System.Span`1[System.Byte] dst.Name) | $directionSpan<byte> |  |
-| $(Int32 dstPitch.Name) | $directionint |  |
-| $(Boolean linear.Name) | $directionbool |  |
+| `width` | `int` |  |
+| `height` | `int` |  |
+| `srcFormat` | `SDL.PixelFormat` |  |
+| `src` | `IntPtr` |  |
+| `srcPitch` | `int` |  |
+| `dstFormat` | `SDL.PixelFormat` |  |
+| `dst` | `Span<byte>` |  |
+| `dstPitch` | `int` |  |
+| `linear` | `bool` |  |
 
 **XML member id:** `M:SDL3.SDL.PremultiplyAlpha(System.Int32,System.Int32,SDL3.SDL.PixelFormat,System.IntPtr,System.Int32,SDL3.SDL.PixelFormat,System.Span{System.Byte},System.Int32,System.Boolean)`
 
@@ -28950,15 +28950,15 @@ public static bool PremultiplyAlpha(int width, int height, SDL.PixelFormat srcFo
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint |  |
-| $(Int32 height.Name) | $directionint |  |
-| $(PixelFormat srcFormat.Name) | $directionSDL.PixelFormat |  |
-| $(System.ReadOnlySpan`1[System.Byte] src.Name) | $directionReadOnlySpan<byte> |  |
-| $(Int32 srcPitch.Name) | $directionint |  |
-| $(PixelFormat dstFormat.Name) | $directionSDL.PixelFormat |  |
-| $(IntPtr dst.Name) | $directionIntPtr |  |
-| $(Int32 dstPitch.Name) | $directionint |  |
-| $(Boolean linear.Name) | $directionbool |  |
+| `width` | `int` |  |
+| `height` | `int` |  |
+| `srcFormat` | `SDL.PixelFormat` |  |
+| `src` | `ReadOnlySpan<byte>` |  |
+| `srcPitch` | `int` |  |
+| `dstFormat` | `SDL.PixelFormat` |  |
+| `dst` | `IntPtr` |  |
+| `dstPitch` | `int` |  |
+| `linear` | `bool` |  |
 
 **XML member id:** `M:SDL3.SDL.PremultiplyAlpha(System.Int32,System.Int32,SDL3.SDL.PixelFormat,System.ReadOnlySpan{System.Byte},System.Int32,SDL3.SDL.PixelFormat,System.IntPtr,System.Int32,System.Boolean)`
 
@@ -28972,15 +28972,15 @@ public static bool PremultiplyAlpha(int width, int height, SDL.PixelFormat srcFo
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 width.Name) | $directionint |  |
-| $(Int32 height.Name) | $directionint |  |
-| $(PixelFormat srcFormat.Name) | $directionSDL.PixelFormat |  |
-| $(System.ReadOnlySpan`1[System.Byte] src.Name) | $directionReadOnlySpan<byte> |  |
-| $(Int32 srcPitch.Name) | $directionint |  |
-| $(PixelFormat dstFormat.Name) | $directionSDL.PixelFormat |  |
-| $(System.Span`1[System.Byte] dst.Name) | $directionSpan<byte> |  |
-| $(Int32 dstPitch.Name) | $directionint |  |
-| $(Boolean linear.Name) | $directionbool |  |
+| `width` | `int` |  |
+| `height` | `int` |  |
+| `srcFormat` | `SDL.PixelFormat` |  |
+| `src` | `ReadOnlySpan<byte>` |  |
+| `srcPitch` | `int` |  |
+| `dstFormat` | `SDL.PixelFormat` |  |
+| `dst` | `Span<byte>` |  |
+| `dstPitch` | `int` |  |
+| `linear` | `bool` |  |
 
 **XML member id:** `M:SDL3.SDL.PremultiplyAlpha(System.Int32,System.Int32,SDL3.SDL.PixelFormat,System.ReadOnlySpan{System.Byte},System.Int32,SDL3.SDL.PixelFormat,System.Span{System.Byte},System.Int32,System.Boolean)`
 
@@ -29002,8 +29002,8 @@ This is safe to use with src == dst, but not for other overlapping areas.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the surface to modify. |
-| $(Boolean linear.Name) | $directionbool | `true` to convert from sRGB to linear space for the alpha multiplication, `false` to do multiplication in sRGB space. |
+| `surface` | `IntPtr` | the surface to modify. |
+| `linear` | `bool` | `true` to convert from sRGB to linear space for the alpha multiplication, `false` to do multiplication in sRGB space. |
 
 **Returns**
 
@@ -29065,7 +29065,7 @@ For pushing application-specific events, please use `SDL.RegisterEvents` to get 
 
 | Name | Type | Description |
 |---|---|---|
-| $(Event& event.Name) | $directionSDL.Event | the `SDL.Event` to be added to the queue. |
+| `event` | `ref SDL.Event` | the `SDL.Event` to be added to the queue. |
 
 **Returns**
 
@@ -29097,10 +29097,10 @@ Subsequent draw calls will use this uniform data.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command buffer. |
-| $(UInt32 slotIndex.Name) | $directionuint | the uniform slot to push data to. |
-| $(Byte[] data.Name) | $directionbyte[] | client data to write. |
-| $(UInt32 length.Name) | $directionuint | the length of the data to write. |
+| `commandBuffer` | `IntPtr` | a command buffer. |
+| `slotIndex` | `uint` | the uniform slot to push data to. |
+| `data` | `byte[]` | client data to write. |
+| `length` | `uint` | the length of the data to write. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -29126,10 +29126,10 @@ The data being pushed must respect std140 layout conventions. In practical terms
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command buffer. |
-| $(UInt32 slotIndex.Name) | $directionuint | the uniform slot to push data to. |
-| $(IntPtr data.Name) | $directionIntPtr | client data to write. |
-| $(UInt32 length.Name) | $directionuint | the length of the data to write. |
+| `commandBuffer` | `IntPtr` | a command buffer. |
+| `slotIndex` | `uint` | the uniform slot to push data to. |
+| `data` | `IntPtr` | client data to write. |
+| `length` | `uint` | the length of the data to write. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -29145,10 +29145,10 @@ public static void PushGPUComputeUniformData(IntPtr commandBuffer, uint slotInde
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr |  |
-| $(UInt32 slotIndex.Name) | $directionuint |  |
-| $(System.ReadOnlySpan`1[System.Byte] data.Name) | $directionReadOnlySpan<byte> |  |
-| $(UInt32 length.Name) | $directionuint |  |
+| `commandBuffer` | `IntPtr` |  |
+| `slotIndex` | `uint` |  |
+| `data` | `ReadOnlySpan<byte>` |  |
+| `length` | `uint` |  |
 
 **XML member id:** `M:SDL3.SDL.PushGPUComputeUniformData(System.IntPtr,System.UInt32,System.ReadOnlySpan{System.Byte},System.UInt32)`
 
@@ -29176,8 +29176,8 @@ On some backends (e.g. Metal), pushing a debug group during a render/blit/comput
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command buffer. |
-| $(System.String text.Name) | $directionstring | a UTF-8 string constant that names the group. |
+| `commandBuffer` | `IntPtr` | a command buffer. |
+| `text` | `string` | a UTF-8 string constant that names the group. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -29201,10 +29201,10 @@ Subsequent draw calls will use this uniform data.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command buffer. |
-| $(UInt32 slotIndex.Name) | $directionuint | the fragment uniform slot to push data to. |
-| $(Byte[] data.Name) | $directionbyte[] | client data to write. |
-| $(UInt32 length.Name) | $directionuint | the length of the data to write. |
+| `commandBuffer` | `IntPtr` | a command buffer. |
+| `slotIndex` | `uint` | the fragment uniform slot to push data to. |
+| `data` | `byte[]` | client data to write. |
+| `length` | `uint` | the length of the data to write. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -29230,10 +29230,10 @@ The data being pushed must respect std140 layout conventions. In practical terms
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command buffer. |
-| $(UInt32 slotIndex.Name) | $directionuint | the fragment uniform slot to push data to. |
-| $(IntPtr data.Name) | $directionIntPtr | client data to write. |
-| $(UInt32 length.Name) | $directionuint | the length of the data to write. |
+| `commandBuffer` | `IntPtr` | a command buffer. |
+| `slotIndex` | `uint` | the fragment uniform slot to push data to. |
+| `data` | `IntPtr` | client data to write. |
+| `length` | `uint` | the length of the data to write. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -29249,10 +29249,10 @@ public static void PushGPUFragmentUniformData(IntPtr commandBuffer, uint slotInd
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr |  |
-| $(UInt32 slotIndex.Name) | $directionuint |  |
-| $(System.ReadOnlySpan`1[System.Byte] data.Name) | $directionReadOnlySpan<byte> |  |
-| $(UInt32 length.Name) | $directionuint |  |
+| `commandBuffer` | `IntPtr` |  |
+| `slotIndex` | `uint` |  |
+| `data` | `ReadOnlySpan<byte>` |  |
+| `length` | `uint` |  |
 
 **XML member id:** `M:SDL3.SDL.PushGPUFragmentUniformData(System.IntPtr,System.UInt32,System.ReadOnlySpan{System.Byte},System.UInt32)`
 
@@ -29274,10 +29274,10 @@ Subsequent draw calls in this command buffer will use this uniform data.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command buffer. |
-| $(UInt32 slotIndex.Name) | $directionuint | the vertex uniform slot to push data to. |
-| $(Byte[] data.Name) | $directionbyte[] | client data to write. |
-| $(UInt32 length.Name) | $directionuint | the length of the data to write. |
+| `commandBuffer` | `IntPtr` | a command buffer. |
+| `slotIndex` | `uint` | the vertex uniform slot to push data to. |
+| `data` | `byte[]` | client data to write. |
+| `length` | `uint` | the length of the data to write. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -29305,10 +29305,10 @@ For detailed information about accessing uniform data from a shader, please refe
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command buffer. |
-| $(UInt32 slotIndex.Name) | $directionuint | the vertex uniform slot to push data to. |
-| $(IntPtr data.Name) | $directionIntPtr | client data to write. |
-| $(UInt32 length.Name) | $directionuint | the length of the data to write. |
+| `commandBuffer` | `IntPtr` | a command buffer. |
+| `slotIndex` | `uint` | the vertex uniform slot to push data to. |
+| `data` | `IntPtr` | client data to write. |
+| `length` | `uint` | the length of the data to write. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -29324,10 +29324,10 @@ public static void PushGPUVertexUniformData(IntPtr commandBuffer, uint slotIndex
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr |  |
-| $(UInt32 slotIndex.Name) | $directionuint |  |
-| $(System.ReadOnlySpan`1[System.Byte] data.Name) | $directionReadOnlySpan<byte> |  |
-| $(UInt32 length.Name) | $directionuint |  |
+| `commandBuffer` | `IntPtr` |  |
+| `slotIndex` | `uint` |  |
+| `data` | `ReadOnlySpan<byte>` |  |
+| `length` | `uint` |  |
 
 **XML member id:** `M:SDL3.SDL.PushGPUVertexUniformData(System.IntPtr,System.UInt32,System.ReadOnlySpan{System.Byte},System.UInt32)`
 
@@ -29351,9 +29351,9 @@ Note that this call simply copies the unconverted data for later. This is differ
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the stream the audio data is being added to. |
-| $(Byte[] buf.Name) | $directionbyte[] | a pointer to the audio data to add. |
-| $(Int32 len.Name) | $directionint | the number of bytes to write to the stream. |
+| `stream` | `IntPtr` | the stream the audio data is being added to. |
+| `buf` | `byte[]` | a pointer to the audio data to add. |
+| `len` | `int` | the number of bytes to write to the stream. |
 
 **Returns**
 
@@ -29387,9 +29387,9 @@ Note that this call simply copies the unconverted data for later. This is differ
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the stream the audio data is being added to. |
-| $(IntPtr buf.Name) | $directionIntPtr | a pointer to the audio data to add. |
-| $(Int32 len.Name) | $directionint | the number of bytes to write to the stream. |
+| `stream` | `IntPtr` | the stream the audio data is being added to. |
+| `buf` | `IntPtr` | a pointer to the audio data to add. |
+| `len` | `int` | the number of bytes to write to the stream. |
 
 **Returns**
 
@@ -29413,9 +29413,9 @@ public static bool PutAudioStreamData(IntPtr stream, ReadOnlySpan<byte> buf, int
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr |  |
-| $(System.ReadOnlySpan`1[System.Byte] buf.Name) | $directionReadOnlySpan<byte> |  |
-| $(Int32 len.Name) | $directionint |  |
+| `stream` | `IntPtr` |  |
+| `buf` | `ReadOnlySpan<byte>` |  |
+| `len` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.PutAudioStreamData(System.IntPtr,System.ReadOnlySpan{System.Byte},System.Int32)`
 
@@ -29443,11 +29443,11 @@ Note that there is still an allocation to store tracking information, so this fu
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the stream the audio data is being added to. |
-| $(IntPtr buf.Name) | $directionIntPtr | a pointer to the audio data to add. |
-| $(Int32 len.Name) | $directionint | the number of bytes to add to the stream. |
-| $(AudioStreamDataCompleteCallback callback.Name) | $directionSDL.AudioStreamDataCompleteCallback | the callback function to call when the data is no longer needed by the stream. May be `null`. |
-| $(IntPtr userdata.Name) | $directionIntPtr | an opaque pointer provided to the callback for its own personal use. |
+| `stream` | `IntPtr` | the stream the audio data is being added to. |
+| `buf` | `IntPtr` | a pointer to the audio data to add. |
+| `len` | `int` | the number of bytes to add to the stream. |
+| `callback` | `SDL.AudioStreamDataCompleteCallback` | the callback function to call when the data is no longer needed by the stream. May be `null`. |
+| `userdata` | `IntPtr` | an opaque pointer provided to the callback for its own personal use. |
 
 **Returns**
 
@@ -29491,10 +29491,10 @@ PutAudioStreamData
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the stream the audio data is being added to. |
-| $(IntPtr[] channelBuffers.Name) | $directionIntPtr[] | a pointer to an array of arrays, one array per channel. |
-| $(Int32 numChannels.Name) | $directionint | the number of arrays in `channelBuffers` or -1. |
-| $(Int32 numSamples.Name) | $directionint | the number of _samples_ per array to write to the stream. |
+| `stream` | `IntPtr` | the stream the audio data is being added to. |
+| `channelBuffers` | `IntPtr[]` | a pointer to an array of arrays, one array per channel. |
+| `numChannels` | `int` | the number of arrays in `channelBuffers` or -1. |
+| `numSamples` | `int` | the number of _samples_ per array to write to the stream. |
 
 **Returns**
 
@@ -29518,10 +29518,10 @@ public static bool PutAudioStreamPlanarData(IntPtr stream, ReadOnlySpan<IntPtr> 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr |  |
-| $(System.ReadOnlySpan`1[System.IntPtr] channelBuffers.Name) | $directionReadOnlySpan<IntPtr> |  |
-| $(Int32 numChannels.Name) | $directionint |  |
-| $(Int32 numSamples.Name) | $directionint |  |
+| `stream` | `IntPtr` |  |
+| `channelBuffers` | `ReadOnlySpan<IntPtr>` |  |
+| `numChannels` | `int` |  |
+| `numSamples` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.PutAudioStreamPlanarData(System.IntPtr,System.ReadOnlySpan{System.IntPtr},System.Int32,System.Int32)`
 
@@ -29541,8 +29541,8 @@ Checks the status of a fence.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(IntPtr fence.Name) | $directionIntPtr | a fence. |
+| `device` | `IntPtr` | a GPU context. |
+| `fence` | `IntPtr` | a fence. |
 
 **Returns**
 
@@ -29592,7 +29592,7 @@ Shut down specific SDL subsystems.
 
 | Name | Type | Description |
 |---|---|---|
-| $(InitFlags flags.Name) | $directionSDL.InitFlags | any of the flags used by `SDL.Init`; see `SDL.Init` for details. |
+| `flags` | `SDL.InitFlags` | any of the flags used by `SDL.Init`; see `SDL.Init` for details. |
 
 **Remarks**
 
@@ -29624,7 +29624,7 @@ The result of this request is subject to desktop window manager policy, particul
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to raise. |
+| `window` | `IntPtr` | the window to raise. |
 
 **Returns**
 
@@ -29664,7 +29664,7 @@ There are no guarantees as to the quality of the random sequence produced, and t
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 n.Name) | $directionint | the number of possible outcomes. n must be positive. |
+| `n` | `int` | the number of possible outcomes. n must be positive. |
 
 **Returns**
 
@@ -29726,7 +29726,7 @@ There are no guarantees as to the quality of the random sequence produced, and t
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt64& state.Name) | $directionulong | a pointer to the current random number state, this may not be `null`. |
+| `state` | `ref ulong` | a pointer to the current random number state, this may not be `null`. |
 
 **Returns**
 
@@ -29786,7 +29786,7 @@ There are no guarantees as to the quality of the random sequence produced, and t
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt64& state.Name) | $directionulong | a pointer to the current random number state, this may not be `null`. |
+| `state` | `ref ulong` | a pointer to the current random number state, this may not be `null`. |
 
 **Returns**
 
@@ -29824,8 +29824,8 @@ There are no guarantees as to the quality of the random sequence produced, and t
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt64& state.Name) | $directionulong | a pointer to the current random number state, this may not be `null`. |
-| $(Int32 n.Name) | $directionint | the number of possible outcomes. n must be positive. |
+| `state` | `ref ulong` | a pointer to the current random number state, this may not be `null`. |
+| `n` | `int` | the number of possible outcomes. n must be positive. |
 
 **Returns**
 
@@ -29863,12 +29863,12 @@ An SDL_AsyncIOQueue must be specified. The newly-created task will be added to i
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr asyncio.Name) | $directionIntPtr | a pointer to an SDL_AsyncIO structure. |
-| $(IntPtr ptr.Name) | $directionIntPtr | a pointer to a buffer to read data into. |
-| $(UInt64 offset.Name) | $directionulong | the position to start reading in the data source. |
-| $(UInt64 size.Name) | $directionulong | the number of bytes to read from the data source. |
-| $(IntPtr queue.Name) | $directionIntPtr | a queue to add the new SDL_AsyncIO to. |
-| $(IntPtr userdata.Name) | $directionIntPtr | an app-defined pointer that will be provided with the task results. |
+| `asyncio` | `IntPtr` | a pointer to an SDL_AsyncIO structure. |
+| `ptr` | `IntPtr` | a pointer to a buffer to read data into. |
+| `offset` | `ulong` | the position to start reading in the data source. |
+| `size` | `ulong` | the number of bytes to read from the data source. |
+| `queue` | `IntPtr` | a queue to add the new SDL_AsyncIO to. |
+| `userdata` | `IntPtr` | an app-defined pointer that will be provided with the task results. |
 
 **Returns**
 
@@ -29904,9 +29904,9 @@ A request for zero bytes on a valid stream will return zero immediately without 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr context.Name) | $directionIntPtr | a pointer to an SDL_IOStream structure. |
-| $(IntPtr ptr.Name) | $directionIntPtr | a pointer to a buffer to read data into. |
-| $(UIntPtr size.Name) | $directionUIntPtr | the number of bytes to read from the data source. |
+| `context` | `IntPtr` | a pointer to an SDL_IOStream structure. |
+| `ptr` | `IntPtr` | a pointer to a buffer to read data into. |
+| `size` | `UIntPtr` | the number of bytes to read from the data source. |
 
 **Returns**
 
@@ -29942,9 +29942,9 @@ The data should be freed with `SDL.Free`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr process.Name) | $directionIntPtr | The process to read. |
-| $(UIntPtr& datasize.Name) | $directionUIntPtr | a pointer filled in with the number of bytes read, may be `null`. |
-| $(Int32& exitcode.Name) | $directionint | a pointer filled in with the process exit code if the process has exited, may be `null`. |
+| `process` | `IntPtr` | The process to read. |
+| `datasize` | `out UIntPtr` | a pointer filled in with the number of bytes read, may be `null`. |
+| `exitcode` | `out int` | a pointer filled in with the process exit code if the process has exited, may be `null`. |
 
 **Returns**
 
@@ -29978,8 +29978,8 @@ This function will return `false` when the data stream is completely read, and `
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the stream from which to read data. |
-| $(Int16& value.Name) | $directionshort | a pointer filled in with the data read. |
+| `src` | `IntPtr` | the stream from which to read data. |
+| `value` | `out short` | a pointer filled in with the data read. |
 
 **Returns**
 
@@ -30013,8 +30013,8 @@ This function will return `false` when the data stream is completely read, and `
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the stream from which to read data. |
-| $(Int16& value.Name) | $directionshort | a pointer filled in with the data read. |
+| `src` | `IntPtr` | the stream from which to read data. |
+| `value` | `out short` | a pointer filled in with the data read. |
 
 **Returns**
 
@@ -30048,8 +30048,8 @@ This function will return `false` when the data stream is completely read, and `
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the stream from which to read data. |
-| $(Int32& value.Name) | $directionint | a pointer filled in with the data read. |
+| `src` | `IntPtr` | the stream from which to read data. |
+| `value` | `out int` | a pointer filled in with the data read. |
 
 **Returns**
 
@@ -30083,8 +30083,8 @@ This function will return `false` when the data stream is completely read, and `
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the stream from which to read data. |
-| $(Int32& value.Name) | $directionint | a pointer filled in with the data read. |
+| `src` | `IntPtr` | the stream from which to read data. |
+| `value` | `out int` | a pointer filled in with the data read. |
 
 **Returns**
 
@@ -30118,8 +30118,8 @@ This function will return `false` when the data stream is completely read, and `
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the stream from which to read data. |
-| $(Int64& value.Name) | $directionlong | a pointer filled in with the data read. |
+| `src` | `IntPtr` | the stream from which to read data. |
+| `value` | `out long` | a pointer filled in with the data read. |
 
 **Returns**
 
@@ -30153,8 +30153,8 @@ This function will return `false` when the data stream is completely read, and `
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the stream from which to read data. |
-| $(Int64& value.Name) | $directionlong | a pointer filled in with the data read. |
+| `src` | `IntPtr` | the stream from which to read data. |
+| `value` | `out long` | a pointer filled in with the data read. |
 
 **Returns**
 
@@ -30186,8 +30186,8 @@ This function will return `false` when the data stream is completely read, and `
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the SDL_IOStream to read from. |
-| $(SByte& value.Name) | $directionsbyte | a pointer filled in with the data read. |
+| `src` | `IntPtr` | the SDL_IOStream to read from. |
+| `value` | `out sbyte` | a pointer filled in with the data read. |
 
 **Returns**
 
@@ -30219,10 +30219,10 @@ The value of `length` must match the length of the file exactly; call `SDL.GetSt
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr storage.Name) | $directionIntPtr | a storage container to read from. |
-| $(System.String path.Name) | $directionstring | the relative path of the file to read. |
-| $(IntPtr destination.Name) | $directionIntPtr | a client-provided buffer to read the file into. |
-| $(UInt64 length.Name) | $directionulong | the length of the destination buffer. |
+| `storage` | `IntPtr` | a storage container to read from. |
+| `path` | `string` | the relative path of the file to read. |
+| `destination` | `IntPtr` | a client-provided buffer to read the file into. |
+| `length` | `ulong` | the length of the destination buffer. |
 
 **Returns**
 
@@ -30252,13 +30252,13 @@ Like `SDL.GetRGBA`, this uses the entire 0..255 range when converting color comp
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the surface to read. |
-| $(Int32 x.Name) | $directionint | the horizontal coordinate, 0 <= x < width. |
-| $(Int32 y.Name) | $directionint | the vertical coordinate, 0 <= y < height. |
-| $(Byte& r.Name) | $directionbyte | a pointer filled in with the red channel, 0-255, or `null` to ignore this channel. |
-| $(Byte& g.Name) | $directionbyte | a pointer filled in with the green channel, 0-255, or `null` to ignore this channel. |
-| $(Byte& b.Name) | $directionbyte | a pointer filled in with the blue channel, 0-255, or `null` to ignore this channel. |
-| $(Byte& a.Name) | $directionbyte | a pointer filled in with the alpha channel, 0-255, or `null` to ignore this channel. |
+| `surface` | `IntPtr` | the surface to read. |
+| `x` | `int` | the horizontal coordinate, 0 <= x < width. |
+| `y` | `int` | the vertical coordinate, 0 <= y < height. |
+| `r` | `out byte` | a pointer filled in with the red channel, 0-255, or `null` to ignore this channel. |
+| `g` | `out byte` | a pointer filled in with the green channel, 0-255, or `null` to ignore this channel. |
+| `b` | `out byte` | a pointer filled in with the blue channel, 0-255, or `null` to ignore this channel. |
+| `a` | `out byte` | a pointer filled in with the alpha channel, 0-255, or `null` to ignore this channel. |
 
 **Returns**
 
@@ -30290,13 +30290,13 @@ This function prioritizes correctness over speed: it is suitable for unit tests,
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the surface to read. |
-| $(Int32 x.Name) | $directionint | the horizontal coordinate, 0 <= x < width. |
-| $(Int32 y.Name) | $directionint | the vertical coordinate, 0 <= y < height. |
-| $(Single& r.Name) | $directionfloat | a pointer filled in with the red channel, normally in the range 0-1, or `null` to ignore this channel. |
-| $(Single& g.Name) | $directionfloat | a pointer filled in with the green channel, normally in the range 0-1, or `null` to ignore this channel. |
-| $(Single& b.Name) | $directionfloat | a pointer filled in with the blue channel, normally in the range 0-1, or `null` to ignore this channel. |
-| $(Single& a.Name) | $directionfloat | a pointer filled in with the alpha channel, normally in the range 0-1, or `null` to ignore this channel. |
+| `surface` | `IntPtr` | the surface to read. |
+| `x` | `int` | the horizontal coordinate, 0 <= x < width. |
+| `y` | `int` | the vertical coordinate, 0 <= y < height. |
+| `r` | `out float` | a pointer filled in with the red channel, normally in the range 0-1, or `null` to ignore this channel. |
+| `g` | `out float` | a pointer filled in with the green channel, normally in the range 0-1, or `null` to ignore this channel. |
+| `b` | `out float` | a pointer filled in with the blue channel, normally in the range 0-1, or `null` to ignore this channel. |
+| `a` | `out float` | a pointer filled in with the alpha channel, normally in the range 0-1, or `null` to ignore this channel. |
 
 **Returns**
 
@@ -30330,8 +30330,8 @@ This function will return `false` when the data stream is completely read, and `
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the stream from which to read data. |
-| $(UInt16& value.Name) | $directionushort | a pointer filled in with the data read. |
+| `src` | `IntPtr` | the stream from which to read data. |
+| `value` | `out ushort` | a pointer filled in with the data read. |
 
 **Returns**
 
@@ -30365,8 +30365,8 @@ This function will return `false` when the data stream is completely read, and `
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the stream from which to read data. |
-| $(UInt16& value.Name) | $directionushort | a pointer filled in with the data read. |
+| `src` | `IntPtr` | the stream from which to read data. |
+| `value` | `out ushort` | a pointer filled in with the data read. |
 
 **Returns**
 
@@ -30400,8 +30400,8 @@ This function will return `false` when the data stream is completely read, and `
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the stream from which to read data. |
-| $(UInt32& value.Name) | $directionuint | a pointer filled in with the data read. |
+| `src` | `IntPtr` | the stream from which to read data. |
+| `value` | `out uint` | a pointer filled in with the data read. |
 
 **Returns**
 
@@ -30435,8 +30435,8 @@ This function will return `false` when the data stream is completely read, and `
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the stream from which to read data. |
-| $(UInt32& value.Name) | $directionuint | a pointer filled in with the data read. |
+| `src` | `IntPtr` | the stream from which to read data. |
+| `value` | `out uint` | a pointer filled in with the data read. |
 
 **Returns**
 
@@ -30470,8 +30470,8 @@ This function will return `false` when the data stream is completely read, and `
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the stream from which to read data. |
-| $(UInt64& value.Name) | $directionulong | a pointer filled in with the data read. |
+| `src` | `IntPtr` | the stream from which to read data. |
+| `value` | `out ulong` | a pointer filled in with the data read. |
 
 **Returns**
 
@@ -30505,8 +30505,8 @@ This function will return `false` when the data stream is completely read, and `
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the stream from which to read data. |
-| $(UInt64& value.Name) | $directionulong | a pointer filled in with the data read. |
+| `src` | `IntPtr` | the stream from which to read data. |
+| `value` | `out ulong` | a pointer filled in with the data read. |
 
 **Returns**
 
@@ -30538,8 +30538,8 @@ This function will return `false` when the data stream is completely read, and `
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the SDL_IOStream to read from. |
-| $(Byte& value.Name) | $directionbyte | a pointer filled in with the data read. |
+| `src` | `IntPtr` | the SDL_IOStream to read from. |
+| `value` | `out byte` | a pointer filled in with the data read. |
 
 **Returns**
 
@@ -30580,8 +30580,8 @@ If the allocation is successfully resized, the returned pointer is guaranteed to
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mem.Name) | $directionIntPtr | a pointer to allocated memory to reallocate, or `null`. |
-| $(UIntPtr size.Name) | $directionUIntPtr | the new size of the memory. |
+| `mem` | `IntPtr` | a pointer to allocated memory to reallocate, or `null`. |
+| `size` | `UIntPtr` | the new size of the memory. |
 
 **Returns**
 
@@ -30615,7 +30615,7 @@ Note that this is a forced-inline function in a header, and not a public API fun
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.Nullable`1[SDL3.SDL+Rect]& r.Name) | $directionSDL.Rect? | the rectangle to test. |
+| `r` | `in SDL.Rect?` | the rectangle to test. |
 
 **Returns**
 
@@ -30649,7 +30649,7 @@ Note that this is a forced-inline function in a header, and not a public API fun
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.Nullable`1[SDL3.SDL+FRect]& r.Name) | $directionSDL.FRect? | the rectangle to test. |
+| `r` | `in SDL.FRect?` | the rectangle to test. |
 
 **Returns**
 
@@ -30683,8 +30683,8 @@ Note that this is a forced-inline function in a header, and not a public API fun
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.Nullable`1[SDL3.SDL+Rect]& a.Name) | $directionSDL.Rect? | the first rectangle to test. |
-| $(System.Nullable`1[SDL3.SDL+Rect]& b.Name) | $directionSDL.Rect? | the second rectangle to test. |
+| `a` | `in SDL.Rect?` | the first rectangle to test. |
+| `b` | `in SDL.Rect?` | the second rectangle to test. |
 
 **Returns**
 
@@ -30718,9 +30718,9 @@ Note that this is a forced-inline function in a header, and not a public API fun
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.Nullable`1[SDL3.SDL+FRect]& a.Name) | $directionSDL.FRect? | the first rectangle to test. |
-| $(System.Nullable`1[SDL3.SDL+FRect]& b.Name) | $directionSDL.FRect? | the second rectangle to test. |
-| $(Single& epsilon.Name) | $directionfloat | the epsilon value for comparison. |
+| `a` | `in SDL.FRect?` | the first rectangle to test. |
+| `b` | `in SDL.FRect?` | the second rectangle to test. |
+| `epsilon` | `in float` | the epsilon value for comparison. |
 
 **Returns**
 
@@ -30754,8 +30754,8 @@ Note that this is a forced-inline function in a header, and not a public API fun
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.Nullable`1[SDL3.SDL+FRect]& a.Name) | $directionSDL.FRect? | the first rectangle to test. |
-| $(System.Nullable`1[SDL3.SDL+FRect]& b.Name) | $directionSDL.FRect? | the second rectangle to test. |
+| `a` | `in SDL.FRect?` | the first rectangle to test. |
+| `b` | `in SDL.FRect?` | the second rectangle to test. |
 
 **Returns**
 
@@ -30785,8 +30785,8 @@ Convert an `SDL.Rect` to `SDL.FRect`
 
 | Name | Type | Description |
 |---|---|---|
-| $(Rect& rect.Name) | $directionSDL.Rect | a pointer to an `SDL.Rect`. |
-| $(FRect& frect.Name) | $directionSDL.FRect | a pointer filled in with the floating point representation of `rect`. |
+| `rect` | `in SDL.Rect` | a pointer to an `SDL.Rect`. |
+| `frect` | `out SDL.FRect` | a pointer filled in with the floating point representation of `rect`. |
 
 **Thread safety**
 
@@ -30818,9 +30818,9 @@ If ``name`` is `null`, SDL currently uses ``(CS_BYTEALIGNCLIENT | CS_OWNDC)`` fo
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String name.Name) | $directionstring | the window class name, in UTF-8 encoding. If `null`, SDL currently uses "SDL_app" but this isn't guaranteed. |
-| $(UInt32 style.Name) | $directionuint | the value to use in WNDCLASSEX::style. |
-| $(IntPtr hInst.Name) | $directionIntPtr | the HINSTANCE to use in WNDCLASSEX::hInstance. If zero, SDL will use `GetModuleHandle(NULL)` instead. |
+| `name` | `string` | the window class name, in UTF-8 encoding. If `null`, SDL currently uses "SDL_app" but this isn't guaranteed. |
+| `style` | `uint` | the value to use in WNDCLASSEX::style. |
+| `hInst` | `IntPtr` | the HINSTANCE to use in WNDCLASSEX::hInstance. If zero, SDL will use `GetModuleHandle(NULL)` instead. |
 
 **Returns**
 
@@ -30846,7 +30846,7 @@ Allocate a set of user-defined events, and return the beginning event number for
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 numevents.Name) | $directionint | the number of events to be allocated. |
+| `numevents` | `int` | the number of events to be allocated. |
 
 **Returns**
 
@@ -30884,8 +30884,8 @@ The app should not use the surface again after calling this function; assume the
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr camera.Name) | $directionIntPtr | opened camera device. |
-| $(IntPtr frame.Name) | $directionIntPtr | the video frame surface to release. |
+| `camera` | `IntPtr` | opened camera device. |
+| `frame` | `IntPtr` | the video frame surface to release. |
 
 **Thread safety**
 
@@ -30913,8 +30913,8 @@ You must not reference the buffer after calling this function.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(IntPtr buffer.Name) | $directionIntPtr | a buffer to be destroyed. |
+| `device` | `IntPtr` | a GPU context. |
+| `buffer` | `IntPtr` | a buffer to be destroyed. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -30938,8 +30938,8 @@ You must not reference the compute pipeline after calling this function.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(IntPtr computePipeline.Name) | $directionIntPtr | a compute pipeline to be destroyed. |
+| `device` | `IntPtr` | a GPU context. |
+| `computePipeline` | `IntPtr` | a compute pipeline to be destroyed. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -30961,8 +30961,8 @@ Releases a fence obtained from `SDL.SubmitGPUCommandBufferAndAcquireFence`. You 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(IntPtr fence.Name) | $directionIntPtr | a fence. |
+| `device` | `IntPtr` | a GPU context. |
+| `fence` | `IntPtr` | a fence. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -30986,8 +30986,8 @@ You must not reference the graphics pipeline after calling this function.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(IntPtr graphicsPipeline.Name) | $directionIntPtr | a graphics pipeline to be destroyed. |
+| `device` | `IntPtr` | a GPU context. |
+| `graphicsPipeline` | `IntPtr` | a graphics pipeline to be destroyed. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -31011,8 +31011,8 @@ You must not reference the sampler after calling this function.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(IntPtr sampler.Name) | $directionIntPtr | a sampler to be destroyed. |
+| `device` | `IntPtr` | a GPU context. |
+| `sampler` | `IntPtr` | a sampler to be destroyed. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -31036,8 +31036,8 @@ You must not reference the shader after calling this function.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(IntPtr shader.Name) | $directionIntPtr | a shader to be destroyed. |
+| `device` | `IntPtr` | a GPU context. |
+| `shader` | `IntPtr` | a shader to be destroyed. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -31061,8 +31061,8 @@ You must not reference the texture after calling this function.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(IntPtr texture.Name) | $directionIntPtr | a texture to be destroyed. |
+| `device` | `IntPtr` | a GPU context. |
+| `texture` | `IntPtr` | a texture to be destroyed. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -31086,8 +31086,8 @@ You must not reference the transfer buffer after calling this function.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(IntPtr transferBuffer.Name) | $directionIntPtr | a transfer buffer to be destroyed. |
+| `device` | `IntPtr` | a GPU context. |
+| `transferBuffer` | `IntPtr` | a transfer buffer to be destroyed. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -31109,8 +31109,8 @@ Unclaims a window, destroying its swapchain structure.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(IntPtr window.Name) | $directionIntPtr | an SDL_Window that has been claimed. |
+| `device` | `IntPtr` | a GPU context. |
+| `window` | `IntPtr` | an SDL_Window that has been claimed. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -31160,8 +31160,8 @@ This function takes the same input as `SDL.AddEventWatch` to identify and delete
 
 | Name | Type | Description |
 |---|---|---|
-| $(EventFilter filter.Name) | $directionSDL.EventFilter | the function originally passed to `SDL.AddEventWatch`. |
-| $(IntPtr userdata.Name) | $directionIntPtr | the pointer originally passed to `SDL.AddEventWatch`. |
+| `filter` | `SDL.EventFilter` | the function originally passed to `SDL.AddEventWatch`. |
+| `userdata` | `IntPtr` | the pointer originally passed to `SDL.AddEventWatch`. |
 
 **Thread safety**
 
@@ -31187,9 +31187,9 @@ Remove a function watching a particular hint.
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String name.Name) | $directionstring | the hint being watched. |
-| $(HintCallback callback.Name) | $directionSDL.HintCallback | an `SDL.HintCallback` function that will be called when the hint value changes. |
-| $(IntPtr userdata.Name) | $directionIntPtr | a pointer being passed to the callback function. |
+| `name` | `string` | the hint being watched. |
+| `callback` | `SDL.HintCallback` | an `SDL.HintCallback` function that will be called when the hint value changes. |
+| `userdata` | `IntPtr` | a pointer being passed to the callback function. |
 
 **Thread safety**
 
@@ -31217,7 +31217,7 @@ Directories that are not empty will fail; this function will not recursely delet
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String path.Name) | $directionstring | the path to remove from the filesystem. |
+| `path` | `string` | the path to remove from the filesystem. |
 
 **Returns**
 
@@ -31247,8 +31247,8 @@ Remove a file or an empty directory in a writable storage container.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr storage.Name) | $directionIntPtr | a storage container. |
-| $(System.String path.Name) | $directionstring | the path to remove from the filesystem. |
+| `storage` | `IntPtr` | a storage container. |
+| `path` | `string` | the path to remove from the filesystem. |
 
 **Returns**
 
@@ -31276,7 +31276,7 @@ This function removes a reference from all the alternative versions, destroying 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to update. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to update. |
 
 **Thread safety**
 
@@ -31302,7 +31302,7 @@ Remove a timer created with `SDL.AddTimer`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 id.Name) | $directionuint | the ID of the timer to remove. |
+| `id` | `uint` | the ID of the timer to remove. |
 
 **Returns**
 
@@ -31332,7 +31332,7 @@ Removes a tray entry.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr entry.Name) | $directionIntPtr | The entry to be deleted. |
+| `entry` | `IntPtr` | The entry to be deleted. |
 
 **Thread safety**
 
@@ -31364,8 +31364,8 @@ Which is to say, if this function fails, `SDL.CopyFile` to a temporary file in t
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String oldpath.Name) | $directionstring | the old path. |
-| $(System.String newpath.Name) | $directionstring | the new path. |
+| `oldpath` | `string` | the old path. |
+| `newpath` | `string` | the new path. |
 
 **Returns**
 
@@ -31395,9 +31395,9 @@ Rename a file or directory in a writable storage container.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr storage.Name) | $directionIntPtr | a storage container. |
-| $(System.String oldpath.Name) | $directionstring | the old path. |
-| $(System.String newpath.Name) | $directionstring | the new path. |
+| `storage` | `IntPtr` | a storage container. |
+| `oldpath` | `string` | the old path. |
+| `newpath` | `string` | the new path. |
 
 **Returns**
 
@@ -31425,7 +31425,7 @@ This function clears the entire rendering target, ignoring the viewport and the 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
+| `renderer` | `IntPtr` | the rendering context. |
 
 **Returns**
 
@@ -31457,7 +31457,7 @@ Each render target has its own clip rectangle. This function checks the cliprect
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
+| `renderer` | `IntPtr` | the rendering context. |
 
 **Returns**
 
@@ -31494,11 +31494,11 @@ This takes into account several states:
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(Single windowx.Name) | $directionfloat | the x coordinate in window coordinates. |
-| $(Single windowy.Name) | $directionfloat | the y coordinate in window coordinates. |
-| $(Single& x.Name) | $directionfloat | a pointer filled with the x coordinate in render coordinates. |
-| $(Single& y.Name) | $directionfloat | a pointer filled with the y coordinate in render coordinates. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `windowx` | `float` | the x coordinate in window coordinates. |
+| `windowy` | `float` | the y coordinate in window coordinates. |
+| `x` | `out float` | a pointer filled with the x coordinate in render coordinates. |
+| `y` | `out float` | a pointer filled with the y coordinate in render coordinates. |
 
 **Returns**
 
@@ -31535,11 +31535,11 @@ This takes into account several states:
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(Single x.Name) | $directionfloat | the x coordinate in render coordinates. |
-| $(Single y.Name) | $directionfloat | the y coordinate in render coordinates. |
-| $(Single& windowx.Name) | $directionfloat | a pointer filled with the x coordinate in window coordinates. |
-| $(Single& windowy.Name) | $directionfloat | a pointer filled with the y coordinate in window coordinates. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `x` | `float` | the x coordinate in render coordinates. |
+| `y` | `float` | the y coordinate in render coordinates. |
+| `windowx` | `out float` | a pointer filled with the x coordinate in window coordinates. |
+| `windowy` | `out float` | a pointer filled with the y coordinate in window coordinates. |
 
 **Returns**
 
@@ -31583,10 +31583,10 @@ The text is drawn in the color specified by `SDL.SetRenderDrawColor`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should draw a line of text. |
-| $(Single x.Name) | $directionfloat | the x coordinate where the top-left corner of the text will draw. |
-| $(Single y.Name) | $directionfloat | the y coordinate where the top-left corner of the text will draw. |
-| $(System.String str.Name) | $directionstring | the string to render. |
+| `renderer` | `IntPtr` | the renderer which should draw a line of text. |
+| `x` | `float` | the x coordinate where the top-left corner of the text will draw. |
+| `y` | `float` | the y coordinate where the top-left corner of the text will draw. |
+| `str` | `string` | the string to render. |
 
 **Returns**
 
@@ -31620,10 +31620,10 @@ For the full list of limitations and other useful information, see `SDL.RenderDe
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should draw the text. |
-| $(Single x.Name) | $directionfloat | the x coordinate where the top-left corner of the text will draw. |
-| $(Single y.Name) | $directionfloat | the y coordinate where the top-left corner of the text will draw. |
-| $(System.String fmt.Name) | $directionstring | the format string to draw. |
+| `renderer` | `IntPtr` | the renderer which should draw the text. |
+| `x` | `float` | the x coordinate where the top-left corner of the text will draw. |
+| `y` | `float` | the y coordinate where the top-left corner of the text will draw. |
+| `fmt` | `string` | the format string to draw. |
 
 **Returns**
 
@@ -31653,8 +31653,8 @@ Fill a rectangle on the current rendering target with the drawing color at subpi
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should fill a rectangle. |
-| $(FRect& rect.Name) | $directionSDL.FRect | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `renderer` | `IntPtr` | the renderer which should fill a rectangle. |
+| `rect` | `in SDL.FRect` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
 
 **Returns**
 
@@ -31684,8 +31684,8 @@ Fill a rectangle on the current rendering target with the drawing color at subpi
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should fill a rectangle. |
-| $(IntPtr rect.Name) | $directionIntPtr | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `renderer` | `IntPtr` | the renderer which should fill a rectangle. |
+| `rect` | `IntPtr` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
 
 **Returns**
 
@@ -31715,9 +31715,9 @@ Fill some number of rectangles on the current rendering target with the drawing 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should fill multiple rectangles. |
-| $(IntPtr rects.Name) | $directionIntPtr | a pointer to an array of destination rectangles. |
-| $(Int32 count.Name) | $directionint | the number of rectangles. |
+| `renderer` | `IntPtr` | the renderer which should fill multiple rectangles. |
+| `rects` | `IntPtr` | a pointer to an array of destination rectangles. |
+| `count` | `int` | the number of rectangles. |
 
 **Returns**
 
@@ -31747,9 +31747,9 @@ Fill some number of rectangles on the current rendering target with the drawing 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should fill multiple rectangles. |
-| $(System.ReadOnlySpan`1[SDL3.SDL+FRect] rects.Name) | $directionReadOnlySpan<SDL.FRect> | a pointer to an array of destination rectangles. |
-| $(Int32 count.Name) | $directionint | the number of rectangles. |
+| `renderer` | `IntPtr` | the renderer which should fill multiple rectangles. |
+| `rects` | `ReadOnlySpan<SDL.FRect>` | a pointer to an array of destination rectangles. |
+| `count` | `int` | the number of rectangles. |
 
 **Returns**
 
@@ -31779,9 +31779,9 @@ Fill some number of rectangles on the current rendering target with the drawing 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should fill multiple rectangles. |
-| $(FRect[] rects.Name) | $directionSDL.FRect[] | a pointer to an array of destination rectangles. |
-| $(Int32 count.Name) | $directionint | the number of rectangles. |
+| `renderer` | `IntPtr` | the renderer which should fill multiple rectangles. |
+| `rects` | `SDL.FRect[]` | a pointer to an array of destination rectangles. |
+| `count` | `int` | the number of rectangles. |
 
 **Returns**
 
@@ -31813,12 +31813,12 @@ Color and alpha modulation is done per vertex (`SDL.SetTextureColorMod` and `SDL
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(IntPtr texture.Name) | $directionIntPtr | (optional) The SDL texture to use. |
-| $(System.ReadOnlySpan`1[SDL3.SDL+Vertex] vertices.Name) | $directionReadOnlySpan<SDL.Vertex> | vertices. |
-| $(Int32 numVertices.Name) | $directionint | number of vertices. |
-| $(IntPtr indices.Name) | $directionIntPtr | (optional) An array of integer indices into the `vertices` array, if `null` all vertices will be rendered in sequential order. |
-| $(Int32 numIndices.Name) | $directionint | number of indices. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `texture` | `IntPtr` | (optional) The SDL texture to use. |
+| `vertices` | `ReadOnlySpan<SDL.Vertex>` | vertices. |
+| `numVertices` | `int` | number of vertices. |
+| `indices` | `IntPtr` | (optional) An array of integer indices into the `vertices` array, if `null` all vertices will be rendered in sequential order. |
+| `numIndices` | `int` | number of indices. |
 
 **Returns**
 
@@ -31850,12 +31850,12 @@ Color and alpha modulation is done per vertex (`SDL.SetTextureColorMod` and `SDL
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(IntPtr texture.Name) | $directionIntPtr | (optional) The SDL texture to use. |
-| $(System.ReadOnlySpan`1[SDL3.SDL+Vertex] vertices.Name) | $directionReadOnlySpan<SDL.Vertex> | vertices. |
-| $(Int32 numVertices.Name) | $directionint | number of vertices. |
-| $(System.ReadOnlySpan`1[System.Int32] indices.Name) | $directionReadOnlySpan<int> | (optional) An array of integer indices into the `vertices` array, if `null` all vertices will be rendered in sequential order. |
-| $(Int32 numIndices.Name) | $directionint | number of indices. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `texture` | `IntPtr` | (optional) The SDL texture to use. |
+| `vertices` | `ReadOnlySpan<SDL.Vertex>` | vertices. |
+| `numVertices` | `int` | number of vertices. |
+| `indices` | `ReadOnlySpan<int>` | (optional) An array of integer indices into the `vertices` array, if `null` all vertices will be rendered in sequential order. |
+| `numIndices` | `int` | number of indices. |
 
 **Returns**
 
@@ -31887,12 +31887,12 @@ Color and alpha modulation is done per vertex (`SDL.SetTextureColorMod` and `SDL
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(IntPtr texture.Name) | $directionIntPtr | (optional) The SDL texture to use. |
-| $(Vertex[] vertices.Name) | $directionSDL.Vertex[] | vertices. |
-| $(Int32 numVertices.Name) | $directionint | number of vertices. |
-| $(Int32[] indices.Name) | $directionint[] | (optional) An array of integer indices into the `vertices` array, if `null` all vertices will be rendered in sequential order. |
-| $(Int32 numIndices.Name) | $directionint | number of indices. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `texture` | `IntPtr` | (optional) The SDL texture to use. |
+| `vertices` | `SDL.Vertex[]` | vertices. |
+| `numVertices` | `int` | number of vertices. |
+| `indices` | `int[]` | (optional) An array of integer indices into the `vertices` array, if `null` all vertices will be rendered in sequential order. |
+| `numIndices` | `int` | number of indices. |
 
 **Returns**
 
@@ -31924,12 +31924,12 @@ Color and alpha modulation is done per vertex (`SDL.SetTextureColorMod` and `SDL
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(IntPtr texture.Name) | $directionIntPtr | (optional) The SDL texture to use. |
-| $(Vertex[] vertices.Name) | $directionSDL.Vertex[] | vertices. |
-| $(Int32 numVertices.Name) | $directionint | number of vertices. |
-| $(IntPtr indices.Name) | $directionIntPtr | (optional) An array of integer indices into the `vertices` array, if `null` all vertices will be rendered in sequential order. |
-| $(Int32 numIndices.Name) | $directionint | number of indices. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `texture` | `IntPtr` | (optional) The SDL texture to use. |
+| `vertices` | `SDL.Vertex[]` | vertices. |
+| `numVertices` | `int` | number of vertices. |
+| `indices` | `IntPtr` | (optional) An array of integer indices into the `vertices` array, if `null` all vertices will be rendered in sequential order. |
+| `numIndices` | `int` | number of indices. |
 
 **Returns**
 
@@ -31961,18 +31961,18 @@ Color and alpha modulation is done per vertex (`SDL.SetTextureColorMod` and `SDL
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(IntPtr texture.Name) | $directionIntPtr | (optional) The SDL texture to use. |
-| $(Single[] xy.Name) | $directionfloat[] | vertex positions. |
-| $(Int32 xyStride.Name) | $directionint | byte size to move from one element to the next element. |
-| $(FColor[] color.Name) | $directionSDL.FColor[] | vertex colors (as `SDL.FColor`). |
-| $(Int32 colorStride.Name) | $directionint | byte size to move from one element to the next element. |
-| $(Single[] uv.Name) | $directionfloat[] | vertex normalized texture coordinates. |
-| $(Int32 uvStride.Name) | $directionint | byte size to move from one element to the next element. |
-| $(Int32 numVertices.Name) | $directionint | number of vertices. |
-| $(Byte[] indices.Name) | $directionbyte[] | (optional) An array of indices into the `vertices` arrays, if `null` all vertices will be rendered in sequential order. |
-| $(Int32 numIndices.Name) | $directionint | number of indices. |
-| $(Int32 sizeIndices.Name) | $directionint | index size: 1 (byte), 2 (short), 4 (int). |
+| `renderer` | `IntPtr` | the rendering context. |
+| `texture` | `IntPtr` | (optional) The SDL texture to use. |
+| `xy` | `float[]` | vertex positions. |
+| `xyStride` | `int` | byte size to move from one element to the next element. |
+| `color` | `SDL.FColor[]` | vertex colors (as `SDL.FColor`). |
+| `colorStride` | `int` | byte size to move from one element to the next element. |
+| `uv` | `float[]` | vertex normalized texture coordinates. |
+| `uvStride` | `int` | byte size to move from one element to the next element. |
+| `numVertices` | `int` | number of vertices. |
+| `indices` | `byte[]` | (optional) An array of indices into the `vertices` arrays, if `null` all vertices will be rendered in sequential order. |
+| `numIndices` | `int` | number of indices. |
+| `sizeIndices` | `int` | index size: 1 (byte), 2 (short), 4 (int). |
 
 **Returns**
 
@@ -32004,18 +32004,18 @@ Color and alpha modulation is done per vertex (`SDL.SetTextureColorMod` and `SDL
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(IntPtr texture.Name) | $directionIntPtr | (optional) The SDL texture to use. |
-| $(Single[] xy.Name) | $directionfloat[] | vertex positions. |
-| $(Int32 xyStride.Name) | $directionint | byte size to move from one element to the next element. |
-| $(FColor[] color.Name) | $directionSDL.FColor[] | vertex colors (as `SDL.FColor`). |
-| $(Int32 colorStride.Name) | $directionint | byte size to move from one element to the next element. |
-| $(Single[] uv.Name) | $directionfloat[] | vertex normalized texture coordinates. |
-| $(Int32 uvStride.Name) | $directionint | byte size to move from one element to the next element. |
-| $(Int32 numVertices.Name) | $directionint | number of vertices. |
-| $(IntPtr indices.Name) | $directionIntPtr | (optional) An array of indices into the `vertices` arrays, if `null` all vertices will be rendered in sequential order. |
-| $(Int32 numIndices.Name) | $directionint | number of indices. |
-| $(Int32 sizeIndices.Name) | $directionint | index size: 1 (byte), 2 (short), 4 (int). |
+| `renderer` | `IntPtr` | the rendering context. |
+| `texture` | `IntPtr` | (optional) The SDL texture to use. |
+| `xy` | `float[]` | vertex positions. |
+| `xyStride` | `int` | byte size to move from one element to the next element. |
+| `color` | `SDL.FColor[]` | vertex colors (as `SDL.FColor`). |
+| `colorStride` | `int` | byte size to move from one element to the next element. |
+| `uv` | `float[]` | vertex normalized texture coordinates. |
+| `uvStride` | `int` | byte size to move from one element to the next element. |
+| `numVertices` | `int` | number of vertices. |
+| `indices` | `IntPtr` | (optional) An array of indices into the `vertices` arrays, if `null` all vertices will be rendered in sequential order. |
+| `numIndices` | `int` | number of indices. |
+| `sizeIndices` | `int` | index size: 1 (byte), 2 (short), 4 (int). |
 
 **Returns**
 
@@ -32047,18 +32047,18 @@ Color and alpha modulation is done per vertex (`SDL.SetTextureColorMod` and `SDL
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(IntPtr texture.Name) | $directionIntPtr | (optional) The SDL texture to use. |
-| $(IntPtr xy.Name) | $directionIntPtr | vertex positions. |
-| $(Int32 xyStride.Name) | $directionint | byte size to move from one element to the next element. |
-| $(IntPtr color.Name) | $directionIntPtr | vertex colors (as `SDL.FColor`). |
-| $(Int32 colorStride.Name) | $directionint | byte size to move from one element to the next element. |
-| $(IntPtr uv.Name) | $directionIntPtr | vertex normalized texture coordinates. |
-| $(Int32 uvStride.Name) | $directionint | byte size to move from one element to the next element. |
-| $(Int32 numVertices.Name) | $directionint | number of vertices. |
-| $(IntPtr indices.Name) | $directionIntPtr | (optional) An array of indices into the `vertices` arrays, if `null` all vertices will be rendered in sequential order. |
-| $(Int32 numIndices.Name) | $directionint | number of indices. |
-| $(Int32 sizeIndices.Name) | $directionint | index size: 1 (byte), 2 (short), 4 (int). |
+| `renderer` | `IntPtr` | the rendering context. |
+| `texture` | `IntPtr` | (optional) The SDL texture to use. |
+| `xy` | `IntPtr` | vertex positions. |
+| `xyStride` | `int` | byte size to move from one element to the next element. |
+| `color` | `IntPtr` | vertex colors (as `SDL.FColor`). |
+| `colorStride` | `int` | byte size to move from one element to the next element. |
+| `uv` | `IntPtr` | vertex normalized texture coordinates. |
+| `uvStride` | `int` | byte size to move from one element to the next element. |
+| `numVertices` | `int` | number of vertices. |
+| `indices` | `IntPtr` | (optional) An array of indices into the `vertices` arrays, if `null` all vertices will be rendered in sequential order. |
+| `numIndices` | `int` | number of indices. |
+| `sizeIndices` | `int` | index size: 1 (byte), 2 (short), 4 (int). |
 
 **Returns**
 
@@ -32090,18 +32090,18 @@ Color and alpha modulation is done per vertex (`SDL.SetTextureColorMod` and `SDL
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(IntPtr texture.Name) | $directionIntPtr | (optional) The SDL texture to use. |
-| $(System.ReadOnlySpan`1[System.Single] xy.Name) | $directionReadOnlySpan<float> | vertex positions. |
-| $(Int32 xyStride.Name) | $directionint | byte size to move from one element to the next element. |
-| $(System.ReadOnlySpan`1[System.Single] color.Name) | $directionReadOnlySpan<float> | vertex colors as consecutive float components matching `SDL.FColor` layout. |
-| $(Int32 colorStride.Name) | $directionint | byte size to move from one element to the next element. |
-| $(System.ReadOnlySpan`1[System.Single] uv.Name) | $directionReadOnlySpan<float> | vertex normalized texture coordinates. |
-| $(Int32 uvStride.Name) | $directionint | byte size to move from one element to the next element. |
-| $(Int32 numVertices.Name) | $directionint | number of vertices. |
-| $(System.ReadOnlySpan`1[TIndex] indices.Name) | $directionReadOnlySpan<TIndex> | (optional) An array of indices into the `vertices` arrays, if `null` all vertices will be rendered in sequential order. |
-| $(Int32 numIndices.Name) | $directionint | number of indices. |
-| $(Int32 sizeIndices.Name) | $directionint | index size: 1 (byte), 2 (short), 4 (int). |
+| `renderer` | `IntPtr` | the rendering context. |
+| `texture` | `IntPtr` | (optional) The SDL texture to use. |
+| `xy` | `ReadOnlySpan<float>` | vertex positions. |
+| `xyStride` | `int` | byte size to move from one element to the next element. |
+| `color` | `ReadOnlySpan<float>` | vertex colors as consecutive float components matching `SDL.FColor` layout. |
+| `colorStride` | `int` | byte size to move from one element to the next element. |
+| `uv` | `ReadOnlySpan<float>` | vertex normalized texture coordinates. |
+| `uvStride` | `int` | byte size to move from one element to the next element. |
+| `numVertices` | `int` | number of vertices. |
+| `indices` | `ReadOnlySpan<TIndex>` | (optional) An array of indices into the `vertices` arrays, if `null` all vertices will be rendered in sequential order. |
+| `numIndices` | `int` | number of indices. |
+| `sizeIndices` | `int` | index size: 1 (byte), 2 (short), 4 (int). |
 
 **Returns**
 
@@ -32133,18 +32133,18 @@ Color and alpha modulation is done per vertex (`SDL.SetTextureColorMod` and `SDL
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(IntPtr texture.Name) | $directionIntPtr | (optional) The SDL texture to use. |
-| $(System.Span`1[System.Single] xy.Name) | $directionSpan<float> | vertex positions. |
-| $(Int32 xyStride.Name) | $directionint | byte size to move from one element to the next element. |
-| $(System.Span`1[SDL3.SDL+FColor] color.Name) | $directionSpan<SDL.FColor> | vertex colors (as `SDL.FColor`). |
-| $(Int32 colorStride.Name) | $directionint | byte size to move from one element to the next element. |
-| $(System.Span`1[System.Single] uv.Name) | $directionSpan<float> | vertex normalized texture coordinates. |
-| $(Int32 uvStride.Name) | $directionint | byte size to move from one element to the next element. |
-| $(Int32 numVertices.Name) | $directionint | number of vertices. |
-| $(System.Span`1[TIndex] indices.Name) | $directionSpan<TIndex> | (optional) An array of indices into the `vertices` arrays, if `null` all vertices will be rendered in sequential order. |
-| $(Int32 numIndices.Name) | $directionint | number of indices. |
-| $(Int32 sizeIndices.Name) | $directionint | index size: 1 (byte), 2 (short), 4 (int). |
+| `renderer` | `IntPtr` | the rendering context. |
+| `texture` | `IntPtr` | (optional) The SDL texture to use. |
+| `xy` | `Span<float>` | vertex positions. |
+| `xyStride` | `int` | byte size to move from one element to the next element. |
+| `color` | `Span<SDL.FColor>` | vertex colors (as `SDL.FColor`). |
+| `colorStride` | `int` | byte size to move from one element to the next element. |
+| `uv` | `Span<float>` | vertex normalized texture coordinates. |
+| `uvStride` | `int` | byte size to move from one element to the next element. |
+| `numVertices` | `int` | number of vertices. |
+| `indices` | `Span<TIndex>` | (optional) An array of indices into the `vertices` arrays, if `null` all vertices will be rendered in sequential order. |
+| `numIndices` | `int` | number of indices. |
+| `sizeIndices` | `int` | index size: 1 (byte), 2 (short), 4 (int). |
 
 **Returns**
 
@@ -32174,11 +32174,11 @@ Draw a line on the current rendering target at subpixel precision.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should draw a line. |
-| $(Single x1.Name) | $directionfloat | the x coordinate of the start point. |
-| $(Single y1.Name) | $directionfloat | the y coordinate of the start point. |
-| $(Single x2.Name) | $directionfloat | the x coordinate of the end point. |
-| $(Single y2.Name) | $directionfloat | the y coordinate of the end point. |
+| `renderer` | `IntPtr` | the renderer which should draw a line. |
+| `x1` | `float` | the x coordinate of the start point. |
+| `y1` | `float` | the y coordinate of the start point. |
+| `x2` | `float` | the x coordinate of the end point. |
+| `y2` | `float` | the y coordinate of the end point. |
 
 **Returns**
 
@@ -32208,9 +32208,9 @@ Draw a series of connected lines on the current rendering target at subpixel pre
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should draw multiple lines. |
-| $(IntPtr points.Name) | $directionIntPtr | the points along the lines. |
-| $(Int32 count.Name) | $directionint | the number of points, drawing count-1 lines. |
+| `renderer` | `IntPtr` | the renderer which should draw multiple lines. |
+| `points` | `IntPtr` | the points along the lines. |
+| `count` | `int` | the number of points, drawing count-1 lines. |
 
 **Returns**
 
@@ -32240,9 +32240,9 @@ Draw a series of connected lines on the current rendering target at subpixel pre
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should draw multiple lines. |
-| $(System.ReadOnlySpan`1[SDL3.SDL+FPoint] points.Name) | $directionReadOnlySpan<SDL.FPoint> | the points along the lines. |
-| $(Int32 count.Name) | $directionint | the number of points, drawing count-1 lines. |
+| `renderer` | `IntPtr` | the renderer which should draw multiple lines. |
+| `points` | `ReadOnlySpan<SDL.FPoint>` | the points along the lines. |
+| `count` | `int` | the number of points, drawing count-1 lines. |
 
 **Returns**
 
@@ -32272,9 +32272,9 @@ Draw a series of connected lines on the current rendering target at subpixel pre
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should draw multiple lines. |
-| $(FPoint[] points.Name) | $directionSDL.FPoint[] | the points along the lines. |
-| $(Int32 count.Name) | $directionint | the number of points, drawing count-1 lines. |
+| `renderer` | `IntPtr` | the renderer which should draw multiple lines. |
+| `points` | `SDL.FPoint[]` | the points along the lines. |
+| `count` | `int` | the number of points, drawing count-1 lines. |
 
 **Returns**
 
@@ -32304,9 +32304,9 @@ Draw a point on the current rendering target at subpixel precision.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should draw a point. |
-| $(Single x.Name) | $directionfloat | the x coordinate of the point. |
-| $(Single y.Name) | $directionfloat | the y coordinate of the point. |
+| `renderer` | `IntPtr` | the renderer which should draw a point. |
+| `x` | `float` | the x coordinate of the point. |
+| `y` | `float` | the y coordinate of the point. |
 
 **Returns**
 
@@ -32336,9 +32336,9 @@ Draw multiple points on the current rendering target at subpixel precision.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should draw multiple points. |
-| $(IntPtr points.Name) | $directionIntPtr | the points to draw. |
-| $(Int32 count.Name) | $directionint | the number of points to draw. |
+| `renderer` | `IntPtr` | the renderer which should draw multiple points. |
+| `points` | `IntPtr` | the points to draw. |
+| `count` | `int` | the number of points to draw. |
 
 **Returns**
 
@@ -32368,9 +32368,9 @@ Draw multiple points on the current rendering target at subpixel precision.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should draw multiple points. |
-| $(System.ReadOnlySpan`1[SDL3.SDL+FPoint] points.Name) | $directionReadOnlySpan<SDL.FPoint> | the points to draw. |
-| $(Int32 count.Name) | $directionint | the number of points to draw. |
+| `renderer` | `IntPtr` | the renderer which should draw multiple points. |
+| `points` | `ReadOnlySpan<SDL.FPoint>` | the points to draw. |
+| `count` | `int` | the number of points to draw. |
 
 **Returns**
 
@@ -32400,9 +32400,9 @@ Draw multiple points on the current rendering target at subpixel precision.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should draw multiple points. |
-| $(FPoint[] points.Name) | $directionSDL.FPoint[] | the points to draw. |
-| $(Int32 count.Name) | $directionint | the number of points to draw. |
+| `renderer` | `IntPtr` | the renderer which should draw multiple points. |
+| `points` | `SDL.FPoint[]` | the points to draw. |
+| `count` | `int` | the number of points to draw. |
 
 **Returns**
 
@@ -32440,7 +32440,7 @@ Please note, that in case of rendering to a texture - there is **no need** to ca
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
+| `renderer` | `IntPtr` | the rendering context. |
 
 **Returns**
 
@@ -32476,8 +32476,8 @@ WARNING: This is a very slow operation, and should not be used frequently. If yo
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(System.Nullable`1[SDL3.SDL+Rect] rect.Name) | $directionSDL.Rect? | an `SDL.Rect` structure representing the area to read, which will be clipped to the current viewport, or `null` for the entire viewport. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `rect` | `SDL.Rect?` | an `SDL.Rect` structure representing the area to read, which will be clipped to the current viewport, or `null` for the entire viewport. |
 
 **Returns**
 
@@ -32507,8 +32507,8 @@ Draw a rectangle on the current rendering target at subpixel precision.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should draw a rectangle. |
-| $(FRect& rect.Name) | $directionSDL.FRect | a pointer to the destination rectangle, or `null` to outline the entire rendering target. |
+| `renderer` | `IntPtr` | the renderer which should draw a rectangle. |
+| `rect` | `in SDL.FRect` | a pointer to the destination rectangle, or `null` to outline the entire rendering target. |
 
 **Returns**
 
@@ -32538,8 +32538,8 @@ Draw a rectangle on the current rendering target at subpixel precision.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should draw a rectangle. |
-| $(IntPtr rect.Name) | $directionIntPtr | a pointer to the destination rectangle, or `null` to outline the entire rendering target. |
+| `renderer` | `IntPtr` | the renderer which should draw a rectangle. |
+| `rect` | `IntPtr` | a pointer to the destination rectangle, or `null` to outline the entire rendering target. |
 
 **Returns**
 
@@ -32569,9 +32569,9 @@ Draw some number of rectangles on the current rendering target at subpixel preci
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should draw multiple rectangles. |
-| $(IntPtr rects.Name) | $directionIntPtr | a pointer to an array of destination rectangles. |
-| $(Int32 count.Name) | $directionint | the number of rectangles. |
+| `renderer` | `IntPtr` | the renderer which should draw multiple rectangles. |
+| `rects` | `IntPtr` | a pointer to an array of destination rectangles. |
+| `count` | `int` | the number of rectangles. |
 
 **Returns**
 
@@ -32601,9 +32601,9 @@ Draw some number of rectangles on the current rendering target at subpixel preci
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should draw multiple rectangles. |
-| $(System.ReadOnlySpan`1[SDL3.SDL+FRect] rects.Name) | $directionReadOnlySpan<SDL.FRect> | a pointer to an array of destination rectangles. |
-| $(Int32 count.Name) | $directionint | the number of rectangles. |
+| `renderer` | `IntPtr` | the renderer which should draw multiple rectangles. |
+| `rects` | `ReadOnlySpan<SDL.FRect>` | a pointer to an array of destination rectangles. |
+| `count` | `int` | the number of rectangles. |
 
 **Returns**
 
@@ -32633,9 +32633,9 @@ Draw some number of rectangles on the current rendering target at subpixel preci
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should draw multiple rectangles. |
-| $(FRect[] rects.Name) | $directionSDL.FRect[] | a pointer to an array of destination rectangles. |
-| $(Int32 count.Name) | $directionint | the number of rectangles. |
+| `renderer` | `IntPtr` | the renderer which should draw multiple rectangles. |
+| `rects` | `SDL.FRect[]` | a pointer to an array of destination rectangles. |
+| `count` | `int` | the number of rectangles. |
 
 **Returns**
 
@@ -32665,10 +32665,10 @@ Copy a portion of the texture to the current rendering target at subpixel precis
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(FRect& srcrect.Name) | $directionSDL.FRect | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(FRect& dstrect.Name) | $directionSDL.FRect | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `dstrect` | `in SDL.FRect` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
 
 **Returns**
 
@@ -32698,10 +32698,10 @@ Copy a portion of the texture to the current rendering target at subpixel precis
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(FRect& srcrect.Name) | $directionSDL.FRect | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `dstrect` | `IntPtr` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
 
 **Returns**
 
@@ -32731,10 +32731,10 @@ Copy a portion of the texture to the current rendering target at subpixel precis
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(FRect& dstrect.Name) | $directionSDL.FRect | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `dstrect` | `in SDL.FRect` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
 
 **Returns**
 
@@ -32764,10 +32764,10 @@ Copy a portion of the texture to the current rendering target at subpixel precis
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `dstrect` | `IntPtr` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
 
 **Returns**
 
@@ -32799,15 +32799,15 @@ The pixels in the texture are split into a 3x3 grid, using the different corner 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(FRect& srcrect.Name) | $directionSDL.FRect | the `SDL.Rect` structure representing the rectangle to be used for the 9-grid, or `null` to use the entire texture. |
-| $(Single leftWidth.Name) | $directionfloat | the width, in pixels, of the left corners in `srcrect`. |
-| $(Single rightWidth.Name) | $directionfloat | the width, in pixels, of the right corners in `srcrect`. |
-| $(Single topHeight.Name) | $directionfloat | the height, in pixels, of the top corners in `srcrect`. |
-| $(Single bottomHeight.Name) | $directionfloat | the height, in pixels, of the bottom corners in `srcrect`. |
-| $(Single sacel.Name) | $directionfloat | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or 0.0f for an unscaled copy. |
-| $(FRect& dstrect.Name) | $directionSDL.FRect | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `in SDL.FRect` | the `SDL.Rect` structure representing the rectangle to be used for the 9-grid, or `null` to use the entire texture. |
+| `leftWidth` | `float` | the width, in pixels, of the left corners in `srcrect`. |
+| `rightWidth` | `float` | the width, in pixels, of the right corners in `srcrect`. |
+| `topHeight` | `float` | the height, in pixels, of the top corners in `srcrect`. |
+| `bottomHeight` | `float` | the height, in pixels, of the bottom corners in `srcrect`. |
+| `sacel` | `float` | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or 0.0f for an unscaled copy. |
+| `dstrect` | `in SDL.FRect` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
 
 **Returns**
 
@@ -32839,15 +32839,15 @@ The pixels in the texture are split into a 3x3 grid, using the different corner 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(FRect& srcrect.Name) | $directionSDL.FRect | the `SDL.Rect` structure representing the rectangle to be used for the 9-grid, or `null` to use the entire texture. |
-| $(Single leftWidth.Name) | $directionfloat | the width, in pixels, of the left corners in `srcrect`. |
-| $(Single rightWidth.Name) | $directionfloat | the width, in pixels, of the right corners in `srcrect`. |
-| $(Single topHeight.Name) | $directionfloat | the height, in pixels, of the top corners in `srcrect`. |
-| $(Single bottomHeight.Name) | $directionfloat | the height, in pixels, of the bottom corners in `srcrect`. |
-| $(Single sacel.Name) | $directionfloat | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or 0.0f for an unscaled copy. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `in SDL.FRect` | the `SDL.Rect` structure representing the rectangle to be used for the 9-grid, or `null` to use the entire texture. |
+| `leftWidth` | `float` | the width, in pixels, of the left corners in `srcrect`. |
+| `rightWidth` | `float` | the width, in pixels, of the right corners in `srcrect`. |
+| `topHeight` | `float` | the height, in pixels, of the top corners in `srcrect`. |
+| `bottomHeight` | `float` | the height, in pixels, of the bottom corners in `srcrect`. |
+| `sacel` | `float` | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or 0.0f for an unscaled copy. |
+| `dstrect` | `IntPtr` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
 
 **Returns**
 
@@ -32879,15 +32879,15 @@ The pixels in the texture are split into a 3x3 grid, using the different corner 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the rectangle to be used for the 9-grid, or `null` to use the entire texture. |
-| $(Single leftWidth.Name) | $directionfloat | the width, in pixels, of the left corners in `srcrect`. |
-| $(Single rightWidth.Name) | $directionfloat | the width, in pixels, of the right corners in `srcrect`. |
-| $(Single topHeight.Name) | $directionfloat | the height, in pixels, of the top corners in `srcrect`. |
-| $(Single bottomHeight.Name) | $directionfloat | the height, in pixels, of the bottom corners in `srcrect`. |
-| $(Single sacel.Name) | $directionfloat | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or 0.0f for an unscaled copy. |
-| $(FRect& dstrect.Name) | $directionSDL.FRect | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `IntPtr` | the `SDL.Rect` structure representing the rectangle to be used for the 9-grid, or `null` to use the entire texture. |
+| `leftWidth` | `float` | the width, in pixels, of the left corners in `srcrect`. |
+| `rightWidth` | `float` | the width, in pixels, of the right corners in `srcrect`. |
+| `topHeight` | `float` | the height, in pixels, of the top corners in `srcrect`. |
+| `bottomHeight` | `float` | the height, in pixels, of the bottom corners in `srcrect`. |
+| `sacel` | `float` | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or 0.0f for an unscaled copy. |
+| `dstrect` | `in SDL.FRect` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
 
 **Returns**
 
@@ -32919,16 +32919,16 @@ The pixels in the texture are split into a 3x3 grid, using the different corner 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(FRect& srcrect.Name) | $directionSDL.FRect | the SDL_Rect structure representing the rectangle to be used for the 9-grid, or `null` to use the entire texture. |
-| $(Single leftWidth.Name) | $directionfloat | the width, in pixels, of the left corners in `srcrect`. |
-| $(Single rightWidth.Name) | $directionfloat | the width, in pixels, of the right corners in `srcrect`. |
-| $(Single topHeight.Name) | $directionfloat | the height, in pixels, of the top corners in `srcrect`. |
-| $(Single bottomHeight.Name) | $directionfloat | the height, in pixels, of the bottom corners in `srcrect`. |
-| $(Single scale.Name) | $directionfloat | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or `0.0f` for an unscaled copy. |
-| $(FRect& dstrect.Name) | $directionSDL.FRect | a pointer to the destination rectangle, or `null` for the entire rendering target. |
-| $(Single tileScale.Name) | $directionfloat | the scale used to transform the borders and center of `srcrect` into the borders and middle of `dstrect`, or `1.0f` for an unscaled copy. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `in SDL.FRect` | the SDL_Rect structure representing the rectangle to be used for the 9-grid, or `null` to use the entire texture. |
+| `leftWidth` | `float` | the width, in pixels, of the left corners in `srcrect`. |
+| `rightWidth` | `float` | the width, in pixels, of the right corners in `srcrect`. |
+| `topHeight` | `float` | the height, in pixels, of the top corners in `srcrect`. |
+| `bottomHeight` | `float` | the height, in pixels, of the bottom corners in `srcrect`. |
+| `scale` | `float` | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or `0.0f` for an unscaled copy. |
+| `dstrect` | `in SDL.FRect` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `tileScale` | `float` | the scale used to transform the borders and center of `srcrect` into the borders and middle of `dstrect`, or `1.0f` for an unscaled copy. |
 
 **Returns**
 
@@ -32960,16 +32960,16 @@ The pixels in the texture are split into a 3x3 grid, using the different corner 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(FRect& srcrect.Name) | $directionSDL.FRect | the SDL_Rect structure representing the rectangle to be used for the 9-grid, or `null` to use the entire texture. |
-| $(Single leftWidth.Name) | $directionfloat | the width, in pixels, of the left corners in `srcrect`. |
-| $(Single rightWidth.Name) | $directionfloat | the width, in pixels, of the right corners in `srcrect`. |
-| $(Single topHeight.Name) | $directionfloat | the height, in pixels, of the top corners in `srcrect`. |
-| $(Single bottomHeight.Name) | $directionfloat | the height, in pixels, of the bottom corners in `srcrect`. |
-| $(Single scale.Name) | $directionfloat | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or `0.0f` for an unscaled copy. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | a pointer to the destination rectangle, or `null` for the entire rendering target. |
-| $(Single tileScale.Name) | $directionfloat | the scale used to transform the borders and center of `srcrect` into the borders and middle of `dstrect`, or `1.0f` for an unscaled copy. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `in SDL.FRect` | the SDL_Rect structure representing the rectangle to be used for the 9-grid, or `null` to use the entire texture. |
+| `leftWidth` | `float` | the width, in pixels, of the left corners in `srcrect`. |
+| `rightWidth` | `float` | the width, in pixels, of the right corners in `srcrect`. |
+| `topHeight` | `float` | the height, in pixels, of the top corners in `srcrect`. |
+| `bottomHeight` | `float` | the height, in pixels, of the bottom corners in `srcrect`. |
+| `scale` | `float` | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or `0.0f` for an unscaled copy. |
+| `dstrect` | `IntPtr` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `tileScale` | `float` | the scale used to transform the borders and center of `srcrect` into the borders and middle of `dstrect`, or `1.0f` for an unscaled copy. |
 
 **Returns**
 
@@ -33001,16 +33001,16 @@ The pixels in the texture are split into a 3x3 grid, using the different corner 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | the SDL_Rect structure representing the rectangle to be used for the 9-grid, or `null` to use the entire texture. |
-| $(Single leftWidth.Name) | $directionfloat | the width, in pixels, of the left corners in `srcrect`. |
-| $(Single rightWidth.Name) | $directionfloat | the width, in pixels, of the right corners in `srcrect`. |
-| $(Single topHeight.Name) | $directionfloat | the height, in pixels, of the top corners in `srcrect`. |
-| $(Single bottomHeight.Name) | $directionfloat | the height, in pixels, of the bottom corners in `srcrect`. |
-| $(Single scale.Name) | $directionfloat | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or `0.0f` for an unscaled copy. |
-| $(FRect& dstrect.Name) | $directionSDL.FRect | a pointer to the destination rectangle, or `null` for the entire rendering target. |
-| $(Single tileScale.Name) | $directionfloat | the scale used to transform the borders and center of `srcrect` into the borders and middle of `dstrect`, or `1.0f` for an unscaled copy. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `IntPtr` | the SDL_Rect structure representing the rectangle to be used for the 9-grid, or `null` to use the entire texture. |
+| `leftWidth` | `float` | the width, in pixels, of the left corners in `srcrect`. |
+| `rightWidth` | `float` | the width, in pixels, of the right corners in `srcrect`. |
+| `topHeight` | `float` | the height, in pixels, of the top corners in `srcrect`. |
+| `bottomHeight` | `float` | the height, in pixels, of the bottom corners in `srcrect`. |
+| `scale` | `float` | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or `0.0f` for an unscaled copy. |
+| `dstrect` | `in SDL.FRect` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `tileScale` | `float` | the scale used to transform the borders and center of `srcrect` into the borders and middle of `dstrect`, or `1.0f` for an unscaled copy. |
 
 **Returns**
 
@@ -33042,16 +33042,16 @@ The pixels in the texture are split into a 3x3 grid, using the different corner 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | the SDL_Rect structure representing the rectangle to be used for the 9-grid, or `null` to use the entire texture. |
-| $(Single leftWidth.Name) | $directionfloat | the width, in pixels, of the left corners in `srcrect`. |
-| $(Single rightWidth.Name) | $directionfloat | the width, in pixels, of the right corners in `srcrect`. |
-| $(Single topHeight.Name) | $directionfloat | the height, in pixels, of the top corners in `srcrect`. |
-| $(Single bottomHeight.Name) | $directionfloat | the height, in pixels, of the bottom corners in `srcrect`. |
-| $(Single scale.Name) | $directionfloat | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or `0.0f` for an unscaled copy. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | a pointer to the destination rectangle, or `null` for the entire rendering target. |
-| $(Single tileScale.Name) | $directionfloat | the scale used to transform the borders and center of `srcrect` into the borders and middle of `dstrect`, or `1.0f` for an unscaled copy. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `IntPtr` | the SDL_Rect structure representing the rectangle to be used for the 9-grid, or `null` to use the entire texture. |
+| `leftWidth` | `float` | the width, in pixels, of the left corners in `srcrect`. |
+| `rightWidth` | `float` | the width, in pixels, of the right corners in `srcrect`. |
+| `topHeight` | `float` | the height, in pixels, of the top corners in `srcrect`. |
+| `bottomHeight` | `float` | the height, in pixels, of the bottom corners in `srcrect`. |
+| `scale` | `float` | the scale used to transform the corner of `srcrect` into the corner of `dstrect`, or `0.0f` for an unscaled copy. |
+| `dstrect` | `IntPtr` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `tileScale` | `float` | the scale used to transform the borders and center of `srcrect` into the borders and middle of `dstrect`, or `1.0f` for an unscaled copy. |
 
 **Returns**
 
@@ -33081,12 +33081,12 @@ Copy a portion of the source texture to the current rendering target, with affin
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(FRect& srcrect.Name) | $directionSDL.FRect | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(FRect& origin.Name) | $directionSDL.FRect | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| $(FRect& right.Name) | $directionSDL.FRect | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| $(FRect& down.Name) | $directionSDL.FRect | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `origin` | `in SDL.FRect` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `right` | `in SDL.FRect` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `down` | `in SDL.FRect` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33116,12 +33116,12 @@ Copy a portion of the source texture to the current rendering target, with affin
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(FRect& srcrect.Name) | $directionSDL.FRect | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(FRect& origin.Name) | $directionSDL.FRect | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| $(FRect& right.Name) | $directionSDL.FRect | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| $(IntPtr down.Name) | $directionIntPtr | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `origin` | `in SDL.FRect` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `right` | `in SDL.FRect` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `down` | `IntPtr` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33151,12 +33151,12 @@ Copy a portion of the source texture to the current rendering target, with affin
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(FRect& srcrect.Name) | $directionSDL.FRect | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(FRect& origin.Name) | $directionSDL.FRect | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| $(IntPtr right.Name) | $directionIntPtr | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| $(FRect& down.Name) | $directionSDL.FRect | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `origin` | `in SDL.FRect` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `right` | `IntPtr` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `down` | `in SDL.FRect` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33186,12 +33186,12 @@ Copy a portion of the source texture to the current rendering target, with affin
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(FRect& srcrect.Name) | $directionSDL.FRect | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(FRect& origin.Name) | $directionSDL.FRect | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| $(IntPtr right.Name) | $directionIntPtr | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| $(IntPtr down.Name) | $directionIntPtr | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `origin` | `in SDL.FRect` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `right` | `IntPtr` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `down` | `IntPtr` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33221,12 +33221,12 @@ Copy a portion of the source texture to the current rendering target, with affin
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(FRect& srcrect.Name) | $directionSDL.FRect | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(IntPtr origin.Name) | $directionIntPtr | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| $(FRect& right.Name) | $directionSDL.FRect | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| $(FRect& down.Name) | $directionSDL.FRect | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `origin` | `IntPtr` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `right` | `in SDL.FRect` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `down` | `in SDL.FRect` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33256,12 +33256,12 @@ Copy a portion of the source texture to the current rendering target, with affin
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(FRect& srcrect.Name) | $directionSDL.FRect | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(IntPtr origin.Name) | $directionIntPtr | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| $(FRect& right.Name) | $directionSDL.FRect | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| $(IntPtr down.Name) | $directionIntPtr | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `origin` | `IntPtr` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `right` | `in SDL.FRect` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `down` | `IntPtr` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33291,12 +33291,12 @@ Copy a portion of the source texture to the current rendering target, with affin
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(FRect& srcrect.Name) | $directionSDL.FRect | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(IntPtr origin.Name) | $directionIntPtr | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| $(IntPtr right.Name) | $directionIntPtr | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| $(FRect& down.Name) | $directionSDL.FRect | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `origin` | `IntPtr` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `right` | `IntPtr` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `down` | `in SDL.FRect` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33326,12 +33326,12 @@ Copy a portion of the source texture to the current rendering target, with affin
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(FRect& srcrect.Name) | $directionSDL.FRect | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(IntPtr origin.Name) | $directionIntPtr | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| $(IntPtr right.Name) | $directionIntPtr | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| $(IntPtr down.Name) | $directionIntPtr | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `origin` | `IntPtr` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `right` | `IntPtr` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `down` | `IntPtr` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33361,12 +33361,12 @@ Copy a portion of the source texture to the current rendering target, with affin
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(FRect& origin.Name) | $directionSDL.FRect | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| $(FRect& right.Name) | $directionSDL.FRect | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| $(FRect& down.Name) | $directionSDL.FRect | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `origin` | `in SDL.FRect` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `right` | `in SDL.FRect` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `down` | `in SDL.FRect` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33396,12 +33396,12 @@ Copy a portion of the source texture to the current rendering target, with affin
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(FRect& origin.Name) | $directionSDL.FRect | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| $(FRect& right.Name) | $directionSDL.FRect | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| $(IntPtr down.Name) | $directionIntPtr | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `origin` | `in SDL.FRect` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `right` | `in SDL.FRect` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `down` | `IntPtr` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33431,12 +33431,12 @@ Copy a portion of the source texture to the current rendering target, with affin
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(FRect& origin.Name) | $directionSDL.FRect | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| $(IntPtr right.Name) | $directionIntPtr | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| $(FRect& down.Name) | $directionSDL.FRect | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `origin` | `in SDL.FRect` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `right` | `IntPtr` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `down` | `in SDL.FRect` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33466,12 +33466,12 @@ Copy a portion of the source texture to the current rendering target, with affin
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(FRect& origin.Name) | $directionSDL.FRect | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| $(IntPtr right.Name) | $directionIntPtr | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| $(IntPtr down.Name) | $directionIntPtr | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `origin` | `in SDL.FRect` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `right` | `IntPtr` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `down` | `IntPtr` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33501,12 +33501,12 @@ Copy a portion of the source texture to the current rendering target, with affin
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(IntPtr origin.Name) | $directionIntPtr | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| $(FRect& right.Name) | $directionSDL.FRect | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| $(FRect& down.Name) | $directionSDL.FRect | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `origin` | `IntPtr` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `right` | `in SDL.FRect` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `down` | `in SDL.FRect` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33536,12 +33536,12 @@ Copy a portion of the source texture to the current rendering target, with affin
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(IntPtr origin.Name) | $directionIntPtr | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| $(FRect& right.Name) | $directionSDL.FRect | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| $(IntPtr down.Name) | $directionIntPtr | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `origin` | `IntPtr` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `right` | `in SDL.FRect` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `down` | `IntPtr` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33571,12 +33571,12 @@ Copy a portion of the source texture to the current rendering target, with affin
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(IntPtr origin.Name) | $directionIntPtr | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| $(IntPtr right.Name) | $directionIntPtr | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| $(FRect& down.Name) | $directionSDL.FRect | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `origin` | `IntPtr` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `right` | `IntPtr` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `down` | `in SDL.FRect` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33606,12 +33606,12 @@ Copy a portion of the source texture to the current rendering target, with affin
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(IntPtr origin.Name) | $directionIntPtr | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| $(IntPtr right.Name) | $directionIntPtr | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| $(IntPtr down.Name) | $directionIntPtr | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `origin` | `IntPtr` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `right` | `IntPtr` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `down` | `IntPtr` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33641,13 +33641,13 @@ Copy a portion of the source texture to the current rendering target, with rotat
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(FRect& srcrect.Name) | $directionSDL.FRect | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(FRect& dstrect.Name) | $directionSDL.FRect | a pointer to the destination rectangle, or `null` for the entire rendering target. |
-| $(Double angle.Name) | $directiondouble | an angle in degrees that indicates the rotation that will be applied to dstrect, rotating it in a clockwise direction. |
-| $(FPoint& center.Name) | $directionSDL.FPoint | a pointer to a point indicating the point around which dstrect will be rotated (if `null`, rotation will be done around dstrect.w/2, dstrect.h/2). |
-| $(FlipMode flip.Name) | $directionSDL.FlipMode | an `SDL.FlipMode` value stating which flipping actions should be performed on the texture. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `dstrect` | `in SDL.FRect` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `angle` | `double` | an angle in degrees that indicates the rotation that will be applied to dstrect, rotating it in a clockwise direction. |
+| `center` | `in SDL.FPoint` | a pointer to a point indicating the point around which dstrect will be rotated (if `null`, rotation will be done around dstrect.w/2, dstrect.h/2). |
+| `flip` | `SDL.FlipMode` | an `SDL.FlipMode` value stating which flipping actions should be performed on the texture. |
 
 **Returns**
 
@@ -33677,13 +33677,13 @@ Copy a portion of the source texture to the current rendering target, with rotat
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(FRect& srcrect.Name) | $directionSDL.FRect | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(FRect& dstrect.Name) | $directionSDL.FRect | a pointer to the destination rectangle, or `null` for the entire rendering target. |
-| $(Double angle.Name) | $directiondouble | an angle in degrees that indicates the rotation that will be applied to dstrect, rotating it in a clockwise direction. |
-| $(IntPtr center.Name) | $directionIntPtr | a pointer to a point indicating the point around which dstrect will be rotated (if `null`, rotation will be done around dstrect.w/2, dstrect.h/2). |
-| $(FlipMode flip.Name) | $directionSDL.FlipMode | an `SDL.FlipMode` value stating which flipping actions should be performed on the texture. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `dstrect` | `in SDL.FRect` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `angle` | `double` | an angle in degrees that indicates the rotation that will be applied to dstrect, rotating it in a clockwise direction. |
+| `center` | `IntPtr` | a pointer to a point indicating the point around which dstrect will be rotated (if `null`, rotation will be done around dstrect.w/2, dstrect.h/2). |
+| `flip` | `SDL.FlipMode` | an `SDL.FlipMode` value stating which flipping actions should be performed on the texture. |
 
 **Returns**
 
@@ -33713,13 +33713,13 @@ Copy a portion of the source texture to the current rendering target, with rotat
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(FRect& srcrect.Name) | $directionSDL.FRect | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | a pointer to the destination rectangle, or `null` for the entire rendering target. |
-| $(Double angle.Name) | $directiondouble | an angle in degrees that indicates the rotation that will be applied to dstrect, rotating it in a clockwise direction. |
-| $(FPoint& center.Name) | $directionSDL.FPoint | a pointer to a point indicating the point around which dstrect will be rotated (if `null`, rotation will be done around dstrect.w/2, dstrect.h/2). |
-| $(FlipMode flip.Name) | $directionSDL.FlipMode | an `SDL.FlipMode` value stating which flipping actions should be performed on the texture. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `dstrect` | `IntPtr` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `angle` | `double` | an angle in degrees that indicates the rotation that will be applied to dstrect, rotating it in a clockwise direction. |
+| `center` | `in SDL.FPoint` | a pointer to a point indicating the point around which dstrect will be rotated (if `null`, rotation will be done around dstrect.w/2, dstrect.h/2). |
+| `flip` | `SDL.FlipMode` | an `SDL.FlipMode` value stating which flipping actions should be performed on the texture. |
 
 **Returns**
 
@@ -33749,13 +33749,13 @@ Copy a portion of the source texture to the current rendering target, with rotat
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(FRect& srcrect.Name) | $directionSDL.FRect | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | a pointer to the destination rectangle, or `null` for the entire rendering target. |
-| $(Double angle.Name) | $directiondouble | an angle in degrees that indicates the rotation that will be applied to dstrect, rotating it in a clockwise direction. |
-| $(IntPtr center.Name) | $directionIntPtr | a pointer to a point indicating the point around which dstrect will be rotated (if `null`, rotation will be done around dstrect.w/2, dstrect.h/2). |
-| $(FlipMode flip.Name) | $directionSDL.FlipMode | an `SDL.FlipMode` value stating which flipping actions should be performed on the texture. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `dstrect` | `IntPtr` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `angle` | `double` | an angle in degrees that indicates the rotation that will be applied to dstrect, rotating it in a clockwise direction. |
+| `center` | `IntPtr` | a pointer to a point indicating the point around which dstrect will be rotated (if `null`, rotation will be done around dstrect.w/2, dstrect.h/2). |
+| `flip` | `SDL.FlipMode` | an `SDL.FlipMode` value stating which flipping actions should be performed on the texture. |
 
 **Returns**
 
@@ -33785,13 +33785,13 @@ Copy a portion of the source texture to the current rendering target, with rotat
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(FRect& dstrect.Name) | $directionSDL.FRect | a pointer to the destination rectangle, or `null` for the entire rendering target. |
-| $(Double angle.Name) | $directiondouble | an angle in degrees that indicates the rotation that will be applied to dstrect, rotating it in a clockwise direction. |
-| $(FPoint& center.Name) | $directionSDL.FPoint | a pointer to a point indicating the point around which dstrect will be rotated (if `null`, rotation will be done around dstrect.w/2, dstrect.h/2). |
-| $(FlipMode flip.Name) | $directionSDL.FlipMode | an `SDL.FlipMode` value stating which flipping actions should be performed on the texture. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `dstrect` | `in SDL.FRect` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `angle` | `double` | an angle in degrees that indicates the rotation that will be applied to dstrect, rotating it in a clockwise direction. |
+| `center` | `in SDL.FPoint` | a pointer to a point indicating the point around which dstrect will be rotated (if `null`, rotation will be done around dstrect.w/2, dstrect.h/2). |
+| `flip` | `SDL.FlipMode` | an `SDL.FlipMode` value stating which flipping actions should be performed on the texture. |
 
 **Returns**
 
@@ -33821,13 +33821,13 @@ Copy a portion of the source texture to the current rendering target, with rotat
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(FRect& dstrect.Name) | $directionSDL.FRect | a pointer to the destination rectangle, or `null` for the entire rendering target. |
-| $(Double angle.Name) | $directiondouble | an angle in degrees that indicates the rotation that will be applied to dstrect, rotating it in a clockwise direction. |
-| $(IntPtr center.Name) | $directionIntPtr | a pointer to a point indicating the point around which dstrect will be rotated (if `null`, rotation will be done around dstrect.w/2, dstrect.h/2). |
-| $(FlipMode flip.Name) | $directionSDL.FlipMode | an `SDL.FlipMode` value stating which flipping actions should be performed on the texture. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `dstrect` | `in SDL.FRect` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `angle` | `double` | an angle in degrees that indicates the rotation that will be applied to dstrect, rotating it in a clockwise direction. |
+| `center` | `IntPtr` | a pointer to a point indicating the point around which dstrect will be rotated (if `null`, rotation will be done around dstrect.w/2, dstrect.h/2). |
+| `flip` | `SDL.FlipMode` | an `SDL.FlipMode` value stating which flipping actions should be performed on the texture. |
 
 **Returns**
 
@@ -33857,13 +33857,13 @@ Copy a portion of the source texture to the current rendering target, with rotat
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | a pointer to the destination rectangle, or `null` for the entire rendering target. |
-| $(Double angle.Name) | $directiondouble | an angle in degrees that indicates the rotation that will be applied to dstrect, rotating it in a clockwise direction. |
-| $(FPoint& center.Name) | $directionSDL.FPoint | a pointer to a point indicating the point around which dstrect will be rotated (if `null`, rotation will be done around dstrect.w/2, dstrect.h/2). |
-| $(FlipMode flip.Name) | $directionSDL.FlipMode | an `SDL.FlipMode` value stating which flipping actions should be performed on the texture. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `dstrect` | `IntPtr` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `angle` | `double` | an angle in degrees that indicates the rotation that will be applied to dstrect, rotating it in a clockwise direction. |
+| `center` | `in SDL.FPoint` | a pointer to a point indicating the point around which dstrect will be rotated (if `null`, rotation will be done around dstrect.w/2, dstrect.h/2). |
+| `flip` | `SDL.FlipMode` | an `SDL.FlipMode` value stating which flipping actions should be performed on the texture. |
 
 **Returns**
 
@@ -33893,13 +33893,13 @@ Copy a portion of the source texture to the current rendering target, with rotat
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | a pointer to the destination rectangle, or `null` for the entire rendering target. |
-| $(Double angle.Name) | $directiondouble | an angle in degrees that indicates the rotation that will be applied to dstrect, rotating it in a clockwise direction. |
-| $(IntPtr center.Name) | $directionIntPtr | a pointer to a point indicating the point around which dstrect will be rotated (if `null`, rotation will be done around dstrect.w/2, dstrect.h/2). |
-| $(FlipMode flip.Name) | $directionSDL.FlipMode | an `SDL.FlipMode` value stating which flipping actions should be performed on the texture. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `dstrect` | `IntPtr` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `angle` | `double` | an angle in degrees that indicates the rotation that will be applied to dstrect, rotating it in a clockwise direction. |
+| `center` | `IntPtr` | a pointer to a point indicating the point around which dstrect will be rotated (if `null`, rotation will be done around dstrect.w/2, dstrect.h/2). |
+| `flip` | `SDL.FlipMode` | an `SDL.FlipMode` value stating which flipping actions should be performed on the texture. |
 
 **Returns**
 
@@ -33931,11 +33931,11 @@ The pixels in `srcrect` will be repeated as many times as needed to completely f
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(FRect& srcrect.Name) | $directionSDL.FRect | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(Single scale.Name) | $directionfloat | the scale used to transform srcrect into the destination rectangle, e.g. a 32x32 texture with a scale of 2 would fill 64x64 tiles. |
-| $(FRect& dstrect.Name) | $directionSDL.FRect | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `scale` | `float` | the scale used to transform srcrect into the destination rectangle, e.g. a 32x32 texture with a scale of 2 would fill 64x64 tiles. |
+| `dstrect` | `in SDL.FRect` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
 
 **Returns**
 
@@ -33967,11 +33967,11 @@ The pixels in `srcrect` will be repeated as many times as needed to completely f
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(FRect& srcrect.Name) | $directionSDL.FRect | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(Single scale.Name) | $directionfloat | the scale used to transform srcrect into the destination rectangle, e.g. a 32x32 texture with a scale of 2 would fill 64x64 tiles. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `scale` | `float` | the scale used to transform srcrect into the destination rectangle, e.g. a 32x32 texture with a scale of 2 would fill 64x64 tiles. |
+| `dstrect` | `IntPtr` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
 
 **Returns**
 
@@ -34003,11 +34003,11 @@ The pixels in `srcrect` will be repeated as many times as needed to completely f
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(Single scale.Name) | $directionfloat | the scale used to transform srcrect into the destination rectangle, e.g. a 32x32 texture with a scale of 2 would fill 64x64 tiles. |
-| $(FRect& dstrect.Name) | $directionSDL.FRect | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `scale` | `float` | the scale used to transform srcrect into the destination rectangle, e.g. a 32x32 texture with a scale of 2 would fill 64x64 tiles. |
+| `dstrect` | `in SDL.FRect` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
 
 **Returns**
 
@@ -34039,11 +34039,11 @@ The pixels in `srcrect` will be repeated as many times as needed to completely f
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer which should copy parts of a texture. |
-| $(IntPtr texture.Name) | $directionIntPtr | the source texture. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | a pointer to the source rectangle, or `null` for the entire texture. |
-| $(Single scale.Name) | $directionfloat | the scale used to transform srcrect into the destination rectangle, e.g. a 32x32 texture with a scale of 2 would fill 64x64 tiles. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | a pointer to the destination rectangle, or `null` for the entire rendering target. |
+| `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
+| `texture` | `IntPtr` | the source texture. |
+| `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
+| `scale` | `float` | the scale used to transform srcrect into the destination rectangle, e.g. a 32x32 texture with a scale of 2 would fill 64x64 tiles. |
+| `dstrect` | `IntPtr` | a pointer to the destination rectangle, or `null` for the entire rendering target. |
 
 **Returns**
 
@@ -34077,7 +34077,7 @@ Each render target has its own viewport. This function checks the viewport for t
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
+| `renderer` | `IntPtr` | the rendering context. |
 
 **Returns**
 
@@ -34109,10 +34109,10 @@ Use the SDL_assert macros instead.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr data.Name) | $directionIntPtr | assert data structure. |
-| $(System.String func.Name) | $directionstring | function name. |
-| $(System.String file.Name) | $directionstring | file name. |
-| $(Int32 line.Name) | $directionint | line number. |
+| `data` | `IntPtr` | assert data structure. |
+| `func` | `string` | function name. |
+| `file` | `string` | file name. |
+| `line` | `int` | line number. |
 
 **Returns**
 
@@ -34152,9 +34152,9 @@ https://developer.android.com/reference/android/Manifest.permission
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String permission.Name) | $directionstring | the permission to request. |
-| $(RequestAndroidPermissionCallback cb.Name) | $directionSDL.RequestAndroidPermissionCallback | the callback to trigger when the request has a response. |
-| $(IntPtr userdata.Name) | $directionIntPtr | an app-controlled pointer that is passed to the callback. |
+| `permission` | `string` | the permission to request. |
+| `cb` | `SDL.RequestAndroidPermissionCallback` | the callback to trigger when the request has a response. |
+| `userdata` | `IntPtr` | an app-controlled pointer that is passed to the callback. |
 
 **Returns**
 
@@ -34208,7 +34208,7 @@ This will reset a hint to the value of the environment variable, or `null` if th
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String name.Name) | $directionstring | the hint to set. |
+| `name` | `string` | the hint to set. |
 
 **Returns**
 
@@ -34312,7 +34312,7 @@ When the window state changes, an `SDL.EventType.WindowRestored` event will be e
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to restore. |
+| `window` | `IntPtr` | the window to restore. |
 
 **Returns**
 
@@ -34348,7 +34348,7 @@ Physical devices can not be paused or unpaused, only logical devices created thr
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 devid.Name) | $directionuint | a device opened by `SDL.OpenAudioDevice`. |
+| `devid` | `uint` | a device opened by `SDL.OpenAudioDevice`. |
 
 **Returns**
 
@@ -34382,7 +34382,7 @@ This function unpauses audio processing for a given device that has previously b
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the audio stream associated with the audio device to resume. |
+| `stream` | `IntPtr` | the audio stream associated with the audio device to resume. |
 
 **Returns**
 
@@ -34414,7 +34414,7 @@ Call to unpause after `SDL.PauseHaptic`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | the SDL_Haptic device to unpause. |
+| `haptic` | `IntPtr` | the SDL_Haptic device to unpause. |
 
 **Returns**
 
@@ -34444,8 +34444,8 @@ If `surface` has the `SDL.Props.SurfaceRotationFloat` property set on it, the ne
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the surface to rotate. |
-| $(Single angle.Name) | $directionfloat | the rotation angle, in degrees. |
+| `surface` | `IntPtr` | the surface to rotate. |
+| `angle` | `float` | the rotation angle, in degrees. |
 
 **Returns**
 
@@ -34479,10 +34479,10 @@ This function requires you to process SDL events or call `SDL.UpdateJoysticks` t
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad to vibrate. |
-| $(UInt16 lowFrequencyRumble.Name) | $directionushort | the intensity of the low frequency (left) rumble motor, from 0 to 0xFFFF. |
-| $(UInt16 highFrequencyRumble.Name) | $directionushort | the intensity of the high frequency (right) rumble motor, from 0 to 0xFFFF. |
-| $(UInt32 durationMs.Name) | $directionuint | the duration of the rumble effect, in milliseconds. |
+| `gamepad` | `IntPtr` | the gamepad to vibrate. |
+| `lowFrequencyRumble` | `ushort` | the intensity of the low frequency (left) rumble motor, from 0 to 0xFFFF. |
+| `highFrequencyRumble` | `ushort` | the intensity of the high frequency (right) rumble motor, from 0 to 0xFFFF. |
+| `durationMs` | `uint` | the duration of the rumble effect, in milliseconds. |
 
 **Returns**
 
@@ -34518,10 +34518,10 @@ This function requires you to process SDL events or call `SDL.UpdateJoysticks` t
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad to vibrate. |
-| $(UInt16 leftRumble.Name) | $directionushort | the intensity of the left trigger rumble motor, from 0 to 0xFFFF. |
-| $(UInt16 rightRumble.Name) | $directionushort | the intensity of the right trigger rumble motor, from 0 to 0xFFFF. |
-| $(UInt32 durationMs.Name) | $directionuint | the duration of the rumble effect, in milliseconds. |
+| `gamepad` | `IntPtr` | the gamepad to vibrate. |
+| `leftRumble` | `ushort` | the intensity of the left trigger rumble motor, from 0 to 0xFFFF. |
+| `rightRumble` | `ushort` | the intensity of the right trigger rumble motor, from 0 to 0xFFFF. |
+| `durationMs` | `uint` | the duration of the rumble effect, in milliseconds. |
 
 **Returns**
 
@@ -34555,10 +34555,10 @@ This function requires you to process SDL events or call `SDL.UpdateJoysticks` t
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the joystick to vibrate. |
-| $(Int16 lowFrequencyRumble.Name) | $directionshort | the intensity of the low frequency (left) rumble motor, from 0 to 0xFFFF. |
-| $(Int16 highFrequencyRumble.Name) | $directionshort | the intensity of the high frequency (right) rumble motor, from 0 to 0xFFFF. |
-| $(Int32 durationMs.Name) | $directionint | the duration of the rumble effect, in milliseconds. |
+| `joystick` | `IntPtr` | the joystick to vibrate. |
+| `lowFrequencyRumble` | `short` | the intensity of the low frequency (left) rumble motor, from 0 to 0xFFFF. |
+| `highFrequencyRumble` | `short` | the intensity of the high frequency (right) rumble motor, from 0 to 0xFFFF. |
+| `durationMs` | `int` | the duration of the rumble effect, in milliseconds. |
 
 **Returns**
 
@@ -34594,10 +34594,10 @@ This function requires you to process SDL events or call `SDL.UpdateJoysticks` t
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the joystick to vibrate. |
-| $(Int16 leftRumble.Name) | $directionshort | the intensity of the left trigger rumble motor, from 0 to 0xFFFF. |
-| $(Int16 rightRumble.Name) | $directionshort | the intensity of the right trigger rumble motor, from 0 to 0xFFFF. |
-| $(Int32 durationMs.Name) | $directionint | the duration of the rumble effect, in milliseconds. |
+| `joystick` | `IntPtr` | the joystick to vibrate. |
+| `leftRumble` | `short` | the intensity of the left trigger rumble motor, from 0 to 0xFFFF. |
+| `rightRumble` | `short` | the intensity of the right trigger rumble motor, from 0 to 0xFFFF. |
+| `durationMs` | `int` | the duration of the rumble effect, in milliseconds. |
 
 **Returns**
 
@@ -34629,10 +34629,10 @@ You can use this if you want to use your own main() implementation without using
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 argc.Name) | $directionint | the argc parameter from the application's main() function, or 0 if the platform's main-equivalent has no argc. |
-| $(System.String[] argv.Name) | $directionstring[] | the argv parameter from the application's main() function, or `null` if the platform's main-equivalent has no argv. |
-| $(MainFunc mainFunction.Name) | $directionSDL.MainFunc | your SDL app's C-style main(). NOT the function you're calling this from! Its name doesn't matter; it doesn't literally have to be `main`. |
-| $(IntPtr reserved.Name) | $directionIntPtr | should be `null` (reserved for future use, will probably be platform-specific then). |
+| `argc` | `int` | the argc parameter from the application's main() function, or 0 if the platform's main-equivalent has no argc. |
+| `argv` | `string[]` | the argv parameter from the application's main() function, or `null` if the platform's main-equivalent has no argv. |
+| `mainFunction` | `SDL.MainFunc` | your SDL app's C-style main(). NOT the function you're calling this from! Its name doesn't matter; it doesn't literally have to be `main`. |
+| `reserved` | `IntPtr` | should be `null` (reserved for future use, will probably be platform-specific then). |
 
 **Returns**
 
@@ -34664,9 +34664,9 @@ To repeat the effect over and over indefinitely, set `iterations` to `SDL.HAPTIC
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | the SDL_Haptic device to run the effect on. |
-| $(Int32 effect.Name) | $directionint | the ID of the haptic effect to run. |
-| $(UInt32 iterations.Name) | $directionuint | the number of iterations to run the effect; use `SDL.HAPTIC_INFINITY` to repeat forever. |
+| `haptic` | `IntPtr` | the SDL_Haptic device to run the effect on. |
+| `effect` | `int` | the ID of the haptic effect to run. |
+| `iterations` | `uint` | the number of iterations to run the effect; use `SDL.HAPTIC_INFINITY` to repeat forever. |
 
 **Returns**
 
@@ -34696,9 +34696,9 @@ Be careful of deadlocks when using this functionality. You should not have the m
 
 | Name | Type | Description |
 |---|---|---|
-| $(MainThreadCallback callback.Name) | $directionSDL.MainThreadCallback | the callback to call on the main thread. |
-| $(IntPtr userdata.Name) | $directionIntPtr | a pointer that is passed to `callback`. |
-| $(Boolean waitComplete.Name) | $directionbool | `true` to wait for the callback to complete, `false` to return immediately. |
+| `callback` | `SDL.MainThreadCallback` | the callback to call on the main thread. |
+| `userdata` | `IntPtr` | a pointer that is passed to `callback`. |
+| `waitComplete` | `bool` | `true` to wait for the callback to complete, `false` to return immediately. |
 
 **Returns**
 
@@ -34730,8 +34730,8 @@ Surfaces with a 24-bit, 32-bit and paletted 8-bit format get saved in the BMP di
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure containing the image to be saved. |
-| $(System.String file.Name) | $directionstring | a file to save to. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure containing the image to be saved. |
+| `file` | `string` | a file to save to. |
 
 **Returns**
 
@@ -34763,9 +34763,9 @@ Surfaces with a 24-bit, 32-bit and paletted 8-bit format get saved in the BMP di
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure containing the image to be saved. |
-| $(IntPtr dst.Name) | $directionIntPtr | a data stream to save to. |
-| $(Boolean closeio.Name) | $directionbool | if `true`, calls `SDL.CloseIO` on `dst` before returning, even in the case of an error. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure containing the image to be saved. |
+| `dst` | `IntPtr` | a data stream to save to. |
+| `closeio` | `bool` | if `true`, calls `SDL.CloseIO` on `dst` before returning, even in the case of an error. |
 
 **Returns**
 
@@ -34795,9 +34795,9 @@ Save all the data into a file path.
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String file.Name) | $directionstring | the path to write all available data into. |
-| $(IntPtr data.Name) | $directionIntPtr | the data to be written. If datasize is 0, may be `null` or a invalid pointer. |
-| $(UIntPtr datasize.Name) | $directionUIntPtr | the number of bytes to be written. |
+| `file` | `string` | the path to write all available data into. |
+| `data` | `IntPtr` | the data to be written. If datasize is 0, may be `null` or a invalid pointer. |
+| `datasize` | `UIntPtr` | the number of bytes to be written. |
 
 **Returns**
 
@@ -34827,10 +34827,10 @@ Save all the data into an SDL data stream.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the SDL_IOStream to write all data to. |
-| $(IntPtr data.Name) | $directionIntPtr | the data to be written. If datasize is 0, may be `null` or a invalid pointer. |
-| $(UIntPtr datasize.Name) | $directionUIntPtr | the number of bytes to be written. |
-| $(Boolean closeio.Name) | $directionbool | if `true`, calls `SDL.CloseIO` on `src` before returning, even in the case of an error. |
+| `src` | `IntPtr` | the SDL_IOStream to write all data to. |
+| `data` | `IntPtr` | the data to be written. If datasize is 0, may be `null` or a invalid pointer. |
+| `datasize` | `UIntPtr` | the number of bytes to be written. |
+| `closeio` | `bool` | if `true`, calls `SDL.CloseIO` on `src` before returning, even in the case of an error. |
 
 **Returns**
 
@@ -34860,8 +34860,8 @@ Save a surface to a file in PNG format.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the SDL_Surface structure containing the image to be saved. |
-| $(System.String file.Name) | $directionstring | a file to save to. |
+| `surface` | `IntPtr` | the SDL_Surface structure containing the image to be saved. |
+| `file` | `string` | a file to save to. |
 
 **Returns**
 
@@ -34891,9 +34891,9 @@ Save a surface to a seekable SDL data stream in PNG format.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the SDL_Surface structure containing the image to be saved. |
-| $(IntPtr dst.Name) | $directionIntPtr | a data stream to save to. |
-| $(Boolean closeio.Name) | $directionbool | if `true`, calls `SDL.CloseIO` on `dst` before returning, even in the case of an error. |
+| `surface` | `IntPtr` | the SDL_Surface structure containing the image to be saved. |
+| `dst` | `IntPtr` | a data stream to save to. |
+| `closeio` | `bool` | if `true`, calls `SDL.CloseIO` on `dst` before returning, even in the case of an error. |
 
 **Returns**
 
@@ -34925,10 +34925,10 @@ The returned surface should be freed with `SDL.DestroySurface`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the surface to duplicate and scale. |
-| $(Int32 width.Name) | $directionint | the width of the new surface. |
-| $(Int32 height.Name) | $directionint | the height of the new surface. |
-| $(ScaleMode scaleMode.Name) | $directionSDL.ScaleMode | the `SDL.ScaleMode` to be used. |
+| `surface` | `IntPtr` | the surface to duplicate and scale. |
+| `width` | `int` | the width of the new surface. |
+| `height` | `int` | the height of the new surface. |
+| `scaleMode` | `SDL.ScaleMode` | the `SDL.ScaleMode` to be used. |
 
 **Returns**
 
@@ -34948,7 +34948,7 @@ This function can be called on different threads with different surfaces.
 public static SDL.Keycode ScancodeToKeycode(SDL.Scancode scancode);
 ```
 
-_XML-документация для этой функции отсутствует._
+_XML documentation is not available for this function._
 
 **XML member id:** `M:SDL3.SDL.ScancodeToKeycode(SDL3.SDL.Scancode)`
 
@@ -34968,7 +34968,7 @@ Check whether the screen keyboard is shown for given window.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window for which screen keyboard should be queried. |
+| `window` | `IntPtr` | the window for which screen keyboard should be queried. |
 
 **Returns**
 
@@ -35030,7 +35030,7 @@ This only converts whole numbers, not fractional seconds.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt64 s.Name) | $directionulong | the number of seconds to convert. |
+| `s` | `ulong` | the number of seconds to convert. |
 
 **Returns**
 
@@ -35067,9 +35067,9 @@ If this stream can not seek, it will return -1.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr context.Name) | $directionIntPtr | a pointer to an SDL_IOStream structure. |
-| $(Int64 offset.Name) | $directionlong | an offset in bytes, relative to `whence` location; can be negative. |
-| $(IOWhence whence.Name) | $directionSDL.IOWhence | any of `SDL.IOWhence.Set`, `SDL.IOWhence.Cur`, `SDL.IOWhence.End`. |
+| `context` | `IntPtr` | a pointer to an SDL_IOStream structure. |
+| `offset` | `long` | an offset in bytes, relative to `whence` location; can be negative. |
+| `whence` | `SDL.IOWhence` | any of `SDL.IOWhence.Set`, `SDL.IOWhence.Cur`, `SDL.IOWhence.End`. |
 
 **Returns**
 
@@ -35121,8 +35121,8 @@ Override "boolean onUnhandledMessage(Message msg)" to handle the message.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 command.Name) | $directionuint | user command that must be greater or equal to 0x8000. |
-| $(Int32 param.Name) | $directionint | user parameter. |
+| `command` | `uint` | user command that must be greater or equal to 0x8000. |
+| `param` | `int` | user parameter. |
 
 **Returns**
 
@@ -35152,9 +35152,9 @@ Send a gamepad specific effect packet.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad to affect. |
-| $(Byte[] data.Name) | $directionbyte[] | the data to send to the gamepad. |
-| $(Int32 size.Name) | $directionint | the size of the data to send to the gamepad. |
+| `gamepad` | `IntPtr` | the gamepad to affect. |
+| `data` | `byte[]` | the data to send to the gamepad. |
+| `size` | `int` | the size of the data to send to the gamepad. |
 
 **Returns**
 
@@ -35184,9 +35184,9 @@ Send a gamepad specific effect packet.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad to affect. |
-| $(IntPtr data.Name) | $directionIntPtr | the data to send to the gamepad. |
-| $(Int32 size.Name) | $directionint | the size of the data to send to the gamepad. |
+| `gamepad` | `IntPtr` | the gamepad to affect. |
+| `data` | `IntPtr` | the data to send to the gamepad. |
+| `size` | `int` | the size of the data to send to the gamepad. |
 
 **Returns**
 
@@ -35210,9 +35210,9 @@ public static bool SendGamepadEffect(IntPtr gamepad, ReadOnlySpan<byte> data, in
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr |  |
-| $(System.ReadOnlySpan`1[System.Byte] data.Name) | $directionReadOnlySpan<byte> |  |
-| $(Int32 size.Name) | $directionint |  |
+| `gamepad` | `IntPtr` |  |
+| `data` | `ReadOnlySpan<byte>` |  |
+| `size` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.SendGamepadEffect(System.IntPtr,System.ReadOnlySpan{System.Byte},System.Int32)`
 
@@ -35232,9 +35232,9 @@ Send a joystick specific effect packet.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the joystick to affect. |
-| $(Byte[] data.Name) | $directionbyte[] | the data to send to the joystick. |
-| $(Int32 size.Name) | $directionint | the size of the data to send to the joystick. |
+| `joystick` | `IntPtr` | the joystick to affect. |
+| `data` | `byte[]` | the data to send to the joystick. |
+| `size` | `int` | the size of the data to send to the joystick. |
 
 **Returns**
 
@@ -35264,9 +35264,9 @@ Send a joystick specific effect packet.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the joystick to affect. |
-| $(IntPtr data.Name) | $directionIntPtr | the data to send to the joystick. |
-| $(Int32 size.Name) | $directionint | the size of the data to send to the joystick. |
+| `joystick` | `IntPtr` | the joystick to affect. |
+| `data` | `IntPtr` | the data to send to the joystick. |
+| `size` | `int` | the size of the data to send to the joystick. |
 
 **Returns**
 
@@ -35290,9 +35290,9 @@ public static bool SendJoystickEffect(IntPtr joystick, ReadOnlySpan<byte> data, 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr |  |
-| $(System.ReadOnlySpan`1[System.Byte] data.Name) | $directionReadOnlySpan<byte> |  |
-| $(Int32 size.Name) | $directionint |  |
+| `joystick` | `IntPtr` |  |
+| `data` | `ReadOnlySpan<byte>` |  |
+| `size` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.SendJoystickEffect(System.IntPtr,System.ReadOnlySpan{System.Byte},System.Int32)`
 
@@ -35314,11 +35314,11 @@ Please note that values set here will not be applied until the next call to `SDL
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the virtual joystick on which to set state. |
-| $(SensorType type.Name) | $directionSDL.SensorType | the type of the sensor on the virtual joystick to update. |
-| $(UInt64 sensorTimestamp.Name) | $directionulong | a 64-bit timestamp in nanoseconds associated with the sensor reading. |
-| $(Single[] data.Name) | $directionfloat[] | the data associated with the sensor reading. |
-| $(Int32 numValues.Name) | $directionint | the number of values pointed to by `data`. |
+| `joystick` | `IntPtr` | the virtual joystick on which to set state. |
+| `type` | `SDL.SensorType` | the type of the sensor on the virtual joystick to update. |
+| `sensorTimestamp` | `ulong` | a 64-bit timestamp in nanoseconds associated with the sensor reading. |
+| `data` | `float[]` | the data associated with the sensor reading. |
+| `numValues` | `int` | the number of values pointed to by `data`. |
 
 **Returns**
 
@@ -35342,11 +35342,11 @@ public static bool SendJoystickVirtualSensorData(IntPtr joystick, SDL.SensorType
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr |  |
-| $(SensorType type.Name) | $directionSDL.SensorType |  |
-| $(UInt64 sensorTimestamp.Name) | $directionulong |  |
-| $(System.ReadOnlySpan`1[System.Single] data.Name) | $directionReadOnlySpan<float> |  |
-| $(Int32 numValues.Name) | $directionint |  |
+| `joystick` | `IntPtr` |  |
+| `type` | `SDL.SensorType` |  |
+| `sensorTimestamp` | `ulong` |  |
+| `data` | `ReadOnlySpan<float>` |  |
+| `numValues` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.SendJoystickVirtualSensorData(System.IntPtr,SDL3.SDL.SensorType,System.UInt64,System.ReadOnlySpan{System.Single},System.Int32)`
 
@@ -35376,9 +35376,9 @@ This is a simplified interface for the most important information. You can suppl
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String appname.Name) | $directionstring | The name of the application ("My Game 2: Bad Guy's Revenge!"). |
-| $(System.String appversion.Name) | $directionstring | The version of the application ("1.0.0beta5" or a git hash, or whatever makes sense). |
-| $(System.String appidentifier.Name) | $directionstring | A unique string in reverse-domain format that identifies this app ("com.example.mygame2"). |
+| `appname` | `string` | The name of the application ("My Game 2: Bad Guy's Revenge!"). |
+| `appversion` | `string` | The version of the application ("1.0.0beta5" or a git hash, or whatever makes sense). |
+| `appidentifier` | `string` | A unique string in reverse-domain format that identifies this app ("com.example.mygame2"). |
 
 **Returns**
 
@@ -35428,8 +35428,8 @@ Application"`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String name.Name) | $directionstring | the name of the metadata property to set. |
-| $(System.String value.Name) | $directionstring | the value of the property, or `null` to remove that property. |
+| `name` | `string` | the name of the metadata property to set. |
+| `value` | `string` | the value of the property, or `null` to remove that property. |
 
 **Returns**
 
@@ -35465,8 +35465,8 @@ This callback is NOT reset to SDL's internal handler upon `SDL.Quit`!
 
 | Name | Type | Description |
 |---|---|---|
-| $(AssertionHandler handler.Name) | $directionSDL.AssertionHandler | the `SDL.AssertionHandler` function to call when an assertion fails or `null` for the default handler. |
-| $(IntPtr userdata.Name) | $directionIntPtr | a pointer that is passed to `handler`. |
+| `handler` | `SDL.AssertionHandler` | the `SDL.AssertionHandler` function to call when an assertion fails or `null` for the default handler. |
+| `userdata` | `IntPtr` | a pointer that is passed to `handler`. |
 
 **Thread safety**
 
@@ -35494,8 +35494,8 @@ Note: If you don't know what this function is for, you shouldn't use it!
 
 | Name | Type | Description |
 |---|---|---|
-| $(AtomicInt& a.Name) | $directionSDL.AtomicInt | a pointer to an `SDL.AtomicInt` variable. |
-| $(Int32 v.Name) | $directionint | the current value of an atomic variable. |
+| `a` | `ref SDL.AtomicInt` | a pointer to an `SDL.AtomicInt` variable. |
+| `v` | `int` | the current value of an atomic variable. |
 
 **Thread safety**
 
@@ -35523,8 +35523,8 @@ Note: If you don't know what this function is for, you shouldn't use it!
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr& a.Name) | $directionIntPtr | a pointer to a pointer. |
-| $(IntPtr v.Name) | $directionIntPtr | the desired pointer value. |
+| `a` | `ref IntPtr` | a pointer to a pointer. |
+| `v` | `IntPtr` | the desired pointer value. |
 
 **Returns**
 
@@ -35558,8 +35558,8 @@ Note: If you don't know what this function is for, you shouldn't use it!
 
 | Name | Type | Description |
 |---|---|---|
-| $(AtomicU32& a.Name) | $directionSDL.AtomicU32 | a pointer to an SDL_AtomicU32 variable to be modified. |
-| $(UInt32 v.Name) | $directionuint | the desired value. |
+| `a` | `ref SDL.AtomicU32` | a pointer to an SDL_AtomicU32 variable to be modified. |
+| `v` | `uint` | the desired value. |
 
 **Returns**
 
@@ -35597,8 +35597,8 @@ This is applied, along with any per-audiostream gain, during playback to the har
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 devid.Name) | $directionuint | the audio device on which to change gain. |
-| $(Single gain.Name) | $directionfloat | the gain. 1.0f is no change, 0.0f is silence. |
+| `devid` | `uint` | the audio device on which to change gain. |
+| `gain` | `float` | the gain. 1.0f is no change, 0.0f is silence. |
 
 **Returns**
 
@@ -35646,9 +35646,9 @@ Setting a `null` callback function disables any previously-set callback.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 devid.Name) | $directionuint | the ID of an opened audio device. |
-| $(AudioPostmixCallback callback.Name) | $directionSDL.AudioPostmixCallback | a callback function to be called. Can be `null`. |
-| $(IntPtr userdata.Name) | $directionIntPtr | app-controlled pointer passed to callback. Can be `null`. |
+| `devid` | `uint` | the ID of an opened audio device. |
+| `callback` | `SDL.AudioPostmixCallback` | a callback function to be called. Can be `null`. |
+| `userdata` | `IntPtr` | app-controlled pointer passed to callback. Can be `null`. |
 
 **Returns**
 
@@ -35686,9 +35686,9 @@ Use `SDL.SetAudioStreamFormat` when either audio spec should be `IntPtr.Zero`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the stream the format is being changed. |
-| $(AudioSpec& srcSpec.Name) | $directionSDL.AudioSpec | the new format of the audio input. |
-| $(AudioSpec& dstSpec.Name) | $directionSDL.AudioSpec | the new format of the audio output. |
+| `stream` | `IntPtr` | the stream the format is being changed. |
+| `srcSpec` | `in SDL.AudioSpec` | the new format of the audio input. |
+| `dstSpec` | `in SDL.AudioSpec` | the new format of the audio output. |
 
 **Returns**
 
@@ -35726,9 +35726,9 @@ If a stream is bound to a device, then the format of the side of the stream boun
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the stream the format is being changed. |
-| $(IntPtr srcSpec.Name) | $directionIntPtr | the new format of the audio input; if `IntPtr.Zero`, it is not changed. |
-| $(IntPtr dstSpec.Name) | $directionIntPtr | the new format of the audio output; if `IntPtr.Zero`, it is not changed. |
+| `stream` | `IntPtr` | the stream the format is being changed. |
+| `srcSpec` | `IntPtr` | the new format of the audio input; if `IntPtr.Zero`, it is not changed. |
+| `dstSpec` | `IntPtr` | the new format of the audio output; if `IntPtr.Zero`, it is not changed. |
 
 **Returns**
 
@@ -35762,8 +35762,8 @@ This is applied during `SDL.GetAudioStreamData`, and can be continuously changed
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the stream on which the frequency ratio is being changed. |
-| $(Single ratio.Name) | $directionfloat | the frequency ratio. 1.0 is normal speed. Must be between 0.01 and 100. |
+| `stream` | `IntPtr` | the stream on which the frequency ratio is being changed. |
+| `ratio` | `float` | the frequency ratio. 1.0 is normal speed. Must be between 0.01 and 100. |
 
 **Returns**
 
@@ -35799,8 +35799,8 @@ This is applied during `SDL.GetAudioStreamData`, and can be continuously changed
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the stream on which the gain is being changed. |
-| $(Single gain.Name) | $directionfloat | the gain. 1.0f is no change, 0.0f is silence. |
+| `stream` | `IntPtr` | the stream on which the gain is being changed. |
+| `gain` | `float` | the gain. 1.0f is no change, 0.0f is silence. |
 
 **Returns**
 
@@ -35844,9 +35844,9 @@ Setting a `null` function turns off the callback.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the audio stream to set the new callback on. |
-| $(AudioStreamCallback callback.Name) | $directionSDL.AudioStreamCallback | the new callback function to call when data is requested from the stream. |
-| $(IntPtr userdata.Name) | $directionIntPtr | an opaque pointer provided to the callback for its own personal use. |
+| `stream` | `IntPtr` | the audio stream to set the new callback on. |
+| `callback` | `SDL.AudioStreamCallback` | the new callback function to call when data is requested from the stream. |
+| `userdata` | `IntPtr` | an opaque pointer provided to the callback for its own personal use. |
 
 **Returns**
 
@@ -35894,9 +35894,9 @@ Unlike attempting to change the stream's format, the input channel map on a stre
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the SDL_AudioStream to change. |
-| $(Int32[] chmap.Name) | $directionint[] | the new channel map, `null` to reset to default. |
-| $(Int32 count.Name) | $directionint | The number of channels in the map. |
+| `stream` | `IntPtr` | the SDL_AudioStream to change. |
+| `chmap` | `int[]` | the new channel map, `null` to reset to default. |
+| `count` | `int` | The number of channels in the map. |
 
 **Returns**
 
@@ -35920,9 +35920,9 @@ public static bool SetAudioStreamInputChannelMap(IntPtr stream, ReadOnlySpan<int
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr |  |
-| $(System.ReadOnlySpan`1[System.Int32] chmap.Name) | $directionReadOnlySpan<int> |  |
-| $(Int32 count.Name) | $directionint |  |
+| `stream` | `IntPtr` |  |
+| `chmap` | `ReadOnlySpan<int>` |  |
+| `count` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.SetAudioStreamInputChannelMap(System.IntPtr,System.ReadOnlySpan{System.Int32},System.Int32)`
 
@@ -35960,9 +35960,9 @@ Unlike attempting to change the stream's format, the output channel map on a str
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the SDL_AudioStream to change. |
-| $(Int32[] chmap.Name) | $directionint[] | the new channel map, `null` to reset to default. |
-| $(Int32 count.Name) | $directionint | The number of channels in the map. |
+| `stream` | `IntPtr` | the SDL_AudioStream to change. |
+| `chmap` | `int[]` | the new channel map, `null` to reset to default. |
+| `count` | `int` | The number of channels in the map. |
 
 **Returns**
 
@@ -35986,9 +35986,9 @@ public static bool SetAudioStreamOutputChannelMap(IntPtr stream, ReadOnlySpan<in
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr |  |
-| $(System.ReadOnlySpan`1[System.Int32] chmap.Name) | $directionReadOnlySpan<int> |  |
-| $(Int32 count.Name) | $directionint |  |
+| `stream` | `IntPtr` |  |
+| `chmap` | `ReadOnlySpan<int>` |  |
+| `count` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.SetAudioStreamOutputChannelMap(System.IntPtr,System.ReadOnlySpan{System.Int32},System.Int32)`
 
@@ -36024,9 +36024,9 @@ Setting a `null` function turns off the callback.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the audio stream to set the new callback on. |
-| $(AudioStreamCallback callback.Name) | $directionSDL.AudioStreamCallback | the new callback function to call when data is added to the stream. |
-| $(IntPtr userdata.Name) | $directionIntPtr | an opaque pointer provided to the callback for its own personal use. |
+| `stream` | `IntPtr` | the audio stream to set the new callback on. |
+| `callback` | `SDL.AudioStreamCallback` | the new callback function to call when data is added to the stream. |
+| `userdata` | `IntPtr` | an opaque pointer provided to the callback for its own personal use. |
 
 **Returns**
 
@@ -36050,9 +36050,9 @@ Set a boolean property in a group of properties.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to modify. |
-| $(System.String name.Name) | $directionstring | the name of the property to modify. |
-| $(Boolean value.Name) | $directionbool | the new value of the property. |
+| `props` | `uint` | the properties to modify. |
+| `name` | `string` | the name of the property to modify. |
+| `value` | `bool` | the new value of the property. |
 
 **Returns**
 
@@ -36086,11 +36086,11 @@ The size of text data does not include any terminator, and the text does not nee
 
 | Name | Type | Description |
 |---|---|---|
-| $(ClipboardDataCallback callback.Name) | $directionSDL.ClipboardDataCallback | a function pointer to the function that provides the clipboard data. |
-| $(ClipboardCleanupCallback cleanup.Name) | $directionSDL.ClipboardCleanupCallback | a function pointer to the function that cleans up the clipboard data. |
-| $(IntPtr userdata.Name) | $directionIntPtr | an opaque pointer that will be forwarded to the callbacks. |
-| $(System.String[] mimeTypes.Name) | $directionstring[] | a list of mime-types that are being offered. SDL copies the given list. |
-| $(UIntPtr numMimeTypes.Name) | $directionUIntPtr | the number of mime-types in the `mimeTypes` list. |
+| `callback` | `SDL.ClipboardDataCallback` | a function pointer to the function that provides the clipboard data. |
+| `cleanup` | `SDL.ClipboardCleanupCallback` | a function pointer to the function that cleans up the clipboard data. |
+| `userdata` | `IntPtr` | an opaque pointer that will be forwarded to the callbacks. |
+| `mimeTypes` | `string[]` | a list of mime-types that are being offered. SDL copies the given list. |
+| `numMimeTypes` | `UIntPtr` | the number of mime-types in the `mimeTypes` list. |
 
 **Returns**
 
@@ -36120,7 +36120,7 @@ Put UTF-8 text into the clipboard.
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String text.Name) | $directionstring | the text to store in the clipboard. |
+| `text` | `string` | the text to store in the clipboard. |
 
 **Returns**
 
@@ -36152,7 +36152,7 @@ Note that some platforms will not let you alter the priority (or at least, promo
 
 | Name | Type | Description |
 |---|---|---|
-| $(ThreadPriority priority.Name) | $directionSDL.ThreadPriority | the `SDL.ThreadPriority` to set. |
+| `priority` | `SDL.ThreadPriority` | the `SDL.ThreadPriority` to set. |
 
 **Returns**
 
@@ -36184,7 +36184,7 @@ This function sets the currently active cursor to the specified one. If the curs
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr cursor.Name) | $directionIntPtr | a cursor to make active. |
+| `cursor` | `IntPtr` | a cursor to make active. |
 
 **Returns**
 
@@ -36216,8 +36216,8 @@ When a renderer is created, `scaleMode` defaults to `SDL.ScaleMode.Linear`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer to update. |
-| $(ScaleMode scaleMode.Name) | $directionSDL.ScaleMode | the scale mode to change to for new textures. |
+| `renderer` | `IntPtr` | the renderer to update. |
+| `scaleMode` | `SDL.ScaleMode` | the scale mode to change to for new textures. |
 
 **Returns**
 
@@ -36247,10 +36247,10 @@ Set the value of a variable in the environment.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr env.Name) | $directionIntPtr | the environment to modify. |
-| $(System.String name.Name) | $directionstring | the name of the variable to set. |
-| $(System.String value.Name) | $directionstring | the value of the variable to set. |
-| $(Boolean overwrite.Name) | $directionbool | `true` to overwrite the variable if it exists, `false` to return success without setting the variable if it already exists. |
+| `env` | `IntPtr` | the environment to modify. |
+| `name` | `string` | the name of the variable to set. |
+| `value` | `string` | the value of the variable to set. |
+| `overwrite` | `bool` | `true` to overwrite the variable if it exists, `false` to return success without setting the variable if it already exists. |
 
 **Returns**
 
@@ -36288,7 +36288,7 @@ return SetError("This operation has failed: {error_code});
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String message.Name) | $directionstring | a printf()-style message format string. |
+| `message` | `string` | a printf()-style message format string. |
 
 **Returns**
 
@@ -36320,8 +36320,8 @@ Calling this function will replace any previous error message that was set.
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String fmt.Name) | $directionstring | a printf()-style message format string. |
-| $(System.String[] ap.Name) | $directionstring[] | a variable argument list. |
+| `fmt` | `string` | a printf()-style message format string. |
+| `ap` | `string[]` | a variable argument list. |
 
 **Returns**
 
@@ -36351,8 +36351,8 @@ Set the state of processing events by type.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 type.Name) | $directionuint | the type of event; see `SDL.EventType` for details. |
-| $(Boolean enabled.Name) | $directionbool | whether to process the event or not. |
+| `type` | `uint` | the type of event; see `SDL.EventType` for details. |
+| `enabled` | `bool` | whether to process the event or not. |
 
 **Thread safety**
 
@@ -36394,8 +36394,8 @@ Note: Events pushed onto the queue with `SDL.PushEvent` get passed through the e
 
 | Name | Type | Description |
 |---|---|---|
-| $(EventFilter filter.Name) | $directionSDL.EventFilter | a function to call when an event happens. |
-| $(IntPtr userdata.Name) | $directionIntPtr | a pointer that is passed to `filter`. |
+| `filter` | `SDL.EventFilter` | a function to call when an event happens. |
+| `userdata` | `IntPtr` | a pointer that is passed to `filter`. |
 
 **Thread safety**
 
@@ -36421,9 +36421,9 @@ Set a floating point property in a group of properties.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to modify. |
-| $(System.String name.Name) | $directionstring | the name of the property to modify. |
-| $(Single value.Name) | $directionfloat | the new value of the property. |
+| `props` | `uint` | the properties to modify. |
+| `name` | `string` | the name of the property to modify. |
+| `value` | `float` | the new value of the property. |
 
 **Returns**
 
@@ -36455,7 +36455,7 @@ If gamepad events are disabled, you must call `SDL.UpdateGamepads` yourself and 
 
 | Name | Type | Description |
 |---|---|---|
-| $(Boolean enabled.Name) | $directionbool | whether to process gamepad events or not. |
+| `enabled` | `bool` | whether to process gamepad events or not. |
 
 **Thread safety**
 
@@ -36485,10 +36485,10 @@ For gamepads with a single color LED, the maximum of the RGB values will be used
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad to update. |
-| $(Byte red.Name) | $directionbyte | the intensity of the red LED. |
-| $(Byte green.Name) | $directionbyte | the intensity of the green LED. |
-| $(Byte blue.Name) | $directionbyte | the intensity of the blue LED. |
+| `gamepad` | `IntPtr` | the gamepad to update. |
+| `red` | `byte` | the intensity of the red LED. |
+| `green` | `byte` | the intensity of the green LED. |
+| `blue` | `byte` | the intensity of the blue LED. |
 
 **Returns**
 
@@ -36520,8 +36520,8 @@ Details about mappings are discussed with `SDL.AddGamepadMapping`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 instanceID.Name) | $directionuint | the joystick instance ID. |
-| $(System.String mapping.Name) | $directionstring | the mapping to use for this device, or `null` to clear the mapping. |
+| `instanceID` | `uint` | the joystick instance ID. |
+| `mapping` | `string` | the mapping to use for this device, or `null` to clear the mapping. |
 
 **Returns**
 
@@ -36551,8 +36551,8 @@ Set the player index of an opened gamepad.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad object to adjust. |
-| $(Int32 playerIndex.Name) | $directionint | player index to assign to this gamepad, or -1 to clear the player index and turn off player LEDs. |
+| `gamepad` | `IntPtr` | the gamepad object to adjust. |
+| `playerIndex` | `int` | player index to assign to this gamepad, or -1 to clear the player index and turn off player LEDs. |
 
 **Returns**
 
@@ -36580,9 +36580,9 @@ Set whether data reporting for a gamepad sensor is enabled.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr gamepad.Name) | $directionIntPtr | the gamepad to update. |
-| $(SensorType type.Name) | $directionSDL.SensorType | the type of sensor to enable/disable. |
-| $(Boolean enabled.Name) | $directionbool | whether data reporting should be enabled. |
+| `gamepad` | `IntPtr` | the gamepad to update. |
+| `type` | `SDL.SensorType` | the type of sensor to enable/disable. |
+| `enabled` | `bool` | whether data reporting should be enabled. |
 
 **Returns**
 
@@ -36620,8 +36620,8 @@ The minimum value of allowed frames in flight is 1, and the maximum is 3.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(UInt32 allowedFramesInFlight.Name) | $directionuint | the maximum number of frames that can be pending on the GPU. |
+| `device` | `IntPtr` | a GPU context. |
+| `allowedFramesInFlight` | `uint` | the maximum number of frames that can be pending on the GPU. |
 
 **Returns**
 
@@ -36647,8 +36647,8 @@ Sets the current blend constants on a command buffer.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(FColor& blendConstants.Name) | $directionSDL.FColor | the blend constant color. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `blendConstants` | `in SDL.FColor` | the blend constant color. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -36672,9 +36672,9 @@ You should use `SDL.Props.GPUBufferCreateNameString` with `SDL.CreateGPUBuffer` 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU Context. |
-| $(IntPtr buffer.Name) | $directionIntPtr | a buffer to attach the name to. |
-| $(System.String text.Name) | $directionstring | a UTF-8 string constant to mark as the name of the buffer. |
+| `device` | `IntPtr` | a GPU Context. |
+| `buffer` | `IntPtr` | a buffer to attach the name to. |
+| `text` | `string` | a UTF-8 string constant to mark as the name of the buffer. |
 
 **Thread safety**
 
@@ -36702,8 +36702,8 @@ This function sets custom GPU render state for subsequent draw calls. This allow
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer to use. |
-| $(IntPtr state.Name) | $directionIntPtr | the state to to use, or `null` to clear custom GPU render state. |
+| `renderer` | `IntPtr` | the renderer to use. |
+| `state` | `IntPtr` | the state to to use, or `null` to clear custom GPU render state. |
 
 **Returns**
 
@@ -36735,10 +36735,10 @@ The data is copied and will be pushed using `SDL.PushGPUFragmentUniformData` dur
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr state.Name) | $directionIntPtr | the state to modify. |
-| $(UInt32 slotIndex.Name) | $directionuint | the fragment uniform slot to push data to. |
-| $(IntPtr data.Name) | $directionIntPtr | client data to write. |
-| $(UInt32 length.Name) | $directionuint | the length of the data to write. |
+| `state` | `IntPtr` | the state to modify. |
+| `slotIndex` | `uint` | the fragment uniform slot to push data to. |
+| `data` | `IntPtr` | client data to write. |
+| `length` | `uint` | the length of the data to write. |
 
 **Returns**
 
@@ -36768,8 +36768,8 @@ Sets the current scissor state on a command buffer.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(Rect& scissor.Name) | $directionSDL.Rect | the scissor area to set. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `scissor` | `in SDL.Rect` | the scissor area to set. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -36791,8 +36791,8 @@ Sets the current stencil reference value on a command buffer.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(Byte reference.Name) | $directionbyte | the stencil reference value to set. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `reference` | `byte` | the stencil reference value to set. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -36818,10 +36818,10 @@ This function will fail if the requested present mode or swapchain composition a
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(IntPtr window.Name) | $directionIntPtr | an SDL_Window that has been claimed. |
-| $(GPUSwapchainComposition swapchainComposition.Name) | $directionSDL.GPUSwapchainComposition | the desired composition of the swapchain. |
-| $(GPUPresentMode presentMode.Name) | $directionSDL.GPUPresentMode | the desired present mode for the swapchain. |
+| `device` | `IntPtr` | a GPU context. |
+| `window` | `IntPtr` | an SDL_Window that has been claimed. |
+| `swapchainComposition` | `SDL.GPUSwapchainComposition` | the desired composition of the swapchain. |
+| `presentMode` | `SDL.GPUPresentMode` | the desired present mode for the swapchain. |
 
 **Returns**
 
@@ -36849,9 +36849,9 @@ You should use `SDL.Props.GPUTextureCreateNameString` with `SDL.CreateGPUTexture
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU Context. |
-| $(IntPtr texture.Name) | $directionIntPtr | a texture to attach the name to. |
-| $(System.String text.Name) | $directionstring | a UTF-8 string constant to mark as the name of the texture. |
+| `device` | `IntPtr` | a GPU Context. |
+| `texture` | `IntPtr` | a texture to attach the name to. |
+| `text` | `string` | a UTF-8 string constant to mark as the name of the texture. |
 
 **Thread safety**
 
@@ -36877,8 +36877,8 @@ Sets the current viewport state on a command buffer.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderPass.Name) | $directionIntPtr | a render pass handle. |
-| $(GPUViewport& viewport.Name) | $directionSDL.GPUViewport | the viewport to set. |
+| `renderPass` | `IntPtr` | a render pass handle. |
+| `viewport` | `in SDL.GPUViewport` | the viewport to set. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -36904,8 +36904,8 @@ Device must support the `SDL.HAPTIC_AUTOCENTER` feature.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | the SDL_Haptic device to set autocentering on. |
-| $(Int32 autocenter.Name) | $directionint | value to set autocenter to (0-100). |
+| `haptic` | `IntPtr` | the SDL_Haptic device to set autocentering on. |
+| `autocenter` | `int` | value to set autocenter to (0-100). |
 
 **Returns**
 
@@ -36935,8 +36935,8 @@ The user may specify the maximum gain by setting the environment variable `SDL_H
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | the SDL_Haptic device to set the gain on. |
-| $(Int32 gain.Name) | $directionint | value to set the gain to, should be between 0 and 100 (0 - 100). |
+| `haptic` | `IntPtr` | the SDL_Haptic device to set the gain on. |
+| `gain` | `int` | value to set the gain to, should be between 0 and 100 (0 - 100). |
 
 **Returns**
 
@@ -36964,8 +36964,8 @@ Hints will not be set if there is an existing override hint or environment varia
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String name.Name) | $directionstring | the hint to set. |
-| $(System.String value.Name) | $directionstring | the value of the hint variable. |
+| `name` | `string` | the hint to set. |
+| `value` | `string` | the value of the hint variable. |
 
 **Returns**
 
@@ -36997,9 +36997,9 @@ The priority controls the behavior when setting a hint that already has a value.
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String name.Name) | $directionstring | the hint to set. |
-| $(System.String value.Name) | $directionstring | the value of the hint variable. |
-| $(HintPriority priority.Name) | $directionSDL.HintPriority | the `SDL.HintPriority` level for the hint. |
+| `name` | `string` | the hint to set. |
+| `value` | `string` | the value of the hint variable. |
+| `priority` | `SDL.HintPriority` | the `SDL.HintPriority` level for the hint. |
 
 **Returns**
 
@@ -37031,8 +37031,8 @@ This function sets the status of the passed in state to `SDL.InitStatus.Initiali
 
 | Name | Type | Description |
 |---|---|---|
-| $(InitState& state.Name) | $directionSDL.InitState | the initialization state to check. |
-| $(Boolean initialized.Name) | $directionbool | the new initialization state. |
+| `state` | `ref SDL.InitState` | the initialization state to check. |
+| `initialized` | `bool` | the new initialization state. |
 
 **Thread safety**
 
@@ -37078,10 +37078,10 @@ https://wiki.libsdl.org/SDL3/README/main-functions
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window for which the animation callback should be set. |
-| $(Int32 interval.Name) | $directionint | the number of frames after which callback will be called. |
-| $(IOSAnimationCallback callback.Name) | $directionSDL.IOSAnimationCallback | the function to call for every frame. |
-| $(IntPtr callbackParam.Name) | $directionIntPtr | a pointer that is passed to `callback`. |
+| `window` | `IntPtr` | the window for which the animation callback should be set. |
+| `interval` | `int` | the number of frames after which callback will be called. |
+| `callback` | `SDL.IOSAnimationCallback` | the function to call for every frame. |
+| `callbackParam` | `IntPtr` | a pointer that is passed to `callback`. |
 
 **Returns**
 
@@ -37113,7 +37113,7 @@ This function is only available on Apple iOS.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Boolean enabled.Name) | $directionbool | `true` to enable the event pump, `false` to disable it. |
+| `enabled` | `bool` | `true` to enable the event pump, `false` to disable it. |
 
 **Thread safety**
 
@@ -37141,7 +37141,7 @@ If joystick events are disabled, you must call `SDL.UpdateJoysticks` yourself an
 
 | Name | Type | Description |
 |---|---|---|
-| $(Boolean enabled.Name) | $directionbool | whether to process joystick events or not. |
+| `enabled` | `bool` | whether to process joystick events or not. |
 
 **Thread safety**
 
@@ -37171,10 +37171,10 @@ For joysticks with a single color LED, the maximum of the RGB values will be use
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the joystick to update. |
-| $(Byte red.Name) | $directionbyte | the intensity of the red LED. |
-| $(Byte green.Name) | $directionbyte | the intensity of the green LED. |
-| $(Byte blue.Name) | $directionbyte | the intensity of the blue LED. |
+| `joystick` | `IntPtr` | the joystick to update. |
+| `red` | `byte` | the intensity of the red LED. |
+| `green` | `byte` | the intensity of the green LED. |
+| `blue` | `byte` | the intensity of the blue LED. |
 
 **Returns**
 
@@ -37204,8 +37204,8 @@ Set the player index of an opened joystick.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
-| $(Int32 playerIndex.Name) | $directionint | player index to assign to this joystick, or -1 to clear the player index and turn off player LEDs. |
+| `joystick` | `IntPtr` | the SDL_Joystick obtained from `SDL.OpenJoystick`. |
+| `playerIndex` | `int` | player index to assign to this joystick, or -1 to clear the player index and turn off player LEDs. |
 
 **Returns**
 
@@ -37239,9 +37239,9 @@ Note that when sending trigger axes, you should scale the value to the full rang
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the virtual joystick on which to set state. |
-| $(Int32 axis.Name) | $directionint | the index of the axis on the virtual joystick to update. |
-| $(Int16 value.Name) | $directionshort | the new value for the specified axis. |
+| `joystick` | `IntPtr` | the virtual joystick on which to set state. |
+| `axis` | `int` | the index of the axis on the virtual joystick to update. |
+| `value` | `short` | the new value for the specified axis. |
 
 **Returns**
 
@@ -37273,10 +37273,10 @@ Please note that values set here will not be applied until the next call to `SDL
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the virtual joystick on which to set state. |
-| $(Int32 ball.Name) | $directionint | the index of the ball on the virtual joystick to update. |
-| $(Int16 xrel.Name) | $directionshort | the relative motion on the X axis. |
-| $(Int16 yrel.Name) | $directionshort | the relative motion on the Y axis. |
+| `joystick` | `IntPtr` | the virtual joystick on which to set state. |
+| `ball` | `int` | the index of the ball on the virtual joystick to update. |
+| `xrel` | `short` | the relative motion on the X axis. |
+| `yrel` | `short` | the relative motion on the Y axis. |
 
 **Returns**
 
@@ -37308,9 +37308,9 @@ Please note that values set here will not be applied until the next call to `SDL
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the virtual joystick on which to set state. |
-| $(Int32 button.Name) | $directionint | the index of the button on the virtual joystick to update. |
-| $(Boolean down.Name) | $directionbool | `true` if the button is pressed, `false` otherwise. |
+| `joystick` | `IntPtr` | the virtual joystick on which to set state. |
+| `button` | `int` | the index of the button on the virtual joystick to update. |
+| `down` | `bool` | `true` if the button is pressed, `false` otherwise. |
 
 **Returns**
 
@@ -37342,9 +37342,9 @@ Please note that values set here will not be applied until the next call to `SDL
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the virtual joystick on which to set state. |
-| $(Int32 hat.Name) | $directionint | the index of the hat on the virtual joystick to update. |
-| $(JoystickHat value.Name) | $directionSDL.JoystickHat | the new value for the specified hat. |
+| `joystick` | `IntPtr` | the virtual joystick on which to set state. |
+| `hat` | `int` | the index of the hat on the virtual joystick to update. |
+| `value` | `SDL.JoystickHat` | the new value for the specified hat. |
 
 **Returns**
 
@@ -37376,13 +37376,13 @@ Please note that values set here will not be applied until the next call to `SDL
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr joystick.Name) | $directionIntPtr | the virtual joystick on which to set state. |
-| $(Int32 touchpad.Name) | $directionint | the index of the touchpad on the virtual joystick to update. |
-| $(Int32 finger.Name) | $directionint | the index of the finger on the touchpad to set. |
-| $(Boolean down.Name) | $directionbool | `true` if the finger is pressed, `false` if the finger is released. |
-| $(Single x.Name) | $directionfloat | the x coordinate of the finger on the touchpad, normalized 0 to 1, with the origin in the upper left. |
-| $(Single y.Name) | $directionfloat | the y coordinate of the finger on the touchpad, normalized 0 to 1, with the origin in the upper left. |
-| $(Single pressure.Name) | $directionfloat | the pressure of the finger. |
+| `joystick` | `IntPtr` | the virtual joystick on which to set state. |
+| `touchpad` | `int` | the index of the touchpad on the virtual joystick to update. |
+| `finger` | `int` | the index of the finger on the touchpad to set. |
+| `down` | `bool` | `true` if the finger is pressed, `false` if the finger is released. |
+| `x` | `float` | the x coordinate of the finger on the touchpad, normalized 0 to 1, with the origin in the upper left. |
+| `y` | `float` | the y coordinate of the finger on the touchpad, normalized 0 to 1, with the origin in the upper left. |
+| `pressure` | `float` | the pressure of the finger. |
 
 **Returns**
 
@@ -37414,8 +37414,8 @@ This uses setpriority() if possible, and RealtimeKit if available.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int64 threadID.Name) | $directionlong | the Unix thread ID to change priority of. |
-| $(Int32 priority.Name) | $directionint | the new, Unix-specific, priority value. |
+| `threadID` | `long` | the Unix thread ID to change priority of. |
+| `priority` | `int` | the new, Unix-specific, priority value. |
 
 **Returns**
 
@@ -37447,9 +37447,9 @@ This uses setpriority() if possible, and RealtimeKit if available.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int64 threadID.Name) | $directionlong | the Unix thread ID to change priority of. |
-| $(Int32 priority.Name) | $directionint | the new `SDL.ThreadPriority` value. |
-| $(Int32 schedPolicy.Name) | $directionint | the new scheduling policy (SCHED_FIFO, SCHED_RR, SCHED_OTHER, etc...). |
+| `threadID` | `long` | the Unix thread ID to change priority of. |
+| `priority` | `int` | the new `SDL.ThreadPriority` value. |
+| `schedPolicy` | `int` | the new scheduling policy (SCHED_FIFO, SCHED_RR, SCHED_OTHER, etc...). |
 
 **Returns**
 
@@ -37479,8 +37479,8 @@ Replace the default log output function with one of your own.
 
 | Name | Type | Description |
 |---|---|---|
-| $(LogOutputFunction callback.Name) | $directionSDL.LogOutputFunction | an `SDL.LogOutputFunction` to call instead of the default. |
-| $(IntPtr userdata.Name) | $directionIntPtr | a pointer that is passed to `callback`. |
+| `callback` | `SDL.LogOutputFunction` | an `SDL.LogOutputFunction` to call instead of the default. |
+| `userdata` | `IntPtr` | a pointer that is passed to `callback`. |
 
 **Thread safety**
 
@@ -37506,7 +37506,7 @@ Set the priority of all log categories.
 
 | Name | Type | Description |
 |---|---|---|
-| $(LogPriority priority.Name) | $directionSDL.LogPriority | the `SDL.LogPriority` to assign. |
+| `priority` | `SDL.LogPriority` | the `SDL.LogPriority` to assign. |
 
 **Thread safety**
 
@@ -37532,8 +37532,8 @@ Set the priority of a particular log category.
 
 | Name | Type | Description |
 |---|---|---|
-| $(LogCategory category.Name) | $directionSDL.LogCategory | the category to assign a priority to. |
-| $(LogPriority priority.Name) | $directionSDL.LogPriority | the `SDL.LogPriority` to assign. |
+| `category` | `SDL.LogCategory` | the category to assign a priority to. |
+| `priority` | `SDL.LogPriority` | the `SDL.LogPriority` to assign. |
 
 **Thread safety**
 
@@ -37563,8 +37563,8 @@ This function makes a copy of its string argument, prefix, so it is not necessar
 
 | Name | Type | Description |
 |---|---|---|
-| $(LogPriority priority.Name) | $directionSDL.LogPriority | the `SDL.LogPriority` to modify. |
-| $(System.String prefix.Name) | $directionstring | the prefix to use for that log priority, or `null` to use no prefix. |
+| `priority` | `SDL.LogPriority` | the `SDL.LogPriority` to modify. |
+| `prefix` | `string` | the prefix to use for that log priority, or `null` to use no prefix. |
 
 **Returns**
 
@@ -37616,10 +37616,10 @@ If used, usually this needs to be the first call made into the SDL library, if n
 
 | Name | Type | Description |
 |---|---|---|
-| $(MallocFunc mallocFunc.Name) | $directionSDL.MallocFunc | custom malloc function. |
-| $(CallocFunc callocFunc.Name) | $directionSDL.CallocFunc | custom calloc function. |
-| $(ReallocFunc reallocFunc.Name) | $directionSDL.ReallocFunc | custom realloc function. |
-| $(FreeFunc freeFunc.Name) | $directionSDL.FreeFunc | custom free function. |
+| `mallocFunc` | `SDL.MallocFunc` | custom malloc function. |
+| `callocFunc` | `SDL.CallocFunc` | custom calloc function. |
+| `reallocFunc` | `SDL.ReallocFunc` | custom realloc function. |
+| `freeFunc` | `SDL.FreeFunc` | custom free function. |
 
 **Returns**
 
@@ -37653,7 +37653,7 @@ This does not change the keyboard state, only the key modifier flags that SDL re
 
 | Name | Type | Description |
 |---|---|---|
-| $(Keymod modstate.Name) | $directionSDL.Keymod | the desired `SDL.Keymod` for the keyboard. |
+| `modstate` | `SDL.Keymod` | the desired `SDL.Keymod` for the keyboard. |
 
 **Thread safety**
 
@@ -37679,9 +37679,9 @@ Set an integer property in a group of properties.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to modify. |
-| $(System.String name.Name) | $directionstring | the name of the property to modify. |
-| $(Int64 value.Name) | $directionlong | the new value of the property. |
+| `props` | `uint` | the properties to modify. |
+| `name` | `string` | the name of the property to modify. |
+| `value` | `long` | the new value of the property. |
 
 **Returns**
 
@@ -37705,10 +37705,10 @@ public static bool SetPaletteColors(IntPtr palette, ReadOnlySpan<SDL.Color> colo
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr palette.Name) | $directionIntPtr |  |
-| $(System.ReadOnlySpan`1[SDL3.SDL+Color] colors.Name) | $directionReadOnlySpan<SDL.Color> |  |
-| $(Int32 firstcolor.Name) | $directionint |  |
-| $(Int32 ncolors.Name) | $directionint |  |
+| `palette` | `IntPtr` |  |
+| `colors` | `ReadOnlySpan<SDL.Color>` |  |
+| `firstcolor` | `int` |  |
+| `ncolors` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.SetPaletteColors(System.IntPtr,System.ReadOnlySpan{SDL3.SDL.Color},System.Int32,System.Int32)`
 
@@ -37728,10 +37728,10 @@ Set a range of colors in a palette.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr palette.Name) | $directionIntPtr | the `SDL.Palette` structure to modify. |
-| $(Color[] colors.Name) | $directionSDL.Color[] | an array of `SDL.Color` structures to copy into the palette. |
-| $(Int32 firstcolor.Name) | $directionint | the index of the first palette entry to modify. |
-| $(Int32 ncolors.Name) | $directionint | the number of entries to modify. |
+| `palette` | `IntPtr` | the `SDL.Palette` structure to modify. |
+| `colors` | `SDL.Color[]` | an array of `SDL.Color` structures to copy into the palette. |
+| `firstcolor` | `int` | the index of the first palette entry to modify. |
+| `ncolors` | `int` | the number of entries to modify. |
 
 **Returns**
 
@@ -37761,9 +37761,9 @@ Set a pointer property in a group of properties.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to modify. |
-| $(System.String name.Name) | $directionstring | the name of the property to modify. |
-| $(IntPtr value.Name) | $directionIntPtr | the new value of the property, or `null` to delete the property. |
+| `props` | `uint` | the properties to modify. |
+| `name` | `string` | the name of the property to modify. |
+| `value` | `IntPtr` | the new value of the property, or `null` to delete the property. |
 
 **Returns**
 
@@ -37797,11 +37797,11 @@ For simply setting basic data types, like numbers, bools, or strings, use `SDL.S
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to modify. |
-| $(System.String name.Name) | $directionstring | the name of the property to modify. |
-| $(IntPtr value.Name) | $directionIntPtr | the new value of the property, or `null` to delete the property. |
-| $(CleanupPropertyCallback cleanup.Name) | $directionSDL.CleanupPropertyCallback | the function to call when this property is deleted, or `null` if no cleanup is necessary. |
-| $(IntPtr userdata.Name) | $directionIntPtr | a pointer that is passed to the cleanup function. |
+| `props` | `uint` | the properties to modify. |
+| `name` | `string` | the name of the property to modify. |
+| `value` | `IntPtr` | the new value of the property, or `null` to delete the property. |
+| `cleanup` | `SDL.CleanupPropertyCallback` | the function to call when this property is deleted, or `null` if no cleanup is necessary. |
+| `userdata` | `IntPtr` | a pointer that is passed to the cleanup function. |
 
 **Returns**
 
@@ -37831,7 +37831,7 @@ Put UTF-8 text into the primary selection.
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String text.Name) | $directionstring | the text to store in the primary selection. |
+| `text` | `string` | the text to store in the primary selection. |
 
 **Returns**
 
@@ -37863,8 +37863,8 @@ This overrides the relative system scale and relative speed scale hints. Should 
 
 | Name | Type | Description |
 |---|---|---|
-| $(MouseMotionTransformCallback callback.Name) | $directionSDL.MouseMotionTransformCallback | a callback used to transform relative mouse motion, or `null` for default behavior. |
-| $(IntPtr userdata.Name) | $directionIntPtr | a pointer that will be passed to `callback`. |
+| `callback` | `SDL.MouseMotionTransformCallback` | a callback used to transform relative mouse motion, or `null` for default behavior. |
+| `userdata` | `IntPtr` | a pointer that will be passed to `callback`. |
 
 **Returns**
 
@@ -37894,8 +37894,8 @@ Set the clip rectangle for rendering on the specified target. Each render target
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(Rect& rect.Name) | $directionSDL.Rect | an `SDL.Rect` structure representing the clip area, relative to the viewport, or `null` to disable clipping. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `rect` | `in SDL.Rect` | an `SDL.Rect` structure representing the clip area, relative to the viewport, or `null` to disable clipping. |
 
 **Returns**
 
@@ -37925,8 +37925,8 @@ Set the clip rectangle for rendering on the specified target. Each render target
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(IntPtr rect.Name) | $directionIntPtr | an `SDL.Rect` structure representing the clip area, relative to the viewport, or `null` to disable clipping. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `rect` | `IntPtr` | an `SDL.Rect` structure representing the clip area, relative to the viewport, or `null` to disable clipping. |
 
 **Returns**
 
@@ -37960,8 +37960,8 @@ The color scale does not affect the alpha channel, only the color brightness.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(Single scale.Name) | $directionfloat | the color scale value. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `scale` | `float` | the color scale value. |
 
 **Returns**
 
@@ -37993,8 +37993,8 @@ If the blend mode is not supported, the closest supported mode is chosen.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(BlendMode blendMode.Name) | $directionSDL.BlendMode | the `SDL.BlendMode` to use for blending. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `blendMode` | `SDL.BlendMode` | the `SDL.BlendMode` to use for blending. |
 
 **Returns**
 
@@ -38026,11 +38026,11 @@ Set the color for drawing or filling rectangles, lines, and points, and for `SDL
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(Byte r.Name) | $directionbyte | the red value used to draw on the rendering target. |
-| $(Byte g.Name) | $directionbyte | the green value used to draw on the rendering target. |
-| $(Byte b.Name) | $directionbyte | the blue value used to draw on the rendering target. |
-| $(Byte a.Name) | $directionbyte | the alpha value used to draw on the rendering target; usually `SDL.AlphaOpaque` (255). Use `SDL.SetRenderDrawBlendMode` to specify how the alpha channel is used. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `r` | `byte` | the red value used to draw on the rendering target. |
+| `g` | `byte` | the green value used to draw on the rendering target. |
+| `b` | `byte` | the blue value used to draw on the rendering target. |
+| `a` | `byte` | the alpha value used to draw on the rendering target; usually `SDL.AlphaOpaque` (255). Use `SDL.SetRenderDrawBlendMode` to specify how the alpha channel is used. |
 
 **Returns**
 
@@ -38062,11 +38062,11 @@ Set the color for drawing or filling rectangles, lines, and points, and for `SDL
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(Single r.Name) | $directionfloat | the red value used to draw on the rendering target. |
-| $(Single g.Name) | $directionfloat | the green value used to draw on the rendering target. |
-| $(Single b.Name) | $directionfloat | the blue value used to draw on the rendering target. |
-| $(Single a.Name) | $directionfloat | the alpha value used to draw on the rendering target. Use `SDL.SetRenderDrawBlendMode` to specify how the alpha channel is used. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `r` | `float` | the red value used to draw on the rendering target. |
+| `g` | `float` | the green value used to draw on the rendering target. |
+| `b` | `float` | the blue value used to draw on the rendering target. |
+| `a` | `float` | the alpha value used to draw on the rendering target. Use `SDL.SetRenderDrawBlendMode` to specify how the alpha channel is used. |
 
 **Returns**
 
@@ -38106,10 +38106,10 @@ You can convert coordinates in an event into rendering coordinates using `SDL.Co
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(Int32 w.Name) | $directionint | the width of the logical resolution. |
-| $(Int32 h.Name) | $directionint | the height of the logical resolution. |
-| $(RendererLogicalPresentation mode.Name) | $directionSDL.RendererLogicalPresentation | the presentation mode used. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `w` | `int` | the width of the logical resolution. |
+| `h` | `int` | the height of the logical resolution. |
+| `mode` | `SDL.RendererLogicalPresentation` | the presentation mode used. |
 
 **Returns**
 
@@ -38145,9 +38145,9 @@ Each render target has its own scale. This function sets the scale for the curre
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(Single scalex.Name) | $directionfloat | the horizontal scaling factor. |
-| $(Single scaley.Name) | $directionfloat | the vertical scaling factor. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `scalex` | `float` | the horizontal scaling factor. |
+| `scaley` | `float` | the vertical scaling factor. |
 
 **Returns**
 
@@ -38181,8 +38181,8 @@ Viewport, cliprect, scale, and logical presentation are unique to each render ta
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(IntPtr texture.Name) | $directionIntPtr | the targeted texture, which must be created with the `SDL.TextureAccess.Target` flag, or `null` to render to the window instead of a texture. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `texture` | `IntPtr` | the targeted texture, which must be created with the `SDL.TextureAccess.Target` flag, or `null` to render to the window instead of a texture. |
 
 **Returns**
 
@@ -38212,9 +38212,9 @@ Set the texture addressing mode used in `SDL.RenderGeometry`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(TextureAddressMode umode.Name) | $directionSDL.TextureAddressMode | the `SDL.TextureAddressMode` to use for horizontal texture coordinates in `SDL.RenderGeometry`. |
-| $(TextureAddressMode vmode.Name) | $directionSDL.TextureAddressMode | the `SDL.TextureAddressMode` to use for vertical texture coordinates in `SDL.RenderGeometry`. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `umode` | `SDL.TextureAddressMode` | the `SDL.TextureAddressMode` to use for horizontal texture coordinates in `SDL.RenderGeometry`. |
+| `vmode` | `SDL.TextureAddressMode` | the `SDL.TextureAddressMode` to use for vertical texture coordinates in `SDL.RenderGeometry`. |
 
 **Returns**
 
@@ -38250,8 +38250,8 @@ Each render target has its own viewport. This function sets the viewport for the
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(IntPtr rect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the drawing area, or `null` to set the viewport to the entire target. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `rect` | `IntPtr` | the `SDL.Rect` structure representing the drawing area, or `null` to set the viewport to the entire target. |
 
 **Returns**
 
@@ -38285,8 +38285,8 @@ The area's width and height must be >= 0.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the rendering context. |
-| $(Rect rect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the drawing area, or `null` to set the viewport to the entire target. |
+| `renderer` | `IntPtr` | the rendering context. |
+| `rect` | `SDL.Rect` | the `SDL.Rect` structure representing the drawing area, or `null` to set the viewport to the entire target. |
 
 **Returns**
 
@@ -38320,8 +38320,8 @@ The `vsync` parameter can be 1 to synchronize present with every vertical refres
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the renderer to toggle. |
-| $(Int32 vsync.Name) | $directionint | the vertical refresh sync interval. |
+| `renderer` | `IntPtr` | the renderer to toggle. |
+| `vsync` | `int` | the vertical refresh sync interval. |
 
 **Returns**
 
@@ -38351,8 +38351,8 @@ Set a human-readable name for a scancode.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Scancode scancode.Name) | $directionSDL.Scancode | the desired `SDL.Scancode`. |
-| $(System.String name.Name) | $directionstring | the name to use for the scancode, encoded as UTF-8. The string is not copied, so the pointer given to this function must stay valid while SDL is being used. |
+| `scancode` | `SDL.Scancode` | the desired `SDL.Scancode`. |
+| `name` | `string` | the name to use for the scancode, encoded as UTF-8. The string is not copied, so the pointer given to this function must stay valid while SDL is being used. |
 
 **Returns**
 
@@ -38384,9 +38384,9 @@ This function makes a copy of the string; the caller does not have to preserve t
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to modify. |
-| $(System.String name.Name) | $directionstring | the name of the property to modify. |
-| $(System.String value.Name) | $directionstring | the new value of the property, or `null` to delete the property. |
+| `props` | `uint` | the properties to modify. |
+| `name` | `string` | the name of the property to modify. |
+| `value` | `string` | the new value of the property, or `null` to delete the property. |
 
 **Returns**
 
@@ -38422,8 +38422,8 @@ srcA = srcA * (alpha / 255)
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to update. |
-| $(Byte alpha.Name) | $directionbyte | the alpha value multiplied into blit operations. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to update. |
+| `alpha` | `byte` | the alpha value multiplied into blit operations. |
 
 **Returns**
 
@@ -38455,8 +38455,8 @@ To copy a surface to another surface (or texture) without blending with the exis
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to update. |
-| $(BlendMode blendMode.Name) | $directionSDL.BlendMode | the `SDL.BlendMode` to use for blit blending. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to update. |
+| `blendMode` | `SDL.BlendMode` | the `SDL.BlendMode` to use for blit blending. |
 
 **Returns**
 
@@ -38490,8 +38490,8 @@ Note that blits are automatically clipped to the edges of the source and destina
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to be clipped. |
-| $(Rect& rect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the clipping rectangle, or `null` to disable clipping. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to be clipped. |
+| `rect` | `in SDL.Rect` | the `SDL.Rect` structure representing the clipping rectangle, or `null` to disable clipping. |
 
 **Returns**
 
@@ -38521,8 +38521,8 @@ Note that blits are automatically clipped to the edges of the source and destina
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to be clipped. |
-| $(IntPtr rect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the clipping rectangle, or `null` to disable clipping. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to be clipped. |
+| `rect` | `IntPtr` | the `SDL.Rect` structure representing the clipping rectangle, or `null` to disable clipping. |
 
 **Returns**
 
@@ -38556,9 +38556,9 @@ It is a pixel of the format used by the surface, as generated by `SDL.MapRGB`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to update. |
-| $(Boolean enabled.Name) | $directionbool | `true` to enable color key, `false` to disable color key. |
-| $(UInt32 key.Name) | $directionuint | the transparent pixel. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to update. |
+| `enabled` | `bool` | `true` to enable color key, `false` to disable color key. |
+| `key` | `uint` | the transparent pixel. |
 
 **Returns**
 
@@ -38594,10 +38594,10 @@ srcC = srcC * (color / 255)
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to update. |
-| $(Byte r.Name) | $directionbyte | the red color value multiplied into blit operations. |
-| $(Byte g.Name) | $directionbyte | the green color value multiplied into blit operations. |
-| $(Byte b.Name) | $directionbyte | the blue color value multiplied into blit operations. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to update. |
+| `r` | `byte` | the red color value multiplied into blit operations. |
+| `g` | `byte` | the green color value multiplied into blit operations. |
+| `b` | `byte` | the blue color value multiplied into blit operations. |
 
 **Returns**
 
@@ -38629,8 +38629,8 @@ Setting the colorspace doesn't change the pixels, only how they are interpreted 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to update. |
-| $(Colorspace colorspace.Name) | $directionSDL.Colorspace | an `SDL.Colorspace` value describing the surface colorspace. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to update. |
+| `colorspace` | `SDL.Colorspace` | an `SDL.Colorspace` value describing the surface colorspace. |
 
 **Returns**
 
@@ -38664,8 +38664,8 @@ A single palette can be shared with many surfaces.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to update. |
-| $(IntPtr palette.Name) | $directionIntPtr | the `SDL.Palette` structure to use. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to update. |
+| `palette` | `IntPtr` | the `SDL.Palette` structure to use. |
 
 **Returns**
 
@@ -38697,8 +38697,8 @@ If RLE is enabled, color key and alpha blending blits are much faster, but the s
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to optimize. |
-| $(Boolean enabled.Name) | $directionbool | `true` to enable RLE acceleration, `false` to disable it. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to optimize. |
+| `enabled` | `bool` | `true` to enable RLE acceleration, `false` to disable it. |
 
 **Returns**
 
@@ -38730,9 +38730,9 @@ Native input methods may place a window with word suggestions near the cursor, w
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window for which to set the text input area. |
-| $(Rect& rect.Name) | $directionSDL.Rect | the `SDL.Rect` representing the text input area, in window coordinates, or `null` to clear it. |
-| $(Int32 cursor.Name) | $directionint | the offset of the current cursor location relative to `rect.x`, in window coordinates. |
+| `window` | `IntPtr` | the window for which to set the text input area. |
+| `rect` | `in SDL.Rect` | the `SDL.Rect` representing the text input area, in window coordinates, or `null` to clear it. |
+| `cursor` | `int` | the offset of the current cursor location relative to `rect.x`, in window coordinates. |
 
 **Returns**
 
@@ -38764,9 +38764,9 @@ Native input methods may place a window with word suggestions near the cursor, w
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window for which to set the text input area. |
-| $(IntPtr rect.Name) | $directionIntPtr | the `SDL.Rect` representing the text input area, in window coordinates, or `null` to clear it. |
-| $(Int32 cursor.Name) | $directionint | the offset of the current cursor location relative to `rect.x`, in window coordinates. |
+| `window` | `IntPtr` | the window for which to set the text input area. |
+| `rect` | `IntPtr` | the `SDL.Rect` representing the text input area, in window coordinates, or `null` to clear it. |
+| `cursor` | `int` | the offset of the current cursor location relative to `rect.x`, in window coordinates. |
 
 **Returns**
 
@@ -38802,8 +38802,8 @@ Alpha modulation is not always supported by the renderer; it will return `false`
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to update. |
-| $(Byte alpha.Name) | $directionbyte | the source alpha value multiplied into copy operations. |
+| `texture` | `IntPtr` | the texture to update. |
+| `alpha` | `byte` | the source alpha value multiplied into copy operations. |
 
 **Returns**
 
@@ -38839,8 +38839,8 @@ Alpha modulation is not always supported by the renderer; it will return `false`
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to update. |
-| $(Single alpha.Name) | $directionfloat | the source alpha value multiplied into copy operations. |
+| `texture` | `IntPtr` | the texture to update. |
+| `alpha` | `float` | the source alpha value multiplied into copy operations. |
 
 **Returns**
 
@@ -38872,8 +38872,8 @@ If the blend mode is not supported, the closest supported mode is chosen and thi
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to update. |
-| $(BlendMode blendMode.Name) | $directionSDL.BlendMode | the `SDL.BlendMode` to use for texture blending. |
+| `texture` | `IntPtr` | the texture to update. |
+| `blendMode` | `SDL.BlendMode` | the `SDL.BlendMode` to use for texture blending. |
 
 **Returns**
 
@@ -38909,10 +38909,10 @@ Color modulation is not always supported by the renderer; it will return `false`
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to update. |
-| $(Byte r.Name) | $directionbyte | the red color value multiplied into copy operations. |
-| $(Byte g.Name) | $directionbyte | the green color value multiplied into copy operations. |
-| $(Byte b.Name) | $directionbyte | the blue color value multiplied into copy operations. |
+| `texture` | `IntPtr` | the texture to update. |
+| `r` | `byte` | the red color value multiplied into copy operations. |
+| `g` | `byte` | the green color value multiplied into copy operations. |
+| `b` | `byte` | the blue color value multiplied into copy operations. |
 
 **Returns**
 
@@ -38948,10 +38948,10 @@ Color modulation is not always supported by the renderer; it will return `false`
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to update. |
-| $(Single r.Name) | $directionfloat | the red color value multiplied into copy operations. |
-| $(Single g.Name) | $directionfloat | the green color value multiplied into copy operations. |
-| $(Single b.Name) | $directionfloat | the blue color value multiplied into copy operations. |
+| `texture` | `IntPtr` | the texture to update. |
+| `r` | `float` | the red color value multiplied into copy operations. |
+| `g` | `float` | the green color value multiplied into copy operations. |
+| `b` | `float` | the blue color value multiplied into copy operations. |
 
 **Returns**
 
@@ -38985,8 +38985,8 @@ A single palette can be shared with many textures.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to update. |
-| $(IntPtr palette.Name) | $directionIntPtr | the `SDL.Palette` structure to use. |
+| `texture` | `IntPtr` | the texture to update. |
+| `palette` | `IntPtr` | the `SDL.Palette` structure to use. |
 
 **Returns**
 
@@ -39020,8 +39020,8 @@ If the scale mode is not supported, the closest supported mode is chosen. Palett
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to update. |
-| $(ScaleMode scaleMode.Name) | $directionSDL.ScaleMode | the `SDL.ScaleMode` to use for texture scaling. |
+| `texture` | `IntPtr` | the texture to update. |
+| `scaleMode` | `SDL.ScaleMode` | the `SDL.ScaleMode` to use for texture scaling. |
 
 **Returns**
 
@@ -39057,9 +39057,9 @@ Note that replacing a value from a previous call to this function on the same th
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr id.Name) | $directionIntPtr | a pointer to the thread local storage ID, may not be `null`. |
-| $(IntPtr value.Name) | $directionIntPtr | the value to associate with the ID for the current thread. |
-| $(TLSDestructorCallback destructor.Name) | $directionSDL.TLSDestructorCallback | a function called when the thread exits, to free the value, may be `null`. |
+| `id` | `IntPtr` | a pointer to the thread local storage ID, may not be `null`. |
+| `value` | `IntPtr` | the value to associate with the ID for the current thread. |
+| `destructor` | `SDL.TLSDestructorCallback` | a function called when the thread exits, to free the value, may be `null`. |
 
 **Returns**
 
@@ -39089,9 +39089,9 @@ Sets a callback to be invoked when the entry is selected.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr entry.Name) | $directionIntPtr | the entry to be updated. |
-| $(TrayCallback callback.Name) | $directionSDL.TrayCallback | a callback to be invoked when the entry is selected. |
-| $(IntPtr userdata.Name) | $directionIntPtr | an optional pointer to pass extra data to the callback when it will be invoked. |
+| `entry` | `IntPtr` | the entry to be updated. |
+| `callback` | `SDL.TrayCallback` | a callback to be invoked when the entry is selected. |
+| `userdata` | `IntPtr` | an optional pointer to pass extra data to the callback when it will be invoked. |
 
 **Thread safety**
 
@@ -39119,8 +39119,8 @@ The entry must have been created with the `SDL.TrayEntryFlags.CheckBox` flag.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr entry.Name) | $directionIntPtr | the entry to be updated. |
-| $(Boolean checked.Name) | $directionbool | `true` if the entry should be checked; `false` otherwise. |
+| `entry` | `IntPtr` | the entry to be updated. |
+| `checked` | `bool` | `true` if the entry should be checked; `false` otherwise. |
 
 **Thread safety**
 
@@ -39146,8 +39146,8 @@ Sets whether or not an entry is enabled.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr entry.Name) | $directionIntPtr | the entry to be updated. |
-| $(Boolean enabled.Name) | $directionbool | `true` if the entry should be enabled; `false` otherwise. |
+| `entry` | `IntPtr` | the entry to be updated. |
+| `enabled` | `bool` | `true` if the entry should be enabled; `false` otherwise. |
 
 **Thread safety**
 
@@ -39175,8 +39175,8 @@ An entry cannot change between a separator and an ordinary entry; that is, it is
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr entry.Name) | $directionIntPtr | the entry to be updated. |
-| $(System.String label.Name) | $directionstring | the new label for the entry in UTF-8 encoding. |
+| `entry` | `IntPtr` | the entry to be updated. |
+| `label` | `string` | the new label for the entry in UTF-8 encoding. |
 
 **Thread safety**
 
@@ -39202,8 +39202,8 @@ Updates the system tray icon's icon.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr tray.Name) | $directionIntPtr | the tray icon to be updated. |
-| $(IntPtr icon.Name) | $directionIntPtr | the new icon. May be `null`. |
+| `tray` | `IntPtr` | the tray icon to be updated. |
+| `icon` | `IntPtr` | the new icon. May be `null`. |
 
 **Thread safety**
 
@@ -39229,8 +39229,8 @@ Updates the system tray icon's tooltip.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr tray.Name) | $directionIntPtr | the tray icon to be updated. |
-| $(System.String tooltip.Name) | $directionstring | the new tooltip in UTF-8 encoding. May be `null`. |
+| `tray` | `IntPtr` | the tray icon to be updated. |
+| `tooltip` | `string` | the new tooltip in UTF-8 encoding. May be `null`. |
 
 **Thread safety**
 
@@ -39258,8 +39258,8 @@ This will add or remove the window's `SDL.WindowFlags.AlwaysOnTop` flag. This wi
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window of which to change the always on top state. |
-| $(Boolean onTop.Name) | $directionbool | `true` to set the window always on top, `false` to disable. |
+| `window` | `IntPtr` | the window of which to change the always on top state. |
+| `onTop` | `bool` | `true` to set the window always on top, `false` to disable. |
 
 **Returns**
 
@@ -39297,9 +39297,9 @@ When the window size changes, an `SDL.EventType.WindowResized` event will be emi
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to change. |
-| $(Single minAspect.Name) | $directionfloat | the minimum aspect ratio of the window, or 0.0f for no limit. |
-| $(Single maxAspect.Name) | $directionfloat | the maximum aspect ratio of the window, or 0.0f for no limit. |
+| `window` | `IntPtr` | the window to change. |
+| `minAspect` | `float` | the minimum aspect ratio of the window, or 0.0f for no limit. |
+| `maxAspect` | `float` | the maximum aspect ratio of the window, or 0.0f for no limit. |
 
 **Returns**
 
@@ -39333,8 +39333,8 @@ You can't change the border state of a fullscreen window.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window of which to change the border state. |
-| $(Boolean bordered.Name) | $directionbool | `false` to remove border, `true` to add border. |
+| `window` | `IntPtr` | the window of which to change the border state. |
+| `bordered` | `bool` | `false` to remove border, `true` to add border. |
 
 **Returns**
 
@@ -39372,8 +39372,8 @@ When enabled, the canvas element fills the entire document. Resize events will b
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window of which to change the fill-document state. |
-| $(Boolean fill.Name) | $directionbool | `true` to set the window to fill the document, `false` to disable. |
+| `window` | `IntPtr` | the window of which to change the fill-document state. |
+| `fill` | `bool` | `true` to set the window to fill the document, `false` to disable. |
 
 **Returns**
 
@@ -39403,8 +39403,8 @@ Set whether the window may have input focus.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to set focusable state. |
-| $(Boolean focusable.Name) | $directionbool | `true` to allow input focus, `false` to not allow input focus. |
+| `window` | `IntPtr` | the window to set focusable state. |
+| `focusable` | `bool` | `true` to allow input focus, `false` to not allow input focus. |
 
 **Returns**
 
@@ -39440,8 +39440,8 @@ When the window state changes, an `SDL.EventType.WindowEnterFullscreen` or `SDL.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to change. |
-| $(Boolean fullscreen.Name) | $directionbool | `true` for fullscreen mode, `false` for windowed mode. |
+| `window` | `IntPtr` | the window to change. |
+| `fullscreen` | `bool` | `true` for fullscreen mode, `false` for windowed mode. |
 
 **Returns**
 
@@ -39477,8 +39477,8 @@ When the new mode takes effect, an `SDL.EventType.WindowResized` and/or an `SDL.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to affect. |
-| $(IntPtr mode.Name) | $directionIntPtr | a pointer to the display mode to use, which can be `null` for borderless fullscreen desktop mode, or one of the fullscreen modes returned by `SDL.GetFullscreenDisplayModes` to set an exclusive fullscreen mode. |
+| `window` | `IntPtr` | the window to affect. |
+| `mode` | `IntPtr` | a pointer to the display mode to use, which can be `null` for borderless fullscreen desktop mode, or one of the fullscreen modes returned by `SDL.GetFullscreenDisplayModes` to set an exclusive fullscreen mode. |
 
 **Returns**
 
@@ -39514,8 +39514,8 @@ When the new mode takes effect, an `SDL.EventType.WindowResized` and/or an `SDL.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to affect. |
-| $(DisplayMode mode.Name) | $directionSDL.DisplayMode | a pointer to the display mode to use, which can be `null` for borderless fullscreen desktop mode, or one of the fullscreen modes returned by `SDL.GetFullscreenDisplayModes` to set an exclusive fullscreen mode. |
+| `window` | `IntPtr` | the window to affect. |
+| `mode` | `SDL.DisplayMode` | a pointer to the display mode to use, which can be `null` for borderless fullscreen desktop mode, or one of the fullscreen modes returned by `SDL.GetFullscreenDisplayModes` to set an exclusive fullscreen mode. |
 
 **Returns**
 
@@ -39557,9 +39557,9 @@ Your callback may fire at any time, and its firing does not indicate any specifi
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to set hit-testing on. |
-| $(HitTest callback.Name) | $directionSDL.HitTest | the function to call when doing a hit-test. |
-| $(IntPtr callbackData.Name) | $directionIntPtr | an app-defined void pointer passed to `callback`. |
+| `window` | `IntPtr` | the window to set hit-testing on. |
+| `callback` | `SDL.HitTest` | the function to call when doing a hit-test. |
+| `callbackData` | `IntPtr` | an app-defined void pointer passed to `callback`. |
 
 **Returns**
 
@@ -39591,8 +39591,8 @@ If this function is passed a surface with alternate representations added using 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to change. |
-| $(IntPtr icon.Name) | $directionIntPtr | an `SDL.Surface` structure containing the icon for the window. |
+| `window` | `IntPtr` | the window to change. |
+| `icon` | `IntPtr` | an `SDL.Surface` structure containing the icon for the window. |
 
 **Returns**
 
@@ -39630,8 +39630,8 @@ If the caller enables a grab while another window is currently grabbed, the othe
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window for which the keyboard grab mode should be set. |
-| $(Boolean grabbed.Name) | $directionbool | this is `true` to grab keyboard, and `false` to release. |
+| `window` | `IntPtr` | the window for which the keyboard grab mode should be set. |
+| `grabbed` | `bool` | this is `true` to grab keyboard, and `false` to release. |
 
 **Returns**
 
@@ -39661,9 +39661,9 @@ Set the maximum size of a window's client area.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to change. |
-| $(Int32 maxWidth.Name) | $directionint | the maximum width of the window, or 0 for no limit. |
-| $(Int32 maxHeight.Name) | $directionint | the maximum height of the window, or 0 for no limit. |
+| `window` | `IntPtr` | the window to change. |
+| `maxWidth` | `int` | the maximum width of the window, or 0 for no limit. |
+| `maxHeight` | `int` | the maximum height of the window, or 0 for no limit. |
 
 **Returns**
 
@@ -39693,9 +39693,9 @@ Set the minimum size of a window's client area.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to change. |
-| $(Int32 minW.Name) | $directionint | the minimum width of the window, or 0 for no limit. |
-| $(Int32 minH.Name) | $directionint | the minimum height of the window, or 0 for no limit. |
+| `window` | `IntPtr` | the window to change. |
+| `minW` | `int` | the minimum width of the window, or 0 for no limit. |
+| `minH` | `int` | the minimum height of the window, or 0 for no limit. |
 
 **Returns**
 
@@ -39727,8 +39727,8 @@ To enable modal status on a window, the window must currently be the child windo
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window on which to set the modal state. |
-| $(Boolean modal.Name) | $directionbool | `true` to toggle modal status on, `false` to toggle it off. |
+| `window` | `IntPtr` | the window on which to set the modal state. |
+| `modal` | `bool` | `true` to toggle modal status on, `false` to toggle it off. |
 
 **Returns**
 
@@ -39760,8 +39760,8 @@ Mouse grab confines the mouse cursor to the window.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window for which the mouse grab mode should be set. |
-| $(Boolean grabbed.Name) | $directionbool | this is `true` to grab mouse, and `false` to release. |
+| `window` | `IntPtr` | the window for which the mouse grab mode should be set. |
+| `grabbed` | `bool` | this is `true` to grab mouse, and `false` to release. |
 
 **Returns**
 
@@ -39793,8 +39793,8 @@ Note that this does NOT grab the cursor, it only defines the area a cursor is re
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window that will be associated with the barrier. |
-| $(Rect& rect.Name) | $directionSDL.Rect | a rectangle area in window-relative coordinates. If `null` the barrier for the specified window will be destroyed. |
+| `window` | `IntPtr` | the window that will be associated with the barrier. |
+| `rect` | `in SDL.Rect` | a rectangle area in window-relative coordinates. If `null` the barrier for the specified window will be destroyed. |
 
 **Returns**
 
@@ -39826,8 +39826,8 @@ Note that this does NOT grab the cursor, it only defines the area a cursor is re
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window that will be associated with the barrier. |
-| $(IntPtr rect.Name) | $directionIntPtr | a rectangle area in window-relative coordinates. If `null` the barrier for the specified window will be destroyed. |
+| `window` | `IntPtr` | the window that will be associated with the barrier. |
+| `rect` | `IntPtr` | a rectangle area in window-relative coordinates. If `null` the barrier for the specified window will be destroyed. |
 
 **Returns**
 
@@ -39859,8 +39859,8 @@ The parameter `opacity` will be clamped internally between 0.0f (transparent) an
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window which will be made transparent or opaque. |
-| $(Single opacity.Name) | $directionfloat | the opacity value (0.0f - transparent, 1.0f - opaque). |
+| `window` | `IntPtr` | the window which will be made transparent or opaque. |
+| `opacity` | `float` | the opacity value (0.0f - transparent, 1.0f - opaque). |
 
 **Returns**
 
@@ -39904,8 +39904,8 @@ Setting a parent window that is currently the sibling or descendent of the child
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window that should become the child of a parent. |
-| $(IntPtr parent.Name) | $directionIntPtr | the new parent window for the child window. |
+| `window` | `IntPtr` | the window that should become the child of a parent. |
+| `parent` | `IntPtr` | the new parent window for the child window. |
 
 **Returns**
 
@@ -39943,9 +39943,9 @@ When the window position changes, an `SDL.EventType.WindowMoved` event will be e
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to reposition. |
-| $(Int32 x.Name) | $directionint | the x coordinate of the window, or `SDL.WindowPosCentered` or `SDL.WindowPosUndefined`. |
-| $(Int32 y.Name) | $directionint | the y coordinate of the window, or `SDL.WindowPosCentered` or `SDL.WindowPosUndefined`. |
+| `window` | `IntPtr` | the window to reposition. |
+| `x` | `int` | the x coordinate of the window, or `SDL.WindowPosCentered` or `SDL.WindowPosUndefined`. |
+| `y` | `int` | the y coordinate of the window, or `SDL.WindowPosCentered` or `SDL.WindowPosUndefined`. |
 
 **Returns**
 
@@ -39975,8 +39975,8 @@ Sets the state of the progress bar for the given window’s taskbar icon.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window whose progress state is to be modified. |
-| $(ProgressState state.Name) | $directionSDL.ProgressState | the progress state. `SDL.ProgressState.None` stops displaying the progress bar. |
+| `window` | `IntPtr` | the window whose progress state is to be modified. |
+| `state` | `SDL.ProgressState` | the progress state. `SDL.ProgressState.None` stops displaying the progress bar. |
 
 **Returns**
 
@@ -40006,8 +40006,8 @@ Sets the value of the progress bar for the given window’s taskbar icon.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window whose progress value is to be modified. |
-| $(Single value.Name) | $directionfloat | the progress value in the range of [0.0f - 1.0f]. If the value is outside the valid range, it gets clamped. |
+| `window` | `IntPtr` | the window whose progress value is to be modified. |
+| `value` | `float` | the progress value in the range of [0.0f - 1.0f]. If the value is outside the valid range, it gets clamped. |
 
 **Returns**
 
@@ -40043,8 +40043,8 @@ This function will flush any pending mouse motion for this window.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to change. |
-| $(Boolean enabled.Name) | $directionbool | `true` to enable relative mode, `false` to disable. |
+| `window` | `IntPtr` | the window to change. |
+| `enabled` | `bool` | `true` to enable relative mode, `false` to disable. |
 
 **Returns**
 
@@ -40078,8 +40078,8 @@ You can't change the resizable state of a fullscreen window.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window of which to change the resizable state. |
-| $(Boolean resizable.Name) | $directionbool | `true` to allow resizing, `false` to disallow. |
+| `window` | `IntPtr` | the window of which to change the resizable state. |
+| `resizable` | `bool` | `true` to allow resizing, `false` to disallow. |
 
 **Returns**
 
@@ -40115,8 +40115,8 @@ The window must have been created with the `SDL.WindowFlags.Transparent` flag.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window. |
-| $(IntPtr shape.Name) | $directionIntPtr | the surface representing the shape of the window, or `null` to remove any current shape. |
+| `window` | `IntPtr` | the window. |
+| `shape` | `IntPtr` | the surface representing the shape of the window, or `null` to remove any current shape. |
 
 **Returns**
 
@@ -40154,9 +40154,9 @@ When the window size changes, an `SDL.EventType.WindowResized` event will be emi
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to change. |
-| $(Int32 w.Name) | $directionint | the width of the window, must be > 0. |
-| $(Int32 h.Name) | $directionint | the height of the window, must be > 0. |
+| `window` | `IntPtr` | the window to change. |
+| `w` | `int` | the width of the window, must be > 0. |
+| `h` | `int` | the height of the window, must be > 0. |
 
 **Returns**
 
@@ -40188,8 +40188,8 @@ The callback may modify the message, and should return `true` if the message sho
 
 | Name | Type | Description |
 |---|---|---|
-| $(WindowsMessageHook callback.Name) | $directionSDL.WindowsMessageHook | the `SDL.WindowsMessageHook` function to call. |
-| $(IntPtr userdata.Name) | $directionIntPtr | a pointer to pass to every iteration of `callback`. |
+| `callback` | `SDL.WindowsMessageHook` | the `SDL.WindowsMessageHook` function to call. |
+| `userdata` | `IntPtr` | a pointer to pass to every iteration of `callback`. |
 
 **Thread safety**
 
@@ -40219,8 +40219,8 @@ The `vsync` parameter can be `1` to synchronize present with every vertical refr
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window. |
-| $(Int32 vsync.Name) | $directionint | the vertical refresh sync interval. |
+| `window` | `IntPtr` | the window. |
+| `vsync` | `int` | the vertical refresh sync interval. |
 
 **Returns**
 
@@ -40252,8 +40252,8 @@ This string is expected to be in UTF-8 encoding.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to change. |
-| $(System.String title.Name) | $directionstring | the desired window title in UTF-8 format. |
+| `window` | `IntPtr` | the window to change. |
+| `title` | `string` | the desired window title in UTF-8 format. |
 
 **Returns**
 
@@ -40285,8 +40285,8 @@ The callback may modify the event, and should return `true` if the event should 
 
 | Name | Type | Description |
 |---|---|---|
-| $(X11EventHook callback.Name) | $directionSDL.X11EventHook | the `SDL.X11EventHook` function to call. |
-| $(IntPtr userdata.Name) | $directionIntPtr | a pointer to pass to every iteration of `callback`. |
+| `callback` | `SDL.X11EventHook` | the `SDL.X11EventHook` function to call. |
+| `userdata` | `IntPtr` | a pointer to pass to every iteration of `callback`. |
 
 **Thread safety**
 
@@ -40316,7 +40316,7 @@ If this function returns `true`, the calling code must call `SDL.SetInitialized`
 
 | Name | Type | Description |
 |---|---|---|
-| $(InitState& state.Name) | $directionSDL.InitState | the initialization state to check. |
+| `state` | `ref SDL.InitState` | the initialization state to check. |
 
 **Returns**
 
@@ -40350,7 +40350,7 @@ If this function returns `true`, the calling code must call `SDL.SetInitialized`
 
 | Name | Type | Description |
 |---|---|---|
-| $(InitState& state.Name) | $directionSDL.InitState | the initialization state to check. |
+| `state` | `ref SDL.InitState` | the initialization state to check. |
 
 **Returns**
 
@@ -40390,11 +40390,11 @@ https://developer.android.com/reference/android/view/Gravity
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String message.Name) | $directionstring | text message to be shown. |
-| $(Int32 duration.Name) | $directionint | 0=short, 1=long. |
-| $(Int32 gravity.Name) | $directionint | where the notification should appear on the screen. |
-| $(Int32 xoffset.Name) | $directionint | set this parameter only when gravity >=0. |
-| $(Int32 yoffset.Name) | $directionint | set this parameter only when gravity >=0. |
+| `message` | `string` | text message to be shown. |
+| `duration` | `int` | 0=short, 1=long. |
+| `gravity` | `int` | where the notification should appear on the screen. |
+| `xoffset` | `int` | set this parameter only when gravity >=0. |
+| `yoffset` | `int` | set this parameter only when gravity >=0. |
 
 **Returns**
 
@@ -40460,10 +40460,10 @@ Note that each platform may or may not support any of the properties.
 
 | Name | Type | Description |
 |---|---|---|
-| $(FileDialogType type.Name) | $directionSDL.FileDialogType | the type of file dialog. |
-| $(DialogFileCallback callback.Name) | $directionSDL.DialogFileCallback | a function pointer to be invoked when the user selects a file and accepts, or cancels the dialog, or an error occurs. |
-| $(IntPtr userdata.Name) | $directionIntPtr | an optional pointer to pass extra data to the callback when it will be invoked. |
-| $(UInt32 props.Name) | $directionuint | the properties to use. |
+| `type` | `SDL.FileDialogType` | the type of file dialog. |
+| `callback` | `SDL.DialogFileCallback` | a function pointer to be invoked when the user selects a file and accepts, or cancels the dialog, or an error occurs. |
+| `userdata` | `IntPtr` | an optional pointer to pass extra data to the callback when it will be invoked. |
+| `props` | `uint` | the properties to use. |
 
 **Thread safety**
 
@@ -40499,8 +40499,8 @@ Note that if `SDL.Init` would fail because there isn't any available video targe
 
 | Name | Type | Description |
 |---|---|---|
-| $(MessageBoxData& messageboxdata.Name) | $directionSDL.MessageBoxData | the `SDL.MessageBoxData` structure with title, text and other options. |
-| $(Int32& buttonid.Name) | $directionint | the pointer to which user id of hit button should be copied. |
+| `messageboxdata` | `in SDL.MessageBoxData` | the `SDL.MessageBoxData` structure with title, text and other options. |
+| `buttonid` | `out int` | the pointer to which user id of hit button should be copied. |
 
 **Returns**
 
@@ -40542,13 +40542,13 @@ On Linux, dialogs may require XDG Portals, which requires DBus, which requires a
 
 | Name | Type | Description |
 |---|---|---|
-| $(DialogFileCallback callback.Name) | $directionSDL.DialogFileCallback | a function pointer to be invoked when the user selects a file and accepts, or cancels the dialog, or an error occurs. |
-| $(IntPtr userdata.Name) | $directionIntPtr | an optional pointer to pass extra data to the callback when it will be invoked. |
-| $(IntPtr window.Name) | $directionIntPtr | the window that the dialog should be modal for, may be `null`. Not all platforms support this option. |
-| $(DialogFileFilter[] filters.Name) | $directionSDL.DialogFileFilter[] | a list of filters, may be `null`. Not all platforms support this option, and platforms that do support it may allow the user to ignore the filters. If non-`null`, it must remain valid at least until the callback is invoked. |
-| $(Int32 nfilters.Name) | $directionint | the number of filters. Ignored if filters is `null`. |
-| $(System.String defaultLocation.Name) | $directionstring | the default folder or file to start the dialog at, may be `null`. Not all platforms support this option. |
-| $(Boolean allowMany.Name) | $directionbool | if non-zero, the user will be allowed to select multiple entries. Not all platforms support this option. |
+| `callback` | `SDL.DialogFileCallback` | a function pointer to be invoked when the user selects a file and accepts, or cancels the dialog, or an error occurs. |
+| `userdata` | `IntPtr` | an optional pointer to pass extra data to the callback when it will be invoked. |
+| `window` | `IntPtr` | the window that the dialog should be modal for, may be `null`. Not all platforms support this option. |
+| `filters` | `SDL.DialogFileFilter[]` | a list of filters, may be `null`. Not all platforms support this option, and platforms that do support it may allow the user to ignore the filters. If non-`null`, it must remain valid at least until the callback is invoked. |
+| `nfilters` | `int` | the number of filters. Ignored if filters is `null`. |
+| `defaultLocation` | `string` | the default folder or file to start the dialog at, may be `null`. Not all platforms support this option. |
+| `allowMany` | `bool` | if non-zero, the user will be allowed to select multiple entries. Not all platforms support this option. |
 
 **Thread safety**
 
@@ -40582,11 +40582,11 @@ On Linux, dialogs may require XDG Portals, which requires DBus, which requires a
 
 | Name | Type | Description |
 |---|---|---|
-| $(DialogFileCallback callback.Name) | $directionSDL.DialogFileCallback | a function pointer to be invoked when the user selects a file and accepts, or cancels the dialog, or an error occurs. |
-| $(IntPtr userdata.Name) | $directionIntPtr | an optional pointer to pass extra data to the callback when it will be invoked. |
-| $(IntPtr window.Name) | $directionIntPtr | the window that the dialog should be modal for, may be `null`. Not all platforms support this option. |
-| $(System.String defaultLocation.Name) | $directionstring | the default folder or file to start the dialog at, may be `null`. Not all platforms support this option. |
-| $(Boolean allowMany.Name) | $directionbool | if non-zero, the user will be allowed to select multiple entries. Not all platforms support this option. |
+| `callback` | `SDL.DialogFileCallback` | a function pointer to be invoked when the user selects a file and accepts, or cancels the dialog, or an error occurs. |
+| `userdata` | `IntPtr` | an optional pointer to pass extra data to the callback when it will be invoked. |
+| `window` | `IntPtr` | the window that the dialog should be modal for, may be `null`. Not all platforms support this option. |
+| `defaultLocation` | `string` | the default folder or file to start the dialog at, may be `null`. Not all platforms support this option. |
+| `allowMany` | `bool` | if non-zero, the user will be allowed to select multiple entries. Not all platforms support this option. |
 
 **Thread safety**
 
@@ -40624,12 +40624,12 @@ On Linux, dialogs may require XDG Portals, which requires DBus, which requires a
 
 | Name | Type | Description |
 |---|---|---|
-| $(DialogFileCallback callback.Name) | $directionSDL.DialogFileCallback | a function pointer to be invoked when the user selects a file and accepts, or cancels the dialog, or an error occurs. |
-| $(IntPtr userdata.Name) | $directionIntPtr | an optional pointer to pass extra data to the callback when it will be invoked. |
-| $(IntPtr window.Name) | $directionIntPtr | the window that the dialog should be modal for, may be `null`. Not all platforms support this option. |
-| $(DialogFileFilter[] filters.Name) | $directionSDL.DialogFileFilter[] | a list of filters, may be `null`. Not all platforms support this option, and platforms that do support it may allow the user to ignore the filters. If non-`null`, it must remain valid at least until the callback is invoked. |
-| $(Int32 nfilters.Name) | $directionint | the number of filters. Ignored if filters is `null`. |
-| $(System.String defaultLocation.Name) | $directionstring | the default folder or file to start the dialog at, may be `null`. Not all platforms support this option. |
+| `callback` | `SDL.DialogFileCallback` | a function pointer to be invoked when the user selects a file and accepts, or cancels the dialog, or an error occurs. |
+| `userdata` | `IntPtr` | an optional pointer to pass extra data to the callback when it will be invoked. |
+| `window` | `IntPtr` | the window that the dialog should be modal for, may be `null`. Not all platforms support this option. |
+| `filters` | `SDL.DialogFileFilter[]` | a list of filters, may be `null`. Not all platforms support this option, and platforms that do support it may allow the user to ignore the filters. If non-`null`, it must remain valid at least until the callback is invoked. |
+| `nfilters` | `int` | the number of filters. Ignored if filters is `null`. |
+| `defaultLocation` | `string` | the default folder or file to start the dialog at, may be `null`. Not all platforms support this option. |
 
 **Thread safety**
 
@@ -40670,10 +40670,10 @@ Note that if `SDL.Init` would fail because there isn't any available video targe
 
 | Name | Type | Description |
 |---|---|---|
-| $(MessageBoxFlags flags.Name) | $directionSDL.MessageBoxFlags | an `SDL.MessageBoxFlags` value. |
-| $(System.String title.Name) | $directionstring | UTF-8 title text. |
-| $(System.String message.Name) | $directionstring | UTF-8 message text. |
-| $(IntPtr window.Name) | $directionIntPtr | the parent window, or `null` for no parent. |
+| `flags` | `SDL.MessageBoxFlags` | an `SDL.MessageBoxFlags` value. |
+| `title` | `string` | UTF-8 title text. |
+| `message` | `string` | UTF-8 message text. |
+| `window` | `IntPtr` | the parent window, or `null` for no parent. |
 
 **Returns**
 
@@ -40703,7 +40703,7 @@ Show a window.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to show. |
+| `window` | `IntPtr` | the window to show. |
 
 **Returns**
 
@@ -40735,9 +40735,9 @@ TThis default window menu is provided by the system and on some platforms provid
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window for which the menu will be displayed. |
-| $(Int32 x.Name) | $directionint | the x coordinate of the menu, relative to the origin (top-left) of the client area. |
-| $(Int32 y.Name) | $directionint | the y coordinate of the menu, relative to the origin (top-left) of the client area. |
+| `window` | `IntPtr` | the window for which the menu will be displayed. |
+| `x` | `int` | the x coordinate of the menu, relative to the origin (top-left) of the client area. |
+| `y` | `int` | the y coordinate of the menu, relative to the origin (top-left) of the client area. |
 
 **Returns**
 
@@ -40775,7 +40775,7 @@ This can be useful when destroying a queue to make sure nothing is touching it i
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr queue.Name) | $directionIntPtr | the async I/O task queue to signal. |
+| `queue` | `IntPtr` | the async I/O task queue to signal. |
 
 **Thread safety**
 
@@ -40801,7 +40801,7 @@ Restart one of the threads that are waiting on the condition variable.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr cond.Name) | $directionIntPtr | the condition variable to signal. |
+| `cond` | `IntPtr` | the condition variable to signal. |
 
 **Thread safety**
 
@@ -40827,7 +40827,7 @@ Atomically increment a semaphore's value and wake waiting threads.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr sem.Name) | $directionIntPtr | the semaphore to increment. |
+| `sem` | `IntPtr` | the semaphore to increment. |
 
 **Thread safety**
 
@@ -40853,7 +40853,7 @@ Seeds the pseudo-random number generator. Reusing the seed number will cause Ran
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt64 seed.Name) | $directionulong | the value to use as a random number seed, or 0 to use `SDL.GetPerformanceCounter`. |
+| `seed` | `ulong` | the value to use as a random number seed, or 0 to use `SDL.GetPerformanceCounter`. |
 
 **Thread safety**
 
@@ -40885,7 +40885,7 @@ On some platforms using this function shows the screen keyboard and/or activates
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to enable text input. |
+| `window` | `IntPtr` | the window to enable text input. |
 
 **Returns**
 
@@ -40935,8 +40935,8 @@ On Android you can directly specify the input type:
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to enable text input. |
-| $(UInt32 props.Name) | $directionuint | the properties to use. |
+| `window` | `IntPtr` | the window to enable text input. |
+| `props` | `uint` | the properties to use. |
 
 **Returns**
 
@@ -40966,8 +40966,8 @@ Stop the haptic effect on its associated haptic device.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | the SDL_Haptic device to stop the effect on. |
-| $(Int32 effect.Name) | $directionint | the ID of the haptic effect to stop. |
+| `haptic` | `IntPtr` | the SDL_Haptic device to stop the effect on. |
+| `effect` | `int` | the ID of the haptic effect to stop. |
 
 **Returns**
 
@@ -40993,7 +40993,7 @@ Stop all the currently playing effects on a haptic device.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | the SDL_Haptic device to stop. |
+| `haptic` | `IntPtr` | the SDL_Haptic device to stop. |
 
 **Returns**
 
@@ -41019,7 +41019,7 @@ Stop the simple rumble on a haptic device.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | the haptic device to stop the rumble effect on. |
+| `haptic` | `IntPtr` | the haptic device to stop the rumble effect on. |
 
 **Returns**
 
@@ -41047,7 +41047,7 @@ If `SDL.StartTextInput` showed the screen keyboard, this function will hide it.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to disable text input. |
+| `window` | `IntPtr` | the window to disable text input. |
 
 **Returns**
 
@@ -41079,7 +41079,7 @@ This function should be called in regular intervals until it returns `true` - ho
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr storage.Name) | $directionIntPtr | a storage container to query. |
+| `storage` | `IntPtr` | a storage container to query. |
 
 **Returns**
 
@@ -41105,11 +41105,11 @@ Perform a stretched pixel copy from one surface to another.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(Rect& srcrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface.. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(Rect& dstrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire destination surface. |
-| $(ScaleMode scaleMode.Name) | $directionSDL.ScaleMode | the `SDL.ScaleMode` to be used. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface.. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire destination surface. |
+| `scaleMode` | `SDL.ScaleMode` | the `SDL.ScaleMode` to be used. |
 
 **Returns**
 
@@ -41139,11 +41139,11 @@ Perform a stretched pixel copy from one surface to another.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(Rect& srcrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface.. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire destination surface. |
-| $(ScaleMode scaleMode.Name) | $directionSDL.ScaleMode | the `SDL.ScaleMode` to be used. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface.. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `IntPtr` | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire destination surface. |
+| `scaleMode` | `SDL.ScaleMode` | the `SDL.ScaleMode` to be used. |
 
 **Returns**
 
@@ -41173,11 +41173,11 @@ Perform a stretched pixel copy from one surface to another.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface.. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(Rect& dstrect.Name) | $directionSDL.Rect | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire destination surface. |
-| $(ScaleMode scaleMode.Name) | $directionSDL.ScaleMode | the `SDL.ScaleMode` to be used. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `IntPtr` | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface.. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `in SDL.Rect` | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire destination surface. |
+| `scaleMode` | `SDL.ScaleMode` | the `SDL.ScaleMode` to be used. |
 
 **Returns**
 
@@ -41207,11 +41207,11 @@ Perform a stretched pixel copy from one surface to another.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | the `SDL.Surface` structure to be copied from. |
-| $(IntPtr srcrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface.. |
-| $(IntPtr dst.Name) | $directionIntPtr | the `SDL.Surface` structure that is the blit target. |
-| $(IntPtr dstrect.Name) | $directionIntPtr | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire destination surface. |
-| $(ScaleMode scaleMode.Name) | $directionSDL.ScaleMode | the `SDL.ScaleMode` to be used. |
+| `src` | `IntPtr` | the `SDL.Surface` structure to be copied from. |
+| `srcrect` | `IntPtr` | the `SDL.Rect` structure representing the rectangle to be copied, or `null` to copy the entire surface.. |
+| `dst` | `IntPtr` | the `SDL.Surface` structure that is the blit target. |
+| `dstrect` | `IntPtr` | the `SDL.Rect` structure representing the target rectangle in the destination surface, or `null` to fill the entire destination surface. |
+| `scaleMode` | `SDL.ScaleMode` | the `SDL.ScaleMode` to be used. |
 
 **Returns**
 
@@ -41237,7 +41237,7 @@ Allocates unmanaged memory for an array of UTF-8 string pointers (char*). Each s
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String[] array.Name) | $directionstring[] | — The managed array of strings. Can be `null` or empty. |
+| `array` | `string[]` | — The managed array of strings. Can be `null` or empty. |
 
 **Returns**
 
@@ -41267,7 +41267,7 @@ Performs no error checking. If this function is given a string containing an inv
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String pchGUID.Name) | $directionstring | string containing an ASCII representation of a GUID. |
+| `pchGUID` | `string` | string containing an ASCII representation of a GUID. |
 
 **Returns**
 
@@ -41293,7 +41293,7 @@ Converts a managed UTF-16 string to an unmanaged, `null`-terminated UTF-8 string
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String str.Name) | $directionstring | The managed string to convert. Can be `null`. |
+| `str` | `string` | The managed string to convert. Can be `null`. |
 
 **Returns**
 
@@ -41317,7 +41317,7 @@ Allocates unmanaged memory and copies the data of an array of structures of type
 
 | Name | Type | Description |
 |---|---|---|
-| $(T[] array.Name) | $directionT[] | The array of structures to copy into unmanaged memory. If is or empty, the method returns `System.IntPtr.Zero`. |
+| `array` | `T[]` | The array of structures to copy into unmanaged memory. If is or empty, the method returns `System.IntPtr.Zero`. |
 
 **Returns**
 
@@ -41345,7 +41345,7 @@ Allocates unmanaged memory and copies the data of a structure of type into the a
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.Nullable`1[T] structure.Name) | $directionT? | The instance of the structure to copy into unmanaged memory. If is , the method returns `System.IntPtr.Zero`. |
+| `structure` | `T?` | The instance of the structure to copy into unmanaged memory. If is , the method returns `System.IntPtr.Zero`. |
 
 **Returns**
 
@@ -41383,7 +41383,7 @@ All commands in the submission are guaranteed to begin executing before any comm
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command buffer. |
+| `commandBuffer` | `IntPtr` | a command buffer. |
 
 **Returns**
 
@@ -41415,7 +41415,7 @@ All commands in the submission are guaranteed to begin executing before any comm
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command buffer. |
+| `commandBuffer` | `IntPtr` | a command buffer. |
 
 **Returns**
 
@@ -41441,7 +41441,7 @@ Return whether a surface has alternate versions available.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to query. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to query. |
 
 **Returns**
 
@@ -41473,7 +41473,7 @@ It is safe to pass a `null``surface` here; it will return `false`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to query. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to query. |
 
 **Returns**
 
@@ -41505,7 +41505,7 @@ It is safe to pass a `null``surface` here; it will return `false`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to query. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to query. |
 
 **Returns**
 
@@ -41539,7 +41539,7 @@ On windowing systems where changes are immediate, this does nothing.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window for which to wait for the pending state to be applied. |
+| `window` | `IntPtr` | the window for which to wait for the pending state to be applied. |
 
 **Returns**
 
@@ -41571,7 +41571,7 @@ Determine the current read/write offset in an SDL_IOStream data stream.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr context.Name) | $directionIntPtr | an SDL_IOStream data stream object from which to get the current offset. |
+| `context` | `IntPtr` | an SDL_IOStream data stream object from which to get the current offset. |
 
 **Returns**
 
@@ -41601,7 +41601,7 @@ Check whether or not Unicode text input events are enabled for a window.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to check. |
+| `window` | `IntPtr` | the window to check. |
 
 **Returns**
 
@@ -41633,8 +41633,8 @@ This function takes the two 32-bit values of the FILETIME structure as parameter
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 dwLowDateTime.Name) | $directionuint | the low portion of the Windows FILETIME value. |
-| $(UInt32 dwHighDateTime.Name) | $directionuint | the high portion of the Windows FILETIME value. |
+| `dwLowDateTime` | `uint` | the low portion of the Windows FILETIME value. |
+| `dwHighDateTime` | `uint` | the high portion of the Windows FILETIME value. |
 
 **Returns**
 
@@ -41664,9 +41664,9 @@ Converts an SDL_Time in nanoseconds since the epoch to a calendar time in the `S
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int64 ticks.Name) | $directionlong | the SDL_Time to be converted. |
-| $(DateTime& dt.Name) | $directionSDL.DateTime | the resulting `SDL.DateTime`. |
-| $(Boolean localTime.Name) | $directionbool | the resulting `SDL.DateTime` will be expressed in local time if `true`, otherwise it will be in Universal Coordinated Time (UTC). |
+| `ticks` | `long` | the SDL_Time to be converted. |
+| `dt` | `out SDL.DateTime` | the resulting `SDL.DateTime`. |
+| `localTime` | `bool` | the resulting `SDL.DateTime` will be expressed in local time if `true`, otherwise it will be in Universal Coordinated Time (UTC). |
 
 **Returns**
 
@@ -41698,9 +41698,9 @@ This function fills in the two 32-bit values of the FILETIME structure.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int64 ticks.Name) | $directionlong | the time to convert. |
-| $(UInt32& dwLowDateTime.Name) | $directionuint | a pointer filled in with the low portion of the Windows FILETIME value. |
-| $(UInt32& dwHighDateTime.Name) | $directionuint | a pointer filled in with the high portion of the Windows FILETIME value. |
+| `ticks` | `long` | the time to convert. |
+| `dwLowDateTime` | `out uint` | a pointer filled in with the low portion of the Windows FILETIME value. |
+| `dwHighDateTime` | `out uint` | a pointer filled in with the high portion of the Windows FILETIME value. |
 
 **Thread safety**
 
@@ -41732,7 +41732,7 @@ This function returns `true` if passed a `null` mutex.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mutex.Name) | $directionIntPtr | the mutex to try to lock. |
+| `mutex` | `IntPtr` | the mutex to try to lock. |
 
 **Returns**
 
@@ -41770,7 +41770,7 @@ This function returns `true` if passed a `null` rwlock.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr rwlock.Name) | $directionIntPtr | the rwlock to try to lock. |
+| `rwlock` | `IntPtr` | the rwlock to try to lock. |
 
 **Returns**
 
@@ -41810,7 +41810,7 @@ This function returns `true` if passed a `null` rwlock.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr rwlock.Name) | $directionIntPtr | the rwlock to try to lock. |
+| `rwlock` | `IntPtr` | the rwlock to try to lock. |
 
 **Returns**
 
@@ -41842,7 +41842,7 @@ Please note that spinlocks are dangerous if you don't know what you're doing. Pl
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& lock.Name) | $directionint | a pointer to a lock variable. |
+| `lock` | `ref int` | a pointer to a lock variable. |
 
 **Returns**
 
@@ -41874,7 +41874,7 @@ This function checks to see if the semaphore pointed to by `sem` has a positive 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr sem.Name) | $directionIntPtr | the semaphore to wait on. |
+| `sem` | `IntPtr` | the semaphore to wait on. |
 
 **Returns**
 
@@ -41906,7 +41906,7 @@ This is a convenience function, equivalent to calling `UnbindAudioStreams(stream
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | an audio stream to unbind from a device. |
+| `stream` | `IntPtr` | an audio stream to unbind from a device. |
 
 **Thread safety**
 
@@ -41936,8 +41936,8 @@ Unbinding a stream that isn't bound to a device is a legal no-op.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr[] streams.Name) | $directionIntPtr[] | an array of audio streams to unbind. Can be `null` or contain `null`. |
-| $(Int32 numStreams.Name) | $directionint | number streams listed in the `streams` array. |
+| `streams` | `IntPtr[]` | an array of audio streams to unbind. Can be `null` or contain `null`. |
+| `numStreams` | `int` | number streams listed in the `streams` array. |
 
 **Thread safety**
 
@@ -41957,8 +41957,8 @@ public static void UnbindAudioStreams(ReadOnlySpan<IntPtr> streams, int numStrea
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.ReadOnlySpan`1[System.IntPtr] streams.Name) | $directionReadOnlySpan<IntPtr> |  |
-| $(Int32 numStreams.Name) | $directionint |  |
+| `streams` | `ReadOnlySpan<IntPtr>` |  |
+| `numStreams` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.UnbindAudioStreams(System.ReadOnlySpan{System.IntPtr},System.Int32)`
 
@@ -41980,7 +41980,7 @@ Note that any pointers from this object looked up through `SDL.LoadFunction` wil
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr handle.Name) | $directionIntPtr | a valid shared object handle returned by `SDL.LoadObject`. |
+| `handle` | `IntPtr` | a valid shared object handle returned by `SDL.LoadObject`. |
 
 **Thread safety**
 
@@ -42008,7 +42008,7 @@ This unlocks an audio stream after a call to `SDL.LockAudioStream`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr stream.Name) | $directionIntPtr | the audio stream to unlock. |
+| `stream` | `IntPtr` | the audio stream to unlock. |
 
 **Returns**
 
@@ -42058,7 +42058,7 @@ It is illegal to unlock a mutex that has not been locked by the current thread, 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mutex.Name) | $directionIntPtr | the mutex to unlock. |
+| `mutex` | `IntPtr` | the mutex to unlock. |
 
 **Thread safety**
 
@@ -42084,7 +42084,7 @@ Unlock a group of properties.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties to unlock. |
+| `props` | `uint` | the properties to unlock. |
 
 **Thread safety**
 
@@ -42116,7 +42116,7 @@ It is illegal to unlock a rwlock that has not been locked by the current thread,
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr rwlock.Name) | $directionIntPtr | the rwlock to unlock. |
+| `rwlock` | `IntPtr` | the rwlock to unlock. |
 
 **Thread safety**
 
@@ -42146,7 +42146,7 @@ Please note that spinlocks are dangerous if you don't know what you're doing. Pl
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32& lock.Name) | $directionint | a pointer to a lock variable. |
+| `lock` | `ref int` | a pointer to a lock variable. |
 
 **Thread safety**
 
@@ -42172,7 +42172,7 @@ Release a surface after directly accessing the pixels.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the `SDL.Surface` structure to be unlocked. |
+| `surface` | `IntPtr` | the `SDL.Surface` structure to be unlocked. |
 
 **Thread safety**
 
@@ -42202,7 +42202,7 @@ Which is to say: locking and immediately unlocking a texture can result in corru
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | a texture locked by `SDL.LockTexture`. |
+| `texture` | `IntPtr` | a texture locked by `SDL.LockTexture`. |
 
 **Thread safety**
 
@@ -42228,8 +42228,8 @@ Unmaps a previously mapped transfer buffer.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(IntPtr transferBuffer.Name) | $directionIntPtr | a previously mapped transfer buffer. |
+| `device` | `IntPtr` | a GPU context. |
+| `transferBuffer` | `IntPtr` | a previously mapped transfer buffer. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -42273,8 +42273,8 @@ Clear a variable from the environment.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr env.Name) | $directionIntPtr | the environment to modify. |
-| $(System.String name.Name) | $directionstring | the name of the variable to unset. |
+| `env` | `IntPtr` | the environment to modify. |
+| `name` | `string` | the name of the variable to unset. |
 
 **Returns**
 
@@ -42350,9 +42350,9 @@ Can be used dynamically, although behavior when dynamically changing direction m
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr haptic.Name) | $directionIntPtr | the SDL_Haptic device that has the effect. |
-| $(Int32 effect.Name) | $directionint | the identifier of the effect to update. |
-| $(HapticEffect& data.Name) | $directionSDL.HapticEffect |  |
+| `haptic` | `IntPtr` | the SDL_Haptic device that has the effect. |
+| `effect` | `int` | the identifier of the effect to update. |
+| `data` | `in SDL.HapticEffect` |  |
 
 **Returns**
 
@@ -42402,12 +42402,12 @@ You can use `SDL.UpdateTexture` as long as your pixel data is a contiguous block
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to update. |
-| $(Rect& rect.Name) | $directionSDL.Rect | a pointer to the rectangle of pixels to update, or `null` to update the entire texture. |
-| $(IntPtr yplane.Name) | $directionIntPtr | the raw pixel data for the Y plane. |
-| $(Int32 ypitch.Name) | $directionint | the number of bytes between rows of pixel data for the Y plane. |
-| $(IntPtr uvplane.Name) | $directionIntPtr | the raw pixel data for the UV plane. |
-| $(Int32 uvpitch.Name) | $directionint | the number of bytes between rows of pixel data for the UV plane. |
+| `texture` | `IntPtr` | the texture to update. |
+| `rect` | `in SDL.Rect` | a pointer to the rectangle of pixels to update, or `null` to update the entire texture. |
+| `yplane` | `IntPtr` | the raw pixel data for the Y plane. |
+| `ypitch` | `int` | the number of bytes between rows of pixel data for the Y plane. |
+| `uvplane` | `IntPtr` | the raw pixel data for the UV plane. |
+| `uvpitch` | `int` | the number of bytes between rows of pixel data for the UV plane. |
 
 **Returns**
 
@@ -42439,12 +42439,12 @@ You can use `SDL.UpdateTexture` as long as your pixel data is a contiguous block
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to update. |
-| $(IntPtr rect.Name) | $directionIntPtr | a pointer to the rectangle of pixels to update, or `null` to update the entire texture. |
-| $(IntPtr yplane.Name) | $directionIntPtr | the raw pixel data for the Y plane. |
-| $(Int32 ypitch.Name) | $directionint | the number of bytes between rows of pixel data for the Y plane. |
-| $(IntPtr uvplane.Name) | $directionIntPtr | the raw pixel data for the UV plane. |
-| $(Int32 uvpitch.Name) | $directionint | the number of bytes between rows of pixel data for the UV plane. |
+| `texture` | `IntPtr` | the texture to update. |
+| `rect` | `IntPtr` | a pointer to the rectangle of pixels to update, or `null` to update the entire texture. |
+| `yplane` | `IntPtr` | the raw pixel data for the Y plane. |
+| `ypitch` | `int` | the number of bytes between rows of pixel data for the Y plane. |
+| `uvplane` | `IntPtr` | the raw pixel data for the UV plane. |
+| `uvpitch` | `int` | the number of bytes between rows of pixel data for the UV plane. |
 
 **Returns**
 
@@ -42498,10 +42498,10 @@ If the texture is intended to be updated often, it is preferred to create the te
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to update. |
-| $(Rect& rect.Name) | $directionSDL.Rect | an `SDL.Rect` structure representing the area to update, or `null` to update the entire texture. |
-| $(Byte[] pixels.Name) | $directionbyte[] | the raw pixel data in the format of the texture. |
-| $(Int32 pitch.Name) | $directionint | the number of bytes in a row of pixel data, including padding between lines. |
+| `texture` | `IntPtr` | the texture to update. |
+| `rect` | `in SDL.Rect` | an `SDL.Rect` structure representing the area to update, or `null` to update the entire texture. |
+| `pixels` | `byte[]` | the raw pixel data in the format of the texture. |
+| `pitch` | `int` | the number of bytes in a row of pixel data, including padding between lines. |
 
 **Returns**
 
@@ -42537,10 +42537,10 @@ If the texture is intended to be updated often, it is preferred to create the te
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to update. |
-| $(Rect& rect.Name) | $directionSDL.Rect | an `SDL.Rect` structure representing the area to update, or `null` to update the entire texture. |
-| $(IntPtr pixels.Name) | $directionIntPtr | the raw pixel data in the format of the texture. |
-| $(Int32 pitch.Name) | $directionint | the number of bytes in a row of pixel data, including padding between lines. |
+| `texture` | `IntPtr` | the texture to update. |
+| `rect` | `in SDL.Rect` | an `SDL.Rect` structure representing the area to update, or `null` to update the entire texture. |
+| `pixels` | `IntPtr` | the raw pixel data in the format of the texture. |
+| `pitch` | `int` | the number of bytes in a row of pixel data, including padding between lines. |
 
 **Returns**
 
@@ -42576,10 +42576,10 @@ If the texture is intended to be updated often, it is preferred to create the te
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to update. |
-| $(Rect& rect.Name) | $directionSDL.Rect | an `SDL.Rect` structure representing the area to update, or `null` to update the entire texture. |
-| $(System.Span`1[System.Byte] pixels.Name) | $directionSpan<byte> | the raw pixel data in the format of the texture. |
-| $(Int32 pitch.Name) | $directionint | the number of bytes in a row of pixel data, including padding between lines. |
+| `texture` | `IntPtr` | the texture to update. |
+| `rect` | `in SDL.Rect` | an `SDL.Rect` structure representing the area to update, or `null` to update the entire texture. |
+| `pixels` | `Span<byte>` | the raw pixel data in the format of the texture. |
+| `pitch` | `int` | the number of bytes in a row of pixel data, including padding between lines. |
 
 **Returns**
 
@@ -42615,10 +42615,10 @@ If the texture is intended to be updated often, it is preferred to create the te
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to update. |
-| $(IntPtr rect.Name) | $directionIntPtr | an `SDL.Rect` structure representing the area to update, or `null` to update the entire texture. |
-| $(Byte[] pixels.Name) | $directionbyte[] | the raw pixel data in the format of the texture. |
-| $(Int32 pitch.Name) | $directionint | the number of bytes in a row of pixel data, including padding between lines. |
+| `texture` | `IntPtr` | the texture to update. |
+| `rect` | `IntPtr` | an `SDL.Rect` structure representing the area to update, or `null` to update the entire texture. |
+| `pixels` | `byte[]` | the raw pixel data in the format of the texture. |
+| `pitch` | `int` | the number of bytes in a row of pixel data, including padding between lines. |
 
 **Returns**
 
@@ -42654,10 +42654,10 @@ If the texture is intended to be updated often, it is preferred to create the te
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to update. |
-| $(IntPtr rect.Name) | $directionIntPtr | an `SDL.Rect` structure representing the area to update, or `null` to update the entire texture. |
-| $(IntPtr pixels.Name) | $directionIntPtr | the raw pixel data in the format of the texture. |
-| $(Int32 pitch.Name) | $directionint | the number of bytes in a row of pixel data, including padding between lines. |
+| `texture` | `IntPtr` | the texture to update. |
+| `rect` | `IntPtr` | an `SDL.Rect` structure representing the area to update, or `null` to update the entire texture. |
+| `pixels` | `IntPtr` | the raw pixel data in the format of the texture. |
+| `pitch` | `int` | the number of bytes in a row of pixel data, including padding between lines. |
 
 **Returns**
 
@@ -42693,10 +42693,10 @@ If the texture is intended to be updated often, it is preferred to create the te
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to update. |
-| $(IntPtr rect.Name) | $directionIntPtr | an `SDL.Rect` structure representing the area to update, or `null` to update the entire texture. |
-| $(System.Span`1[System.Byte] pixels.Name) | $directionSpan<byte> | the raw pixel data in the format of the texture. |
-| $(Int32 pitch.Name) | $directionint | the number of bytes in a row of pixel data, including padding between lines. |
+| `texture` | `IntPtr` | the texture to update. |
+| `rect` | `IntPtr` | an `SDL.Rect` structure representing the area to update, or `null` to update the entire texture. |
+| `pixels` | `Span<byte>` | the raw pixel data in the format of the texture. |
+| `pitch` | `int` | the number of bytes in a row of pixel data, including padding between lines. |
 
 **Returns**
 
@@ -42748,7 +42748,7 @@ This function is equivalent to the SDL 1.2 API SDL_Flip().
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to update. |
+| `window` | `IntPtr` | the window to update. |
 
 **Returns**
 
@@ -42772,9 +42772,9 @@ public static bool UpdateWindowSurfaceRects(IntPtr window, ReadOnlySpan<SDL.Rect
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr |  |
-| $(System.ReadOnlySpan`1[SDL3.SDL+Rect] rects.Name) | $directionReadOnlySpan<SDL.Rect> |  |
-| $(Int32 numrects.Name) | $directionint |  |
+| `window` | `IntPtr` |  |
+| `rects` | `ReadOnlySpan<SDL.Rect>` |  |
+| `numrects` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.UpdateWindowSurfaceRects(System.IntPtr,System.ReadOnlySpan{SDL3.SDL.Rect},System.Int32)`
 
@@ -42800,9 +42800,9 @@ Note that this function will update _at least_ the rectangles specified, but thi
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to update. |
-| $(Rect[] rects.Name) | $directionSDL.Rect[] | an array of SDL_Rect structures representing areas of the surface to copy, in pixels. |
-| $(Int32 numrects.Name) | $directionint | the number of rectangles. |
+| `window` | `IntPtr` | the window to update. |
+| `rects` | `SDL.Rect[]` | an array of SDL_Rect structures representing areas of the surface to copy, in pixels. |
+| `numrects` | `int` | the number of rectangles. |
 
 **Returns**
 
@@ -42834,14 +42834,14 @@ You can use `SDL.UpdateTexture` as long as your pixel data is a contiguous block
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to update. |
-| $(Rect& rect.Name) | $directionSDL.Rect | a pointer to the rectangle of pixels to update, or `null` to update the entire texture. |
-| $(IntPtr yplane.Name) | $directionIntPtr | the raw pixel data for the Y plane. |
-| $(Int32 ypitch.Name) | $directionint | the number of bytes between rows of pixel data for the Y plane. |
-| $(IntPtr uplane.Name) | $directionIntPtr | the raw pixel data for the U plane. |
-| $(Int32 upitch.Name) | $directionint | the number of bytes between rows of pixel data for the U plane. |
-| $(IntPtr vplane.Name) | $directionIntPtr | the raw pixel data for the V plane. |
-| $(Int32 vpitch.Name) | $directionint | the number of bytes between rows of pixel data for the V plane. |
+| `texture` | `IntPtr` | the texture to update. |
+| `rect` | `in SDL.Rect` | a pointer to the rectangle of pixels to update, or `null` to update the entire texture. |
+| `yplane` | `IntPtr` | the raw pixel data for the Y plane. |
+| `ypitch` | `int` | the number of bytes between rows of pixel data for the Y plane. |
+| `uplane` | `IntPtr` | the raw pixel data for the U plane. |
+| `upitch` | `int` | the number of bytes between rows of pixel data for the U plane. |
+| `vplane` | `IntPtr` | the raw pixel data for the V plane. |
+| `vpitch` | `int` | the number of bytes between rows of pixel data for the V plane. |
 
 **Returns**
 
@@ -42873,14 +42873,14 @@ You can use `SDL.UpdateTexture` as long as your pixel data is a contiguous block
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr texture.Name) | $directionIntPtr | the texture to update. |
-| $(IntPtr rect.Name) | $directionIntPtr | a pointer to the rectangle of pixels to update, or `null` to update the entire texture. |
-| $(IntPtr yplane.Name) | $directionIntPtr | the raw pixel data for the Y plane. |
-| $(Int32 ypitch.Name) | $directionint | the number of bytes between rows of pixel data for the Y plane. |
-| $(IntPtr uplane.Name) | $directionIntPtr | the raw pixel data for the U plane. |
-| $(Int32 upitch.Name) | $directionint | the number of bytes between rows of pixel data for the U plane. |
-| $(IntPtr vplane.Name) | $directionIntPtr | the raw pixel data for the V plane. |
-| $(Int32 vpitch.Name) | $directionint | the number of bytes between rows of pixel data for the V plane. |
+| `texture` | `IntPtr` | the texture to update. |
+| `rect` | `IntPtr` | a pointer to the rectangle of pixels to update, or `null` to update the entire texture. |
+| `yplane` | `IntPtr` | the raw pixel data for the Y plane. |
+| `ypitch` | `int` | the number of bytes between rows of pixel data for the Y plane. |
+| `uplane` | `IntPtr` | the raw pixel data for the U plane. |
+| `upitch` | `int` | the number of bytes between rows of pixel data for the U plane. |
+| `vplane` | `IntPtr` | the raw pixel data for the V plane. |
+| `vpitch` | `int` | the number of bytes between rows of pixel data for the V plane. |
 
 **Returns**
 
@@ -42912,10 +42912,10 @@ The upload occurs on the GPU timeline. You may assume that the upload has finish
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr copyPass.Name) | $directionIntPtr | a copy pass handle. |
-| $(GPUTransferBufferLocation& source.Name) | $directionSDL.GPUTransferBufferLocation | the source transfer buffer with offset. |
-| $(GPUBufferRegion& destination.Name) | $directionSDL.GPUBufferRegion | the destination buffer with offset and size. |
-| $(Boolean cycle.Name) | $directionbool | if `true`, cycles the buffer if it is already bound, otherwise overwrites the data. |
+| `copyPass` | `IntPtr` | a copy pass handle. |
+| `source` | `in SDL.GPUTransferBufferLocation` | the source transfer buffer with offset. |
+| `destination` | `in SDL.GPUBufferRegion` | the destination buffer with offset and size. |
+| `cycle` | `bool` | if `true`, cycles the buffer if it is already bound, otherwise overwrites the data. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -42941,10 +42941,10 @@ You must align the data in the transfer buffer to a multiple of the texel size o
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr copyPass.Name) | $directionIntPtr | a copy pass handle. |
-| $(GPUTextureTransferInfo& source.Name) | $directionSDL.GPUTextureTransferInfo | the source transfer buffer with image layout information. |
-| $(GPUTextureRegion& destination.Name) | $directionSDL.GPUTextureRegion | the destination texture region. |
-| $(Boolean cycle.Name) | $directionbool | if `true`, cycles the texture if the texture is bound, otherwise overwrites the data. |
+| `copyPass` | `IntPtr` | a copy pass handle. |
+| `source` | `in SDL.GPUTextureTransferInfo` | the source transfer buffer with image layout information. |
+| `destination` | `in SDL.GPUTextureRegion` | the destination texture region. |
+| `cycle` | `bool` | if `true`, cycles the texture if the texture is bound, otherwise overwrites the data. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -42968,7 +42968,7 @@ This only converts whole numbers, not fractional microseconds.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt64 us.Name) | $directionulong | the number of microseconds to convert. |
+| `us` | `ulong` | the number of microseconds to convert. |
 
 **Returns**
 
@@ -43000,9 +43000,9 @@ This macro turns the version numbers into a numeric value.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 major.Name) | $directionint | the major version number. |
-| $(Int32 minor.Name) | $directionint | the minorversion number. |
-| $(Int32 patch.Name) | $directionint | the patch version number. |
+| `major` | `int` | the major version number. |
+| `minor` | `int` | the minorversion number. |
+| `patch` | `int` | the patch version number. |
 
 **Since:** This macro is available since SDL 3.2.0
 
@@ -43026,7 +43026,7 @@ This macro extracts the major version from a version number
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 version.Name) | $directionint | the version number. |
+| `version` | `int` | the version number. |
 
 **Thread safety**
 
@@ -43054,7 +43054,7 @@ This macro extracts the micro version from a version number
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 version.Name) | $directionint | the version number. |
+| `version` | `int` | the version number. |
 
 **Thread safety**
 
@@ -43082,7 +43082,7 @@ This macro extracts the minor version from a version number
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 version.Name) | $directionint | version the version number. |
+| `version` | `int` | version the version number. |
 
 **Thread safety**
 
@@ -43112,10 +43112,10 @@ If `allocator` is `null`, Vulkan will use the system default allocator. This arg
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to which to attach the Vulkan surface. |
-| $(IntPtr instance.Name) | $directionIntPtr | the Vulkan instance handle. |
-| $(IntPtr allocator.Name) | $directionIntPtr | a VkAllocationCallbacks struct, which lets the app set the allocator that creates the surface. Can be `null`. |
-| $(IntPtr& surface.Name) | $directionIntPtr | a pointer to a VkSurfaceKHR handle to output the newly created surface. |
+| `window` | `IntPtr` | the window to which to attach the Vulkan surface. |
+| `instance` | `IntPtr` | the Vulkan instance handle. |
+| `allocator` | `IntPtr` | a VkAllocationCallbacks struct, which lets the app set the allocator that creates the surface. Can be `null`. |
+| `surface` | `out IntPtr` | a pointer to a VkSurfaceKHR handle to output the newly created surface. |
 
 **Returns**
 
@@ -43147,9 +43147,9 @@ If `allocator` is `null`, Vulkan will use the system default allocator. This arg
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr instance.Name) | $directionIntPtr | the Vulkan instance handle. |
-| $(IntPtr surface.Name) | $directionIntPtr | vkSurfaceKHR handle to destroy. |
-| $(IntPtr allocator.Name) | $directionIntPtr | a VkAllocationCallbacks struct, which lets the app set the allocator that destroys the surface. Can be `null`. |
+| `instance` | `IntPtr` | the Vulkan instance handle. |
+| `surface` | `IntPtr` | vkSurfaceKHR handle to destroy. |
+| `allocator` | `IntPtr` | a VkAllocationCallbacks struct, which lets the app set the allocator that destroys the surface. Can be `null`. |
 
 **Since:** This function is available since SDL 3.2.0
 
@@ -43177,7 +43177,7 @@ You should not free the returned array; it is owned by SDL.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32& count.Name) | $directionuint | a pointer filled in with the number of extensions returned. |
+| `count` | `out uint` | a pointer filled in with the number of extensions returned. |
 
 **Returns**
 
@@ -43205,9 +43205,9 @@ The `instance` must have been created with extensions returned by `SDL.VulkanGet
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr instance.Name) | $directionIntPtr | the Vulkan instance handle. |
-| $(IntPtr physicalDevice.Name) | $directionIntPtr | a valid Vulkan physical device handle. |
-| $(UInt32 queueFamilyIndex.Name) | $directionuint | a valid queue family index for the given physical device. |
+| `instance` | `IntPtr` | the Vulkan instance handle. |
+| `physicalDevice` | `IntPtr` | a valid Vulkan physical device handle. |
+| `queueFamilyIndex` | `uint` | a valid queue family index for the given physical device. |
 
 **Returns**
 
@@ -43272,7 +43272,7 @@ On non-Apple devices, application linking with a static libvulkan is not support
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String path.Name) | $directionstring | the platform dependent Vulkan loader library name or `null`. |
+| `path` | `string` | the platform dependent Vulkan loader library name or `null`. |
 
 **Returns**
 
@@ -43322,11 +43322,11 @@ The swapchain texture is write-only and cannot be used as a sampler or for anoth
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr commandBuffer.Name) | $directionIntPtr | a command buffer. |
-| $(IntPtr window.Name) | $directionIntPtr | a window that has been claimed. |
-| $(IntPtr& swapchainTexture.Name) | $directionIntPtr | a pointer filled in with a swapchain texture handle. |
-| $(UInt32& swapchainTextureWidth.Name) | $directionuint | a pointer filled in with the swapchain texture width, may be `null`. |
-| $(UInt32& swapchainTextureHeight.Name) | $directionuint | a pointer filled in with the swapchain texture height, may be `null`. |
+| `commandBuffer` | `IntPtr` | a command buffer. |
+| `window` | `IntPtr` | a window that has been claimed. |
+| `swapchainTexture` | `out IntPtr` | a pointer filled in with a swapchain texture handle. |
+| `swapchainTextureWidth` | `out uint` | a pointer filled in with the swapchain texture width, may be `null`. |
+| `swapchainTextureHeight` | `out uint` | a pointer filled in with the swapchain texture height, may be `null`. |
 
 **Returns**
 
@@ -43370,9 +43370,9 @@ A timeout can be used to specify a maximum wait time, but rather than polling, i
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr queue.Name) | $directionIntPtr | the async I/O task queue to wait on. |
-| $(AsyncIOOutcome& outcome.Name) | $directionSDL.AsyncIOOutcome | details of a finished task will be written here. May not be `null`. |
-| $(Int32 timeoutMS.Name) | $directionint | the maximum time to wait, in milliseconds, or -1 to wait indefinitely. |
+| `queue` | `IntPtr` | the async I/O task queue to wait on. |
+| `outcome` | `out SDL.AsyncIOOutcome` | details of a finished task will be written here. May not be `null`. |
+| `timeoutMS` | `int` | the maximum time to wait, in milliseconds, or -1 to wait indefinitely. |
 
 **Returns**
 
@@ -43408,8 +43408,8 @@ This function is the equivalent of calling `SDL.WaitConditionTimeout` with a tim
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr cond.Name) | $directionIntPtr | the condition variable to wait on. |
-| $(IntPtr mutex.Name) | $directionIntPtr | the mutex used to coordinate thread access. |
+| `cond` | `IntPtr` | the condition variable to wait on. |
+| `mutex` | `IntPtr` | the mutex used to coordinate thread access. |
 
 **Thread safety**
 
@@ -43439,9 +43439,9 @@ The mutex must be locked before calling this function. Locking the mutex recursi
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr cond.Name) | $directionIntPtr | the condition variable to wait on. |
-| $(IntPtr mutex.Name) | $directionIntPtr | the mutex used to coordinate thread access. |
-| $(Int32 timeoutMS.Name) | $directionint | the maximum time to wait, in milliseconds, or -1 to wait indefinitely. |
+| `cond` | `IntPtr` | the condition variable to wait on. |
+| `mutex` | `IntPtr` | the mutex used to coordinate thread access. |
+| `timeoutMS` | `int` | the maximum time to wait, in milliseconds, or -1 to wait indefinitely. |
 
 **Returns**
 
@@ -43475,7 +43475,7 @@ As this function may implicitly call `SDL.PumpEvents`, you can only call this fu
 
 | Name | Type | Description |
 |---|---|---|
-| $(Event& event.Name) | $directionSDL.Event | the `SDL.Event` structure to be filled in with the next event from the queue, or `null`. |
+| `event` | `out SDL.Event` | the `SDL.Event` structure to be filled in with the next event from the queue, or `null`. |
 
 **Returns**
 
@@ -43511,8 +43511,8 @@ The timeout is not guaranteed, the actual wait time could be longer due to syste
 
 | Name | Type | Description |
 |---|---|---|
-| $(Event& event.Name) | $directionSDL.Event | the `SDL.Event` structure to be filled in with the next event from the queue, or `null`. |
-| $(Int32 timeoutMs.Name) | $directionint | the maximum number of milliseconds to wait for the next available event, or `-1` to wait indefinitely. |
+| `event` | `out SDL.Event` | the `SDL.Event` structure to be filled in with the next event from the queue, or `null`. |
+| `timeoutMs` | `int` | the maximum number of milliseconds to wait for the next available event, or `-1` to wait indefinitely. |
 
 **Returns**
 
@@ -43542,10 +43542,10 @@ Blocks the thread until the given fences are signaled.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(Boolean waitAll.Name) | $directionbool | if 0, wait for any fence to be signaled, if 1, wait for all fences to be signaled. |
-| $(IntPtr fences.Name) | $directionIntPtr | an array of fences to wait on. |
-| $(UInt32 numFences.Name) | $directionuint | the number of fences in the fences array. |
+| `device` | `IntPtr` | a GPU context. |
+| `waitAll` | `bool` | if 0, wait for any fence to be signaled, if 1, wait for all fences to be signaled. |
+| `fences` | `IntPtr` | an array of fences to wait on. |
+| `numFences` | `uint` | the number of fences in the fences array. |
 
 **Returns**
 
@@ -43571,10 +43571,10 @@ Blocks the thread until the given fences are signaled.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(Boolean waitAll.Name) | $directionbool | if 0, wait for any fence to be signaled, if 1, wait for all fences to be signaled. |
-| $(IntPtr[] fences.Name) | $directionIntPtr[] | an array of fences to wait on. |
-| $(UInt32 numFences.Name) | $directionuint | the number of fences in the fences array. |
+| `device` | `IntPtr` | a GPU context. |
+| `waitAll` | `bool` | if 0, wait for any fence to be signaled, if 1, wait for all fences to be signaled. |
+| `fences` | `IntPtr[]` | an array of fences to wait on. |
+| `numFences` | `uint` | the number of fences in the fences array. |
 
 **Returns**
 
@@ -43594,10 +43594,10 @@ public static bool WaitForGPUFences(IntPtr device, bool waitAll, ReadOnlySpan<In
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr |  |
-| $(Boolean waitAll.Name) | $directionbool |  |
-| $(System.ReadOnlySpan`1[System.IntPtr] fences.Name) | $directionReadOnlySpan<IntPtr> |  |
-| $(UInt32 numFences.Name) | $directionuint |  |
+| `device` | `IntPtr` |  |
+| `waitAll` | `bool` |  |
+| `fences` | `ReadOnlySpan<IntPtr>` |  |
+| `numFences` | `uint` |  |
 
 **XML member id:** `M:SDL3.SDL.WaitForGPUFences(System.IntPtr,System.Boolean,System.ReadOnlySpan{System.IntPtr},System.UInt32)`
 
@@ -43617,7 +43617,7 @@ Blocks the thread until the GPU is completely idle.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
+| `device` | `IntPtr` | a GPU context. |
 
 **Returns**
 
@@ -43643,8 +43643,8 @@ Blocks the thread until all presenting command buffers are finished executing.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(IntPtr window.Name) | $directionIntPtr | a window that has been claimed. |
+| `device` | `IntPtr` | a GPU context. |
+| `window` | `IntPtr` | a window that has been claimed. |
 
 **Returns**
 
@@ -43680,9 +43680,9 @@ If you create a process with standard output piped to the application (`pipeStdi
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr process.Name) | $directionIntPtr | The process to wait for. |
-| $(Boolean block.Name) | $directionbool | If `true`, block until the process finishes; otherwise, report on the process' status. |
-| $(Int32& exitcode.Name) | $directionint | a pointer filled in with the process exit code if the process has exited, may be `null`. |
+| `process` | `IntPtr` | The process to wait for. |
+| `block` | `bool` | If `true`, block until the process finishes; otherwise, report on the process' status. |
+| `exitcode` | `out int` | a pointer filled in with the process exit code if the process has exited, may be `null`. |
 
 **Returns**
 
@@ -43716,7 +43716,7 @@ This function is the equivalent of calling `SDL.WaitSemaphoreTimeout` with a tim
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr sem.Name) | $directionIntPtr | the semaphore wait on. |
+| `sem` | `IntPtr` | the semaphore wait on. |
 
 **Thread safety**
 
@@ -43744,8 +43744,8 @@ This function suspends the calling thread until either the semaphore pointed to 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr sem.Name) | $directionIntPtr | the semaphore to wait on. |
-| $(Int32 timeoutMS.Name) | $directionint | the length of the timeout, in milliseconds, or -1 to wait indefinitely. |
+| `sem` | `IntPtr` | the semaphore to wait on. |
+| `timeoutMS` | `int` | the length of the timeout, in milliseconds, or -1 to wait indefinitely. |
 
 **Returns**
 
@@ -43787,8 +43787,8 @@ Note that the thread pointer is freed by this function and is not valid afterwar
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr thread.Name) | $directionIntPtr | the SDL_Thread pointer that was returned from the `SDL.CreateThread` call that started this thread. |
-| $(Int32& status.Name) | $directionint | a pointer filled in with the value returned from the thread function by its `return`, or -1 if the thread has been detached or isn't valid, may be `null`. |
+| `thread` | `IntPtr` | the SDL_Thread pointer that was returned from the `SDL.CreateThread` call that started this thread. |
+| `status` | `out int` | a pointer filled in with the value returned from the thread function by its `return`, or -1 if the thread has been detached or isn't valid, may be `null`. |
 
 **Thread safety**
 
@@ -43820,8 +43820,8 @@ Note that this function will appear to succeed, but not actually move the mouse 
 
 | Name | Type | Description |
 |---|---|---|
-| $(Single x.Name) | $directionfloat | the x coordinate. |
-| $(Single y.Name) | $directionfloat | the y coordinate. |
+| `x` | `float` | the x coordinate. |
+| `y` | `float` | the y coordinate. |
 
 **Returns**
 
@@ -43855,9 +43855,9 @@ Note that this function will appear to succeed, but not actually move the mouse 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to move the mouse into, or `null` for the current mouse focus. |
-| $(Single x.Name) | $directionfloat | the x coordinate within the window. |
-| $(Single y.Name) | $directionfloat | the y coordinate within the window. |
+| `window` | `IntPtr` | the window to move the mouse into, or `null` for the current mouse focus. |
+| `x` | `float` | the x coordinate within the window. |
+| `y` | `float` | the y coordinate within the window. |
 
 **Thread safety**
 
@@ -43883,7 +43883,7 @@ Get a mask of the specified subsystems which are currently initialized.
 
 | Name | Type | Description |
 |---|---|---|
-| $(InitFlags flags.Name) | $directionSDL.InitFlags | any of the flags used by `SDL.Init`; see `SDL.Init` for details. |
+| `flags` | `SDL.InitFlags` | any of the flags used by `SDL.Init`; see `SDL.Init` for details. |
 
 **Returns**
 
@@ -43913,7 +43913,7 @@ Return whether the window has a surface associated with it.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr window.Name) | $directionIntPtr | the window to query. |
+| `window` | `IntPtr` | the window to query. |
 
 **Returns**
 
@@ -43955,7 +43955,7 @@ Used to indicate that the window position should be centered.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 x.Name) | $directionint | the SDL_DisplayID of the display to use. |
+| `x` | `int` | the SDL_DisplayID of the display to use. |
 
 **Since:** This macro is available since SDL 3.2.0
 
@@ -43973,7 +43973,7 @@ A macro to test if the window position is marked as "centered."
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 x.Name) | $directionuint | the window position value. |
+| `x` | `uint` | the window position value. |
 
 **Since:** This macro is available since SDL 3.2.0
 
@@ -43993,7 +43993,7 @@ This always uses the primary display.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 x.Name) | $directionuint |  |
+| `x` | `uint` |  |
 
 **Since:** This macro is available since SDL 3.2.0
 
@@ -44027,7 +44027,7 @@ If you _really_ don't care, `SDL.WindowPosUndefined` is the same, but always use
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 x.Name) | $directionint | the SDL_DisplayID of the display to use. |
+| `x` | `int` | the SDL_DisplayID of the display to use. |
 
 **Since:** This macro is available since SDL 3.2.0
 
@@ -44051,9 +44051,9 @@ The window must be claimed before calling this function.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(IntPtr window.Name) | $directionIntPtr | an SDL_Window. |
-| $(GPUPresentMode presentMode.Name) | $directionSDL.GPUPresentMode | the presentation mode to check. |
+| `device` | `IntPtr` | a GPU context. |
+| `window` | `IntPtr` | an SDL_Window. |
+| `presentMode` | `SDL.GPUPresentMode` | the presentation mode to check. |
 
 **Returns**
 
@@ -44081,9 +44081,9 @@ The window must be claimed before calling this function.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | a GPU context. |
-| $(IntPtr window.Name) | $directionIntPtr | an SDL_Window. |
-| $(GPUSwapchainComposition swapchainComposition.Name) | $directionSDL.GPUSwapchainComposition | the swapchain composition to check. |
+| `device` | `IntPtr` | a GPU context. |
+| `window` | `IntPtr` | an SDL_Window. |
+| `swapchainComposition` | `SDL.GPUSwapchainComposition` | the swapchain composition to check. |
 
 **Returns**
 
@@ -44117,12 +44117,12 @@ An SDL_AsyncIOQueue must be specified. The newly-created task will be added to i
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr asyncio.Name) | $directionIntPtr | a pointer to an SDL_AsyncIO structure. |
-| $(IntPtr ptr.Name) | $directionIntPtr | a pointer to a buffer to write data from. |
-| $(UInt64 offset.Name) | $directionulong | the position to start writing to the data source. |
-| $(UInt64 size.Name) | $directionulong | the number of bytes to write to the data source. |
-| $(IntPtr queue.Name) | $directionIntPtr | a queue to add the new SDL_AsyncIO to. |
-| $(IntPtr userdata.Name) | $directionIntPtr | an app-defined pointer that will be provided with the task results. |
+| `asyncio` | `IntPtr` | a pointer to an SDL_AsyncIO structure. |
+| `ptr` | `IntPtr` | a pointer to a buffer to write data from. |
+| `offset` | `ulong` | the position to start writing to the data source. |
+| `size` | `ulong` | the number of bytes to write to the data source. |
+| `queue` | `IntPtr` | a queue to add the new SDL_AsyncIO to. |
+| `userdata` | `IntPtr` | an app-defined pointer that will be provided with the task results. |
 
 **Returns**
 
@@ -44160,9 +44160,9 @@ A request for zero bytes on a valid stream will return zero immediately without 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr context.Name) | $directionIntPtr | a pointer to an SDL_IOStream structure. |
-| $(IntPtr ptr.Name) | $directionIntPtr | a pointer to a buffer containing data to write. |
-| $(UIntPtr size.Name) | $directionUIntPtr | the number of bytes to write. |
+| `context` | `IntPtr` | a pointer to an SDL_IOStream structure. |
+| `ptr` | `IntPtr` | a pointer to a buffer containing data to write. |
+| `size` | `UIntPtr` | the number of bytes to write. |
 
 **Returns**
 
@@ -44194,8 +44194,8 @@ SDL byteswaps the data only if necessary, so the application always specifies na
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dst.Name) | $directionIntPtr | the stream to which data will be written. |
-| $(Int16 value.Name) | $directionshort | the data to be written, in native format. |
+| `dst` | `IntPtr` | the stream to which data will be written. |
+| `value` | `short` | the data to be written, in native format. |
 
 **Returns**
 
@@ -44227,8 +44227,8 @@ SDL byteswaps the data only if necessary, so the application always specifies na
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dst.Name) | $directionIntPtr | the stream to which data will be written. |
-| $(Int16 value.Name) | $directionshort | the data to be written, in native format. |
+| `dst` | `IntPtr` | the stream to which data will be written. |
+| `value` | `short` | the data to be written, in native format. |
 
 **Returns**
 
@@ -44260,8 +44260,8 @@ SDL byteswaps the data only if necessary, so the application always specifies na
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dst.Name) | $directionIntPtr | the stream to which data will be written. |
-| $(Int32 value.Name) | $directionint | the data to be written, in native format. |
+| `dst` | `IntPtr` | the stream to which data will be written. |
+| `value` | `int` | the data to be written, in native format. |
 
 **Returns**
 
@@ -44293,8 +44293,8 @@ SDL byteswaps the data only if necessary, so the application always specifies na
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dst.Name) | $directionIntPtr | the stream to which data will be written. |
-| $(Int32 value.Name) | $directionint | the data to be written, in native format. |
+| `dst` | `IntPtr` | the stream to which data will be written. |
+| `value` | `int` | the data to be written, in native format. |
 
 **Returns**
 
@@ -44326,8 +44326,8 @@ SDL byteswaps the data only if necessary, so the application always specifies na
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dst.Name) | $directionIntPtr | the stream to which data will be written. |
-| $(Int64 value.Name) | $directionlong | the data to be written, in native format. |
+| `dst` | `IntPtr` | the stream to which data will be written. |
+| `value` | `long` | the data to be written, in native format. |
 
 **Returns**
 
@@ -44359,8 +44359,8 @@ SDL byteswaps the data only if necessary, so the application always specifies na
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dst.Name) | $directionIntPtr | the stream to which data will be written. |
-| $(Int64 value.Name) | $directionlong | the data to be written, in native format. |
+| `dst` | `IntPtr` | the stream to which data will be written. |
+| `value` | `long` | the data to be written, in native format. |
 
 **Returns**
 
@@ -44390,8 +44390,8 @@ Use this function to write a signed byte to an SDL_IOStream.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dst.Name) | $directionIntPtr | the SDL_IOStream to write to. |
-| $(SByte value.Name) | $directionsbyte | the byte value to write. |
+| `dst` | `IntPtr` | the SDL_IOStream to write to. |
+| `value` | `sbyte` | the byte value to write. |
 
 **Returns**
 
@@ -44421,10 +44421,10 @@ Synchronously write a file from client memory into a storage container.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr storage.Name) | $directionIntPtr | a storage container to write to. |
-| $(System.String path.Name) | $directionstring | the relative path of the file to write. |
-| $(IntPtr source.Name) | $directionIntPtr | a client-provided buffer to write from. |
-| $(UInt64 length.Name) | $directionulong | the length of the source buffer. |
+| `storage` | `IntPtr` | a storage container to write to. |
+| `path` | `string` | the relative path of the file to write. |
+| `source` | `IntPtr` | a client-provided buffer to write from. |
+| `length` | `ulong` | the length of the source buffer. |
 
 **Returns**
 
@@ -44454,13 +44454,13 @@ Like `SDL.MapRGBA`, this uses the entire 0..255 range when converting color comp
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the surface to write. |
-| $(Int32 x.Name) | $directionint | the horizontal coordinate, 0 <= x < width. |
-| $(Int32 y.Name) | $directionint | the vertical coordinate, 0 <= y < height. |
-| $(Byte r.Name) | $directionbyte | the red channel value, 0-255. |
-| $(Byte g.Name) | $directionbyte | the green channel value, 0-255. |
-| $(Byte b.Name) | $directionbyte | the blue channel value, 0-255. |
-| $(Byte a.Name) | $directionbyte | the alpha channel value, 0-255. |
+| `surface` | `IntPtr` | the surface to write. |
+| `x` | `int` | the horizontal coordinate, 0 <= x < width. |
+| `y` | `int` | the vertical coordinate, 0 <= y < height. |
+| `r` | `byte` | the red channel value, 0-255. |
+| `g` | `byte` | the green channel value, 0-255. |
+| `b` | `byte` | the blue channel value, 0-255. |
+| `a` | `byte` | the alpha channel value, 0-255. |
 
 **Returns**
 
@@ -44492,13 +44492,13 @@ This function prioritizes correctness over speed: it is suitable for unit tests,
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the surface to write. |
-| $(Int32 x.Name) | $directionint | the horizontal coordinate, 0 <= x < width. |
-| $(Int32 y.Name) | $directionint | the vertical coordinate, 0 <= y < height. |
-| $(Single r.Name) | $directionfloat | the red channel value, normally in the range 0-1. |
-| $(Single g.Name) | $directionfloat | the green channel value, normally in the range 0-1. |
-| $(Single b.Name) | $directionfloat | the blue channel value, normally in the range 0-1. |
-| $(Single a.Name) | $directionfloat | the alpha channel value, normally in the range 0-1. |
+| `surface` | `IntPtr` | the surface to write. |
+| `x` | `int` | the horizontal coordinate, 0 <= x < width. |
+| `y` | `int` | the vertical coordinate, 0 <= y < height. |
+| `r` | `float` | the red channel value, normally in the range 0-1. |
+| `g` | `float` | the green channel value, normally in the range 0-1. |
+| `b` | `float` | the blue channel value, normally in the range 0-1. |
+| `a` | `float` | the alpha channel value, normally in the range 0-1. |
 
 **Returns**
 
@@ -44530,8 +44530,8 @@ SDL byteswaps the data only if necessary, so the application always specifies na
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dst.Name) | $directionIntPtr | the stream to which data will be written. |
-| $(UInt16 value.Name) | $directionushort | the data to be written, in native format. |
+| `dst` | `IntPtr` | the stream to which data will be written. |
+| `value` | `ushort` | the data to be written, in native format. |
 
 **Returns**
 
@@ -44563,8 +44563,8 @@ SDL byteswaps the data only if necessary, so the application always specifies na
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dst.Name) | $directionIntPtr | the stream to which data will be written. |
-| $(UInt16 value.Name) | $directionushort | the data to be written, in native format. |
+| `dst` | `IntPtr` | the stream to which data will be written. |
+| `value` | `ushort` | the data to be written, in native format. |
 
 **Returns**
 
@@ -44596,8 +44596,8 @@ SDL byteswaps the data only if necessary, so the application always specifies na
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dst.Name) | $directionIntPtr | the stream to which data will be written. |
-| $(UInt32 value.Name) | $directionuint | the data to be written, in native format. |
+| `dst` | `IntPtr` | the stream to which data will be written. |
+| `value` | `uint` | the data to be written, in native format. |
 
 **Returns**
 
@@ -44629,8 +44629,8 @@ SDL byteswaps the data only if necessary, so the application always specifies na
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dst.Name) | $directionIntPtr | the stream to which data will be written. |
-| $(UInt32 value.Name) | $directionuint | the data to be written, in native format. |
+| `dst` | `IntPtr` | the stream to which data will be written. |
+| `value` | `uint` | the data to be written, in native format. |
 
 **Returns**
 
@@ -44662,8 +44662,8 @@ SDL byteswaps the data only if necessary, so the application always specifies na
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dst.Name) | $directionIntPtr | the stream to which data will be written. |
-| $(UInt64 value.Name) | $directionulong | the data to be written, in native format. |
+| `dst` | `IntPtr` | the stream to which data will be written. |
+| `value` | `ulong` | the data to be written, in native format. |
 
 **Returns**
 
@@ -44695,8 +44695,8 @@ SDL byteswaps the data only if necessary, so the application always specifies na
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dst.Name) | $directionIntPtr | the stream to which data will be written. |
-| $(UInt64 value.Name) | $directionulong | the data to be written, in native format. |
+| `dst` | `IntPtr` | the stream to which data will be written. |
+| `value` | `ulong` | the data to be written, in native format. |
 
 **Returns**
 
@@ -44726,8 +44726,8 @@ Use this function to write a byte to an SDL_IOStream.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dst.Name) | $directionIntPtr | the SDL_IOStream to write to. |
-| $(Byte value.Name) | $directionbyte | the byte value to write. |
+| `dst` | `IntPtr` | the SDL_IOStream to write to. |
+| `value` | `byte` | the byte value to write. |
 
 **Returns**
 
@@ -44749,7 +44749,7 @@ Do not use the same SDL_IOStream from two threads at once.
 public void Dispose();
 ```
 
-_XML-документация для этой функции отсутствует._
+_XML documentation is not available for this function._
 
 **XML member id:** `M:SDL3.SDL.DialogFileFilter.Dispose`
 
@@ -44761,6 +44761,6 @@ _XML-документация для этой функции отсутству�
 public void Dispose();
 ```
 
-_XML-документация для этой функции отсутствует._
+_XML documentation is not available for this function._
 
 **XML member id:** `M:SDL3.SDL.IOStreamOwner.Dispose`

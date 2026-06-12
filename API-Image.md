@@ -25,9 +25,9 @@ Add a frame to an animation encoder.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr encoder.Name) | $directionIntPtr | the receiving images. |
-| $(IntPtr surface.Name) | $directionIntPtr | the surface to add as the next frame in the animation. |
-| $(UInt64 duration.Name) | $directionulong | the duration of the frame, usually in milliseconds but can be other units if the `Image.Props.AnimationEncoderCreateTimebaseDenominatorNumber` property is set when creating the encoder. |
+| `encoder` | `IntPtr` | the receiving images. |
+| `surface` | `IntPtr` | the surface to add as the next frame in the animation. |
+| `duration` | `ulong` | the duration of the frame, usually in milliseconds but can be other units if the `Image.Props.AnimationEncoderCreateTimebaseDenominatorNumber` property is set when creating the encoder. |
 
 **Returns**
 
@@ -53,7 +53,7 @@ Close an animation decoder, finishing any decoding. Calling this function frees 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr decoder.Name) | $directionIntPtr | the decoder to close. |
+| `decoder` | `IntPtr` | the decoder to close. |
 
 **Returns**
 
@@ -79,7 +79,7 @@ Close an animation encoder, finishing any encoding. Calling this function frees 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr encoder.Name) | $directionIntPtr | the encoder to close. |
+| `encoder` | `IntPtr` | the encoder to close. |
 
 **Returns**
 
@@ -105,9 +105,9 @@ Create an animated cursor from an animation.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr anim.Name) | $directionIntPtr | an animation to use to create an animated cursor. |
-| $(Int32 hotX.Name) | $directionint | the x position of the cursor hot spot. |
-| $(Int32 hotY.Name) | $directionint | the y position of the cursor hot spot. |
+| `anim` | `IntPtr` | an animation to use to create an animated cursor. |
+| `hotX` | `int` | the x position of the cursor hot spot. |
+| `hotY` | `int` | the y position of the cursor hot spot. |
 
 **Returns**
 
@@ -140,7 +140,7 @@ The file type is determined from the file extension, e.g. "file.webp" will be de
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String file.Name) | $directionstring | the file containing a series of images. |
+| `file` | `string` | the file containing a series of images. |
 
 **Returns**
 
@@ -173,9 +173,9 @@ If `closeio` is `true`, `src` will be closed before returning if this function f
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream containing a series of images. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close the SDL_IOStream when done, `false` to leave it open. |
-| $(System.String type.Name) | $directionstring | a filename extension that represent this data ("WEBP", etc). |
+| `src` | `IntPtr` | an SDL_IOStream containing a series of images. |
+| `closeio` | `bool` | `true` to close the SDL_IOStream when done, `false` to leave it open. |
+| `type` | `string` | a filename extension that represent this data ("WEBP", etc). |
 
 **Returns**
 
@@ -209,7 +209,7 @@ These are the supported properties:
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties of the animation decoder. |
+| `props` | `uint` | the properties of the animation decoder. |
 
 **Returns**
 
@@ -242,7 +242,7 @@ The file type is determined from the file extension, e.g. "file.webp" will be en
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String file.Name) | $directionstring | the file where the animation will be saved. |
+| `file` | `string` | the file where the animation will be saved. |
 
 **Returns**
 
@@ -275,9 +275,9 @@ If `closeio` is `true`, `dst` will be closed before returning if this function f
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr dst.Name) | $directionIntPtr | dst an SDL_IOStream that will be used to save the stream. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close the SDL_IOStream when done, `false` to leave it open. |
-| $(System.String type.Name) | $directionstring | a filename extension that represent this data ("WEBP", etc). |
+| `dst` | `IntPtr` | dst an SDL_IOStream that will be used to save the stream. |
+| `closeio` | `bool` | `true` to close the SDL_IOStream when done, `false` to leave it open. |
+| `type` | `string` | a filename extension that represent this data ("WEBP", etc). |
 
 **Returns**
 
@@ -318,7 +318,7 @@ These are the supported properties:
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | the properties of the animation encoder. |
+| `props` | `uint` | the properties of the animation encoder. |
 
 **Returns**
 
@@ -344,7 +344,7 @@ Dispose of an `Image.Animation` and free its resources. The provided `anim` poin
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr anim.Name) | $directionIntPtr | `Image.Animation` to dispose of. |
+| `anim` | `IntPtr` | `Image.Animation` to dispose of. |
 
 **Since:** This function is available since SDL_image 3.0.0.
 
@@ -368,9 +368,9 @@ If the animation decoder has no more frames or an error occurred while decoding 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr decoder.Name) | $directionIntPtr | the animation decoder. |
-| $(IntPtr& frame.Name) | $directionIntPtr | a pointer filled in with the SDL_Surface for the next frame in the animation. |
-| $(Int64 duration.Name) | $directionlong | the duration of the frame, usually in milliseconds but can be other units if the `Image.Props.AnimationDecoderCreateTimebaseDenominatorNumber` property is set when creating the decoder. |
+| `decoder` | `IntPtr` | the animation decoder. |
+| `frame` | `out IntPtr` | a pointer filled in with the SDL_Surface for the next frame in the animation. |
+| `duration` | `long` | the duration of the frame, usually in milliseconds but can be other units if the `Image.Props.AnimationDecoderCreateTimebaseDenominatorNumber` property is set when creating the decoder. |
 
 **Returns**
 
@@ -398,7 +398,7 @@ Get the properties of an animation decoder. This function returns the properties
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr decoder.Name) | $directionIntPtr | the animation decoder. |
+| `decoder` | `IntPtr` | the animation decoder. |
 
 **Returns**
 
@@ -424,7 +424,7 @@ Get the decoder status indicating the current state of the decoder.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr decoder.Name) | $directionIntPtr | the decoder to get the status of. |
+| `decoder` | `IntPtr` | the decoder to get the status of. |
 
 **Returns**
 
@@ -476,7 +476,7 @@ You do not need to call this function to load data; SDL_image can work to determ
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | a seekable/readable SDL_IOStream to provide image data. |
+| `src` | `IntPtr` | a seekable/readable SDL_IOStream to provide image data. |
 
 **Returns**
 
@@ -510,7 +510,7 @@ You do not need to call this function to load data; SDL_image can work to determ
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | a seekable/readable SDL_IOStream to provide image data. |
+| `src` | `IntPtr` | a seekable/readable SDL_IOStream to provide image data. |
 
 **Returns**
 
@@ -544,7 +544,7 @@ You do not need to call this function to load data; SDL_image can work to determ
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | a seekable/readable SDL_IOStream to provide image data. |
+| `src` | `IntPtr` | a seekable/readable SDL_IOStream to provide image data. |
 
 **Returns**
 
@@ -578,7 +578,7 @@ You do not need to call this function to load data; SDL_image can work to determ
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | a seekable/readable SDL_IOStream to provide image data. |
+| `src` | `IntPtr` | a seekable/readable SDL_IOStream to provide image data. |
 
 **Returns**
 
@@ -612,7 +612,7 @@ You do not need to call this function to load data; SDL_image can work to determ
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | a seekable/readable SDL_IOStream to provide image data. |
+| `src` | `IntPtr` | a seekable/readable SDL_IOStream to provide image data. |
 
 **Returns**
 
@@ -646,7 +646,7 @@ You do not need to call this function to load data; SDL_image can work to determ
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | a seekable/readable SDL_IOStream to provide image data. |
+| `src` | `IntPtr` | a seekable/readable SDL_IOStream to provide image data. |
 
 **Returns**
 
@@ -680,7 +680,7 @@ You do not need to call this function to load data; SDL_image can work to determ
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | a seekable/readable SDL_IOStream to provide image data. |
+| `src` | `IntPtr` | a seekable/readable SDL_IOStream to provide image data. |
 
 **Returns**
 
@@ -714,7 +714,7 @@ You do not need to call this function to load data; SDL_image can work to determ
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | a seekable/readable SDL_IOStream to provide image data. |
+| `src` | `IntPtr` | a seekable/readable SDL_IOStream to provide image data. |
 
 **Returns**
 
@@ -746,7 +746,7 @@ You do not need to call this function to load data; SDL_image can work to determ
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | a seekable/readable SDL_IOStream to provide image data. |
+| `src` | `IntPtr` | a seekable/readable SDL_IOStream to provide image data. |
 
 **Returns**
 
@@ -780,7 +780,7 @@ You do not need to call this function to load data; SDL_image can work to determ
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | a seekable/readable SDL_IOStream to provide image data. |
+| `src` | `IntPtr` | a seekable/readable SDL_IOStream to provide image data. |
 
 **Returns**
 
@@ -814,7 +814,7 @@ You do not need to call this function to load data; SDL_image can work to determ
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | a seekable/readable SDL_IOStream to provide image data. |
+| `src` | `IntPtr` | a seekable/readable SDL_IOStream to provide image data. |
 
 **Returns**
 
@@ -848,7 +848,7 @@ You do not need to call this function to load data; SDL_image can work to determ
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | a seekable/readable SDL_IOStream to provide image data. |
+| `src` | `IntPtr` | a seekable/readable SDL_IOStream to provide image data. |
 
 **Returns**
 
@@ -882,7 +882,7 @@ You do not need to call this function to load data; SDL_image can work to determ
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | a seekable/readable SDL_IOStream to provide image data. |
+| `src` | `IntPtr` | a seekable/readable SDL_IOStream to provide image data. |
 
 **Returns**
 
@@ -916,7 +916,7 @@ You do not need to call this function to load data; SDL_image can work to determ
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | a seekable/readable SDL_IOStream to provide image data. |
+| `src` | `IntPtr` | a seekable/readable SDL_IOStream to provide image data. |
 
 **Returns**
 
@@ -950,7 +950,7 @@ You do not need to call this function to load data; SDL_image can work to determ
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | a seekable/readable SDL_IOStream to provide image data. |
+| `src` | `IntPtr` | a seekable/readable SDL_IOStream to provide image data. |
 
 **Returns**
 
@@ -984,7 +984,7 @@ You do not need to call this function to load data; SDL_image can work to determ
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | a seekable/readable SDL_IOStream to provide image data. |
+| `src` | `IntPtr` | a seekable/readable SDL_IOStream to provide image data. |
 
 **Returns**
 
@@ -1018,7 +1018,7 @@ You do not need to call this function to load data; SDL_image can work to determ
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | a seekable/readable SDL_IOStream to provide image data. |
+| `src` | `IntPtr` | a seekable/readable SDL_IOStream to provide image data. |
 
 **Returns**
 
@@ -1052,7 +1052,7 @@ You do not need to call this function to load data; SDL_image can work to determ
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | a seekable/readable SDL_IOStream to provide image data. |
+| `src` | `IntPtr` | a seekable/readable SDL_IOStream to provide image data. |
 
 **Returns**
 
@@ -1086,7 +1086,7 @@ You do not need to call this function to load data; SDL_image can work to determ
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | a seekable/readable SDL_IOStream to provide image data. |
+| `src` | `IntPtr` | a seekable/readable SDL_IOStream to provide image data. |
 
 **Returns**
 
@@ -1124,7 +1124,7 @@ When done with the returned surface, the app should dispose of it with a call to
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String file.Name) | $directionstring | a path on the filesystem to load an image from. |
+| `file` | `string` | a path on the filesystem to load an image from. |
 
 **Returns**
 
@@ -1152,7 +1152,7 @@ When done with the returned animation, the app should dispose of it with a call 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream from which data will be read. |
+| `src` | `IntPtr` | an SDL_IOStream from which data will be read. |
 
 **Returns**
 
@@ -1180,7 +1180,7 @@ When done with the returned animation, the app should dispose of it with a call 
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String file.Name) | $directionstring | path on the filesystem containing an animated image. |
+| `file` | `string` | path on the filesystem containing an animated image. |
 
 **Returns**
 
@@ -1210,8 +1210,8 @@ When done with the returned animation, the app should dispose of it with a call 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream that data will be read from. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `src` | `IntPtr` | an SDL_IOStream that data will be read from. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
 
 **Returns**
 
@@ -1243,9 +1243,9 @@ When done with the returned animation, the app should dispose of it with a call 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream that data will be read from. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
-| $(System.String type.Name) | $directionstring | a filename extension that represent this data ("GIF", etc). |
+| `src` | `IntPtr` | an SDL_IOStream that data will be read from. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `type` | `string` | a filename extension that represent this data ("GIF", etc). |
 
 **Returns**
 
@@ -1273,7 +1273,7 @@ When done with the returned animation, the app should dispose of it with a call 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream from which data will be read. |
+| `src` | `IntPtr` | an SDL_IOStream from which data will be read. |
 
 **Returns**
 
@@ -1301,7 +1301,7 @@ When done with the returned animation, the app should dispose of it with a call 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream that data will be read from. |
+| `src` | `IntPtr` | an SDL_IOStream that data will be read from. |
 
 **Returns**
 
@@ -1329,7 +1329,7 @@ If you know you definitely have a AVIF image, you can call this function, which 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream to load image data from. |
+| `src` | `IntPtr` | an SDL_IOStream to load image data from. |
 
 **Returns**
 
@@ -1357,7 +1357,7 @@ If you know you definitely have a BMP image, you can call this function, which w
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream to load image data from. |
+| `src` | `IntPtr` | an SDL_IOStream to load image data from. |
 
 **Returns**
 
@@ -1385,7 +1385,7 @@ If you know you definitely have a CUR image, you can call this function, which w
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream to load image data from. |
+| `src` | `IntPtr` | an SDL_IOStream to load image data from. |
 
 **Returns**
 
@@ -1411,7 +1411,7 @@ Load a GIF animation directly. If you know you definitely have a GIF image, you 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream that data will be read from. |
+| `src` | `IntPtr` | an SDL_IOStream that data will be read from. |
 
 **Returns**
 
@@ -1439,7 +1439,7 @@ If you know you definitely have a GIF image, you can call this function, which w
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream to load image data from. |
+| `src` | `IntPtr` | an SDL_IOStream to load image data from. |
 
 **Returns**
 
@@ -1469,11 +1469,11 @@ When done with the returned texture, the app should dispose of it with a call to
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | the SDL_GPUDevice to use to create the GPU texture. |
-| $(IntPtr copyPass.Name) | $directionIntPtr | the SDL_GPUCopyPass to use to upload the loaded image to the GPU texture. |
-| $(System.String file.Name) | $directionstring | a path on the filesystem to load an image from. |
-| $(Int32& width.Name) | $directionint | a pointer filled in with the width of the GPU texture. may be `null`. |
-| $(Int32& height.Name) | $directionint | a pointer filled in with the width of the GPU texture. may be `null`. |
+| `device` | `IntPtr` | the SDL_GPUDevice to use to create the GPU texture. |
+| `copyPass` | `IntPtr` | the SDL_GPUCopyPass to use to upload the loaded image to the GPU texture. |
+| `file` | `string` | a path on the filesystem to load an image from. |
+| `width` | `out int` | a pointer filled in with the width of the GPU texture. may be `null`. |
+| `height` | `out int` | a pointer filled in with the width of the GPU texture. may be `null`. |
 
 **Returns**
 
@@ -1507,12 +1507,12 @@ When done with the returned texture, the app should dispose of it with a call to
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | the SDL_GPUDevice to use to create the GPU texture. |
-| $(IntPtr copyPass.Name) | $directionIntPtr | the SDL_GPUCopyPass to use to upload the loaded image to the GPU texture. |
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream that data will be read from. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
-| $(Int32& width.Name) | $directionint | a pointer filled in with the width of the GPU texture. may be `null`. |
-| $(Int32& height.Name) | $directionint | a pointer filled in with the width of the GPU texture. may be `null`. |
+| `device` | `IntPtr` | the SDL_GPUDevice to use to create the GPU texture. |
+| `copyPass` | `IntPtr` | the SDL_GPUCopyPass to use to upload the loaded image to the GPU texture. |
+| `src` | `IntPtr` | an SDL_IOStream that data will be read from. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `width` | `out int` | a pointer filled in with the width of the GPU texture. may be `null`. |
+| `height` | `out int` | a pointer filled in with the width of the GPU texture. may be `null`. |
 
 **Returns**
 
@@ -1550,13 +1550,13 @@ When done with the returned texture, the app should dispose of it with a call to
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | the SDL_GPUDevice to use to create the GPU texture. |
-| $(IntPtr copyPass.Name) | $directionIntPtr | the SDL_GPUCopyPass to use to upload the loaded image to the GPU texture. |
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream that data will be read from. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
-| $(System.String file.Name) | $directionstring | a filename extension that represent this data ("BMP", "GIF", "PNG", etc). |
-| $(Int32& width.Name) | $directionint | a pointer filled in with the width of the GPU texture. may be `null`. |
-| $(Int32& height.Name) | $directionint | height a pointer filled in with the width of the GPU texture. may be `null`. |
+| `device` | `IntPtr` | the SDL_GPUDevice to use to create the GPU texture. |
+| `copyPass` | `IntPtr` | the SDL_GPUCopyPass to use to upload the loaded image to the GPU texture. |
+| `src` | `IntPtr` | an SDL_IOStream that data will be read from. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `file` | `string` | a filename extension that represent this data ("BMP", "GIF", "PNG", etc). |
+| `width` | `out int` | a pointer filled in with the width of the GPU texture. may be `null`. |
+| `height` | `out int` | height a pointer filled in with the width of the GPU texture. may be `null`. |
 
 **Returns**
 
@@ -1584,7 +1584,7 @@ If you know you definitely have a ICO image, you can call this function, which w
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream to load image data from. |
+| `src` | `IntPtr` | an SDL_IOStream to load image data from. |
 
 **Returns**
 
@@ -1626,8 +1626,8 @@ When done with the returned surface, the app should dispose of it with a call to
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream that data will be read from. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `src` | `IntPtr` | an SDL_IOStream that data will be read from. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
 
 **Returns**
 
@@ -1655,7 +1655,7 @@ If you know you definitely have a JPG image, you can call this function, which w
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream to load image data from. |
+| `src` | `IntPtr` | an SDL_IOStream to load image data from. |
 
 **Returns**
 
@@ -1683,7 +1683,7 @@ If you know you definitely have a JXL image, you can call this function, which w
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream to load image data from. |
+| `src` | `IntPtr` | an SDL_IOStream to load image data from. |
 
 **Returns**
 
@@ -1711,7 +1711,7 @@ If you know you definitely have a LBM image, you can call this function, which w
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream to load image data from. |
+| `src` | `IntPtr` | an SDL_IOStream to load image data from. |
 
 **Returns**
 
@@ -1739,7 +1739,7 @@ If you know you definitely have a PCX image, you can call this function, which w
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream to load image data from. |
+| `src` | `IntPtr` | an SDL_IOStream to load image data from. |
 
 **Returns**
 
@@ -1767,7 +1767,7 @@ If you know you definitely have a PNG image, you can call this function, which w
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream to load image data from. |
+| `src` | `IntPtr` | an SDL_IOStream to load image data from. |
 
 **Returns**
 
@@ -1795,7 +1795,7 @@ If you know you definitely have a PNM image, you can call this function, which w
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream to load image data from. |
+| `src` | `IntPtr` | an SDL_IOStream to load image data from. |
 
 **Returns**
 
@@ -1823,7 +1823,7 @@ If you know you definitely have a QOI image, you can call this function, which w
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream to load image data from. |
+| `src` | `IntPtr` | an SDL_IOStream to load image data from. |
 
 **Returns**
 
@@ -1855,9 +1855,9 @@ When done with the returned surface, the app should dispose of it with a call to
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream to load SVG data from. |
-| $(Int32 width.Name) | $directionint | desired width of the generated surface, in pixels. |
-| $(Int32 height.Name) | $directionint | desired height of the generated surface, in pixels. |
+| `src` | `IntPtr` | an SDL_IOStream to load SVG data from. |
+| `width` | `int` | desired width of the generated surface, in pixels. |
+| `height` | `int` | desired height of the generated surface, in pixels. |
 
 **Returns**
 
@@ -1885,7 +1885,7 @@ If you know you definitely have a SVG image, you can call this function, which w
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | SDL_IOStream to load image data from. |
+| `src` | `IntPtr` | SDL_IOStream to load image data from. |
 
 **Returns**
 
@@ -1921,8 +1921,8 @@ When done with the returned texture, the app should dispose of it with a call to
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the SDL_Renderer to use to create the texture. |
-| $(System.String file.Name) | $directionstring | a path on the filesystem to load an image from. |
+| `renderer` | `IntPtr` | the SDL_Renderer to use to create the texture. |
+| `file` | `string` | a path on the filesystem to load an image from. |
 
 **Returns**
 
@@ -1962,9 +1962,9 @@ When done with the returned texture, the app should dispose of it with a call to
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the SDL_Renderer to use to create the texture. |
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream that data will be read from. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `renderer` | `IntPtr` | the SDL_Renderer to use to create the texture. |
+| `src` | `IntPtr` | an SDL_IOStream that data will be read from. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
 
 **Returns**
 
@@ -2006,10 +2006,10 @@ When done with the returned texture, the app should dispose of it with a call to
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr renderer.Name) | $directionIntPtr | the SDL_Renderer to use to create the texture. |
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream that data will be read from. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
-| $(System.String type.Name) | $directionstring | a filename extension that represent this data ("BMP", "GIF", "PNG", etc). |
+| `renderer` | `IntPtr` | the SDL_Renderer to use to create the texture. |
+| `src` | `IntPtr` | an SDL_IOStream that data will be read from. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `type` | `string` | a filename extension that represent this data ("BMP", "GIF", "PNG", etc). |
 
 **Returns**
 
@@ -2037,7 +2037,7 @@ If you know you definitely have a TGA image, you can call this function, which w
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream to load image data from. |
+| `src` | `IntPtr` | an SDL_IOStream to load image data from. |
 
 **Returns**
 
@@ -2065,7 +2065,7 @@ If you know you definitely have a TIFF image, you can call this function, which 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream to load image data from. |
+| `src` | `IntPtr` | an SDL_IOStream to load image data from. |
 
 **Returns**
 
@@ -2109,9 +2109,9 @@ When done with the returned surface, the app should dispose of it with a call to
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream that data will be read from. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
-| $(System.String type.Name) | $directionstring | a filename extension that represent this data ("BMP", "GIF", "PNG", etc). |
+| `src` | `IntPtr` | an SDL_IOStream that data will be read from. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `type` | `string` | a filename extension that represent this data ("BMP", "GIF", "PNG", etc). |
 
 **Returns**
 
@@ -2139,7 +2139,7 @@ If you know you definitely have a WEBP image, you can call this function, which 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream that data will be read from. |
+| `src` | `IntPtr` | an SDL_IOStream that data will be read from. |
 
 **Returns**
 
@@ -2167,7 +2167,7 @@ If you know you definitely have a WEBP image, you can call this function, which 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream to load image data from. |
+| `src` | `IntPtr` | an SDL_IOStream to load image data from. |
 
 **Returns**
 
@@ -2195,7 +2195,7 @@ If you know you definitely have a XCF image, you can call this function, which w
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream to load image data from. |
+| `src` | `IntPtr` | an SDL_IOStream to load image data from. |
 
 **Returns**
 
@@ -2223,7 +2223,7 @@ If you know you definitely have a XPM image, you can call this function, which w
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream to load image data from. |
+| `src` | `IntPtr` | an SDL_IOStream to load image data from. |
 
 **Returns**
 
@@ -2251,7 +2251,7 @@ If you know you definitely have a XV image, you can call this function, which wi
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr src.Name) | $directionIntPtr | an SDL_IOStream to load image data from. |
+| `src` | `IntPtr` | an SDL_IOStream to load image data from. |
 
 **Returns**
 
@@ -2281,7 +2281,7 @@ When done with the returned surface, the app should dispose of it with a call to
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String[] xpm.Name) | $directionstring[] | a `null`-terminated array of strings that comprise XPM data. |
+| `xpm` | `string[]` | a `null`-terminated array of strings that comprise XPM data. |
 
 **Returns**
 
@@ -2311,7 +2311,7 @@ When done with the returned surface, the app should dispose of it with a call to
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String[] xpm.Name) | $directionstring[] | a `null`-terminated array of strings that comprise XPM data. |
+| `xpm` | `string[]` | a `null`-terminated array of strings that comprise XPM data. |
 
 **Returns**
 
@@ -2337,7 +2337,7 @@ Reset an animation decoder. Calling this function resets the animation decoder, 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr decoder.Name) | $directionIntPtr | the decoder to reset. |
+| `decoder` | `IntPtr` | the decoder to reset. |
 
 **Returns**
 
@@ -2365,8 +2365,8 @@ For formats that accept a quality, a default quality of 90 will be used.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the SDL surface to save. |
-| $(System.String file.Name) | $directionstring | path on the filesystem to write new file to. |
+| `surface` | `IntPtr` | the SDL surface to save. |
+| `file` | `string` | path on the filesystem to write new file to. |
 
 **Returns**
 
@@ -2392,9 +2392,9 @@ Save an animation in ANI format to an SDL_IOStream. If `closeio` is `true`, `dst
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr anim.Name) | $directionIntPtr | the animation to save. |
-| $(IntPtr dst.Name) | $directionIntPtr | an SDL_IOStream from which data will be written to. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `anim` | `IntPtr` | the animation to save. |
+| `dst` | `IntPtr` | an SDL_IOStream from which data will be written to. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
 
 **Returns**
 
@@ -2420,8 +2420,8 @@ Save an animation to a file. For formats that accept a quality, a default qualit
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr anim.Name) | $directionIntPtr | anim the animation to save. |
-| $(System.String file.Name) | $directionstring | path on the filesystem containing an animated image. |
+| `anim` | `IntPtr` | anim the animation to save. |
+| `file` | `string` | path on the filesystem containing an animated image. |
 
 **Returns**
 
@@ -2451,10 +2451,10 @@ For formats that accept a quality, a default quality of 90 will be used.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr anim.Name) | $directionIntPtr | the animation to save. |
-| $(IntPtr dst.Name) | $directionIntPtr | an SDL_IOStream that data will be written to. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
-| $(System.String type.Name) | $directionstring | a filename extension that represent this data ("GIF", etc). |
+| `anim` | `IntPtr` | the animation to save. |
+| `dst` | `IntPtr` | an SDL_IOStream that data will be written to. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `type` | `string` | a filename extension that represent this data ("GIF", etc). |
 
 **Returns**
 
@@ -2480,9 +2480,9 @@ Save an animation in APNG format to an SDL_IOStream. If `closeio` is `true`, `ds
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr anim.Name) | $directionIntPtr | the animation to save. |
-| $(IntPtr dst.Name) | $directionIntPtr | an SDL_IOStream from which data will be written to. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `anim` | `IntPtr` | the animation to save. |
+| `dst` | `IntPtr` | an SDL_IOStream from which data will be written to. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
 
 **Returns**
 
@@ -2510,9 +2510,9 @@ If the file already exists, it will be overwritten.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the SDL surface to save. |
-| $(System.String file.Name) | $directionstring | path on the filesystem to write new file to. |
-| $(Int32 quality.Name) | $directionint | the desired quality, ranging between 0 (lowest) and 100 (highest). |
+| `surface` | `IntPtr` | the SDL surface to save. |
+| `file` | `string` | path on the filesystem to write new file to. |
+| `quality` | `int` | the desired quality, ranging between 0 (lowest) and 100 (highest). |
 
 **Returns**
 
@@ -2538,10 +2538,10 @@ Save an animation in AVIF format to an SDL_IOStream. If `closeio` is `true`, `ds
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr anim.Name) | $directionIntPtr | the animation to save. |
-| $(IntPtr dst.Name) | $directionIntPtr | an SDL_IOStream from which data will be written to. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
-| $(Int32 quality.Name) | $directionint | the desired quality, ranging between 0 (lowest) and 100 (highest). |
+| `anim` | `IntPtr` | the animation to save. |
+| `dst` | `IntPtr` | an SDL_IOStream from which data will be written to. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `quality` | `int` | the desired quality, ranging between 0 (lowest) and 100 (highest). |
 
 **Returns**
 
@@ -2571,10 +2571,10 @@ If `closeio` is `true`, `dst` will be closed before returning, whether this func
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the SDL surface to save. |
-| $(IntPtr dst.Name) | $directionIntPtr | the SDL_IOStream to save the image data to. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
-| $(Int32 quality.Name) | $directionint | the desired quality, ranging between 0 (lowest) and 100 (highest). |
+| `surface` | `IntPtr` | the SDL surface to save. |
+| `dst` | `IntPtr` | the SDL_IOStream to save the image data to. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `quality` | `int` | the desired quality, ranging between 0 (lowest) and 100 (highest). |
 
 **Returns**
 
@@ -2602,8 +2602,8 @@ If the file already exists, it will be overwritten.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the SDL surface to save. |
-| $(System.String file.Name) | $directionstring | path on the filesystem to write new file to. |
+| `surface` | `IntPtr` | the SDL surface to save. |
+| `file` | `string` | path on the filesystem to write new file to. |
 
 **Returns**
 
@@ -2633,9 +2633,9 @@ If `closeio` is `true`, `dst` will be closed before returning, whether this func
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the SDL surface to save. |
-| $(IntPtr dst.Name) | $directionIntPtr | the SDL_IOStream to save the image data to. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `surface` | `IntPtr` | the SDL surface to save. |
+| `dst` | `IntPtr` | the SDL_IOStream to save the image data to. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
 
 **Returns**
 
@@ -2661,8 +2661,8 @@ Save an `SDL.Surface` into a CUR image file. If the file already exists, it will
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | surface the SDL surface to save. |
-| $(System.String file.Name) | $directionstring | path on the filesystem to write new file to. |
+| `surface` | `IntPtr` | surface the SDL surface to save. |
+| `file` | `string` | path on the filesystem to write new file to. |
 
 **Returns**
 
@@ -2690,9 +2690,9 @@ If `closeio` is `true`, `dst` will be closed before returning, whether this func
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr |  |
-| $(IntPtr dst.Name) | $directionIntPtr | the SDL_IOStream to save the image data to. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `surface` | `IntPtr` |  |
+| `dst` | `IntPtr` | the SDL_IOStream to save the image data to. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
 
 **Returns**
 
@@ -2718,8 +2718,8 @@ Save an `SDL.Surface` into a GIF image file. If the file already exists, it will
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the SDL surface to save. |
-| $(System.String file.Name) | $directionstring | path on the filesystem to write new file to. |
+| `surface` | `IntPtr` | the SDL surface to save. |
+| `file` | `string` | path on the filesystem to write new file to. |
 
 **Returns**
 
@@ -2745,9 +2745,9 @@ Save an animation in GIF format to an SDL_IOStream. If `closeio` is `true`, `dst
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr anim.Name) | $directionIntPtr | the animation to save. |
-| $(IntPtr dst.Name) | $directionIntPtr | an SDL_IOStream from which data will be written to. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `anim` | `IntPtr` | the animation to save. |
+| `dst` | `IntPtr` | an SDL_IOStream from which data will be written to. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
 
 **Returns**
 
@@ -2775,9 +2775,9 @@ If `closeio` is `true`, `dst` will be closed before returning, whether this func
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the SDL surface to save. |
-| $(IntPtr dst.Name) | $directionIntPtr | the SDL_IOStream to save the image data to. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `surface` | `IntPtr` | the SDL surface to save. |
+| `dst` | `IntPtr` | the SDL_IOStream to save the image data to. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
 
 **Returns**
 
@@ -2803,8 +2803,8 @@ Save an `SDL.Surface` into a ICO image file. If the file already exists, it will
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the SDL surface to save. |
-| $(System.String file.Name) | $directionstring | path on the filesystem to write new file to. |
+| `surface` | `IntPtr` | the SDL surface to save. |
+| `file` | `string` | path on the filesystem to write new file to. |
 
 **Returns**
 
@@ -2832,9 +2832,9 @@ If `closeio` is `true`, `dst` will be closed before returning, whether this func
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the SDL surface to save. |
-| $(IntPtr dst.Name) | $directionIntPtr | the SDL_IOStream to save the image data to. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `surface` | `IntPtr` | the SDL surface to save. |
+| `dst` | `IntPtr` | the SDL_IOStream to save the image data to. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
 
 **Returns**
 
@@ -2860,9 +2860,9 @@ Save an `SDL.Surface` into a JPEG image file. If the file already exists, it wil
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the SDL surface to save. |
-| $(System.String file.Name) | $directionstring | path on the filesystem to write new file to. |
-| $(Int32 quality.Name) | $directionint | [0; 33] is Lowest quality, [34; 66] is Middle quality, [67; 100] is Highest quality. |
+| `surface` | `IntPtr` | the SDL surface to save. |
+| `file` | `string` | path on the filesystem to write new file to. |
+| `quality` | `int` | [0; 33] is Lowest quality, [34; 66] is Middle quality, [67; 100] is Highest quality. |
 
 **Returns**
 
@@ -2892,10 +2892,10 @@ If `closeio` is `true`, `dst` will be closed before returning, whether this func
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the SDL surface to save. |
-| $(IntPtr dst.Name) | $directionIntPtr | the SDL_IOStream to save the image data to. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
-| $(Int32 quality.Name) | $directionint | [0; 33] is Lowest quality, [34; 66] is Middle quality, [67; 100] is Highest quality. |
+| `surface` | `IntPtr` | the SDL surface to save. |
+| `dst` | `IntPtr` | the SDL_IOStream to save the image data to. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `quality` | `int` | [0; 33] is Lowest quality, [34; 66] is Middle quality, [67; 100] is Highest quality. |
 
 **Returns**
 
@@ -2923,8 +2923,8 @@ If the file already exists, it will be overwritten.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the SDL surface to save. |
-| $(System.String file.Name) | $directionstring | path on the filesystem to write new file to. |
+| `surface` | `IntPtr` | the SDL surface to save. |
+| `file` | `string` | path on the filesystem to write new file to. |
 
 **Returns**
 
@@ -2954,9 +2954,9 @@ If `closeio` is `true`, `dst` will be closed before returning, whether this func
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the SDL surface to save. |
-| $(IntPtr dst.Name) | $directionIntPtr | the SDL_IOStream to save the image data to. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `surface` | `IntPtr` | the SDL surface to save. |
+| `dst` | `IntPtr` | the SDL_IOStream to save the image data to. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
 
 **Returns**
 
@@ -2982,8 +2982,8 @@ Save an `SDL.Surface` into a TGA image file. If the file already exists, it will
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the SDL surface to save. |
-| $(System.String file.Name) | $directionstring | path on the filesystem to write new file to. |
+| `surface` | `IntPtr` | the SDL surface to save. |
+| `file` | `string` | path on the filesystem to write new file to. |
 
 **Returns**
 
@@ -3011,9 +3011,9 @@ If `closeio` is `true`, `dst` will be closed before returning, whether this func
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the SDL surface to save. |
-| $(IntPtr dst.Name) | $directionIntPtr | the SDL_IOStream to save the image data to. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `surface` | `IntPtr` | the SDL surface to save. |
+| `dst` | `IntPtr` | the SDL_IOStream to save the image data to. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
 
 **Returns**
 
@@ -3045,10 +3045,10 @@ For formats that accept a quality, a default quality of 90 will be used.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the SDL surface to save. |
-| $(IntPtr dst.Name) | $directionIntPtr | the SDL_IOStream to save the image data to. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
-| $(System.String type.Name) | $directionstring | a filename extension that represent this data ("BMP", "GIF", "PNG", etc). |
+| `surface` | `IntPtr` | the SDL surface to save. |
+| `dst` | `IntPtr` | the SDL_IOStream to save the image data to. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `type` | `string` | a filename extension that represent this data ("BMP", "GIF", "PNG", etc). |
 
 **Returns**
 
@@ -3074,9 +3074,9 @@ Save an `SDL.Surface` into a WEBP image file. If the file already exists, it wil
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the SDL surface to save. |
-| $(System.String file.Name) | $directionstring | path on the filesystem to write the new file to. |
-| $(Single quality.Name) | $directionfloat | between 0 and 100. For lossy, 0 gives the smallest size and 100 the largest. For lossless, this parameter is the amount of effort put into the compression: 0 is the fastest but gives larger files compared to the slowest, but best, 100. |
+| `surface` | `IntPtr` | the SDL surface to save. |
+| `file` | `string` | path on the filesystem to write the new file to. |
+| `quality` | `float` | between 0 and 100. For lossy, 0 gives the smallest size and 100 the largest. For lossless, this parameter is the amount of effort put into the compression: 0 is the fastest but gives larger files compared to the slowest, but best, 100. |
 
 **Returns**
 
@@ -3102,10 +3102,10 @@ Save an animation in WEBP format to an SDL_IOStream. If `closeio` is `true`, `ds
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr anim.Name) | $directionIntPtr | the animation to save. |
-| $(IntPtr dst.Name) | $directionIntPtr | an SDL_IOStream from which data will be written to. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
-| $(Int32 quality.Name) | $directionint | between 0 and 100. For lossy, 0 gives the smallest size and 100 the largest. For lossless, this parameter is the amount of effort put into the compression: 0 is the fastest but gives larger files compared to the slowest, but best, 100. |
+| `anim` | `IntPtr` | the animation to save. |
+| `dst` | `IntPtr` | an SDL_IOStream from which data will be written to. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `quality` | `int` | between 0 and 100. For lossy, 0 gives the smallest size and 100 the largest. For lossless, this parameter is the amount of effort put into the compression: 0 is the fastest but gives larger files compared to the slowest, but best, 100. |
 
 **Returns**
 
@@ -3133,10 +3133,10 @@ If `closeio` is `true`, `dst` will be closed before returning, whether this func
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr surface.Name) | $directionIntPtr | the SDL surface to save. |
-| $(IntPtr dst.Name) | $directionIntPtr | the SDL_IOStream to save the image data to. |
-| $(Boolean closeio.Name) | $directionbool | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
-| $(Single quality.Name) | $directionfloat | between 0 and 100. For lossy, 0 gives the smallest size and 100 the largest. For lossless, this parameter is the amount of effort put into the compression: 0 is the fastest but gives larger files compared to the slowest, but best, 100. |
+| `surface` | `IntPtr` | the SDL surface to save. |
+| `dst` | `IntPtr` | the SDL_IOStream to save the image data to. |
+| `closeio` | `bool` | `true` to close/free the SDL_IOStream before returning, `false` to leave it open. |
+| `quality` | `float` | between 0 and 100. For lossy, 0 gives the smallest size and 100 the largest. For lossless, this parameter is the amount of effort put into the compression: 0 is the fastest but gives larger files compared to the slowest, but best, 100. |
 
 **Returns**
 

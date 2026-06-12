@@ -29,8 +29,8 @@ If `frames` is < 0, this returns -1.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr audio.Name) | $directionIntPtr | the audio to query. |
-| $(Int64 frames.Name) | $directionlong | the audio-specific sample frames to convert to milliseconds. |
+| `audio` | `IntPtr` | the audio to query. |
+| `frames` | `long` | the audio-specific sample frames to convert to milliseconds. |
 
 **Returns**
 
@@ -62,8 +62,8 @@ If `ms` is < 0, this returns -1.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr audio.Name) | $directionIntPtr | the audio to query. |
-| $(Int64 ms.Name) | $directionlong | the milliseconds to convert to audio-specific sample frames. |
+| `audio` | `IntPtr` | the audio to query. |
+| `ms` | `long` | the milliseconds to convert to audio-specific sample frames. |
 
 **Returns**
 
@@ -101,8 +101,8 @@ This function requires SDL_mixer to have been initialized with a successful call
 
 | Name | Type | Description |
 |---|---|---|
-| $(System.String path.Name) | $directionstring | the path on the filesystem from which to load data. |
-| $(UInt32 props.Name) | $directionuint | decoder-specific properties. May be zero. |
+| `path` | `string` | the path on the filesystem from which to load data. |
+| `props` | `uint` | decoder-specific properties. May be zero. |
 
 **Returns**
 
@@ -140,9 +140,9 @@ This function requires SDL_mixer to have been initialized with a successful call
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr io.Name) | $directionIntPtr | the i/o stream from which to load data. |
-| $(Boolean closeio.Name) | $directionbool | if `true`, close the i/o stream when done with it. |
-| $(UInt32 props.Name) | $directionuint | decoder-specific properties. May be zero. |
+| `io` | `IntPtr` | the i/o stream from which to load data. |
+| `closeio` | `bool` | if `true`, close the i/o stream when done with it. |
+| `props` | `uint` | decoder-specific properties. May be zero. |
 
 **Returns**
 
@@ -180,7 +180,7 @@ A mixing group can be destroyed with `Mixer.DestroyGroup` when no longer needed.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | the mixer on which to create a mixing group. |
+| `mixer` | `IntPtr` | the mixer on which to create a mixing group. |
 
 **Returns**
 
@@ -216,7 +216,7 @@ When done with the mixer, it can be destroyed with `Mixer.DestroyMixer`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr spec.Name) | $directionIntPtr | the audio format that mixer will generate. |
+| `spec` | `IntPtr` | the audio format that mixer will generate. |
 
 **Returns**
 
@@ -260,8 +260,8 @@ When done with the mixer, it can be destroyed with `Mixer.DestroyMixer`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 devid.Name) | $directionuint | the device to open for playback, or `SDL.AudioDeviceDefaultPlayback` for the default. |
-| $(IntPtr spec.Name) | $directionIntPtr | spec the audio format to request from the device. May be `null`. |
+| `devid` | `uint` | the device to open for playback, or `SDL.AudioDeviceDefaultPlayback` for the default. |
+| `spec` | `IntPtr` | spec the audio format to request from the device. May be `null`. |
 
 **Returns**
 
@@ -299,9 +299,9 @@ MIX_Audio objects can be shared between multiple mixers. The `mixer` parameter j
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | a mixer this audio is intended to be used with. May be `null`. |
-| $(Int32 hz.Name) | $directionint | the sinewave's frequency in Hz. |
-| $(Single amplitude.Name) | $directionfloat | the maximum number of milliseconds of audio to generate, or less than zero to generate infinite audio. |
+| `mixer` | `IntPtr` | a mixer this audio is intended to be used with. May be `null`. |
+| `hz` | `int` | the sinewave's frequency in Hz. |
+| `amplitude` | `float` | the maximum number of milliseconds of audio to generate, or less than zero to generate infinite audio. |
 
 **Returns**
 
@@ -335,7 +335,7 @@ Tracks are unique to a specific MIX_Mixer and can't be transferred between them.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | the mixer on which to create this track. |
+| `mixer` | `IntPtr` | the mixer on which to create this track. |
 
 **Returns**
 
@@ -367,10 +367,10 @@ This function will return the number of bytes decoded, which may be less than re
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr audiodecoder.Name) | $directionIntPtr | the decoder from which to retrieve more data. |
-| $(IntPtr buffer.Name) | $directionIntPtr | the memory buffer to store decoded audio. |
-| $(Int32 buflen.Name) | $directionint | the maximum number of bytes to store to `buffer`. |
-| $(IntPtr spec.Name) | $directionIntPtr | the format that audio data will be stored to `buffer`. |
+| `audiodecoder` | `IntPtr` | the decoder from which to retrieve more data. |
+| `buffer` | `IntPtr` | the memory buffer to store decoded audio. |
+| `buflen` | `int` | the maximum number of bytes to store to `buffer`. |
+| `spec` | `IntPtr` | the format that audio data will be stored to `buffer`. |
 
 **Returns**
 
@@ -404,7 +404,7 @@ Destroying a `null` MIX_Audio is a legal no-op.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr audio.Name) | $directionIntPtr | the audio to destroy. |
+| `audio` | `IntPtr` | the audio to destroy. |
 
 **Thread safety**
 
@@ -430,7 +430,7 @@ Destroy the specified audio decoder. Destroying a `null` MIX_AudioDecoder is a l
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr audiodecoder.Name) | $directionIntPtr | the audio to destroy. |
+| `audiodecoder` | `IntPtr` | the audio to destroy. |
 
 **Thread safety**
 
@@ -456,7 +456,7 @@ Destroy a mixing group. Any tracks currently assigned to this group will be reas
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr group.Name) | $directionIntPtr | the mixing group to destroy. |
+| `group` | `IntPtr` | the mixing group to destroy. |
 
 **Thread safety**
 
@@ -484,7 +484,7 @@ Any MIX_Group or MIX_Track created for this mixer will also be destroyed. Do not
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | the mixer to destroy. |
+| `mixer` | `IntPtr` | the mixer to destroy. |
 
 **Thread safety**
 
@@ -514,7 +514,7 @@ Destroying a `null` MIX_Track is a legal no-op.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to destroy. |
+| `track` | `IntPtr` | the track to destroy. |
 
 **Thread safety**
 
@@ -542,8 +542,8 @@ If `sampleRate` is <= 0, this returns -1. If `frames` is < 0, this returns -1.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 sampleRate.Name) | $directionint | the sample rate to use for conversion. |
-| $(Int64 frames.Name) | $directionlong | the rate-specific sample frames to convert to milliseconds. |
+| `sampleRate` | `int` | the sample rate to use for conversion. |
+| `frames` | `long` | the rate-specific sample frames to convert to milliseconds. |
 
 **Returns**
 
@@ -587,9 +587,9 @@ This function returns the number of `bytes` of real audio mixed, which might be 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | the mixer for which to generate more audio. |
-| $(IntPtr buffer.Name) | $directionIntPtr | a pointer to a buffer to store audio in. |
-| $(Int32 buflen.Name) | $directionint | the number of bytes to store in buffer. |
+| `mixer` | `IntPtr` | the mixer for which to generate more audio. |
+| `buffer` | `IntPtr` | a pointer to a buffer to store audio in. |
+| `buflen` | `int` | the number of bytes to store in buffer. |
 
 **Returns**
 
@@ -627,7 +627,7 @@ The returned pointer is const memory owned by SDL_mixer; do not free it.
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 index.Name) | $directionint | the index of the decoder to query. |
+| `index` | `int` | the index of the decoder to query. |
 
 **Returns**
 
@@ -657,8 +657,8 @@ Query the initial audio format of a MIX_AudioDecoder. Note that some audio files
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr audiodecoder.Name) | $directionIntPtr | the audio decoder to query. |
-| $(IntPtr spec.Name) | $directionIntPtr | on success, audio format details will be stored here. |
+| `audiodecoder` | `IntPtr` | the audio decoder to query. |
+| `spec` | `IntPtr` | on success, audio format details will be stored here. |
 
 **Returns**
 
@@ -694,7 +694,7 @@ The file-specific metadata exposed through this function is identical to those a
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr audiodecoder.Name) | $directionIntPtr | the audio decoder to query. |
+| `audiodecoder` | `IntPtr` | the audio decoder to query. |
 
 **Returns**
 
@@ -732,7 +732,7 @@ This will return a value >= 0 if a duration is known. It might also return `Mixe
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr audio.Name) | $directionIntPtr | the audio to query. |
+| `audio` | `IntPtr` | the audio to query. |
 
 **Returns**
 
@@ -762,8 +762,8 @@ Query the initial audio format of a MIX_Audio. Note that some audio files can ch
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr audio.Name) | $directionIntPtr | the audio to query. |
-| $(IntPtr spec.Name) | $directionIntPtr | on success, audio format details will be stored here. |
+| `audio` | `IntPtr` | the audio to query. |
+| `spec` | `IntPtr` | on success, audio format details will be stored here. |
 
 **Returns**
 
@@ -806,7 +806,7 @@ Note that the metadata properties are whatever SDL_mixer finds in things like ID
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr audio.Name) | $directionIntPtr | the audio to query. |
+| `audio` | `IntPtr` | the audio to query. |
 
 **Returns**
 
@@ -836,7 +836,7 @@ Get the MIX_Mixer that owns a MIX_Group. This is the mixer pointer that was pass
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr group.Name) | $directionIntPtr | the group to query. |
+| `group` | `IntPtr` | the group to query. |
 
 **Returns**
 
@@ -868,7 +868,7 @@ A SDL_PropertiesID is created the first time this function is called for a given
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr group.Name) | $directionIntPtr | the group to query. |
+| `group` | `IntPtr` | the group to query. |
 
 **Returns**
 
@@ -904,8 +904,8 @@ Note that internally, SDL_mixer will work in SDL.AudioFormat.AudioF32 format bef
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | the mixer to query. |
-| $(IntPtr spec.Name) | $directionIntPtr | where to store the mixer audio format. |
+| `mixer` | `IntPtr` | the mixer to query. |
+| `spec` | `IntPtr` | where to store the mixer audio format. |
 
 **Returns**
 
@@ -935,7 +935,7 @@ Get a mixer's master frequency ratio. This returns the last value set through `M
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | the mixer to query. |
+| `mixer` | `IntPtr` | the mixer to query. |
 
 **Returns**
 
@@ -965,7 +965,7 @@ Get a mixer's master gain control. This returns the last value set through `Mixe
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | the mixer to query. |
+| `mixer` | `IntPtr` | the mixer to query. |
 
 **Returns**
 
@@ -997,7 +997,7 @@ Get the properties associated with a mixer. The following read-only properties a
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | the mixer to query. |
+| `mixer` | `IntPtr` | the mixer to query. |
 
 **Returns**
 
@@ -1053,9 +1053,9 @@ Tracks are not provided in any guaranteed order.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | mixer the mixer to query. |
-| $(System.String tag.Name) | $directionstring | tag the tag to search. |
-| $(Int32& count.Name) | $directionint | count a pointer filled in with the number of tracks returned, can be `null`. |
+| `mixer` | `IntPtr` | mixer the mixer to query. |
+| `tag` | `string` | tag the tag to search. |
+| `count` | `out int` | count a pointer filled in with the number of tracks returned, can be `null`. |
 
 **Returns**
 
@@ -1085,8 +1085,8 @@ Get a track's current position in 3D space. If 3D positioning isn't enabled for 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to query. |
-| $(IntPtr position.Name) | $directionIntPtr | on successful return, will contain the track's position. |
+| `track` | `IntPtr` | the track to query. |
+| `position` | `IntPtr` | on successful return, will contain the track's position. |
 
 **Returns**
 
@@ -1118,7 +1118,7 @@ On various errors (`Mixer.Init` was not called, the track is `null`), this retur
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to query. |
+| `track` | `IntPtr` | the track to query. |
 
 **Returns**
 
@@ -1150,7 +1150,7 @@ On various errors (`Mixer.Init` was not called, the track is `null`), this retur
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to query. |
+| `track` | `IntPtr` | the track to query. |
 
 **Returns**
 
@@ -1184,7 +1184,7 @@ On various errors (`Mixer.Init` was not called, the track is `null`), this retur
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to query. |
+| `track` | `IntPtr` | the track to query. |
 
 **Returns**
 
@@ -1218,7 +1218,7 @@ On various errors (`Mixer.Init` was not called, the track is `null`), this retur
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track on which to query the frequency ratio. |
+| `track` | `IntPtr` | the track on which to query the frequency ratio. |
 
 **Returns**
 
@@ -1248,7 +1248,7 @@ Get a track's gain control. This returns the last value set through `Mixer.SetTr
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to query. |
+| `track` | `IntPtr` | the track to query. |
 
 **Returns**
 
@@ -1286,7 +1286,7 @@ On various errors `Mixer.Init` was not called, the track is `null`), this return
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to query. |
+| `track` | `IntPtr` | the track to query. |
 
 **Returns**
 
@@ -1316,7 +1316,7 @@ Get the MIX_Mixer that owns a MIX_Track. This is the mixer pointer that was pass
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to query. |
+| `track` | `IntPtr` | the track to query. |
 
 **Returns**
 
@@ -1350,7 +1350,7 @@ Stopped and paused tracks will report the position when they halted. Playing tra
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to change. |
+| `track` | `IntPtr` | the track to change. |
 
 **Returns**
 
@@ -1376,7 +1376,7 @@ A SDL_PropertiesID is created the first time this function is called for a given
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to query. |
+| `track` | `IntPtr` | the track to query. |
 
 **Returns**
 
@@ -1412,7 +1412,7 @@ If the duration of the track isn't known, or `track` is `null`, this function re
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to query. |
+| `track` | `IntPtr` | the track to query. |
 
 **Returns**
 
@@ -1444,8 +1444,8 @@ Tags are not provided in any guaranteed order.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | track the track to query. |
-| $(Int32& count.Name) | $directionint | count a pointer filled in with the number of tags returned, can be `null`. |
+| `track` | `IntPtr` | track the track to query. |
+| `count` | `out int` | count a pointer filled in with the number of tags returned, can be `null`. |
 
 **Returns**
 
@@ -1508,9 +1508,9 @@ This function loads data from a path on the filesystem. There is also a version 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | a mixer this audio is intended to be used with. May be `null`. |
-| $(System.String path.Name) | $directionstring | the path on the filesystem to load data from. |
-| $(Boolean predecode.Name) | $directionbool | if `true`, data will be fully uncompressed before returning. |
+| `mixer` | `IntPtr` | a mixer this audio is intended to be used with. May be `null`. |
+| `path` | `string` | the path on the filesystem to load data from. |
+| `predecode` | `bool` | if `true`, data will be fully uncompressed before returning. |
 
 **Returns**
 
@@ -1556,10 +1556,10 @@ The SDL_IOStream provided must be able to seek, or loading will fail. If the str
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | a mixer this audio is intended to be used with. May be `null`. |
-| $(IntPtr io.Name) | $directionIntPtr | the SDL_IOStream to load data from. |
-| $(Boolean predecode.Name) | $directionbool | if `true`, data will be fully uncompressed before returning. |
-| $(Boolean closeio.Name) | $directionbool | `true` if SDL_mixer should close `io` before returning (success or failure). |
+| `mixer` | `IntPtr` | a mixer this audio is intended to be used with. May be `null`. |
+| `io` | `IntPtr` | the SDL_IOStream to load data from. |
+| `predecode` | `bool` | if `true`, data will be fully uncompressed before returning. |
+| `closeio` | `bool` | `true` if SDL_mixer should close `io` before returning (success or failure). |
 
 **Returns**
 
@@ -1603,10 +1603,10 @@ When done with a MIX_Audio, it can be freed with `Mixer.DestroyAudio`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | a mixer this audio is intended to be used with. May be `null`. |
-| $(IntPtr data.Name) | $directionIntPtr | the buffer where the audio data lives. |
-| $(UIntPtr datalen.Name) | $directionUIntPtr | the size, in bytes, of the buffer. |
-| $(Boolean freeWhenDone.Name) | $directionbool | if `true`, `data` will be given to `SDL.Free` when the MIX_Audio is destroyed. |
+| `mixer` | `IntPtr` | a mixer this audio is intended to be used with. May be `null`. |
+| `data` | `IntPtr` | the buffer where the audio data lives. |
+| `datalen` | `UIntPtr` | the size, in bytes, of the buffer. |
+| `freeWhenDone` | `bool` | if `true`, `data` will be given to `SDL.Free` when the MIX_Audio is destroyed. |
 
 **Returns**
 
@@ -1649,7 +1649,7 @@ Specific decoders might accept additional custom properties, such as where to fi
 
 | Name | Type | Description |
 |---|---|---|
-| $(UInt32 props.Name) | $directionuint | a set of properties on how to load audio. |
+| `props` | `uint` | a set of properties on how to load audio. |
 
 **Returns**
 
@@ -1683,10 +1683,10 @@ MIX_Audio objects can be shared between multiple mixers. The `mixer` parameter j
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | a mixer this audio is intended to be used with. May be `null`. |
-| $(IntPtr data.Name) | $directionIntPtr | the raw PCM data to load. |
-| $(UIntPtr datalen.Name) | $directionUIntPtr | the size, in bytes, of the raw PCM data. |
-| $(IntPtr& spec.Name) | $directionIntPtr | what format the raw data is in. |
+| `mixer` | `IntPtr` | a mixer this audio is intended to be used with. May be `null`. |
+| `data` | `IntPtr` | the raw PCM data to load. |
+| `datalen` | `UIntPtr` | the size, in bytes, of the raw PCM data. |
+| `spec` | `in IntPtr` | what format the raw data is in. |
 
 **Returns**
 
@@ -1720,10 +1720,10 @@ MIX_Audio objects can be shared between multiple mixers. The `mixer` parameter j
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | a mixer this audio is intended to be used with. May be `null`. |
-| $(IntPtr io.Name) | $directionIntPtr | the SDL_IOStream to load data from. |
-| $(IntPtr& spec.Name) | $directionIntPtr | what format the raw data is in. |
-| $(Boolean closeio.Name) | $directionbool | `true` if SDL_mixer should close `io` before returning (success or failure). |
+| `mixer` | `IntPtr` | a mixer this audio is intended to be used with. May be `null`. |
+| `io` | `IntPtr` | the SDL_IOStream to load data from. |
+| `spec` | `in IntPtr` | what format the raw data is in. |
+| `closeio` | `bool` | `true` if SDL_mixer should close `io` before returning (success or failure). |
 
 **Returns**
 
@@ -1759,11 +1759,11 @@ If `freeWhenDone` is `true`, SDL_mixer will call `SDL.Free`(`data`) when the ret
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | a mixer this audio is intended to be used with. May be `null`. |
-| $(IntPtr data.Name) | $directionIntPtr | the buffer where the raw PCM data lives. |
-| $(UIntPtr datalen.Name) | $directionUIntPtr | the size, in bytes, of the buffer. |
-| $(IntPtr& spec.Name) | $directionIntPtr | what format the raw data is in. |
-| $(Boolean freeWhenDone.Name) | $directionbool | if `true`, `data` will be given to `SDL.Free` when the MIX_Audio is destroyed. |
+| `mixer` | `IntPtr` | a mixer this audio is intended to be used with. May be `null`. |
+| `data` | `IntPtr` | the buffer where the raw PCM data lives. |
+| `datalen` | `UIntPtr` | the size, in bytes, of the buffer. |
+| `spec` | `in IntPtr` | what format the raw data is in. |
+| `freeWhenDone` | `bool` | if `true`, `data` will be given to `SDL.Free` when the MIX_Audio is destroyed. |
 
 **Returns**
 
@@ -1793,8 +1793,8 @@ Convert milliseconds to sample frames at a specific sample rate. If `sampleRate`
 
 | Name | Type | Description |
 |---|---|---|
-| $(Int32 sampleRate.Name) | $directionint | the sample rate to use for conversion. |
-| $(Int64 ms.Name) | $directionlong | the milliseconds to convert to rate-specific sample frames. |
+| `sampleRate` | `int` | the sample rate to use for conversion. |
+| `ms` | `long` | the milliseconds to convert to rate-specific sample frames. |
 
 **Returns**
 
@@ -1826,7 +1826,7 @@ This function makes all tracks on the specified mixer that are currently playing
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | the mixer on which to pause all tracks. |
+| `mixer` | `IntPtr` | the mixer on which to pause all tracks. |
 
 **Returns**
 
@@ -1860,8 +1860,8 @@ Tracks that match the specified tag that aren't currently playing are ignored.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | the mixer on which to pause tracks. |
-| $(System.String tag.Name) | $directionstring | the tag to use when searching for tracks. |
+| `mixer` | `IntPtr` | the mixer on which to pause tracks. |
+| `tag` | `string` | the tag to use when searching for tracks. |
 
 **Returns**
 
@@ -1893,7 +1893,7 @@ It is legal to pause a track that's in any state (playing, already paused, or st
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to pause. |
+| `track` | `IntPtr` | the track to pause. |
 
 **Returns**
 
@@ -1927,8 +1927,8 @@ There are no limits to the number of fire-and-forget sounds that can mix at once
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | the mixer on which to play this audio. |
-| $(IntPtr audio.Name) | $directionIntPtr | the audio input to play. |
+| `mixer` | `IntPtr` | the mixer on which to play this audio. |
+| `audio` | `IntPtr` | the audio input to play. |
 
 **Returns**
 
@@ -1964,9 +1964,9 @@ From the point of view of the mixing process, all tracks that successfully (re)s
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | the mixer on which to look for tagged tracks. |
-| $(System.String tag.Name) | $directionstring | the tag to use when searching for tracks. |
-| $(UInt32 options.Name) | $directionuint | the set of options that will be applied to each track. |
+| `mixer` | `IntPtr` | the mixer on which to look for tagged tracks. |
+| `tag` | `string` | the tag to use when searching for tracks. |
+| `options` | `uint` | the set of options that will be applied to each track. |
 
 **Returns**
 
@@ -2020,8 +2020,8 @@ If this function fails, mixing of this track will not start (or restart, if it w
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to start (or restart) mixing. |
-| $(UInt32 options.Name) | $directionuint | a set of properties that control playback. May be zero. |
+| `track` | `IntPtr` | the track to start (or restart) mixing. |
+| `options` | `uint` | a set of properties that control playback. May be zero. |
 
 **Returns**
 
@@ -2088,7 +2088,7 @@ This function makes all tracks on the specified mixer that are currently paused 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | the mixer on which to resume all tracks. |
+| `mixer` | `IntPtr` | the mixer on which to resume all tracks. |
 
 **Returns**
 
@@ -2122,8 +2122,8 @@ Tracks that match the specified tag that aren't currently paused are ignored.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | the mixer on which to resume tracks. |
-| $(System.String tag.Name) | $directionstring | the tag to use when searching for tracks. |
+| `mixer` | `IntPtr` | the mixer on which to resume tracks. |
+| `tag` | `string` | the tag to use when searching for tracks. |
 
 **Returns**
 
@@ -2155,7 +2155,7 @@ It is legal to resume a track that's in any state (playing, paused, or stopped).
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to resume. |
+| `track` | `IntPtr` | the track to resume. |
 
 **Returns**
 
@@ -2189,9 +2189,9 @@ Passing a `null` callback here is legal; it disables this group's callback.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr group.Name) | $directionIntPtr | the mixing group to assign this callback to. |
-| $(GroupMixCallback cb.Name) | $directionMixer.GroupMixCallback | the function to call when the group mixes. May be `null`. |
-| $(IntPtr userdata.Name) | $directionIntPtr | an opaque pointer provided to the callback for its own personal use. |
+| `group` | `IntPtr` | the mixing group to assign this callback to. |
+| `cb` | `Mixer.GroupMixCallback` | the function to call when the group mixes. May be `null`. |
+| `userdata` | `IntPtr` | an opaque pointer provided to the callback for its own personal use. |
 
 **Returns**
 
@@ -2223,8 +2223,8 @@ This value can be changed at any time to adjust the future mix.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | the mixer to adjust. |
-| $(Single ratio.Name) | $directionfloat | the frequency ratio. Must be between 0.01f and 100.0f. |
+| `mixer` | `IntPtr` | the mixer to adjust. |
+| `ratio` | `float` | the frequency ratio. Must be between 0.01f and 100.0f. |
 
 **Returns**
 
@@ -2258,8 +2258,8 @@ This value can be changed at any time to adjust the future mix.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | the mixer to adjust. |
-| $(Single gain.Name) | $directionfloat | the new gain value. |
+| `mixer` | `IntPtr` | the mixer to adjust. |
+| `gain` | `float` | the new gain value. |
 
 **Returns**
 
@@ -2295,9 +2295,9 @@ Passing a `null` callback here is legal; it disables this mixer's callback.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | the mixer to assign this callback to. |
-| $(PostMixCallback cb.Name) | $directionMixer.PostMixCallback | the function to call when the mixer mixes. May be `null`. |
-| $(IntPtr userdata.Name) | $directionIntPtr | an opaque pointer provided to the callback for its own personal use. |
+| `mixer` | `IntPtr` | the mixer to assign this callback to. |
+| `cb` | `Mixer.PostMixCallback` | the function to call when the mixer mixes. May be `null`. |
+| `userdata` | `IntPtr` | an opaque pointer provided to the callback for its own personal use. |
 
 **Returns**
 
@@ -2331,9 +2331,9 @@ This value can be changed at any time to adjust the future mix.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | the mixer on which to look for tagged tracks. |
-| $(System.String tag.Name) | $directionstring | the tag to use when searching for tracks. |
-| $(Single gain.Name) | $directionfloat | the new gain value. |
+| `mixer` | `IntPtr` | the mixer on which to look for tagged tracks. |
+| `tag` | `string` | the tag to use when searching for tracks. |
+| `gain` | `float` | the new gain value. |
 
 **Returns**
 
@@ -2375,8 +2375,8 @@ The track's input will be converted to mono (1 channel) so it can be rendered ac
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track for which to set 3D position. |
-| $(IntPtr position.Name) | $directionIntPtr | the new 3D position for the track. May be `null`. |
+| `track` | `IntPtr` | the track for which to set 3D position. |
+| `position` | `IntPtr` | the new 3D position for the track. May be `null`. |
 
 **Returns**
 
@@ -2414,8 +2414,8 @@ The track will hold a reference to the provided MIX_Audio, so it is safe to call
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track on which to set a new audio input. |
-| $(IntPtr audio.Name) | $directionIntPtr | the new audio input to set. May be `null`. |
+| `track` | `IntPtr` | the track on which to set a new audio input. |
+| `audio` | `IntPtr` | the new audio input to set. May be `null`. |
 
 **Returns**
 
@@ -2457,8 +2457,8 @@ The provided audio stream must remain valid until the track no longer needs it (
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track on which to set a new audio input. |
-| $(IntPtr stream.Name) | $directionIntPtr | the audio stream to use as the track's input. |
+| `track` | `IntPtr` | the track on which to set a new audio input. |
+| `stream` | `IntPtr` | the audio stream to use as the track's input. |
 
 **Returns**
 
@@ -2498,9 +2498,9 @@ Passing a `null` callback here is legal; it disables this track's callback.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to assign this callback to. |
-| $(TrackMixCallback cb.Name) | $directionMixer.TrackMixCallback | the function to call when the track mixes. May be `null`. |
-| $(IntPtr userdata.Name) | $directionIntPtr | an opaque pointer provided to the callback for its own personal use. |
+| `track` | `IntPtr` | the track to assign this callback to. |
+| `cb` | `Mixer.TrackMixCallback` | the function to call when the track mixes. May be `null`. |
+| `userdata` | `IntPtr` | an opaque pointer provided to the callback for its own personal use. |
 
 **Returns**
 
@@ -2530,8 +2530,8 @@ This value can be changed at any time to adjust the future mix.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track on which to change the frequency ratio. |
-| $(Single ratio.Name) | $directionfloat | the frequency ratio. Must be between 0.01f and 100.0f. |
+| `track` | `IntPtr` | the track on which to change the frequency ratio. |
+| `ratio` | `float` | the frequency ratio. Must be between 0.01f and 100.0f. |
 
 **Returns**
 
@@ -2565,8 +2565,8 @@ This value can be changed at any time to adjust the future mix.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to adjust. |
-| $(Single gain.Name) | $directionfloat | the new gain value. |
+| `track` | `IntPtr` | the track to adjust. |
+| `gain` | `float` | the new gain value. |
 
 **Returns**
 
@@ -2600,8 +2600,8 @@ Setting a track to a `null` group will remove it from any app-created groups, an
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to set mixing group assignment. |
-| $(IntPtr group.Name) | $directionIntPtr | the new mixing group to assign to. May be `null` |
+| `track` | `IntPtr` | the track to set mixing group assignment. |
+| `group` | `IntPtr` | the new mixing group to assign to. May be `null` |
 
 **Returns**
 
@@ -2645,9 +2645,9 @@ The provided stream must remain valid until the track no longer needs it (either
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track on which to set a new audio input. |
-| $(IntPtr io.Name) | $directionIntPtr | the new i/o stream to use as the track's input. |
-| $(Boolean closeio.Name) | $directionbool | if `true`, close the stream when done with it. |
+| `track` | `IntPtr` | the track on which to set a new audio input. |
+| `io` | `IntPtr` | the new i/o stream to use as the track's input. |
+| `closeio` | `bool` | if `true`, close the stream when done with it. |
 
 **Returns**
 
@@ -2681,8 +2681,8 @@ This has no effect on a track that is stopped, or rather, starting a stopped tra
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to configure. |
-| $(Int32 numLoops.Name) | $directionint | new number of times to loop. Zero to disable looping, -1 to loop infinitely. |
+| `track` | `IntPtr` | the track to configure. |
+| `numLoops` | `int` | new number of times to loop. Zero to disable looping, -1 to loop infinitely. |
 
 **Returns**
 
@@ -2722,9 +2722,9 @@ SDL_mixer will copy the channel map; the caller does not have to save this array
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to change. |
-| $(IntPtr chmap.Name) | $directionIntPtr | the new channel map, `null` to reset to default. |
-| $(Int32 count.Name) | $directionint | The number of channels in the map. |
+| `track` | `IntPtr` | the track to change. |
+| `chmap` | `IntPtr` | the new channel map, `null` to reset to default. |
+| `count` | `int` | The number of channels in the map. |
 
 **Returns**
 
@@ -2762,8 +2762,8 @@ It's legal to call this function on a track that is stopped, but a future call t
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to change. |
-| $(Int64 frames.Name) | $directionlong | the sample frame position to seek to. |
+| `track` | `IntPtr` | the track to change. |
+| `frames` | `long` | the sample frame position to seek to. |
 
 **Returns**
 
@@ -2807,10 +2807,10 @@ The provided stream must remain valid until the track no longer needs it (either
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track on which to set a new audio input. |
-| $(IntPtr io.Name) | $directionIntPtr | the new i/o stream to use as the track's input. |
-| $(IntPtr& spec.Name) | $directionIntPtr | the format of the PCM data that the SDL_IOStream will provide |
-| $(Boolean closeio.Name) | $directionbool | if `true`, close the stream when done with it. |
+| `track` | `IntPtr` | the track on which to set a new audio input. |
+| `io` | `IntPtr` | the new i/o stream to use as the track's input. |
+| `spec` | `in IntPtr` | the format of the PCM data that the SDL_IOStream will provide |
+| `closeio` | `bool` | if `true`, close the stream when done with it. |
 
 **Returns**
 
@@ -2846,8 +2846,8 @@ The track's 3D position, reported by `Mixer.GetTrack3DPosition`, will be reset t
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to adjust. |
-| $(IntPtr gains.Name) | $directionIntPtr | the per-channel gains, or `null` to disable spatialization. |
+| `track` | `IntPtr` | the track to adjust. |
+| `gains` | `IntPtr` | the per-channel gains, or `null` to disable spatialization. |
 
 **Returns**
 
@@ -2885,9 +2885,9 @@ It is legal to adjust the track, including changing its input and restarting it.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to assign this callback to. |
-| $(TrackStoppedCallback cb.Name) | $directionMixer.TrackStoppedCallback | the function to call when the track stops. May be `null`. |
-| $(IntPtr userdata.Name) | $directionIntPtr | an opaque pointer provided to the callback for its own personal use. |
+| `track` | `IntPtr` | the track to assign this callback to. |
+| `cb` | `Mixer.TrackStoppedCallback` | the function to call when the track stops. May be `null`. |
+| `userdata` | `IntPtr` | an opaque pointer provided to the callback for its own personal use. |
 
 **Returns**
 
@@ -2919,8 +2919,8 @@ This function does not prevent new play requests from being made; it's legal to 
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | the mixer on which to stop all tracks. |
-| $(Int64 fadeOutMs.Name) | $directionlong | the number of milliseconds to spend fading out to silence before halting. 0 to stop immediately. |
+| `mixer` | `IntPtr` | the mixer on which to stop all tracks. |
+| `fadeOutMs` | `long` | the number of milliseconds to spend fading out to silence before halting. 0 to stop immediately. |
 
 **Returns**
 
@@ -2954,9 +2954,9 @@ Once a track has completed any fadeout and come to a stop, it will call its `Mix
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr mixer.Name) | $directionIntPtr | the mixer on which to stop tracks. |
-| $(System.String tag.Name) | $directionstring | the tag to use when searching for tracks. |
-| $(Int64 fadeOutMs.Name) | $directionlong | the number of milliseconds to spend fading out to silence before halting. 0 to stop immediately. |
+| `mixer` | `IntPtr` | the mixer on which to stop tracks. |
+| `tag` | `string` | the tag to use when searching for tracks. |
+| `fadeOutMs` | `long` | the number of milliseconds to spend fading out to silence before halting. 0 to stop immediately. |
 
 **Returns**
 
@@ -2992,8 +2992,8 @@ It is legal to halt a track that's already stopped. It does nothing, and returns
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to halt. |
-| $(Int64 fadeOutFrames.Name) | $directionlong | the number of sample frames to spend fading out to silence before halting. 0 to stop immediately. |
+| `track` | `IntPtr` | the track to halt. |
+| `fadeOutFrames` | `long` | the number of sample frames to spend fading out to silence before halting. 0 to stop immediately. |
 
 **Returns**
 
@@ -3029,8 +3029,8 @@ Tags can later be removed with `Mixer.UntagTrack`.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to add a tag to. |
-| $(System.String tag.Name) | $directionstring | the tag to add. |
+| `track` | `IntPtr` | the track to add a tag to. |
+| `tag` | `string` | the tag to add. |
 
 **Returns**
 
@@ -3064,8 +3064,8 @@ On various errors (`Mixer.Init` was not called, the track is `null`), this retur
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to query. |
-| $(Int64 frames.Name) | $directionlong | the track-specific sample frames to convert to milliseconds. |
+| `track` | `IntPtr` | the track to query. |
+| `frames` | `long` | the track-specific sample frames to convert to milliseconds. |
 
 **Returns**
 
@@ -3097,8 +3097,8 @@ On various errors (`Mixer.Init` was not called, the track is `null`), this retur
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to query. |
-| $(Int64 ms.Name) | $directionlong | the milliseconds to convert to track-specific sample frames. |
+| `track` | `IntPtr` | the track to query. |
+| `ms` | `long` | the milliseconds to convert to track-specific sample frames. |
 
 **Returns**
 
@@ -3130,7 +3130,7 @@ On various errors (`Mixer.Init` was not called, the track is `null`), this retur
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to query. |
+| `track` | `IntPtr` | the track to query. |
 
 **Returns**
 
@@ -3162,7 +3162,7 @@ On various errors (MIX_Init() was not called, the track is `null`), this returns
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track to query. |
+| `track` | `IntPtr` | the track to query. |
 
 **Returns**
 
@@ -3196,8 +3196,8 @@ Specifying a `null` tag will remove all tags on a track.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr track.Name) | $directionIntPtr | the track from which to remove a tag. |
-| $(System.String tag.Name) | $directionstring | the tag to remove, or `null` to remove all current tags. |
+| `track` | `IntPtr` | the track from which to remove a tag. |
+| `tag` | `string` | the tag to remove, or `null` to remove all current tags. |
 
 **Thread safety**
 

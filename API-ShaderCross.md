@@ -25,10 +25,10 @@ Compile an SDL GPU compute pipeline from SPIRV code. If your shader source is HL
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | the SDL GPU device. |
-| $(SPIRVInfo& info.Name) | $directionShaderCross.SPIRVInfo | a struct describing the shader to transpile. |
-| $(ComputePipelineMetadata& metadata.Name) | $directionShaderCross.ComputePipelineMetadata | a struct describing shader metadata. Can be obtained from `ShaderCross.ReflectComputeSPIRV`. |
-| $(UInt32 props.Name) | $directionuint | a properties object filled in with extra shader metadata. |
+| `device` | `IntPtr` | the SDL GPU device. |
+| `info` | `in ShaderCross.SPIRVInfo` | a struct describing the shader to transpile. |
+| `metadata` | `in ShaderCross.ComputePipelineMetadata` | a struct describing shader metadata. Can be obtained from `ShaderCross.ReflectComputeSPIRV`. |
+| `props` | `uint` | a properties object filled in with extra shader metadata. |
 
 **Returns**
 
@@ -63,8 +63,8 @@ These are the optional properties that can be used:
 
 | Name | Type | Description |
 |---|---|---|
-| $(HLSLInfo& info.Name) | $directionShaderCross.HLSLInfo | a struct describing the shader to transpile. |
-| $(UIntPtr& size.Name) | $directionUIntPtr | filled in with the bytecode buffer size. |
+| `info` | `in ShaderCross.HLSLInfo` | a struct describing the shader to transpile. |
+| `size` | `out UIntPtr` | filled in with the bytecode buffer size. |
 
 **Returns**
 
@@ -92,8 +92,8 @@ Compile DXBC bytecode from SPIRV code.
 
 | Name | Type | Description |
 |---|---|---|
-| $(SPIRVInfo& info.Name) | $directionShaderCross.SPIRVInfo | a struct describing the shader to transpile. |
-| $(UIntPtr& size.Name) | $directionUIntPtr | filled in with the bytecode buffer size. |
+| `info` | `in ShaderCross.SPIRVInfo` | a struct describing the shader to transpile. |
+| `size` | `out UIntPtr` | filled in with the bytecode buffer size. |
 
 **Returns**
 
@@ -128,8 +128,8 @@ These are the optional properties that can be used:
 
 | Name | Type | Description |
 |---|---|---|
-| $(HLSLInfo& info.Name) | $directionShaderCross.HLSLInfo | a struct describing the shader to transpile. |
-| $(UIntPtr& size.Name) | $directionUIntPtr | filled in with the bytecode buffer size. |
+| `info` | `in ShaderCross.HLSLInfo` | a struct describing the shader to transpile. |
+| `size` | `out UIntPtr` | filled in with the bytecode buffer size. |
 
 **Returns**
 
@@ -157,8 +157,8 @@ Compile DXIL bytecode from SPIRV code.
 
 | Name | Type | Description |
 |---|---|---|
-| $(SPIRVInfo& info.Name) | $directionShaderCross.SPIRVInfo | a struct describing the shader to transpile. |
-| $(UIntPtr& size.Name) | $directionUIntPtr | filled in with the bytecode buffer size. |
+| `info` | `in ShaderCross.SPIRVInfo` | a struct describing the shader to transpile. |
+| `size` | `out UIntPtr` | filled in with the bytecode buffer size. |
 
 **Returns**
 
@@ -186,10 +186,10 @@ Compile an SDL GPU shader from SPIRV code. If your shader source is HLSL, you sh
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr device.Name) | $directionIntPtr | the SDL GPU device. |
-| $(SPIRVInfo& info.Name) | $directionShaderCross.SPIRVInfo | a struct describing the shader to transpile. |
-| $(GraphicsShaderResourceInfo& resourceInfo.Name) | $directionShaderCross.GraphicsShaderResourceInfo | a struct describing resource info of the shader. Can be obtained from `ShaderCross.ReflectGraphicsSPIRV`. |
-| $(UInt32 props.Name) | $directionuint | a properties object filled in with extra shader metadata. |
+| `device` | `IntPtr` | the SDL GPU device. |
+| `info` | `ref ShaderCross.SPIRVInfo` | a struct describing the shader to transpile. |
+| `resourceInfo` | `ref ShaderCross.GraphicsShaderResourceInfo` | a struct describing resource info of the shader. Can be obtained from `ShaderCross.ReflectGraphicsSPIRV`. |
+| `props` | `uint` | a properties object filled in with extra shader metadata. |
 
 **Returns**
 
@@ -223,8 +223,8 @@ These are the optional properties that can be used:
 
 | Name | Type | Description |
 |---|---|---|
-| $(HLSLInfo& info.Name) | $directionShaderCross.HLSLInfo | a struct describing the shader to transpile. |
-| $(UIntPtr& size.Name) | $directionUIntPtr | filled in with the bytecode buffer size. |
+| `info` | `ref ShaderCross.HLSLInfo` | a struct describing the shader to transpile. |
+| `size` | `out UIntPtr` | filled in with the bytecode buffer size. |
 
 **Returns**
 
@@ -336,9 +336,9 @@ Reflect compute pipeline info from SPIRV code.
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr bytecode.Name) | $directionIntPtr | the SPIRV bytecode. |
-| $(UIntPtr bytecodeSize.Name) | $directionUIntPtr | the length of the SPIRV bytecode. |
-| $(UInt32 props.Name) | $directionuint | a properties object filled in with extra shader metadata, provided by the user. |
+| `bytecode` | `IntPtr` | the SPIRV bytecode. |
+| `bytecodeSize` | `UIntPtr` | the length of the SPIRV bytecode. |
+| `props` | `uint` | a properties object filled in with extra shader metadata, provided by the user. |
 
 **Returns**
 
@@ -366,9 +366,9 @@ Reflect graphics shader info from SPIRV code. If your shader source is HLSL, you
 
 | Name | Type | Description |
 |---|---|---|
-| $(IntPtr bytecode.Name) | $directionIntPtr | the SPIRV bytecode. |
-| $(UIntPtr bytecodeSize.Name) | $directionUIntPtr | the length of the SPIRV bytecode. |
-| $(UInt32 props.Name) | $directionuint | a properties object filled in with extra shader metadata, provided by the user. |
+| `bytecode` | `IntPtr` | the SPIRV bytecode. |
+| `bytecodeSize` | `UIntPtr` | the length of the SPIRV bytecode. |
+| `props` | `uint` | a properties object filled in with extra shader metadata, provided by the user. |
 
 **Returns**
 
@@ -400,7 +400,7 @@ You must SDL_free the returned string once you are done with it. These are the o
 
 | Name | Type | Description |
 |---|---|---|
-| $(SPIRVInfo& info.Name) | $directionShaderCross.SPIRVInfo | a struct describing the shader to transpile. |
+| `info` | `in ShaderCross.SPIRVInfo` | a struct describing the shader to transpile. |
 
 **Returns**
 
@@ -428,7 +428,7 @@ You must `SDL.Free` the returned string once you are done with it. These are the
 
 | Name | Type | Description |
 |---|---|---|
-| $(SPIRVInfo& info.Name) | $directionShaderCross.SPIRVInfo | a struct describing the shader to transpile. |
+| `info` | `in ShaderCross.SPIRVInfo` | a struct describing the shader to transpile. |
 
 **Returns**
 

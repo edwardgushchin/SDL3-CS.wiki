@@ -1,6 +1,6 @@
 # API Reference
 
-Индекс публичных функций SDL3-CS по основным API surfaces.
+Index of public SDL3-CS functions grouped by the main API surfaces.
 
 | Surface | Page | Functions | With XML docs | Description |
 |---|---:|---:|---:|---|
