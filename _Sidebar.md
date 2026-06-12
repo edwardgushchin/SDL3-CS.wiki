@@ -1,0 +1,7 @@
+* [Home](Home)
+* [API Reference](API-Reference)
+  * [SDL core API](API-SDL)
+  * [SDL_image API](API-Image)
+  * [SDL_mixer API](API-Mixer)
+  * [SDL_ttf API](API-TTF)
+  * [SDL_shadercross API](API-ShaderCross)
