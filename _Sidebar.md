@@ -1,4 +1,4 @@
-* [Home](Home)
+* [SDL3-CS Wiki](SDL3‐CS-Wiki)
 * [API Reference](API-Reference)
   * [SDL core API](API-SDL)
   * [SDL_image API](API-Image)
