@@ -1,5 +1,3 @@
-# SDL3-CS Wiki
-
 Эта Wiki содержит справочник публичных функций SDL3-CS, сгенерированный из XML-документации wrapper project.
 
 - Репозиторий: [https://github.com/edwardgushchin/SDL3-CS](https://github.com/edwardgushchin/SDL3-CS)
