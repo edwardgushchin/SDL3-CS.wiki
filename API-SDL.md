@@ -27558,6 +27558,8 @@ If you don't care about opening a specific audio device, you can (and probably _
 
 One can optionally provide a callback function; if `null`, the app is expected to queue audio data for playback (or unqueue audio data if capturing). Otherwise, the callback will begin to fire once the device is unpaused.
 
+Do not call `SDL.DestroyAudioStream` on `stream` during this callback.
+
 Destroying the returned stream with `SDL.DestroyAudioStream` will also close the audio device associated with this stream.
 
 **Parameters**
@@ -27608,6 +27610,8 @@ The `spec` parameter represents the app's side of the audio stream. That is, for
 If you don't care about opening a specific audio device, you can (and probably _should_), use `SDL.AudioDeviceDefaultPlayback` for playback and `SDL.AudioDeviceDefaultRecording` for recording.
 
 One can optionally provide a callback function; if `null`, the app is expected to queue audio data for playback (or unqueue audio data if capturing). Otherwise, the callback will begin to fire once the device is unpaused.
+
+Do not call `SDL.DestroyAudioStream` on `stream` during this callback.
 
 Destroying the returned stream with `SDL.DestroyAudioStream` will also close the audio device associated with this stream.
 
@@ -35834,6 +35838,8 @@ The callback's `additionalAmount` argument is roughly how many bytes of _unconve
 
 The callback is not required to supply exact amounts; it is allowed to supply too much or too little or none at all. The caller will get what's available, up to the amount they requested, regardless of this callback's outcome.
 
+Do not call `SDL.DestroyAudioStream` on `stream` during this callback.
+
 Clearing or flushing an audio stream does not call this callback.
 
 This function obtains the stream's lock, which means any existing callback (get or put) in progress will finish running before setting the new callback.
@@ -36013,6 +36019,8 @@ TThe callback's `additionalAmount` argument is how many bytes of _converted_ dat
 The callback may call `SDL.GetAudioStreamAvailable` to see the total amount currently available to read from the stream, instead of the total provided by the current call.
 
 The callback is not required to obtain all data. It is allowed to read less or none at all. Anything not read now simply remains in the stream for later access.
+
+Do not call `SDL.DestroyAudioStream` on `stream` during this callback.
 
 Clearing or flushing an audio stream does not call this callback.
 
