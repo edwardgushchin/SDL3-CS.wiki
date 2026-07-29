@@ -1,11 +1,13 @@
+<!-- sdl3-cs-wiki managed-version="3.4.12.4" source-commit="b17c625832f95b1e723a31dac8cd2f22c6b1d886" generated-at="2026-07-27T11:18:28Z" -->
+
 # SDL core API
 
 [Back to API Reference](API-Reference)
 
 Core SDL3 wrapper functions and nested helper surfaces.
 
-- Functions: 1405
-- Functions with XML docs: 1396
+- Functions: 1408
+- Functions with XML docs: 1408
 
 ## `SDL`
 
@@ -618,14 +620,49 @@ It is safe to call this function from any thread.
 public static SDL.AppResult AppEvent(IntPtr appstate, ref SDL.Event event);
 ```
 
-_XML documentation is not available for this function._
+**SDL declaration**
+
+extern SDLMAIN_DECLSPEC SDL_AppResult SDLCALL SDL_AppEvent(void *appstate, SDL_Event *event);
+
+App-implemented event entry point for SDL_MAIN_USE_CALLBACKS apps.
+
+Apps implement this function when using SDL_MAIN_USE_CALLBACKS. If using a standard "main" function, you should not supply this.
+
+This function is called as needed by SDL after `SDL.AppInit` returns `SDL.AppResult.Continue`. It is called once for each new event.
+
+There is (currently) no guarantee about what thread this will be called from; whatever thread pushes an event onto SDL's queue will trigger this function. SDL is responsible for pumping the event queue between each call to `SDL.AppIterate`, so in normal operation one should only get events in a serial fashion, but be careful if you have a thread that explicitly calls `SDL.PushEvent`. SDL itself will push events to the queue on the main thread.
+
+Events sent to this function are not owned by the app; if you need to save the data, you should copy it.
+
+This function should not go into an infinite mainloop; it should handle the provided event appropriately and return.
+
+The `appstate` parameter is an optional pointer provided by the app during `SDL.AppInit`. If the app never provided a pointer, this will be `null`.
+
+If this function returns `SDL.AppResult.Continue`, the app will continue normal operation, receiving repeated calls to `SDL.AppIterate` and `SDL.AppEvent` for the life of the program. If this function returns `SDL.AppResult.Failure`, SDL will call `SDL.AppQuit` and terminate the process with an exit code that reports an error to the platform. If it returns `SDL.AppResult.Success`, SDL calls `SDL.AppQuit` and terminates with an exit code that reports success to the platform.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `appstate` | `IntPtr` | an optional pointer, provided by the app in `SDL.AppInit`. |
+| `event` | `ref SDL.Event` | the new event for the app to examine. |
+
+**Returns**
+
+`SDL.AppResult.Failure` to terminate with an error, `SDL.AppResult.Success` to terminate with success, `SDL.AppResult.Continue` to continue.
+
+**Thread safety**
+
+This function may get called concurrently with `SDL.AppIterate` or `SDL.AppQuit` for events not pushed from the main thread.
+
+**Since:** This function is available since SDL 3.2.0.
 
 **XML member id:** `M:SDL3.SDL.AppEvent(System.IntPtr,SDL3.SDL.Event@)`
 
 ### `SDL.AppInit`
 
 ```csharp
-public static SDL.AppResult AppInit(IntPtr appstate, int argc, string[] argv);
+public static SDL.AppResult AppInit(ref IntPtr appstate, int argc, string[] argv);
 ```
 
 **SDL declaration**
@@ -650,9 +687,9 @@ This function is called by SDL on the main thread.
 
 | Name | Type | Description |
 |---|---|---|
-| `appstate` | `IntPtr` | a place where the app can optionally store a pointer for future use. |
+| `appstate` | `ref IntPtr` | a place where the app can optionally store a pointer for future use. |
 | `argc` | `int` | the standard ANSI C main's argc; number of elements in `argv`. |
-| `argv` | `string[]` | the standard ANSI C main's argv; array of command line arguments. |
+| `argv` | `string[]` | the standard ANSI C main's argv; array of command line arguments, or `null` when is `0`. |
 
 **Returns**
 
@@ -660,7 +697,7 @@ This function is called by SDL on the main thread.
 
 **Since:** This function is available since SDL 3.2.0
 
-**XML member id:** `M:SDL3.SDL.AppInit(System.IntPtr,System.Int32,System.String[])`
+**XML member id:** `M:SDL3.SDL.AppInit(System.IntPtr@,System.Int32,System.String[])`
 
 ### `SDL.AppIterate`
 
@@ -686,7 +723,7 @@ This function should not go into an infinite mainloop; it should do one iteratio
 
 The `appstate` parameter is an optional pointer provided by the app during `SDL.AppInit`. If the app never provided a pointer, this will be `null`.
 
-If this function returns `SDL.AppResult.Continue`, the app will continue normal operation, receiving repeated calls to `SDL.AppIterate` and SDL_AppEvent for the life of the program. If this function returns `SDL.AppResult.Failure`, SDL will call `SDL.AppQuit` and terminate the process with an exit code that reports an error to the platform. If it returns `SDL.AppResult.Success`, SDL calls `SDL.AppQuit` and terminates with an exit code that reports success to the platform.
+If this function returns `SDL.AppResult.Continue`, the app will continue normal operation, receiving repeated calls to `SDL.AppIterate` and `SDL.AppEvent` for the life of the program. If this function returns `SDL.AppResult.Failure`, SDL will call `SDL.AppQuit` and terminate the process with an exit code that reports an error to the platform. If it returns `SDL.AppResult.Success`, SDL calls `SDL.AppQuit` and terminates with an exit code that reports success to the platform.
 
 This function is called by SDL on the main thread.
 
@@ -1235,7 +1272,15 @@ It is safe to call this function from any thread.
 public static IntPtr BeginGPUComputePass(IntPtr commandBuffer, IntPtr storageTextureBindings, uint numStorageTextureBindings, IntPtr storageBufferBindings, uint numStorageBufferBindings);
 ```
 
-_XML documentation is not available for this function._
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `commandBuffer` | `IntPtr` |  |
+| `storageTextureBindings` | `IntPtr` |  |
+| `numStorageTextureBindings` | `uint` |  |
+| `storageBufferBindings` | `IntPtr` |  |
+| `numStorageBufferBindings` | `uint` |  |
 
 **XML member id:** `M:SDL3.SDL.BeginGPUComputePass(System.IntPtr,System.IntPtr,System.UInt32,System.IntPtr,System.UInt32)`
 
@@ -3378,7 +3423,21 @@ It is safe to call this function from any thread.
 public static uint ButtonMask(int x);
 ```
 
-_XML documentation is not available for this function._
+**SDL declaration**
+
+#define SDL_BUTTON_MASK(X) (1u << ((X)-1))
+
+Convert a mouse button number to the corresponding button bitmask.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `x` | `int` | the mouse button number to convert. |
+
+**Returns**
+
+the bitmask for .
 
 **XML member id:** `M:SDL3.SDL.ButtonMask(System.Int32)`
 
@@ -5295,6 +5354,76 @@ It is safe to call this function from any thread.
 ### `SDL.CreateAudioStream`
 
 ```csharp
+public static IntPtr CreateAudioStream(in SDL.AudioSpec srcSpec, IntPtr dstSpec);
+```
+
+**SDL declaration**
+
+extern SDL_DECLSPEC SDL_AudioStream * SDLCALL SDL_CreateAudioStream(const SDL_AudioSpec *src_spec, const SDL_AudioSpec *dst_spec);
+
+Create a new audio stream.
+
+SDL_AudioStream is an audio conversion interface. You push data as you have it, and pull it when you need it; the stream will buffer data as needed.
+
+Pass `IntPtr.Zero` for `dstSpec` to leave the output format unset. Attempts to put or get data from the stream will fail until it has valid specs assigned to both ends. Specs can be assigned later through `SDL.SetAudioStreamFormat`, or binding the stream to an audio device.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `srcSpec` | `in SDL.AudioSpec` | the format details of the input audio. |
+| `dstSpec` | `IntPtr` | the format details of the output audio, or `IntPtr.Zero`. |
+
+**Returns**
+
+a new audio stream on success or `null` on failure; call `SDL.GetError` for more information.
+
+**Thread safety**
+
+It is safe to call this function from any thread.
+
+**Since:** This function is available since SDL 3.2.0.
+
+**XML member id:** `M:SDL3.SDL.CreateAudioStream(SDL3.SDL.AudioSpec@,System.IntPtr)`
+
+### `SDL.CreateAudioStream`
+
+```csharp
+public static IntPtr CreateAudioStream(IntPtr srcSpec, in SDL.AudioSpec dstSpec);
+```
+
+**SDL declaration**
+
+extern SDL_DECLSPEC SDL_AudioStream * SDLCALL SDL_CreateAudioStream(const SDL_AudioSpec *src_spec, const SDL_AudioSpec *dst_spec);
+
+Create a new audio stream.
+
+SDL_AudioStream is an audio conversion interface. You push data as you have it, and pull it when you need it; the stream will buffer data as needed.
+
+Pass `IntPtr.Zero` for `srcSpec` to leave the input format unset. Attempts to put or get data from the stream will fail until it has valid specs assigned to both ends. Specs can be assigned later through `SDL.SetAudioStreamFormat`, or binding the stream to an audio device.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `srcSpec` | `IntPtr` | the format details of the input audio, or `IntPtr.Zero`. |
+| `dstSpec` | `in SDL.AudioSpec` | the format details of the output audio. |
+
+**Returns**
+
+a new audio stream on success or `null` on failure; call `SDL.GetError` for more information.
+
+**Thread safety**
+
+It is safe to call this function from any thread.
+
+**Since:** This function is available since SDL 3.2.0.
+
+**XML member id:** `M:SDL3.SDL.CreateAudioStream(System.IntPtr,SDL3.SDL.AudioSpec@)`
+
+### `SDL.CreateAudioStream`
+
+```csharp
 public static IntPtr CreateAudioStream(IntPtr srcSpec, IntPtr dstSpec);
 ```
 
@@ -5757,6 +5886,21 @@ If this function is called with a valid GPU device, it should be called on the t
 ### `SDL.CreateGPURenderState`
 
 ```csharp
+public static IntPtr CreateGPURenderState(IntPtr renderer, in SDL.GPURenderStateCreateInfo createinfo);
+```
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `renderer` | `IntPtr` | the renderer to use. |
+| `createinfo` | `in SDL.GPURenderStateCreateInfo` | a `SDL.GPURenderStateCreateInfo` describing the GPU render state to create. |
+
+**XML member id:** `M:SDL3.SDL.CreateGPURenderState(System.IntPtr,SDL3.SDL.GPURenderStateCreateInfo@)`
+
+### `SDL.CreateGPURenderState`
+
+```csharp
 public static IntPtr CreateGPURenderState(IntPtr renderer, IntPtr createinfo);
 ```
 
@@ -5771,7 +5915,7 @@ Create custom GPU render state.
 | Name | Type | Description |
 |---|---|---|
 | `renderer` | `IntPtr` | the renderer to use. |
-| `createinfo` | `IntPtr` | a struct describing the GPU render state to create. |
+| `createinfo` | `IntPtr` | a pointer to a `SDL.GPURenderStateCreateInfo` describing the GPU render state to create. |
 
 **Returns**
 
@@ -8191,7 +8335,7 @@ A VERY IMPORTANT NOTE If you dispatch multiple times in a compute pass, and the 
 ### `SDL.DownloadFromGPUBuffer`
 
 ```csharp
-public static void DownloadFromGPUBuffer(IntPtr copyPass, in SDL.GPUTextureRegion source, in SDL.GPUTransferBufferLocation destination);
+public static void DownloadFromGPUBuffer(IntPtr copyPass, in SDL.GPUBufferRegion source, in SDL.GPUTransferBufferLocation destination);
 ```
 
 **SDL declaration**
@@ -8207,12 +8351,12 @@ This data is not guaranteed to be copied until the command buffer fence is signa
 | Name | Type | Description |
 |---|---|---|
 | `copyPass` | `IntPtr` | a copy pass handle. |
-| `source` | `in SDL.GPUTextureRegion` | the source buffer with offset and size. |
+| `source` | `in SDL.GPUBufferRegion` | the source buffer with offset and size. |
 | `destination` | `in SDL.GPUTransferBufferLocation` | the destination transfer buffer with offset. |
 
 **Since:** This function is available since SDL 3.2.0
 
-**XML member id:** `M:SDL3.SDL.DownloadFromGPUBuffer(System.IntPtr,SDL3.SDL.GPUTextureRegion@,SDL3.SDL.GPUTransferBufferLocation@)`
+**XML member id:** `M:SDL3.SDL.DownloadFromGPUBuffer(System.IntPtr,SDL3.SDL.GPUBufferRegion@,SDL3.SDL.GPUTransferBufferLocation@)`
 
 ### `SDL.DownloadFromGPUTexture`
 
@@ -8647,7 +8791,7 @@ Not all platforms use this, it's actual use is hidden in a magic header-only lib
 | Name | Type | Description |
 |---|---|---|
 | `argc` | `int` | standard Unix main argc. |
-| `argv` | `string[]` | standard Unix main argv. |
+| `argv` | `string[]` | standard Unix main argv, or `null` when is `0`. |
 | `appinit` | `SDL.AppInitFunc` | the application's `SDL.AppInit` function. |
 | `appiter` | `SDL.AppIterateFunc` | the application's `SDL.AppIterate` function. |
 | `appevent` | `SDL.AppEventFunc` | the application's `SDL.AppEvent` function. |
@@ -9190,7 +9334,30 @@ This function should only be called on the main thread.
 public static uint FourCC(char a, char b, char c, char d);
 ```
 
-_XML documentation is not available for this function._
+**SDL declaration**
+
+#define SDL_FOURCC(A, B, C, D)
+
+Define a four character code as a `System.UInt32`.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `a` | `char` | the first ASCII character. |
+| `b` | `char` | the second ASCII character. |
+| `c` | `char` | the third ASCII character. |
+| `d` | `char` | the fourth ASCII character. |
+
+**Returns**
+
+the four characters converted into a `System.UInt32`, one character per-byte.
+
+**Thread safety**
+
+It is safe to call this macro from any thread.
+
+**Since:** This macro is available since SDL 3.2.0.
 
 **XML member id:** `M:SDL3.SDL.FourCC(System.Char,System.Char,System.Char,System.Char)`
 
@@ -13480,7 +13647,7 @@ It is safe to call this function from any thread.
 ### `SDL.GetGamepadSensorData`
 
 ```csharp
-public static bool GetGamepadSensorData(IntPtr gamepad, SDL.SensorType type, out float[] data, int numValues);
+public static bool GetGamepadSensorData(IntPtr gamepad, SDL.SensorType type, Span<float> data, int numValues);
 ```
 
 **SDL declaration**
@@ -13497,8 +13664,8 @@ The number of values and interpretation of the data is sensor dependent. See the
 |---|---|---|
 | `gamepad` | `IntPtr` | the gamepad to query. |
 | `type` | `SDL.SensorType` | the type of sensor to query. |
-| `data` | `out float[]` | a pointer filled with the current sensor state. |
-| `numValues` | `int` | the number of values to write to data. |
+| `data` | `Span<float>` | the destination buffer filled with the current sensor state. |
+| `numValues` | `int` | the number of values to write to `data`. |
 
 **Returns**
 
@@ -13509,23 +13676,6 @@ The number of values and interpretation of the data is sensor dependent. See the
 It is safe to call this function from any thread.
 
 **Since:** This function is available since SDL 3.2.0
-
-**XML member id:** `M:SDL3.SDL.GetGamepadSensorData(System.IntPtr,SDL3.SDL.SensorType,System.Single[]@,System.Int32)`
-
-### `SDL.GetGamepadSensorData`
-
-```csharp
-public static bool GetGamepadSensorData(IntPtr gamepad, SDL.SensorType type, Span<float> data, int numValues);
-```
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `gamepad` | `IntPtr` |  |
-| `type` | `SDL.SensorType` |  |
-| `data` | `Span<float>` |  |
-| `numValues` | `int` |  |
 
 **XML member id:** `M:SDL3.SDL.GetGamepadSensorData(System.IntPtr,SDL3.SDL.SensorType,System.Span{System.Single},System.Int32)`
 
@@ -24628,7 +24778,30 @@ An owner object that holds the created `SDL_IOStream` and keeps the backing buff
 public static UIntPtr IOprintf(IntPtr context, string fmt);
 ```
 
-_XML documentation is not available for this function._
+**SDL declaration**
+
+extern SDL_DECLSPEC size_t SDLCALL SDL_IOprintf(SDL_IOStream *context, SDL_PRINTF_FORMAT_STRING const char *fmt, ...) SDL_PRINTF_VARARG_FUNC(2);
+
+Print to an SDL_IOStream data stream.
+
+This function does formatted printing to the stream.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `context` | `IntPtr` | a pointer to an SDL_IOStream structure. |
+| `fmt` | `string` | a printf() style format string. |
+
+**Returns**
+
+the number of bytes written or 0 on failure; call `SDL.GetError` for more information.
+
+**Thread safety**
+
+Do not use the same SDL_IOStream from two threads at once.
+
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.IOprintf(System.IntPtr,System.String)`
 
@@ -24638,7 +24811,31 @@ _XML documentation is not available for this function._
 public static UIntPtr IOvprintf(IntPtr context, string fmt, string[] ap);
 ```
 
-_XML documentation is not available for this function._
+**SDL declaration**
+
+extern SDL_DECLSPEC size_t SDLCALL SDL_IOvprintf(SDL_IOStream *context, SDL_PRINTF_FORMAT_STRING const char *fmt, va_list ap) SDL_PRINTF_VARARG_FUNCV(2);
+
+Print to an SDL_IOStream data stream.
+
+This function does formatted printing to the stream.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `context` | `IntPtr` | a pointer to an SDL_IOStream structure. |
+| `fmt` | `string` | a printf() style format string. |
+| `ap` | `string[]` | a variable argument list. |
+
+**Returns**
+
+the number of bytes written or 0 on failure; call `SDL.GetError` for more information.
+
+**Thread safety**
+
+Do not use the same SDL_IOStream from two threads at once.
+
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.IOvprintf(System.IntPtr,System.String,System.String[])`
 
@@ -26542,7 +26739,7 @@ Program startup is a surprisingly complex topic. Please see [README/main-functio
 | Name | Type | Description |
 |---|---|---|
 | `argc` | `int` | an ANSI-C style main function's argc. |
-| `argv` | `string[]` | an ANSI-C style main function's argv. |
+| `argv` | `string[]` | an ANSI-C style main function's argv, or `null` when is `0`. |
 
 **Returns**
 
@@ -27558,8 +27755,6 @@ If you don't care about opening a specific audio device, you can (and probably _
 
 One can optionally provide a callback function; if `null`, the app is expected to queue audio data for playback (or unqueue audio data if capturing). Otherwise, the callback will begin to fire once the device is unpaused.
 
-Do not call `SDL.DestroyAudioStream` on `stream` during this callback.
-
 Destroying the returned stream with `SDL.DestroyAudioStream` will also close the audio device associated with this stream.
 
 **Parameters**
@@ -27610,8 +27805,6 @@ The `spec` parameter represents the app's side of the audio stream. That is, for
 If you don't care about opening a specific audio device, you can (and probably _should_), use `SDL.AudioDeviceDefaultPlayback` for playback and `SDL.AudioDeviceDefaultRecording` for recording.
 
 One can optionally provide a callback function; if `null`, the app is expected to queue audio data for playback (or unqueue audio data if capturing). Otherwise, the callback will begin to fire once the device is unpaused.
-
-Do not call `SDL.DestroyAudioStream` on `stream` during this callback.
 
 Destroying the returned stream with `SDL.DestroyAudioStream` will also close the audio device associated with this stream.
 
@@ -28604,6 +28797,33 @@ It is safe to call this function from any thread.
 **Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.PointInRect(System.Nullable{SDL3.SDL.Point}@,System.Nullable{SDL3.SDL.Rect}@)`
+
+### `SDL.PointInRectFloat`
+
+```csharp
+public static bool PointInRectFloat(in SDL.FPoint p, in SDL.FRect r);
+```
+
+Determines whether a non-nullable point resides inside a floating point rectangle.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `p` | `in SDL.FPoint` | the point to test. |
+| `r` | `in SDL.FRect` | the rectangle to test. |
+
+**Returns**
+
+`true` if `p` is contained by `r`, `false` otherwise.
+
+**Thread safety**
+
+It is safe to call this function from any thread.
+
+**Since:** This overload is available since SDL3-CS 3.4.12.4.
+
+**XML member id:** `M:SDL3.SDL.PointInRectFloat(SDL3.SDL.FPoint@,SDL3.SDL.FRect@)`
 
 ### `SDL.PointInRectFloat`
 
@@ -33072,7 +33292,7 @@ This function should only be called on the main thread.
 ### `SDL.RenderTextureAffine`
 
 ```csharp
-public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, in SDL.FRect srcrect, in SDL.FRect origin, in SDL.FRect right, in SDL.FRect down);
+public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, in SDL.FRect srcrect, in SDL.FPoint origin, in SDL.FPoint right, in SDL.FPoint down);
 ```
 
 **SDL declaration**
@@ -33088,9 +33308,9 @@ Copy a portion of the source texture to the current rendering target, with affin
 | `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
 | `texture` | `IntPtr` | the source texture. |
 | `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
-| `origin` | `in SDL.FRect` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| `right` | `in SDL.FRect` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| `down` | `in SDL.FRect` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `origin` | `in SDL.FPoint` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `right` | `in SDL.FPoint` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `down` | `in SDL.FPoint` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33102,12 +33322,12 @@ You may only call this function from the main thread.
 
 **Since:** This function is available since SDL 3.2.0
 
-**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,SDL3.SDL.FRect@,SDL3.SDL.FRect@,SDL3.SDL.FRect@,SDL3.SDL.FRect@)`
+**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,SDL3.SDL.FRect@,SDL3.SDL.FPoint@,SDL3.SDL.FPoint@,SDL3.SDL.FPoint@)`
 
 ### `SDL.RenderTextureAffine`
 
 ```csharp
-public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, in SDL.FRect srcrect, in SDL.FRect origin, in SDL.FRect right, IntPtr down);
+public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, in SDL.FRect srcrect, in SDL.FPoint origin, in SDL.FPoint right, IntPtr down);
 ```
 
 **SDL declaration**
@@ -33123,8 +33343,8 @@ Copy a portion of the source texture to the current rendering target, with affin
 | `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
 | `texture` | `IntPtr` | the source texture. |
 | `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
-| `origin` | `in SDL.FRect` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| `right` | `in SDL.FRect` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `origin` | `in SDL.FPoint` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `right` | `in SDL.FPoint` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
 | `down` | `IntPtr` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
@@ -33137,12 +33357,12 @@ You may only call this function from the main thread.
 
 **Since:** This function is available since SDL 3.2.0
 
-**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,SDL3.SDL.FRect@,SDL3.SDL.FRect@,SDL3.SDL.FRect@,System.IntPtr)`
+**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,SDL3.SDL.FRect@,SDL3.SDL.FPoint@,SDL3.SDL.FPoint@,System.IntPtr)`
 
 ### `SDL.RenderTextureAffine`
 
 ```csharp
-public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, in SDL.FRect srcrect, in SDL.FRect origin, IntPtr right, in SDL.FRect down);
+public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, in SDL.FRect srcrect, in SDL.FPoint origin, IntPtr right, in SDL.FPoint down);
 ```
 
 **SDL declaration**
@@ -33158,9 +33378,9 @@ Copy a portion of the source texture to the current rendering target, with affin
 | `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
 | `texture` | `IntPtr` | the source texture. |
 | `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
-| `origin` | `in SDL.FRect` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `origin` | `in SDL.FPoint` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
 | `right` | `IntPtr` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| `down` | `in SDL.FRect` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `down` | `in SDL.FPoint` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33172,12 +33392,12 @@ You may only call this function from the main thread.
 
 **Since:** This function is available since SDL 3.2.0
 
-**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,SDL3.SDL.FRect@,SDL3.SDL.FRect@,System.IntPtr,SDL3.SDL.FRect@)`
+**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,SDL3.SDL.FRect@,SDL3.SDL.FPoint@,System.IntPtr,SDL3.SDL.FPoint@)`
 
 ### `SDL.RenderTextureAffine`
 
 ```csharp
-public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, in SDL.FRect srcrect, in SDL.FRect origin, IntPtr right, IntPtr down);
+public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, in SDL.FRect srcrect, in SDL.FPoint origin, IntPtr right, IntPtr down);
 ```
 
 **SDL declaration**
@@ -33193,7 +33413,7 @@ Copy a portion of the source texture to the current rendering target, with affin
 | `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
 | `texture` | `IntPtr` | the source texture. |
 | `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
-| `origin` | `in SDL.FRect` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `origin` | `in SDL.FPoint` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
 | `right` | `IntPtr` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
 | `down` | `IntPtr` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
@@ -33207,12 +33427,12 @@ You may only call this function from the main thread.
 
 **Since:** This function is available since SDL 3.2.0
 
-**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,SDL3.SDL.FRect@,SDL3.SDL.FRect@,System.IntPtr,System.IntPtr)`
+**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,SDL3.SDL.FRect@,SDL3.SDL.FPoint@,System.IntPtr,System.IntPtr)`
 
 ### `SDL.RenderTextureAffine`
 
 ```csharp
-public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, in SDL.FRect srcrect, IntPtr origin, in SDL.FRect right, in SDL.FRect down);
+public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, in SDL.FRect srcrect, IntPtr origin, in SDL.FPoint right, in SDL.FPoint down);
 ```
 
 **SDL declaration**
@@ -33229,8 +33449,8 @@ Copy a portion of the source texture to the current rendering target, with affin
 | `texture` | `IntPtr` | the source texture. |
 | `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
 | `origin` | `IntPtr` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| `right` | `in SDL.FRect` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| `down` | `in SDL.FRect` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `right` | `in SDL.FPoint` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `down` | `in SDL.FPoint` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33242,12 +33462,12 @@ You may only call this function from the main thread.
 
 **Since:** This function is available since SDL 3.2.0
 
-**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,SDL3.SDL.FRect@,System.IntPtr,SDL3.SDL.FRect@,SDL3.SDL.FRect@)`
+**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,SDL3.SDL.FRect@,System.IntPtr,SDL3.SDL.FPoint@,SDL3.SDL.FPoint@)`
 
 ### `SDL.RenderTextureAffine`
 
 ```csharp
-public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, in SDL.FRect srcrect, IntPtr origin, in SDL.FRect right, IntPtr down);
+public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, in SDL.FRect srcrect, IntPtr origin, in SDL.FPoint right, IntPtr down);
 ```
 
 **SDL declaration**
@@ -33264,7 +33484,7 @@ Copy a portion of the source texture to the current rendering target, with affin
 | `texture` | `IntPtr` | the source texture. |
 | `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
 | `origin` | `IntPtr` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| `right` | `in SDL.FRect` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `right` | `in SDL.FPoint` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
 | `down` | `IntPtr` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
@@ -33277,12 +33497,12 @@ You may only call this function from the main thread.
 
 **Since:** This function is available since SDL 3.2.0
 
-**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,SDL3.SDL.FRect@,System.IntPtr,SDL3.SDL.FRect@,System.IntPtr)`
+**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,SDL3.SDL.FRect@,System.IntPtr,SDL3.SDL.FPoint@,System.IntPtr)`
 
 ### `SDL.RenderTextureAffine`
 
 ```csharp
-public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, in SDL.FRect srcrect, IntPtr origin, IntPtr right, in SDL.FRect down);
+public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, in SDL.FRect srcrect, IntPtr origin, IntPtr right, in SDL.FPoint down);
 ```
 
 **SDL declaration**
@@ -33300,7 +33520,7 @@ Copy a portion of the source texture to the current rendering target, with affin
 | `srcrect` | `in SDL.FRect` | a pointer to the source rectangle, or `null` for the entire texture. |
 | `origin` | `IntPtr` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
 | `right` | `IntPtr` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| `down` | `in SDL.FRect` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `down` | `in SDL.FPoint` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33312,7 +33532,7 @@ You may only call this function from the main thread.
 
 **Since:** This function is available since SDL 3.2.0
 
-**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,SDL3.SDL.FRect@,System.IntPtr,System.IntPtr,SDL3.SDL.FRect@)`
+**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,SDL3.SDL.FRect@,System.IntPtr,System.IntPtr,SDL3.SDL.FPoint@)`
 
 ### `SDL.RenderTextureAffine`
 
@@ -33352,7 +33572,7 @@ You may only call this function from the main thread.
 ### `SDL.RenderTextureAffine`
 
 ```csharp
-public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, IntPtr srcrect, in SDL.FRect origin, in SDL.FRect right, in SDL.FRect down);
+public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, IntPtr srcrect, in SDL.FPoint origin, in SDL.FPoint right, in SDL.FPoint down);
 ```
 
 **SDL declaration**
@@ -33368,9 +33588,9 @@ Copy a portion of the source texture to the current rendering target, with affin
 | `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
 | `texture` | `IntPtr` | the source texture. |
 | `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
-| `origin` | `in SDL.FRect` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| `right` | `in SDL.FRect` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| `down` | `in SDL.FRect` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `origin` | `in SDL.FPoint` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `right` | `in SDL.FPoint` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `down` | `in SDL.FPoint` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33382,12 +33602,12 @@ You may only call this function from the main thread.
 
 **Since:** This function is available since SDL 3.2.0
 
-**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,System.IntPtr,SDL3.SDL.FRect@,SDL3.SDL.FRect@,SDL3.SDL.FRect@)`
+**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,System.IntPtr,SDL3.SDL.FPoint@,SDL3.SDL.FPoint@,SDL3.SDL.FPoint@)`
 
 ### `SDL.RenderTextureAffine`
 
 ```csharp
-public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, IntPtr srcrect, in SDL.FRect origin, in SDL.FRect right, IntPtr down);
+public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, IntPtr srcrect, in SDL.FPoint origin, in SDL.FPoint right, IntPtr down);
 ```
 
 **SDL declaration**
@@ -33403,8 +33623,8 @@ Copy a portion of the source texture to the current rendering target, with affin
 | `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
 | `texture` | `IntPtr` | the source texture. |
 | `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
-| `origin` | `in SDL.FRect` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| `right` | `in SDL.FRect` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `origin` | `in SDL.FPoint` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `right` | `in SDL.FPoint` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
 | `down` | `IntPtr` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
@@ -33417,12 +33637,12 @@ You may only call this function from the main thread.
 
 **Since:** This function is available since SDL 3.2.0
 
-**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,System.IntPtr,SDL3.SDL.FRect@,SDL3.SDL.FRect@,System.IntPtr)`
+**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,System.IntPtr,SDL3.SDL.FPoint@,SDL3.SDL.FPoint@,System.IntPtr)`
 
 ### `SDL.RenderTextureAffine`
 
 ```csharp
-public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, IntPtr srcrect, in SDL.FRect origin, IntPtr right, in SDL.FRect down);
+public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, IntPtr srcrect, in SDL.FPoint origin, IntPtr right, in SDL.FPoint down);
 ```
 
 **SDL declaration**
@@ -33438,9 +33658,9 @@ Copy a portion of the source texture to the current rendering target, with affin
 | `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
 | `texture` | `IntPtr` | the source texture. |
 | `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
-| `origin` | `in SDL.FRect` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `origin` | `in SDL.FPoint` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
 | `right` | `IntPtr` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| `down` | `in SDL.FRect` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `down` | `in SDL.FPoint` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33452,12 +33672,12 @@ You may only call this function from the main thread.
 
 **Since:** This function is available since SDL 3.2.0
 
-**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,System.IntPtr,SDL3.SDL.FRect@,System.IntPtr,SDL3.SDL.FRect@)`
+**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,System.IntPtr,SDL3.SDL.FPoint@,System.IntPtr,SDL3.SDL.FPoint@)`
 
 ### `SDL.RenderTextureAffine`
 
 ```csharp
-public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, IntPtr srcrect, in SDL.FRect origin, IntPtr right, IntPtr down);
+public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, IntPtr srcrect, in SDL.FPoint origin, IntPtr right, IntPtr down);
 ```
 
 **SDL declaration**
@@ -33473,7 +33693,7 @@ Copy a portion of the source texture to the current rendering target, with affin
 | `renderer` | `IntPtr` | the renderer which should copy parts of a texture. |
 | `texture` | `IntPtr` | the source texture. |
 | `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
-| `origin` | `in SDL.FRect` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
+| `origin` | `in SDL.FPoint` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
 | `right` | `IntPtr` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
 | `down` | `IntPtr` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
@@ -33487,12 +33707,12 @@ You may only call this function from the main thread.
 
 **Since:** This function is available since SDL 3.2.0
 
-**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,System.IntPtr,SDL3.SDL.FRect@,System.IntPtr,System.IntPtr)`
+**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,System.IntPtr,SDL3.SDL.FPoint@,System.IntPtr,System.IntPtr)`
 
 ### `SDL.RenderTextureAffine`
 
 ```csharp
-public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, IntPtr srcrect, IntPtr origin, in SDL.FRect right, in SDL.FRect down);
+public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, IntPtr srcrect, IntPtr origin, in SDL.FPoint right, in SDL.FPoint down);
 ```
 
 **SDL declaration**
@@ -33509,8 +33729,8 @@ Copy a portion of the source texture to the current rendering target, with affin
 | `texture` | `IntPtr` | the source texture. |
 | `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
 | `origin` | `IntPtr` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| `right` | `in SDL.FRect` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| `down` | `in SDL.FRect` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `right` | `in SDL.FPoint` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `down` | `in SDL.FPoint` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33522,12 +33742,12 @@ You may only call this function from the main thread.
 
 **Since:** This function is available since SDL 3.2.0
 
-**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,SDL3.SDL.FRect@,SDL3.SDL.FRect@)`
+**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,SDL3.SDL.FPoint@,SDL3.SDL.FPoint@)`
 
 ### `SDL.RenderTextureAffine`
 
 ```csharp
-public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, IntPtr srcrect, IntPtr origin, in SDL.FRect right, IntPtr down);
+public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, IntPtr srcrect, IntPtr origin, in SDL.FPoint right, IntPtr down);
 ```
 
 **SDL declaration**
@@ -33544,7 +33764,7 @@ Copy a portion of the source texture to the current rendering target, with affin
 | `texture` | `IntPtr` | the source texture. |
 | `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
 | `origin` | `IntPtr` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
-| `right` | `in SDL.FRect` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
+| `right` | `in SDL.FPoint` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
 | `down` | `IntPtr` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
@@ -33557,12 +33777,12 @@ You may only call this function from the main thread.
 
 **Since:** This function is available since SDL 3.2.0
 
-**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,SDL3.SDL.FRect@,System.IntPtr)`
+**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,SDL3.SDL.FPoint@,System.IntPtr)`
 
 ### `SDL.RenderTextureAffine`
 
 ```csharp
-public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, IntPtr srcrect, IntPtr origin, IntPtr right, in SDL.FRect down);
+public static bool RenderTextureAffine(IntPtr renderer, IntPtr texture, IntPtr srcrect, IntPtr origin, IntPtr right, in SDL.FPoint down);
 ```
 
 **SDL declaration**
@@ -33580,7 +33800,7 @@ Copy a portion of the source texture to the current rendering target, with affin
 | `srcrect` | `IntPtr` | a pointer to the source rectangle, or `null` for the entire texture. |
 | `origin` | `IntPtr` | a pointer to a point indicating where the top-left corner of srcrect should be mapped to, or `null` for the rendering target's origin. |
 | `right` | `IntPtr` | a pointer to a point indicating where the top-right corner of srcrect should be mapped to, or `null` for the rendering target's top-right corner. |
-| `down` | `in SDL.FRect` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
+| `down` | `in SDL.FPoint` | a pointer to a point indicating where the bottom-left corner of srcrect should be mapped to, or `null` for the rendering target's bottom-left corner. |
 
 **Returns**
 
@@ -33592,7 +33812,7 @@ You may only call this function from the main thread.
 
 **Since:** This function is available since SDL 3.2.0
 
-**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,SDL3.SDL.FRect@)`
+**XML member id:** `M:SDL3.SDL.RenderTextureAffine(System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,System.IntPtr,SDL3.SDL.FPoint@)`
 
 ### `SDL.RenderTextureAffine`
 
@@ -34952,7 +35172,21 @@ This function can be called on different threads with different surfaces.
 public static SDL.Keycode ScancodeToKeycode(SDL.Scancode scancode);
 ```
 
-_XML documentation is not available for this function._
+**SDL declaration**
+
+#define SDL_SCANCODE_TO_KEYCODE(X) (X | SDLK_SCANCODE_MASK)
+
+Convert a scancode value to the corresponding scancode-masked keycode value.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `scancode` | `SDL.Scancode` | the scancode to convert. |
+
+**Returns**
+
+the keycode value for .
 
 **XML member id:** `M:SDL3.SDL.ScancodeToKeycode(SDL3.SDL.Scancode)`
 
@@ -35838,8 +36072,6 @@ The callback's `additionalAmount` argument is roughly how many bytes of _unconve
 
 The callback is not required to supply exact amounts; it is allowed to supply too much or too little or none at all. The caller will get what's available, up to the amount they requested, regardless of this callback's outcome.
 
-Do not call `SDL.DestroyAudioStream` on `stream` during this callback.
-
 Clearing or flushing an audio stream does not call this callback.
 
 This function obtains the stream's lock, which means any existing callback (get or put) in progress will finish running before setting the new callback.
@@ -36019,8 +36251,6 @@ TThe callback's `additionalAmount` argument is how many bytes of _converted_ dat
 The callback may call `SDL.GetAudioStreamAvailable` to see the total amount currently available to read from the stream, instead of the total provided by the current call.
 
 The callback is not required to obtain all data. It is allowed to read less or none at all. Anything not read now simply remains in the stream for later access.
-
-Do not call `SDL.DestroyAudioStream` on `stream` during this callback.
 
 Clearing or flushing an audio stream does not call this callback.
 
@@ -38239,6 +38469,41 @@ This function should only be called on the main thread.
 ### `SDL.SetRenderViewport`
 
 ```csharp
+public static bool SetRenderViewport(IntPtr renderer, in SDL.Rect rect);
+```
+
+**SDL declaration**
+
+extern SDL_DECLSPEC bool SDLCALL SDL_SetRenderViewport(SDL_Renderer *renderer, const SDL_Rect *rect);
+
+Set the drawing area for rendering on the current target.
+
+Drawing will clip to this area (separately from any clipping done with `SDL.SetRenderClipRect`), and the top left of the area will become coordinate (0, 0) for future drawing commands.
+
+The area's width and height must be >= 0.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `renderer` | `IntPtr` | the rendering context. |
+| `rect` | `in SDL.Rect` | the `SDL.Rect` structure representing the drawing area. |
+
+**Returns**
+
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
+
+**Thread safety**
+
+This function should only be called on the main thread.
+
+**Since:** This function is available since SDL 3.2.0
+
+**XML member id:** `M:SDL3.SDL.SetRenderViewport(System.IntPtr,SDL3.SDL.Rect@)`
+
+### `SDL.SetRenderViewport`
+
+```csharp
 public static bool SetRenderViewport(IntPtr renderer, IntPtr rect);
 ```
 
@@ -38272,41 +38537,6 @@ This function should only be called on the main thread.
 **Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.SetRenderViewport(System.IntPtr,System.IntPtr)`
-
-### `SDL.SetRenderViewport`
-
-```csharp
-public static bool SetRenderViewport(IntPtr renderer, SDL.Rect rect);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_SetRenderViewport(SDL_Renderer *renderer, const SDL_Rect *rect);
-
-Set the drawing area for rendering on the current target.
-
-Drawing will clip to this area (separately from any clipping done with `SDL.SetRenderClipRect`), and the top left of the area will become coordinate (0, 0) for future drawing commands.
-
-The area's width and height must be >= 0.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `renderer` | `IntPtr` | the rendering context. |
-| `rect` | `SDL.Rect` | the `SDL.Rect` structure representing the drawing area, or `null` to set the viewport to the entire target. |
-
-**Returns**
-
-`true` on success or `false` on failure; call `SDL.GetError` for more information.
-
-**Thread safety**
-
-This function should only be called on the main thread.
-
-**Since:** This function is available since SDL 3.2.0
-
-**XML member id:** `M:SDL3.SDL.SetRenderViewport(System.IntPtr,SDL3.SDL.Rect)`
 
 ### `SDL.SetRenderVSync`
 
@@ -44757,8 +44987,6 @@ Do not use the same SDL_IOStream from two threads at once.
 public void Dispose();
 ```
 
-_XML documentation is not available for this function._
-
 **XML member id:** `M:SDL3.SDL.DialogFileFilter.Dispose`
 
 ## `SDL.IOStreamOwner`
@@ -44768,7 +44996,5 @@ _XML documentation is not available for this function._
 ```csharp
 public void Dispose();
 ```
-
-_XML documentation is not available for this function._
 
 **XML member id:** `M:SDL3.SDL.IOStreamOwner.Dispose`

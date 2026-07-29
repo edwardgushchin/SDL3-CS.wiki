@@ -1,11 +1,13 @@
+<!-- sdl3-cs-wiki managed-version="3.4.12.4" source-commit="b17c625832f95b1e723a31dac8cd2f22c6b1d886" generated-at="2026-07-27T11:18:28Z" -->
+
 # SDL_mixer API
 
 [Back to API Reference](API-Reference)
 
 Audio mixer, track, group, and decoder functions.
 
-- Functions: 91
-- Functions with XML docs: 91
+- Functions: 94
+- Functions with XML docs: 94
 
 ## `Mixer`
 
@@ -1777,6 +1779,46 @@ It is safe to call this function from any thread.
 
 **XML member id:** `M:SDL3.Mixer.LoadRawAudioNoCopy(System.IntPtr,System.IntPtr,System.UIntPtr,System.IntPtr@,System.Boolean)`
 
+### `Mixer.LockMixer`
+
+```csharp
+public static void LockMixer(IntPtr mixer);
+```
+
+**SDL declaration**
+
+extern SDL_DECLSPEC void SDLCALL MIX_LockMixer(MIX_Mixer *mixer);
+
+Lock a mixer by obtaining its internal mutex.
+
+While locked, the mixer will not be able to mix more audio or change its internal state in another thread. Those other threads will block until the mixer is unlocked again.
+
+Under the hood, this function calls `SDL.LockMutex`, so all the same rules apply: the lock can be recursive, it must be unlocked the same number of times from the same thread that locked it, etc.
+
+Just about every SDL_mixer API also locks the mixer while doing its work, as does the SDL audio device thread while actual mixing is in progress, so basic use of this library never requires the app to explicitly lock the device to be thread safe. There are two scenarios where this can be useful, however:
+
+- The app has a provided a callback that the mixing thread might call, and there is some app state that needs to be protected against race conditions as changes are made and mixing progresses simultaneously. Any lock can be used for this, but this is a conveniently-available lock.
+- The app wants to make multiple, atomic changes to the mix. For example, to start several tracks at the exact same moment, one would lock the mixer, call `Mixer.PlayTrack` multiple times, and then unlock again; all the tracks will start mixing on the same sample frame.
+Each call to this function must be paired with a call to `Mixer.UnlockMixer` from the same thread. It is safe to lock a mixer multiple times; it remains locked until the final matching unlock call.
+
+Do not lock the mixer for significant amounts of time, or it can cause audio dropouts. Just do simple things quickly and unlock again.
+
+Locking a `null` mixer is a safe no-op.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `mixer` | `IntPtr` | the mixer to lock. May be `null`. |
+
+**Thread safety**
+
+It is safe to call this function from any thread.
+
+**Since:** This function is available since SDL_mixer 3.0.0.
+
+**XML member id:** `M:SDL3.Mixer.LockMixer(System.IntPtr)`
+
 ### `Mixer.MSToFrames`
 
 ```csharp
@@ -2777,6 +2819,42 @@ It is safe to call this function from any thread.
 
 **XML member id:** `M:SDL3.Mixer.SetTrackPlaybackPosition(System.IntPtr,System.Int64)`
 
+### `Mixer.SetTrackRawCallback`
+
+```csharp
+public static bool SetTrackRawCallback(IntPtr track, Mixer.TrackMixCallback cb, IntPtr userdata);
+```
+
+**SDL declaration**
+
+extern SDL_DECLSPEC bool SDLCALL MIX_SetTrackRawCallback(MIX_Track *track, MIX_TrackMixCallback cb, void *userdata);
+
+Set a callback that fires when a MIX_Track has initial decoded audio.
+
+As a track needs to mix more data, it pulls from its input (a MIX_Audio, an SDL_AudioStream, etc). This input might be a compressed file format, like MP3, so a little more data is uncompressed from it.
+
+Once the track has PCM data to start operating on, it can fire a callback before _any_ changes to the raw PCM input have happened. This lets an app view the data before it has gone through transformations such as gain, 3D positioning, fading, etc. It can also change the data in any way it pleases during this callback, and the mixer will continue as if this data came directly from the input.
+
+Each track has its own unique raw callback.
+
+Passing a `null` callback here is legal; it disables this track's callback.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `track` | `IntPtr` | the track to assign this callback to. |
+| `cb` | `Mixer.TrackMixCallback` | the function to call when the track mixes. May be `null`. |
+| `userdata` | `IntPtr` | an opaque pointer provided to the callback for its own personal use. |
+
+**Returns**
+
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
+
+**Since:** This function is available since SDL_mixer 3.0.0.
+
+**XML member id:** `M:SDL3.Mixer.SetTrackRawCallback(System.IntPtr,SDL3.Mixer.TrackMixCallback,System.IntPtr)`
+
 ### `Mixer.SetTrackRawIOStream`
 
 ```csharp
@@ -3175,6 +3253,38 @@ It is safe to call this function from any thread.
 **Since:** This function is available since SDL_mixer 3.0.0.
 
 **XML member id:** `M:SDL3.Mixer.TrackPlaying(System.IntPtr)`
+
+### `Mixer.UnlockMixer`
+
+```csharp
+public static void UnlockMixer(IntPtr mixer);
+```
+
+**SDL declaration**
+
+extern SDL_DECLSPEC void SDLCALL MIX_UnlockMixer(MIX_Mixer *mixer);
+
+Unlock a mixer previously locked by a call to `Mixer.LockMixer`.
+
+While locked, the mixer will not be able to mix more audio or change its internal state another thread. Those other threads will block until the mixer is unlocked again.
+
+Under the hood, this function calls `SDL.UnlockMutex`, so all the same rules apply: the lock can be recursive, it must be unlocked the same number of times from the same thread that locked it, etc.
+
+Unlocking a `null` mixer is a safe no-op.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `mixer` | `IntPtr` | the mixer to unlock. May be `null`. |
+
+**Thread safety**
+
+This call must be paired with a previous `Mixer.LockMixer` call on the same thread.
+
+**Since:** This function is available since SDL_mixer 3.0.0.
+
+**XML member id:** `M:SDL3.Mixer.UnlockMixer(System.IntPtr)`
 
 ### `Mixer.UntagTrack`
 
