@@ -1,4 +1,4 @@
-<!-- sdl3-cs-wiki managed-version="3.4.12.4" source-commit="b17c625832f95b1e723a31dac8cd2f22c6b1d886" generated-at="2026-07-27T11:18:28Z" -->
+<!-- sdl3-cs-wiki managed-version="3.4.14.0" source-commit="f8dd585be714e282ebc59859e0f55c170c81a6a5" generated-at="2026-08-04T19:00:28Z" -->
 
 # SDL_mixer API
 
@@ -508,7 +508,7 @@ extern SDL_DECLSPEC void SDLCALL MIX_DestroyTrack(MIX_Track *track);
 
 Destroy the specified track. If the track is currently playing, it will be stopped immediately, without any fadeout. If there is a callback set through `Mixer.SetTrackStoppedCallback`, it will _not_ be called.
 
-If the mixer is currently mixing in another thread, this will block until it finishes.
+If the mixer is currently mixing in another thread, this will block until it finishes. Destroying a track from the mixer thread itself (during a callback) will cause it to be destroyed as soon as this iteration of the mixer thread is not using it; in this scenario, destroying a track and then making futher changes to it is considered undefined behavior.
 
 Destroying a `null` MIX_Track is a legal no-op.
 

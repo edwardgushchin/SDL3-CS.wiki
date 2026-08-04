@@ -1,4 +1,4 @@
-<!-- sdl3-cs-wiki managed-version="3.4.12.4" source-commit="b17c625832f95b1e723a31dac8cd2f22c6b1d886" generated-at="2026-07-27T11:18:28Z" -->
+<!-- sdl3-cs-wiki managed-version="3.4.14.0" source-commit="f8dd585be714e282ebc59859e0f55c170c81a6a5" generated-at="2026-08-04T19:00:28Z" -->
 
 # SDL core API
 
@@ -6,8 +6,8 @@
 
 Core SDL3 wrapper functions and nested helper surfaces.
 
-- Functions: 1408
-- Functions with XML docs: 1408
+- Functions: 1413
+- Functions with XML docs: 1413
 
 ## `SDL`
 
@@ -34900,6 +34900,30 @@ To repeat the effect over and over indefinitely, set `iterations` to `SDL.HAPTIC
 
 **XML member id:** `M:SDL3.SDL.RunHapticEffect(System.IntPtr,System.Int32,System.UInt32)`
 
+### `SDL.RunMainCallbacks`
+
+```csharp
+public static int RunMainCallbacks<TApp>(string[] args);
+```
+
+Runs a managed SDL application through the SDL main-callback lifecycle.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `args` | `string[]` | The application arguments from a C# `Main(string[])`, excluding the executable path, or `null` for no arguments. |
+
+**Returns**
+
+The platform main return code from `SDL.EnterAppMainCallbacks`.
+
+**Remarks**
+
+Managed callback exceptions are contained before crossing the native boundary. The first exception is rethrown on the calling thread after SDL finishes the callback lifecycle and managed state has been released.
+
+**XML member id:** `M:SDL3.SDL.RunMainCallbacks``1(System.String[])`
+
 ### `SDL.RunOnMainThread`
 
 ```csharp
@@ -44988,6 +45012,79 @@ public void Dispose();
 ```
 
 **XML member id:** `M:SDL3.SDL.DialogFileFilter.Dispose`
+
+## `SDL.IMainCallbacks`1`
+
+### `SDL.IMainCallbacks`1.AppEvent`
+
+```csharp
+public SDL.AppResult AppEvent(ref SDL.Event event);
+```
+
+Handles an SDL event for the managed application.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `event` | `ref SDL.Event` | The event to examine or update. |
+
+**Returns**
+
+`SDL.AppResult.Continue` to keep running, `SDL.AppResult.Success` to finish successfully, or `SDL.AppResult.Failure` to finish with an error.
+
+**XML member id:** `M:SDL3.SDL.IMainCallbacks`1.AppEvent(SDL3.SDL.Event@)`
+
+### `SDL.IMainCallbacks`1.AppInit`
+
+```csharp
+public static SDL.AppResult AppInit(out TSelf appState, string[] args);
+```
+
+Creates and initializes the managed application state.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `appState` | `out TSelf` | The managed application state, or `null` when initialization terminates before state is needed. |
+| `args` | `string[]` | The application arguments, excluding the executable path. |
+
+**Returns**
+
+`SDL.AppResult.Continue` to start the callback loop, `SDL.AppResult.Success` to finish successfully, or `SDL.AppResult.Failure` to finish with an error.
+
+**XML member id:** `M:SDL3.SDL.IMainCallbacks`1.AppInit(`0@,System.String[])`
+
+### `SDL.IMainCallbacks`1.AppIterate`
+
+```csharp
+public SDL.AppResult AppIterate();
+```
+
+Runs one managed application iteration.
+
+**Returns**
+
+`SDL.AppResult.Continue` to keep running, `SDL.AppResult.Success` to finish successfully, or `SDL.AppResult.Failure` to finish with an error.
+
+**XML member id:** `M:SDL3.SDL.IMainCallbacks`1.AppIterate`
+
+### `SDL.IMainCallbacks`1.AppQuit`
+
+```csharp
+public void AppQuit(SDL.AppResult result);
+```
+
+Releases resources owned by the managed application.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `result` | `SDL.AppResult` | The result that terminated the application. |
+
+**XML member id:** `M:SDL3.SDL.IMainCallbacks`1.AppQuit(SDL3.SDL.AppResult)`
 
 ## `SDL.IOStreamOwner`
 
