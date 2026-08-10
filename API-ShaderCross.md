@@ -1,4 +1,4 @@
-<!-- sdl3-cs-wiki managed-version="3.4.14.0" source-commit="d69e32dc5aee158d0217918dab24b743f6a8dfb1" generated-at="2026-08-04T21:46:22Z" -->
+<!-- sdl3-cs-wiki managed-version="3.4.14.1" source-commit="b525db5bf89a46c3416efe21b09431c28cf00b8d" generated-at="2026-08-10T11:03:18Z" -->
 
 # SDL_shadercross API
 
@@ -6,8 +6,8 @@
 
 Shader translation, compilation, and reflection functions.
 
-- Functions: 15
-- Functions with XML docs: 15
+- Functions: 17
+- Functions with XML docs: 17
 
 ## `ShaderCross`
 
@@ -175,6 +175,41 @@ You must SDL_free the returned buffer once you are done with it.
 ### `ShaderCross.CompileGraphicsShaderFromSPIRV`
 
 ```csharp
+public static IntPtr CompileGraphicsShaderFromSPIRV(IntPtr device, IntPtr bytecode, UIntPtr bytecodeSize, string entrypoint, ShaderCross.ShaderStage shaderStage, in ShaderCross.GraphicsShaderResourceInfo resourceInfo, uint infoProps, uint shaderProps);
+```
+
+Compiles a graphics shader from unmanaged SPIR-V bytecode and a scoped managed entrypoint.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `device` | `IntPtr` | the SDL GPU device. |
+| `bytecode` | `IntPtr` | the unmanaged SPIR-V bytecode. |
+| `bytecodeSize` | `UIntPtr` | the length of the SPIR-V bytecode. |
+| `entrypoint` | `string` | the UTF-8 entrypoint name. |
+| `shaderStage` | `ShaderCross.ShaderStage` | the shader stage to compile. |
+| `resourceInfo` | `in ShaderCross.GraphicsShaderResourceInfo` | the read-only resource metadata for the shader. |
+| `infoProps` | `uint` | a properties object filled in with SPIR-V input metadata. |
+| `shaderProps` | `uint` | a properties object filled in with output shader metadata. |
+
+**Returns**
+
+a compiled SDL GPU shader, or `null` on failure.
+
+**Remarks**
+
+The bytecode remains owned by the caller. The UTF-8 entrypoint remains pinned only for the native call, and the read-only resource information is forwarded through a local copy.
+
+**Thread safety**
+
+It is safe to call this function from any thread.
+
+**XML member id:** `M:SDL3.ShaderCross.CompileGraphicsShaderFromSPIRV(System.IntPtr,System.IntPtr,System.UIntPtr,System.String,SDL3.ShaderCross.ShaderStage,SDL3.ShaderCross.GraphicsShaderResourceInfo@,System.UInt32,System.UInt32)`
+
+### `ShaderCross.CompileGraphicsShaderFromSPIRV`
+
+```csharp
 public static IntPtr CompileGraphicsShaderFromSPIRV(IntPtr device, ref ShaderCross.SPIRVInfo info, ref ShaderCross.GraphicsShaderResourceInfo resourceInfo, uint props);
 ```
 
@@ -237,6 +272,39 @@ an SDL_malloc'd buffer containing SPIRV bytecode.
 It is safe to call this function from any thread.
 
 **XML member id:** `M:SDL3.ShaderCross.CompileSPIRVFromHLSL(SDL3.ShaderCross.HLSLInfo@,System.UIntPtr@)`
+
+### `ShaderCross.CompileSPIRVFromHLSL`
+
+```csharp
+public static IntPtr CompileSPIRVFromHLSL(string source, string entrypoint, ShaderCross.ShaderStage shaderStage, out UIntPtr size, string includeDir, uint props);
+```
+
+Compiles managed HLSL source to SPIR-V using scoped UTF-8 input strings.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `source` | `string` | the HLSL source text. |
+| `entrypoint` | `string` | the UTF-8 entrypoint name. |
+| `shaderStage` | `ShaderCross.ShaderStage` | the shader stage to compile. |
+| `size` | `out UIntPtr` | filled in with the returned SPIR-V bytecode size. |
+| `includeDir` | `string` | an optional include directory, or `null`. |
+| `props` | `uint` | a properties object filled in with compiler options. |
+
+**Returns**
+
+an SDL-allocated buffer containing SPIR-V bytecode, or `null` on failure.
+
+**Remarks**
+
+The source, entrypoint, and optional include directory remain pinned only for the native call. The returned SDL-allocated buffer must be released with `SDL.Free`. Use `ShaderCross.CompileSPIRVFromHLSL` for custom defines and other advanced pointer-based scenarios.
+
+**Thread safety**
+
+It is safe to call this function from any thread.
+
+**XML member id:** `M:SDL3.ShaderCross.CompileSPIRVFromHLSL(System.String,System.String,SDL3.ShaderCross.ShaderStage,System.UIntPtr@,System.String,System.UInt32)`
 
 ### `ShaderCross.GetHLSLShaderFormats`
 

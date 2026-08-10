@@ -1,4 +1,4 @@
-<!-- sdl3-cs-wiki managed-version="3.4.14.0" source-commit="d69e32dc5aee158d0217918dab24b743f6a8dfb1" generated-at="2026-08-04T21:46:22Z" -->
+<!-- sdl3-cs-wiki managed-version="3.4.14.1" source-commit="b525db5bf89a46c3416efe21b09431c28cf00b8d" generated-at="2026-08-10T11:03:18Z" -->
 
 # SDL core API
 
@@ -6,8 +6,8 @@
 
 Core SDL3 wrapper functions and nested helper surfaces.
 
-- Functions: 1413
-- Functions with XML docs: 1413
+- Functions: 1418
+- Functions with XML docs: 1418
 
 ## `SDL`
 
@@ -5824,6 +5824,34 @@ a GPU context on success or `null` on failure; call `SDL.GetError` for more info
 ### `SDL.CreateGPUGraphicsPipeline`
 
 ```csharp
+public static IntPtr CreateGPUGraphicsPipeline(IntPtr device, in SDL.GPUGraphicsPipelineCreateInfo createinfo, ReadOnlySpan<SDL.GPUVertexBufferDescription> vertexBuffers, ReadOnlySpan<SDL.GPUVertexAttribute> vertexAttributes, ReadOnlySpan<SDL.GPUColorTargetDescription> colorTargets);
+```
+
+Creates a graphics pipeline from scoped managed vertex-input and color-target descriptions.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `device` | `IntPtr` | a GPU Context. |
+| `createinfo` | `in SDL.GPUGraphicsPipelineCreateInfo` | a template describing the graphics pipeline state. |
+| `vertexBuffers` | `ReadOnlySpan<SDL.GPUVertexBufferDescription>` | the vertex buffer descriptions consumed during creation. |
+| `vertexAttributes` | `ReadOnlySpan<SDL.GPUVertexAttribute>` | the vertex attribute descriptions consumed during creation. |
+| `colorTargets` | `ReadOnlySpan<SDL.GPUColorTargetDescription>` | the color target descriptions consumed during creation. |
+
+**Returns**
+
+a graphics pipeline object on success, or `null` on failure; call `SDL.GetError` for more information.
+
+**Remarks**
+
+The three pointer/count pairs in are replaced in a local copy. The spans remain pinned only for the native call.
+
+**XML member id:** `M:SDL3.SDL.CreateGPUGraphicsPipeline(System.IntPtr,SDL3.SDL.GPUGraphicsPipelineCreateInfo@,System.ReadOnlySpan{SDL3.SDL.GPUVertexBufferDescription},System.ReadOnlySpan{SDL3.SDL.GPUVertexAttribute},System.ReadOnlySpan{SDL3.SDL.GPUColorTargetDescription})`
+
+### `SDL.CreateGPUGraphicsPipeline`
+
+```csharp
 public static IntPtr CreateGPUGraphicsPipeline(IntPtr device, in SDL.GPUGraphicsPipelineCreateInfo createinfo);
 ```
 
@@ -5957,6 +5985,35 @@ a sampler object on success, or `null` on failure; call `SDL.GetError` for more 
 **Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.CreateGPUSampler(System.IntPtr,SDL3.SDL.GPUSamplerCreateInfo@)`
+
+### `SDL.CreateGPUShader`
+
+```csharp
+public static IntPtr CreateGPUShader(IntPtr device, in SDL.GPUShaderCreateInfo createinfo, ReadOnlySpan<byte> code, string entrypoint);
+```
+
+Creates a GPU shader from scoped managed shader code and an entrypoint string.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `device` | `IntPtr` | a GPU Context. |
+| `createinfo` | `in SDL.GPUShaderCreateInfo` | a template describing the shader state. |
+| `code` | `ReadOnlySpan<byte>` | the shader code consumed during creation. |
+| `entrypoint` | `string` | the shader entrypoint encoded as a `null`-terminated UTF-8 string. |
+
+**Returns**
+
+a shader object on success, or `null` on failure; call `SDL.GetError` for more information.
+
+**Remarks**
+
+The `SDL.GPUShaderCreateInfo.Code`, `SDL.GPUShaderCreateInfo.CodeSize`, and entrypoint pointer in are replaced in a local copy.
+
+The shader code and UTF-8 entrypoint remain pinned only for the native call.
+
+**XML member id:** `M:SDL3.SDL.CreateGPUShader(System.IntPtr,SDL3.SDL.GPUShaderCreateInfo@,System.ReadOnlySpan{System.Byte},System.String)`
 
 ### `SDL.CreateGPUShader`
 
@@ -37014,6 +37071,42 @@ This function should be called on the thread that created the renderer.
 
 **XML member id:** `M:SDL3.SDL.SetGPURenderStateFragmentUniforms(System.IntPtr,System.UInt32,System.IntPtr,System.UInt32)`
 
+### `SDL.SetGPURenderStateFragmentUniforms`
+
+```csharp
+public static bool SetGPURenderStateFragmentUniforms(IntPtr state, uint slotIndex, ReadOnlySpan<byte> data);
+```
+
+**SDL declaration**
+
+extern SDL_DECLSPEC bool SDLCALL SDL_SetGPURenderStateFragmentUniforms(SDL_GPURenderState *state, Uint32 slot_index, const void *data, Uint32 length);
+
+Set fragment shader uniform variables in a custom GPU render state.
+
+The data is copied and will be pushed using `SDL.PushGPUFragmentUniformData` during draw call execution.
+
+The byte length is derived from .
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `state` | `IntPtr` | the state to modify. |
+| `slotIndex` | `uint` | the fragment uniform slot to push data to. |
+| `data` | `ReadOnlySpan<byte>` | client data to write. |
+
+**Returns**
+
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
+
+**Thread safety**
+
+This function should be called on the thread that created the renderer.
+
+**Since:** This function is available since SDL 3.4.0
+
+**XML member id:** `M:SDL3.SDL.SetGPURenderStateFragmentUniforms(System.IntPtr,System.UInt32,System.ReadOnlySpan{System.Byte})`
+
 ### `SDL.SetGPUScissor`
 
 ```csharp
@@ -42819,6 +42912,23 @@ This function should only be called on the main thread.
 ### `SDL.UpdateTexture`
 
 ```csharp
+public static bool UpdateTexture(IntPtr texture, in SDL.Rect rect, ReadOnlySpan<byte> pixels, int pitch);
+```
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `texture` | `IntPtr` |  |
+| `rect` | `in SDL.Rect` |  |
+| `pixels` | `ReadOnlySpan<byte>` |  |
+| `pitch` | `int` |  |
+
+**XML member id:** `M:SDL3.SDL.UpdateTexture(System.IntPtr,SDL3.SDL.Rect@,System.ReadOnlySpan{System.Byte},System.Int32)`
+
+### `SDL.UpdateTexture`
+
+```csharp
 public static bool UpdateTexture(IntPtr texture, in SDL.Rect rect, Span<byte> pixels, int pitch);
 ```
 
@@ -42932,6 +43042,23 @@ This function should only be called on the main thread.
 **Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.UpdateTexture(System.IntPtr,System.IntPtr,System.IntPtr,System.Int32)`
+
+### `SDL.UpdateTexture`
+
+```csharp
+public static bool UpdateTexture(IntPtr texture, IntPtr rect, ReadOnlySpan<byte> pixels, int pitch);
+```
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `texture` | `IntPtr` |  |
+| `rect` | `IntPtr` |  |
+| `pixels` | `ReadOnlySpan<byte>` |  |
+| `pitch` | `int` |  |
+
+**XML member id:** `M:SDL3.SDL.UpdateTexture(System.IntPtr,System.IntPtr,System.ReadOnlySpan{System.Byte},System.Int32)`
 
 ### `SDL.UpdateTexture`
 

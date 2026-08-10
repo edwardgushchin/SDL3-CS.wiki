@@ -1,4 +1,4 @@
-<!-- sdl3-cs-wiki managed-version="3.4.14.0" source-commit="d69e32dc5aee158d0217918dab24b743f6a8dfb1" generated-at="2026-08-04T21:46:22Z" -->
+<!-- sdl3-cs-wiki managed-version="3.4.14.1" source-commit="b525db5bf89a46c3416efe21b09431c28cf00b8d" generated-at="2026-08-10T11:03:18Z" -->
 
 # SDL_ttf API
 
@@ -6,8 +6,8 @@
 
 Font loading, text shaping, measurement, and rendering functions.
 
-- Functions: 125
-- Functions with XML docs: 125
+- Functions: 127
+- Functions with XML docs: 127
 
 ## `TTF`
 
@@ -1807,6 +1807,43 @@ This function should be called on the thread that created the font.
 ### `TTF.GetStringSize`
 
 ```csharp
+public static bool GetStringSize(IntPtr font, ReadOnlySpan<byte> utf8, out int w, out int h);
+```
+
+**SDL declaration**
+
+extern SDL_DECLSPEC bool SDLCALL TTF_GetStringSize(TTF_Font *font, const char *text, size_t length, int *w, int *h);
+
+Calculate the dimensions of a rendered string of UTF-8 text.
+
+This will report the width and height, in pixels, of the space that the specified string will take to fully render.
+
+The byte length is derived from . An empty span is passed as a valid NUL-terminated empty string.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `font` | `IntPtr` | the font to query. |
+| `utf8` | `ReadOnlySpan<byte>` | text to calculate, in UTF-8 encoding. |
+| `w` | `out int` | will be filled with width, in pixels, on return. |
+| `h` | `out int` | will be filled with height, in pixels, on return. |
+
+**Returns**
+
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
+
+**Thread safety**
+
+This function should be called on the thread that created the font.
+
+**Since:** This function is available since SDL_ttf 3.0.0.
+
+**XML member id:** `M:SDL3.TTF.GetStringSize(System.IntPtr,System.ReadOnlySpan{System.Byte},System.Int32@,System.Int32@)`
+
+### `TTF.GetStringSize`
+
+```csharp
 public static bool GetStringSize(IntPtr font, string text, UIntPtr length, out int w, out int h);
 ```
 
@@ -2831,6 +2868,48 @@ This function should be called on the thread that created the font.
 **Since:** This function is available since SDL_ttf 3.0.0.
 
 **XML member id:** `M:SDL3.TTF.RenderTextBlended(System.IntPtr,System.IntPtr,System.UIntPtr,SDL3.SDL.Color)`
+
+### `TTF.RenderTextBlended`
+
+```csharp
+public static IntPtr RenderTextBlended(IntPtr font, ReadOnlySpan<byte> utf8, SDL.Color fg);
+```
+
+**SDL declaration**
+
+extern SDL_DECLSPEC SDL_Surface * SDLCALL TTF_RenderText_Blended(TTF_Font *font, const char *text, size_t length, SDL_Color fg);
+
+Render UTF-8 text at high quality to a new ARGB surface.
+
+This function will allocate a new 32-bit, ARGB surface, using alpha blending to dither the font with the given color. This function returns the new surface, or `null` if there was an error.
+
+This will not word-wrap the string; you'll get a surface with a single line of text, as long as the string requires. You can use `TTF.RenderTextBlendedWrapped` instead if you need to wrap the output to multiple lines.
+
+This will not wrap on newline characters.
+
+You can render at other quality levels with `TTF.RenderTextSolid`, `TTF.RenderTextShaded`, and `TTF.RenderTextLCD`.
+
+The byte length is derived from . An empty span is passed as a valid NUL-terminated empty string.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `font` | `IntPtr` | the font to render with. |
+| `utf8` | `ReadOnlySpan<byte>` | text to render, in UTF-8 encoding. |
+| `fg` | `SDL.Color` | the foreground color for the text. |
+
+**Returns**
+
+a new 32-bit, ARGB surface, or `null` if there was an error.
+
+**Thread safety**
+
+This function should be called on the thread that created the font.
+
+**Since:** This function is available since SDL_ttf 3.0.0.
+
+**XML member id:** `M:SDL3.TTF.RenderTextBlended(System.IntPtr,System.ReadOnlySpan{System.Byte},SDL3.SDL.Color)`
 
 ### `TTF.RenderTextBlended`
 
