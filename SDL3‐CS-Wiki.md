@@ -1,12 +1,12 @@
-<!-- sdl3-cs-wiki managed-version="3.4.14.2" source-commit="575cb0634494c34c0cf995f7919fc0f543249bc4" generated-at="2026-09-01T14:53:28Z" -->
+<!-- sdl3-cs-wiki managed-version="3.4.14.2" source-commit="e64befaeaef3e81659a1f2aaa538813529d9d3d3" generated-at="2026-09-01T16:35:28Z" -->
 
 This Wiki contains a generated reference for the public SDL3-CS function API.
 
 - Repository: [https://github.com/edwardgushchin/SDL3-CS](https://github.com/edwardgushchin/SDL3-CS)
 - Wiki: [https://github.com/edwardgushchin/SDL3-CS/wiki](https://github.com/edwardgushchin/SDL3-CS/wiki)
 - Managed version: `3.4.14.2`
-- Source commit: `575cb0634494c34c0cf995f7919fc0f543249bc4`
-- Generated at (UTC): `2026-09-01T14:53:28Z`
+- Source commit: `e64befaeaef3e81659a1f2aaa538813529d9d3d3`
+- Generated at (UTC): `2026-09-01T16:35:28Z`
 
 ## Sections
 
