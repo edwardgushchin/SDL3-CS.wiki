@@ -1,4 +1,4 @@
-<!-- sdl3-cs-wiki managed-version="3.4.14.2" source-commit="e64befaeaef3e81659a1f2aaa538813529d9d3d3" generated-at="2026-09-01T16:35:28Z" -->
+<!-- sdl3-cs-wiki managed-version="3.4.14.2" source-commit="8b606468d955897471d2eb61191d03c364f28779" generated-at="2026-09-01T19:48:56Z" -->
 
 # SDL_image API
 
