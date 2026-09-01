@@ -1,4 +1,4 @@
-<!-- sdl3-cs-wiki managed-version="3.4.14.1" source-commit="b525db5bf89a46c3416efe21b09431c28cf00b8d" generated-at="2026-08-10T11:03:18Z" -->
+<!-- sdl3-cs-wiki managed-version="3.4.14.2" source-commit="19ce875734c2c71eeee8528a8bba9603383b8f7f" generated-at="2026-09-01T12:05:12Z" -->
 
 # SDL_mixer API
 
@@ -6,8 +6,8 @@
 
 Audio mixer, track, group, and decoder functions.
 
-- Functions: 94
-- Functions with XML docs: 94
+- Functions: 95
+- Functions with XML docs: 95
 
 ## `Mixer`
 
@@ -280,12 +280,12 @@ It is safe to call this function from any thread.
 ### `Mixer.CreateSineWaveAudio`
 
 ```csharp
-public static IntPtr CreateSineWaveAudio(IntPtr mixer, int hz, float amplitude);
+public static IntPtr CreateSineWaveAudio(IntPtr mixer, int hz, float amplitude, long ms);
 ```
 
 **SDL declaration**
 
-extern SDL_DECLSPEC MIX_Audio * SDLCALL MIX_CreateSineWaveAudio(MIX_Mixer *mixer, int hz, float amplitude);
+extern SDL_DECLSPEC MIX_Audio * SDLCALL MIX_CreateSineWaveAudio(MIX_Mixer *mixer, int hz, float amplitude, Sint64 ms);
 
 Create a MIX_Audio that generates a sinewave. This is useful just to have _something_ to play, perhaps for testing or debugging purposes.
 
@@ -303,7 +303,8 @@ MIX_Audio objects can be shared between multiple mixers. The `mixer` parameter j
 |---|---|---|
 | `mixer` | `IntPtr` | a mixer this audio is intended to be used with. May be `null`. |
 | `hz` | `int` | the sinewave's frequency in Hz. |
-| `amplitude` | `float` | the maximum number of milliseconds of audio to generate, or less than zero to generate infinite audio. |
+| `amplitude` | `float` | the sinewave's amplitude from 0.0f to 1.0f. |
+| `ms` | `long` | the maximum number of milliseconds of audio to generate, or less than zero to generate infinite audio. |
 
 **Returns**
 
@@ -314,6 +315,28 @@ an audio object that can be used to make sound on a mixer, or `null` on failure;
 It is safe to call this function from any thread.
 
 **Since:** This function is available since SDL_mixer 3.0.0.
+
+**XML member id:** `M:SDL3.Mixer.CreateSineWaveAudio(System.IntPtr,System.Int32,System.Single,System.Int64)`
+
+### `Mixer.CreateSineWaveAudio`
+
+```csharp
+public static IntPtr CreateSineWaveAudio(IntPtr mixer, int hz, float amplitude);
+```
+
+Create infinite sine-wave audio for source compatibility with earlier SDL3-CS releases.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `mixer` | `IntPtr` | a mixer this audio is intended to be used with. May be `null`. |
+| `hz` | `int` | the sinewave's frequency in Hz. |
+| `amplitude` | `float` | the sinewave's amplitude from 0.0f to 1.0f. |
+
+**Returns**
+
+an infinite audio object that can be used to make sound on a mixer, or `null` on failure.
 
 **XML member id:** `M:SDL3.Mixer.CreateSineWaveAudio(System.IntPtr,System.Int32,System.Single)`
 

@@ -1,4 +1,4 @@
-<!-- sdl3-cs-wiki managed-version="3.4.14.1" source-commit="b525db5bf89a46c3416efe21b09431c28cf00b8d" generated-at="2026-08-10T11:03:18Z" -->
+<!-- sdl3-cs-wiki managed-version="3.4.14.2" source-commit="19ce875734c2c71eeee8528a8bba9603383b8f7f" generated-at="2026-09-01T12:05:12Z" -->
 
 # SDL core API
 
@@ -12056,7 +12056,7 @@ This function should only be called on the main thread.
 ### `SDL.GetDisplayForPoint`
 
 ```csharp
-public static uint GetDisplayForPoint(SDL.Point point);
+public static uint GetDisplayForPoint(in SDL.Point point);
 ```
 
 **SDL declaration**
@@ -12069,7 +12069,7 @@ Get the display containing a point.
 
 | Name | Type | Description |
 |---|---|---|
-| `point` | `SDL.Point` | the point to query. |
+| `point` | `in SDL.Point` | the point to query. |
 
 **Returns**
 
@@ -12081,12 +12081,12 @@ This function should only be called on the main thread.
 
 **Since:** This function is available since SDL 3.2.0
 
-**XML member id:** `M:SDL3.SDL.GetDisplayForPoint(SDL3.SDL.Point)`
+**XML member id:** `M:SDL3.SDL.GetDisplayForPoint(SDL3.SDL.Point@)`
 
 ### `SDL.GetDisplayForRect`
 
 ```csharp
-public static uint GetDisplayForRect(SDL.Rect rect);
+public static uint GetDisplayForRect(in SDL.Rect rect);
 ```
 
 **SDL declaration**
@@ -12099,7 +12099,7 @@ Get the display primarily containing a rect.
 
 | Name | Type | Description |
 |---|---|---|
-| `rect` | `SDL.Rect` | the rect to query. |
+| `rect` | `in SDL.Rect` | the rect to query. |
 
 **Returns**
 
@@ -12111,7 +12111,7 @@ This function should only be called on the main thread.
 
 **Since:** This function is available since SDL 3.2.0
 
-**XML member id:** `M:SDL3.SDL.GetDisplayForRect(SDL3.SDL.Rect)`
+**XML member id:** `M:SDL3.SDL.GetDisplayForRect(SDL3.SDL.Rect@)`
 
 ### `SDL.GetDisplayForWindow`
 

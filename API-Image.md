@@ -1,4 +1,4 @@
-<!-- sdl3-cs-wiki managed-version="3.4.14.1" source-commit="b525db5bf89a46c3416efe21b09431c28cf00b8d" generated-at="2026-08-10T11:03:18Z" -->
+<!-- sdl3-cs-wiki managed-version="3.4.14.2" source-commit="19ce875734c2c71eeee8528a8bba9603383b8f7f" generated-at="2026-09-01T12:05:12Z" -->
 
 # SDL_image API
 
@@ -6,8 +6,8 @@
 
 Image loading, saving, animation, and metadata functions.
 
-- Functions: 102
-- Functions with XML docs: 102
+- Functions: 103
+- Functions with XML docs: 103
 
 ## `Image`
 
@@ -358,6 +358,28 @@ Dispose of an `Image.Animation` and free its resources. The provided `anim` poin
 public static bool GetAnimationDecoderFrame(IntPtr decoder, out IntPtr frame, long duration);
 ```
 
+Decode the next animation frame while discarding its duration.
+
+**Parameters**
+
+| Name | Type | Description |
+|---|---|---|
+| `decoder` | `IntPtr` | the animation decoder. |
+| `frame` | `out IntPtr` | a pointer filled in with the surface for the next frame. |
+| `duration` | `long` | an unused compatibility argument. |
+
+**Returns**
+
+`true` on success or `false` on failure and when no more frames are available.
+
+**XML member id:** `M:SDL3.Image.GetAnimationDecoderFrame(System.IntPtr,System.IntPtr@,System.Int64)`
+
+### `Image.GetAnimationDecoderFrame`
+
+```csharp
+public static bool GetAnimationDecoderFrame(IntPtr decoder, out IntPtr frame, out ulong duration);
+```
+
 **SDL declaration**
 
 extern SDL_DECLSPEC bool SDLCALL IMG_GetAnimationDecoderFrame(IMG_AnimationDecoder *decoder, SDL_Surface **frame, Uint64 *duration);
@@ -372,7 +394,7 @@ If the animation decoder has no more frames or an error occurred while decoding 
 |---|---|---|
 | `decoder` | `IntPtr` | the animation decoder. |
 | `frame` | `out IntPtr` | a pointer filled in with the SDL_Surface for the next frame in the animation. |
-| `duration` | `long` | the duration of the frame, usually in milliseconds but can be other units if the `Image.Props.AnimationDecoderCreateTimebaseDenominatorNumber` property is set when creating the decoder. |
+| `duration` | `out ulong` | the duration of the frame, usually in milliseconds but can be other units if the `Image.Props.AnimationDecoderCreateTimebaseDenominatorNumber` property is set when creating the decoder. |
 
 **Returns**
 
@@ -380,7 +402,7 @@ If the animation decoder has no more frames or an error occurred while decoding 
 
 **Since:** This function is available since SDL_image 3.4.0.
 
-**XML member id:** `M:SDL3.Image.GetAnimationDecoderFrame(System.IntPtr,System.IntPtr@,System.Int64)`
+**XML member id:** `M:SDL3.Image.GetAnimationDecoderFrame(System.IntPtr,System.IntPtr@,System.UInt64@)`
 
 ### `Image.GetAnimationDecoderProperties`
 
