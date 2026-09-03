@@ -1,4 +1,4 @@
-<!-- sdl3-cs-wiki managed-version="3.4.14.2" source-commit="6554aeafc22c804d54ef1c2ebd9544d4d7977933" generated-at="2026-09-02T00:14:50Z" -->
+<!-- sdl3-cs-wiki managed-version="3.4.16.0" source-commit="c1d1cb0da632cb51799da6989f6e48c52f2a539e" generated-at="2026-09-03T11:09:50Z" -->
 
 # SDL core API
 
@@ -6580,7 +6580,7 @@ extern SDL_DECLSPEC SDL_Renderer * SDLCALL SDL_CreateSoftwareRenderer(SDL_Surfac
 
 Create a 2D software rendering context for a surface.
 
-Two other API which can be used to create SDL_Renderer: `SDL.CreateRenderer` and `SDL.CreateWindowAndRenderer`. These can _also_ create a software renderer, but they are intended to be used with an SDL_Window as the final destination and not an `SDL.Surface`.
+Two other APIs which can be used to create SDL_Renderer: `SDL.CreateRenderer` and `SDL.CreateWindowAndRenderer`. These can _also_ create a software renderer, but they are intended to be used with an SDL_Window as the final destination and not an `SDL.Surface`.
 
 **Parameters**
 
@@ -38340,7 +38340,9 @@ public static bool SetRenderDrawBlendMode(IntPtr renderer, SDL.BlendMode blendMo
 
 extern SDL_DECLSPEC bool SDLCALL SDL_SetRenderDrawBlendMode(SDL_Renderer *renderer, SDL_BlendMode blendMode);
 
-Set the blend mode used for drawing operations (Fill and Line).
+Set the blend mode used for drawing operations.
+
+This blend mode is used for any drawing that doesn't involve textures.
 
 If the blend mode is not supported, the closest supported mode is chosen.
 
@@ -39220,6 +39222,8 @@ public static bool SetTextureBlendMode(IntPtr texture, SDL.BlendMode blendMode);
 extern SDL_DECLSPEC bool SDLCALL SDL_SetTextureBlendMode(SDL_Texture *texture, SDL_BlendMode blendMode);
 
 Set the blend mode for a texture, used by `SDL.RenderTexture`.
+
+This blend mode is used for any drawing that involves this texture.
 
 If the blend mode is not supported, the closest supported mode is chosen and this function returns `false`.
 
