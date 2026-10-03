@@ -1,4 +1,4 @@
-<!-- sdl3-cs-wiki managed-version="3.4.16.2" source-commit="7dbf32ff44ac611925df38c43897eef5f9c17c86" generated-at="2026-09-30T15:11:51Z" -->
+<!-- sdl3-cs-wiki managed-version="3.4.18.0" source-commit="8b89846448328879a15a4da7bd433a05001fa008" generated-at="2026-10-03T11:25:18Z" -->
 
 # SDL core API
 
@@ -1648,6 +1648,8 @@ Binds texture-sampler pairs for use on the compute shader.
 
 The textures must have been created with `SDL.GPUTextureUsageFlags.Sampler`.
 
+The textures being bound must have a matching type declared in the shader (2D, 3D, etc.). Multisample textures are not allowed.
+
 Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUComputePipeline`.
 
 **Parameters**
@@ -1693,6 +1695,8 @@ extern SDL_DECLSPEC void SDLCALL SDL_BindGPUComputeSamplers(SDL_GPUComputePass *
 Binds texture-sampler pairs for use on the compute shader.
 
 The textures must have been created with `SDL.GPUTextureUsageFlags.Sampler`.
+
+The textures being bound must have a matching type declared in the shader (2D, 3D, etc.). Multisample textures are not allowed.
 
 Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUComputePipeline`.
 
@@ -1798,6 +1802,8 @@ Binds storage textures as readonly for use on the compute pipeline.
 
 These textures must have been created with `SDL.GPUTextureUsageFlags.ComputeStorageRead`.
 
+The textures being bound must have a matching type declared in the shader (2D, 3D, 2DMS, etc.)
+
 Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUComputePipeline`.
 
 **Parameters**
@@ -1826,6 +1832,8 @@ extern SDL_DECLSPEC void SDLCALL SDL_BindGPUComputeStorageTextures(SDL_GPUComput
 Binds storage textures as readonly for use on the compute pipeline.
 
 These textures must have been created with `SDL.GPUTextureUsageFlags.ComputeStorageRead`.
+
+The textures being bound must have a matching type declared in the shader (2D, 3D, 2DMS, etc.)
 
 Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUComputePipeline`.
 
@@ -1873,6 +1881,8 @@ Binds texture-sampler pairs for use on the fragment shader.
 
 The textures must have been created with `SDL.GPUTextureUsageFlags.Sampler`.
 
+The textures being bound must have a matching type declared in the shader (2D, 3D, etc.). Multisample textures are not allowed.
+
 Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUShader`.
 
 **Parameters**
@@ -1918,6 +1928,8 @@ extern SDL_DECLSPEC void SDLCALL SDL_BindGPUFragmentSamplers(SDL_GPURenderPass *
 Binds texture-sampler pairs for use on the fragment shader.
 
 The textures must have been created with `SDL.GPUTextureUsageFlags.Sampler`.
+
+The textures being bound must have a matching type declared in the shader (2D, 3D, etc.). Multisample textures are not allowed.
 
 Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUShader`.
 
@@ -2023,6 +2035,8 @@ Binds storage textures for use on the fragment shader.
 
 These textures must have been created with `SDL.GPUTextureUsageFlags.GraphicsStorageRead`.
 
+The textures being bound must have a matching type declared in the shader (2D, 3D, 2DMS, etc.)
+
 Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUShader`.
 
 **Parameters**
@@ -2051,6 +2065,8 @@ extern SDL_DECLSPEC void SDLCALL SDL_BindGPUFragmentStorageTextures(SDL_GPURende
 Binds storage textures for use on the fragment shader.
 
 These textures must have been created with `SDL.GPUTextureUsageFlags.GraphicsStorageRead`.
+
+The textures being bound must have a matching type declared in the shader (2D, 3D, 2DMS, etc.)
 
 Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUShader`.
 
@@ -2214,6 +2230,8 @@ Binds texture-sampler pairs for use on the vertex shader.
 
 The textures must have been created with `SDL.GPUTextureUsageFlags.Sampler`.
 
+The textures being bound must have a matching type declared in the shader (2D, 3D, etc.). Multisample textures are not allowed.
+
 Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUShader`.
 
 **Parameters**
@@ -2259,6 +2277,8 @@ extern SDL_DECLSPEC void SDLCALL SDL_BindGPUVertexSamplers(SDL_GPURenderPass *re
 Binds texture-sampler pairs for use on the vertex shader.
 
 The textures must have been created with `SDL.GPUTextureUsageFlags.Sampler`.
+
+The textures being bound must have a matching type declared in the shader (2D, 3D, etc.). Multisample textures are not allowed.
 
 Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUShader`.
 
@@ -2334,6 +2354,8 @@ extern SDL_DECLSPEC void SDLCALL SDL_BindGPUVertexStorageTextures(SDL_GPURenderP
 Binds storage textures for use on the vertex shader.
 
 These textures must have been created with `SDL.GPUTextureUsageFlags.GraphicsStorageRead`.
+
+The textures being bound must have a matching type declared in the shader (2D, 3D, 2DMS, etc.)
 
 Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUShader`.
 
@@ -35733,8 +35755,7 @@ Once set, this metadata can be read using `SDL.GetAppMetadataProperty`.
 
 These are the supported properties:
 
-- `SDL.Props.AppMetadataNameString``: The human-readable name of the application, like `"My Game 2: Bad Guy's Revenge!"`. This will show up anywhere the OS shows the name of the application separately from window titles, such as volume control applets, etc. This defaults to `"SDL
-Application"`.
+- `SDL.Props.AppMetadataNameString``: The human-readable name of the application, like `"My Game 2: Bad Guy's Revenge!"`. This will show up anywhere the OS shows the name of the application separately from window titles, such as volume control applets, etc. If not provided by the app, SDL will attempt to pick a reasonable default (the app's binary's name if the platform can provide it, or `"SDL Application"` if all else fails).
 - `SDL.Props.AppMetadataVersionString`: The version of the app that is running; there are no rules on format, so `"1.0.3beta2"` and `"April 22nd,
 2024"` and a git hash are all valid options. This has no default.
 - `SDL.Props.AppMetadataIdentifierString`: A unique string that identifies this app. This must be in reverse-domain format, like `"com.example.mygame2"`. This string is used by desktop compositors to identify and group windows together, as well as match applications with associated desktop settings and icons. If you plan to package your application in a container such as Flatpak, the app ID should match the name of your Flatpak container as well. This has no default.

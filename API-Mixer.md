@@ -1,4 +1,4 @@
-<!-- sdl3-cs-wiki managed-version="3.4.16.2" source-commit="7dbf32ff44ac611925df38c43897eef5f9c17c86" generated-at="2026-09-30T15:11:51Z" -->
+<!-- sdl3-cs-wiki managed-version="3.4.18.0" source-commit="8b89846448328879a15a4da7bd433a05001fa008" generated-at="2026-10-03T11:25:18Z" -->
 
 # SDL_mixer API
 
