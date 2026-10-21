@@ -1,4 +1,4 @@
-<!-- sdl3-cs-wiki managed-version="3.4.18.0" source-commit="8b89846448328879a15a4da7bd433a05001fa008" generated-at="2026-10-03T11:25:18Z" -->
+<!-- sdl3-cs-wiki managed-version="3.4.18.1" source-commit="3a0a67a847a6e85cedcd36165f04cc381484c04a" generated-at="2026-10-21T05:01:55Z" -->
 
 # SDL_shadercross API
 
