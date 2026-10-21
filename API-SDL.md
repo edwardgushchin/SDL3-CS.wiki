@@ -1,4 +1,4 @@
-<!-- sdl3-cs-wiki managed-version="3.4.18.1" source-commit="3a0a67a847a6e85cedcd36165f04cc381484c04a" generated-at="2026-10-21T05:01:55Z" -->
+<!-- sdl3-cs-wiki managed-version="3.4.18.0" source-commit="8b89846448328879a15a4da7bd433a05001fa008" generated-at="2026-10-03T11:25:18Z" -->
 
 # SDL core API
 
@@ -6,8 +6,8 @@
 
 Core SDL3 wrapper functions and nested helper surfaces.
 
-- Functions: 1462
-- Functions with XML docs: 1462
+- Functions: 1418
+- Functions with XML docs: 1418
 
 ## `SDL`
 
@@ -92,7 +92,7 @@ public static bool AcquireGPUSwapchainTexture(IntPtr commandBuffer, IntPtr windo
 
 **SDL declaration**
 
-extern SDL_DECLSPEC bool SDLCALL SDL_AcquireGPUSwapchainTexture( SDL_GPUCommandBuffer *command_buffer, SDL_Window *window, SDL_GPUTexture **swapchain_texture, Uint32 *swapchain_texture_width, Uint32 *swapchain_texture_height);
+extern SDL_DECLSPEC bool SDLCALL SDL_AcquireGPUSwapchainTexture(SDL_GPUCommandBuffer *command_buffer, SDL_Window *window, SDL_GPUTexture **swapchain_texture, Uint32 *swapchain_texture_width, Uint32 *swapchain_texture_height);
 
 Acquire a texture to use in presentation.
 
@@ -102,7 +102,7 @@ If too many frames are in flight, this function will fill the swapchain texture 
 
 In VSYNC present mode (which is the default) this function may block on vblank.
 
-If you use this function, it is possible to create a situation where many command buffers are allocated while the rendering context waits for the GPU to catch up, which will cause memory usage to grow. You should use `SDL.WaitAndAcquireGPUSwapchainTexture`() unless you know what you are doing with timing.
+If you use this function, it is possible to create a situation where many command buffers are allocated while the rendering context waits for the GPU to catch up, which will cause memory usage to grow. You should use `SDL.WaitAndAcquireGPUSwapchainTexture` unless you know what you are doing with timing.
 
 The swapchain texture is managed by the implementation and must not be freed by the user. You MUST NOT call this function from any thread other than the one that created the window.
 
@@ -118,13 +118,13 @@ The swapchain texture is managed by the implementation and must not be freed by 
 
 **Returns**
 
-`true` on success, `false` on error; call `SDL.GetError`() for more information.
+`true` on success, `false` on error; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called from the thread that created the window.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.AcquireGPUSwapchainTexture(System.IntPtr,System.IntPtr,System.IntPtr@,System.UInt32@,System.UInt32@)`
 
@@ -583,43 +583,6 @@ It is safe to call this function from any thread.
 **Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.AlignedAlloc(System.UIntPtr,System.UIntPtr)`
-
-### `SDL.AlignedAllocZero`
-
-```csharp
-public static IntPtr AlignedAllocZero(UIntPtr alignment, UIntPtr size);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC SDL_MALLOC void * SDLCALL SDL_aligned_alloc_zero(size_t alignment, size_t size);
-
-Allocate zero-initialized memory aligned to a specific alignment.
-
-The memory returned by this function must be freed with `SDL.AlignedFree`(), _not_ `SDL.Free`().
-
-If `alignment` is less than the size of `void *`, it will be increased to match that.
-
-The returned memory address will be a multiple of the alignment value, and the size of the memory allocated will be a multiple of the alignment value.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `alignment` | `UIntPtr` | the alignment of the memory. |
-| `size` | `UIntPtr` | the size to allocate. |
-
-**Returns**
-
-a pointer to the aligned memory, or `null` if allocation failed.
-
-**Thread safety**
-
-It is safe to call this function from any thread.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.AlignedAllocZero(System.UIntPtr,System.UIntPtr)`
 
 ### `SDL.AlignedFree`
 
@@ -1679,15 +1642,15 @@ public static void BindGPUComputeSamplers(IntPtr computePass, uint firstSlot, In
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void SDLCALL SDL_BindGPUComputeSamplers( SDL_GPUComputePass *compute_pass, Uint32 first_slot, const SDL_GPUTextureSamplerBinding *texture_sampler_bindings, Uint32 num_bindings);
+extern SDL_DECLSPEC void SDLCALL SDL_BindGPUComputeSamplers(SDL_GPUComputePass *compute_pass, Uint32 first_slot, const SDL_GPUTextureSamplerBinding *texture_sampler_bindings, Uint32 num_bindings);
 
 Binds texture-sampler pairs for use on the compute shader.
 
-The textures must have been created with `SDL_GPU_TEXTUREUSAGE_SAMPLER`.
+The textures must have been created with `SDL.GPUTextureUsageFlags.Sampler`.
 
 The textures being bound must have a matching type declared in the shader (2D, 3D, etc.). Multisample textures are not allowed.
 
-Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUComputePipeline`().
+Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUComputePipeline`.
 
 **Parameters**
 
@@ -1698,7 +1661,7 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 | `textureSamplerBindings` | `IntPtr` | an array of texture-sampler binding structs. |
 | `numBindings` | `uint` | the number of texture-sampler bindings to bind from the array. |
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.BindGPUComputeSamplers(System.IntPtr,System.UInt32,System.IntPtr,System.UInt32)`
 
@@ -1727,15 +1690,15 @@ public static void BindGPUComputeSamplers(IntPtr computePass, uint firstSlot, SD
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void SDLCALL SDL_BindGPUComputeSamplers( SDL_GPUComputePass *compute_pass, Uint32 first_slot, const SDL_GPUTextureSamplerBinding *texture_sampler_bindings, Uint32 num_bindings);
+extern SDL_DECLSPEC void SDLCALL SDL_BindGPUComputeSamplers(SDL_GPUComputePass *compute_pass, Uint32 first_slot, const SDL_GPUTextureSamplerBinding *texture_sampler_bindings, Uint32 num_bindings);
 
 Binds texture-sampler pairs for use on the compute shader.
 
-The textures must have been created with `SDL_GPU_TEXTUREUSAGE_SAMPLER`.
+The textures must have been created with `SDL.GPUTextureUsageFlags.Sampler`.
 
 The textures being bound must have a matching type declared in the shader (2D, 3D, etc.). Multisample textures are not allowed.
 
-Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUComputePipeline`().
+Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUComputePipeline`.
 
 **Parameters**
 
@@ -1746,7 +1709,7 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 | `textureSamplerBindings` | `SDL.GPUTextureSamplerBinding[]` | an array of texture-sampler binding structs. |
 | `numBindings` | `uint` | the number of texture-sampler bindings to bind from the array. |
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.BindGPUComputeSamplers(System.IntPtr,System.UInt32,SDL3.SDL.GPUTextureSamplerBinding[],System.UInt32)`
 
@@ -1833,15 +1796,15 @@ public static void BindGPUComputeStorageTextures(IntPtr computePass, uint firstS
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void SDLCALL SDL_BindGPUComputeStorageTextures( SDL_GPUComputePass *compute_pass, Uint32 first_slot, SDL_GPUTexture *const *storage_textures, Uint32 num_bindings);
+extern SDL_DECLSPEC void SDLCALL SDL_BindGPUComputeStorageTextures(SDL_GPUComputePass *compute_pass, Uint32 first_slot, SDL_GPUTexture *const *storage_textures, Uint32 num_bindings);
 
 Binds storage textures as readonly for use on the compute pipeline.
 
-These textures must have been created with `SDL_GPU_TEXTUREUSAGE_COMPUTE_STORAGE_READ`.
+These textures must have been created with `SDL.GPUTextureUsageFlags.ComputeStorageRead`.
 
 The textures being bound must have a matching type declared in the shader (2D, 3D, 2DMS, etc.)
 
-Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUComputePipeline`().
+Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUComputePipeline`.
 
 **Parameters**
 
@@ -1852,7 +1815,7 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 | `storageTextures` | `IntPtr` | an array of storage textures. |
 | `numBindings` | `uint` | the number of storage textures to bind from the array. |
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.BindGPUComputeStorageTextures(System.IntPtr,System.UInt32,System.IntPtr,System.UInt32)`
 
@@ -1864,15 +1827,15 @@ public static void BindGPUComputeStorageTextures(IntPtr computePass, uint firstS
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void SDLCALL SDL_BindGPUComputeStorageTextures( SDL_GPUComputePass *compute_pass, Uint32 first_slot, SDL_GPUTexture *const *storage_textures, Uint32 num_bindings);
+extern SDL_DECLSPEC void SDLCALL SDL_BindGPUComputeStorageTextures(SDL_GPUComputePass *compute_pass, Uint32 first_slot, SDL_GPUTexture *const *storage_textures, Uint32 num_bindings);
 
 Binds storage textures as readonly for use on the compute pipeline.
 
-These textures must have been created with `SDL_GPU_TEXTUREUSAGE_COMPUTE_STORAGE_READ`.
+These textures must have been created with `SDL.GPUTextureUsageFlags.ComputeStorageRead`.
 
 The textures being bound must have a matching type declared in the shader (2D, 3D, 2DMS, etc.)
 
-Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUComputePipeline`().
+Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUComputePipeline`.
 
 **Parameters**
 
@@ -1883,7 +1846,7 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 | `storageTextures` | `IntPtr[]` | an array of storage textures. |
 | `numBindings` | `uint` | the number of storage textures to bind from the array. |
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.BindGPUComputeStorageTextures(System.IntPtr,System.UInt32,System.IntPtr[],System.UInt32)`
 
@@ -1912,15 +1875,15 @@ public static void BindGPUFragmentSamplers(IntPtr renderPass, uint firstSlot, In
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void SDLCALL SDL_BindGPUFragmentSamplers( SDL_GPURenderPass *render_pass, Uint32 first_slot, const SDL_GPUTextureSamplerBinding *texture_sampler_bindings, Uint32 num_bindings);
+extern SDL_DECLSPEC void SDLCALL SDL_BindGPUFragmentSamplers(SDL_GPURenderPass *render_pass, Uint32 first_slot, const SDL_GPUTextureSamplerBinding *texture_sampler_bindings, Uint32 num_bindings);
 
 Binds texture-sampler pairs for use on the fragment shader.
 
-The textures must have been created with `SDL_GPU_TEXTUREUSAGE_SAMPLER`.
+The textures must have been created with `SDL.GPUTextureUsageFlags.Sampler`.
 
 The textures being bound must have a matching type declared in the shader (2D, 3D, etc.). Multisample textures are not allowed.
 
-Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUShader`().
+Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUShader`.
 
 **Parameters**
 
@@ -1931,7 +1894,7 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 | `textureSamplerBindings` | `IntPtr` | an array of texture-sampler binding structs. |
 | `numBindings` | `uint` | the number of texture-sampler pairs to bind from the array. |
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.BindGPUFragmentSamplers(System.IntPtr,System.UInt32,System.IntPtr,System.UInt32)`
 
@@ -1960,15 +1923,15 @@ public static void BindGPUFragmentSamplers(IntPtr renderPass, uint firstSlot, SD
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void SDLCALL SDL_BindGPUFragmentSamplers( SDL_GPURenderPass *render_pass, Uint32 first_slot, const SDL_GPUTextureSamplerBinding *texture_sampler_bindings, Uint32 num_bindings);
+extern SDL_DECLSPEC void SDLCALL SDL_BindGPUFragmentSamplers(SDL_GPURenderPass *render_pass, Uint32 first_slot, const SDL_GPUTextureSamplerBinding *texture_sampler_bindings, Uint32 num_bindings);
 
 Binds texture-sampler pairs for use on the fragment shader.
 
-The textures must have been created with `SDL_GPU_TEXTUREUSAGE_SAMPLER`.
+The textures must have been created with `SDL.GPUTextureUsageFlags.Sampler`.
 
 The textures being bound must have a matching type declared in the shader (2D, 3D, etc.). Multisample textures are not allowed.
 
-Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUShader`().
+Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUShader`.
 
 **Parameters**
 
@@ -1979,7 +1942,7 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 | `textureSamplerBindings` | `SDL.GPUTextureSamplerBinding[]` | an array of texture-sampler binding structs. |
 | `numBindings` | `uint` | the number of texture-sampler pairs to bind from the array. |
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.BindGPUFragmentSamplers(System.IntPtr,System.UInt32,SDL3.SDL.GPUTextureSamplerBinding[],System.UInt32)`
 
@@ -2066,15 +2029,15 @@ public static void BindGPUFragmentStorageTextures(IntPtr renderPass, uint firstS
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void SDLCALL SDL_BindGPUFragmentStorageTextures( SDL_GPURenderPass *render_pass, Uint32 first_slot, SDL_GPUTexture *const *storage_textures, Uint32 num_bindings);
+extern SDL_DECLSPEC void SDLCALL SDL_BindGPUFragmentStorageTextures(SDL_GPURenderPass *render_pass, Uint32 first_slot, SDL_GPUTexture *const *storage_textures, Uint32 num_bindings);
 
 Binds storage textures for use on the fragment shader.
 
-These textures must have been created with `SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_READ`.
+These textures must have been created with `SDL.GPUTextureUsageFlags.GraphicsStorageRead`.
 
 The textures being bound must have a matching type declared in the shader (2D, 3D, 2DMS, etc.)
 
-Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUShader`().
+Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUShader`.
 
 **Parameters**
 
@@ -2085,7 +2048,7 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 | `storageTextures` | `IntPtr` | an array of storage textures. |
 | `numBindings` | `uint` | the number of storage textures to bind from the array. |
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.BindGPUFragmentStorageTextures(System.IntPtr,System.UInt32,System.IntPtr,System.UInt32)`
 
@@ -2097,15 +2060,15 @@ public static void BindGPUFragmentStorageTextures(IntPtr renderPass, uint firstS
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void SDLCALL SDL_BindGPUFragmentStorageTextures( SDL_GPURenderPass *render_pass, Uint32 first_slot, SDL_GPUTexture *const *storage_textures, Uint32 num_bindings);
+extern SDL_DECLSPEC void SDLCALL SDL_BindGPUFragmentStorageTextures(SDL_GPURenderPass *render_pass, Uint32 first_slot, SDL_GPUTexture *const *storage_textures, Uint32 num_bindings);
 
 Binds storage textures for use on the fragment shader.
 
-These textures must have been created with `SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_READ`.
+These textures must have been created with `SDL.GPUTextureUsageFlags.GraphicsStorageRead`.
 
 The textures being bound must have a matching type declared in the shader (2D, 3D, 2DMS, etc.)
 
-Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUShader`().
+Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUShader`.
 
 **Parameters**
 
@@ -2116,7 +2079,7 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 | `storageTextures` | `IntPtr[]` | an array of storage textures. |
 | `numBindings` | `uint` | the number of storage textures to bind from the array. |
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.BindGPUFragmentStorageTextures(System.IntPtr,System.UInt32,System.IntPtr[],System.UInt32)`
 
@@ -2261,15 +2224,15 @@ public static void BindGPUVertexSamplers(IntPtr renderPass, uint firstSlot, IntP
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void SDLCALL SDL_BindGPUVertexSamplers( SDL_GPURenderPass *render_pass, Uint32 first_slot, const SDL_GPUTextureSamplerBinding *texture_sampler_bindings, Uint32 num_bindings);
+extern SDL_DECLSPEC void SDLCALL SDL_BindGPUVertexSamplers(SDL_GPURenderPass *render_pass, Uint32 first_slot, const SDL_GPUTextureSamplerBinding *texture_sampler_bindings, Uint32 num_bindings);
 
 Binds texture-sampler pairs for use on the vertex shader.
 
-The textures must have been created with `SDL_GPU_TEXTUREUSAGE_SAMPLER`.
+The textures must have been created with `SDL.GPUTextureUsageFlags.Sampler`.
 
 The textures being bound must have a matching type declared in the shader (2D, 3D, etc.). Multisample textures are not allowed.
 
-Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUShader`().
+Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUShader`.
 
 **Parameters**
 
@@ -2277,10 +2240,10 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 |---|---|---|
 | `renderPass` | `IntPtr` | a render pass handle. |
 | `firstSlot` | `uint` | the vertex sampler slot to begin binding from. |
-| `textureSamplerBindings` | `IntPtr` | an array of texture-sampler binding structs. |
+| `textureSamplerBindings` | `IntPtr` | a pointer an array of texture-sampler binding structs. |
 | `numBindings` | `uint` | the number of texture-sampler pairs to bind from the array. |
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.BindGPUVertexSamplers(System.IntPtr,System.UInt32,System.IntPtr,System.UInt32)`
 
@@ -2309,15 +2272,15 @@ public static void BindGPUVertexSamplers(IntPtr renderPass, uint firstSlot, SDL.
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void SDLCALL SDL_BindGPUVertexSamplers( SDL_GPURenderPass *render_pass, Uint32 first_slot, const SDL_GPUTextureSamplerBinding *texture_sampler_bindings, Uint32 num_bindings);
+extern SDL_DECLSPEC void SDLCALL SDL_BindGPUVertexSamplers(SDL_GPURenderPass *render_pass, Uint32 first_slot, const SDL_GPUTextureSamplerBinding *texture_sampler_bindings, Uint32 num_bindings);
 
 Binds texture-sampler pairs for use on the vertex shader.
 
-The textures must have been created with `SDL_GPU_TEXTUREUSAGE_SAMPLER`.
+The textures must have been created with `SDL.GPUTextureUsageFlags.Sampler`.
 
 The textures being bound must have a matching type declared in the shader (2D, 3D, etc.). Multisample textures are not allowed.
 
-Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUShader`().
+Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUShader`.
 
 **Parameters**
 
@@ -2328,7 +2291,7 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 | `textureSamplerBindings` | `SDL.GPUTextureSamplerBinding[]` | an array of texture-sampler binding structs. |
 | `numBindings` | `uint` | the number of texture-sampler pairs to bind from the array. |
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.BindGPUVertexSamplers(System.IntPtr,System.UInt32,SDL3.SDL.GPUTextureSamplerBinding[],System.UInt32)`
 
@@ -2386,15 +2349,15 @@ public static void BindGPUVertexStorageTextures(IntPtr renderPass, uint firstSlo
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void SDLCALL SDL_BindGPUVertexStorageTextures( SDL_GPURenderPass *render_pass, Uint32 first_slot, SDL_GPUTexture *const *storage_textures, Uint32 num_bindings);
+extern SDL_DECLSPEC void SDLCALL SDL_BindGPUVertexStorageTextures(SDL_GPURenderPass *render_pass, Uint32 first_slot, SDL_GPUTexture *const *storage_textures, Uint32 num_bindings);
 
 Binds storage textures for use on the vertex shader.
 
-These textures must have been created with `SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_READ`.
+These textures must have been created with `SDL.GPUTextureUsageFlags.GraphicsStorageRead`.
 
 The textures being bound must have a matching type declared in the shader (2D, 3D, 2DMS, etc.)
 
-Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUShader`().
+Be sure your shader is set up according to the requirements documented in `SDL.CreateGPUShader`.
 
 **Parameters**
 
@@ -2405,7 +2368,7 @@ Be sure your shader is set up according to the requirements documented in `SDL.C
 | `storageTextures` | `IntPtr[]` | an array of storage textures. |
 | `numBindings` | `uint` | the number of storage texture to bind from the array. |
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.BindGPUVertexStorageTextures(System.IntPtr,System.UInt32,System.IntPtr[],System.UInt32)`
 
@@ -3571,11 +3534,11 @@ extern SDL_DECLSPEC SDL_MALLOC SDL_ALLOC_SIZE2(1, 2) void * SDLCALL SDL_calloc(s
 
 Allocate a zero-initialized array.
 
-The memory returned by this function must be freed with `SDL.Free`().
+The memory returned by this function must be freed with `SDL.Free`.
 
 If either of `nmemb` or `size` is 0, they will both be set to 1.
 
-If the allocation is successful, the returned pointer is guaranteed to be aligned to either the *fundamental alignment* (`alignof(max_align_t)` in C11 and later) or `2 * sizeof(void *)`, whichever is smaller. Use `SDL.AlignedAllocZero`() if you need to allocate memory aligned to an alignment greater than this guarantee.
+If the allocation is successful, the returned pointer is guaranteed to be aligned to either the *fundamental alignment* (`alignof(max_align_t)` in C11 and later) or `2 * sizeof(void *)`, whichever is smaller. Use `SDL.AlignedAlloc` if you need to allocate memory aligned to an alignment greater than this guarantee.
 
 **Parameters**
 
@@ -3592,7 +3555,7 @@ a pointer to the allocated array, or `null` if allocation failed.
 
 It is safe to call this function from any thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.Calloc(System.UIntPtr,System.UIntPtr)`
 
@@ -5385,18 +5348,22 @@ extern SDL_DECLSPEC SDL_AudioStream * SDLCALL SDL_CreateAudioStream(const SDL_Au
 
 Create a new audio stream.
 
-Note that `srcSpec` or `dstSpec` may be `null`, but any attempts to put or get data from an audio stream will fail until it has valid specs assigned to both ends of the stream. Specs can be assigned later through `SDL.SetAudioStreamFormat`(), or binding the stream to an audio device (which will set the format of only the input or output, depending on what kind of device the stream was bound to).
+SDL_AudioStream is an audio conversion interface. You push data as you have it, and pull it when you need it; the stream will buffer data as needed.
+
+Note that `srcSpec` or `dstSpec` may be `null`, but any attempts to put or get data from an audio stream will fail until it has valid specs assigned to both ends of the stream. Specs can be assigned later through `SDL.SetAudioStreamFormat`, or binding the stream to an audio device (which will set the format of only the input or output, depending on what kind of device the stream was bound to).
+
+Use `SDL.CreateAudioStream` when either audio spec should be `null`.
 
 **Parameters**
 
 | Name | Type | Description |
 |---|---|---|
-| `srcSpec` | `in SDL.AudioSpec` | the format details of the input audio. May be `null`. |
-| `dstSpec` | `in SDL.AudioSpec` | the format details of the output audio. May be `null`. |
+| `srcSpec` | `in SDL.AudioSpec` | the format details of the input audio. |
+| `dstSpec` | `in SDL.AudioSpec` | the format details of the output audio. |
 
 **Returns**
 
-a new audio stream on success or `null` on failure; call `SDL.GetError`() for more information.
+a new audio stream on success or `null` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
@@ -5418,18 +5385,20 @@ extern SDL_DECLSPEC SDL_AudioStream * SDLCALL SDL_CreateAudioStream(const SDL_Au
 
 Create a new audio stream.
 
-Note that `srcSpec` or `dstSpec` may be `null`, but any attempts to put or get data from an audio stream will fail until it has valid specs assigned to both ends of the stream. Specs can be assigned later through `SDL.SetAudioStreamFormat`(), or binding the stream to an audio device (which will set the format of only the input or output, depending on what kind of device the stream was bound to).
+SDL_AudioStream is an audio conversion interface. You push data as you have it, and pull it when you need it; the stream will buffer data as needed.
+
+Pass `IntPtr.Zero` for `dstSpec` to leave the output format unset. Attempts to put or get data from the stream will fail until it has valid specs assigned to both ends. Specs can be assigned later through `SDL.SetAudioStreamFormat`, or binding the stream to an audio device.
 
 **Parameters**
 
 | Name | Type | Description |
 |---|---|---|
-| `srcSpec` | `in SDL.AudioSpec` | the format details of the input audio. May be `null`. |
-| `dstSpec` | `IntPtr` | the format details of the output audio. May be `null`. |
+| `srcSpec` | `in SDL.AudioSpec` | the format details of the input audio. |
+| `dstSpec` | `IntPtr` | the format details of the output audio, or `IntPtr.Zero`. |
 
 **Returns**
 
-a new audio stream on success or `null` on failure; call `SDL.GetError`() for more information.
+a new audio stream on success or `null` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
@@ -5451,18 +5420,20 @@ extern SDL_DECLSPEC SDL_AudioStream * SDLCALL SDL_CreateAudioStream(const SDL_Au
 
 Create a new audio stream.
 
-Note that `srcSpec` or `dstSpec` may be `null`, but any attempts to put or get data from an audio stream will fail until it has valid specs assigned to both ends of the stream. Specs can be assigned later through `SDL.SetAudioStreamFormat`(), or binding the stream to an audio device (which will set the format of only the input or output, depending on what kind of device the stream was bound to).
+SDL_AudioStream is an audio conversion interface. You push data as you have it, and pull it when you need it; the stream will buffer data as needed.
+
+Pass `IntPtr.Zero` for `srcSpec` to leave the input format unset. Attempts to put or get data from the stream will fail until it has valid specs assigned to both ends. Specs can be assigned later through `SDL.SetAudioStreamFormat`, or binding the stream to an audio device.
 
 **Parameters**
 
 | Name | Type | Description |
 |---|---|---|
-| `srcSpec` | `IntPtr` | the format details of the input audio. May be `null`. |
-| `dstSpec` | `in SDL.AudioSpec` | the format details of the output audio. May be `null`. |
+| `srcSpec` | `IntPtr` | the format details of the input audio, or `IntPtr.Zero`. |
+| `dstSpec` | `in SDL.AudioSpec` | the format details of the output audio. |
 
 **Returns**
 
-a new audio stream on success or `null` on failure; call `SDL.GetError`() for more information.
+a new audio stream on success or `null` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
@@ -5484,7 +5455,9 @@ extern SDL_DECLSPEC SDL_AudioStream * SDLCALL SDL_CreateAudioStream(const SDL_Au
 
 Create a new audio stream.
 
-Note that `srcSpec` or `dstSpec` may be `null`, but any attempts to put or get data from an audio stream will fail until it has valid specs assigned to both ends of the stream. Specs can be assigned later through `SDL.SetAudioStreamFormat`(), or binding the stream to an audio device (which will set the format of only the input or output, depending on what kind of device the stream was bound to).
+SDL_AudioStream is an audio conversion interface. You push data as you have it, and pull it when you need it; the stream will buffer data as needed.
+
+Note that `srcSpec` or `dstSpec` may be `null`, but any attempts to put or get data from an audio stream will fail until it has valid specs assigned to both ends of the stream. Specs can be assigned later through `SDL.SetAudioStreamFormat`, or binding the stream to an audio device (which will set the format of only the input or output, depending on what kind of device the stream was bound to).
 
 **Parameters**
 
@@ -5495,7 +5468,7 @@ Note that `srcSpec` or `dstSpec` may be `null`, but any attempts to put or get d
 
 **Returns**
 
-a new audio stream on success or `null` on failure; call `SDL.GetError`() for more information.
+a new audio stream on success or `null` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
@@ -5677,9 +5650,7 @@ public static IntPtr CreateEnvironment(bool populated);
 
 extern SDL_DECLSPEC SDL_Environment * SDLCALL SDL_CreateEnvironment(bool populated);
 
-Create a set of environment variables.
-
-Note that on Windows, the variable names pulled in from the system, if `populated` is `true`, have their ASCII values uppercased, to match what most platforms expect even though the Windows system environment table is case-insensitive. Once those uppercased variable names are in an `SDL_Environment`, SDL treats them as case-sensitive.
+Create a set of environment variables
 
 **Parameters**
 
@@ -5689,13 +5660,13 @@ Note that on Windows, the variable names pulled in from the system, if `populate
 
 **Returns**
 
-a pointer to the new environment or `null` on failure; call `SDL.GetError`() for more information.
+a pointer to the new environment or `null` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 If `populated` is `false`, it is safe to call this function from any thread, otherwise it is safe if no other threads are calling setenv() or unsetenv()
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.CreateEnvironment(System.Boolean)`
 
@@ -5707,17 +5678,17 @@ public static IntPtr CreateGPUBuffer(IntPtr device, in SDL.GPUBufferCreateInfo c
 
 **SDL declaration**
 
-extern SDL_DECLSPEC SDL_GPUBuffer * SDLCALL SDL_CreateGPUBuffer( SDL_GPUDevice *device, const SDL_GPUBufferCreateInfo *createinfo);
+extern SDL_DECLSPEC SDL_GPUBuffer *SDLCALL SDL_CreateGPUBuffer(SDL_GPUDevice *device, const SDL_GPUBufferCreateInfo *createinfo);
 
 Creates a buffer object to be used in graphics or compute workflows.
 
 The contents of this buffer are undefined until data is written to the buffer.
 
-Note that certain combinations of usage flags are invalid. For example, a buffer cannot have both the VERTEX and INDEX flags.
+Note that certain combinations of usage flags are invalid. For example, a buffer cannot have both the `SDL.GPUBufferUsageFlags.Vertex` and `SDL.GPUBufferUsageFlags.Index` flags.
 
-If you use a STORAGE flag, the data in the buffer must respect std430 layout conventions. In practical terms this means you must ensure that vec3 and vec4 fields are 16-byte aligned.
+If you use a STORAGE flag, the data in the buffer must respect std140 layout conventions. In practical terms this means you must ensure that vec3 and vec4 fields are 16-byte aligned.
 
-For better understanding of underlying concepts and memory management with SDL GPU API, you may refer [this blog post](https://moonside.games/posts/sdl-gpu-concepts-cycling/) .
+For better understanding of underlying concepts and memory management with SDL GPU API, you may refer [this blog post](https://moonside.games/posts/sdl-gpu-concepts-cycling/).
 
 There are optional properties that can be provided through `props`. These are the supported properties:
 
@@ -5732,9 +5703,9 @@ There are optional properties that can be provided through `props`. These are th
 
 **Returns**
 
-a buffer object on success, or `null` on failure; call `SDL.GetError`() for more information.
+a buffer object on success, or `null` on failure; call `SDL.GetError` for more information.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.CreateGPUBuffer(System.IntPtr,SDL3.SDL.GPUBufferCreateInfo@)`
 
@@ -5746,157 +5717,26 @@ public static IntPtr CreateGPUComputePipeline(IntPtr device, in SDL.GPUComputePi
 
 **SDL declaration**
 
-extern SDL_DECLSPEC SDL_GPUComputePipeline * SDLCALL SDL_CreateGPUComputePipeline( SDL_GPUDevice *device, const SDL_GPUComputePipelineCreateInfo *createinfo);
+extern SDL_DECLSPEC SDL_GPUComputePipeline *SDLCALL SDL_CreateGPUComputePipeline(SDL_GPUDevice *device, const SDL_GPUComputePipelineCreateInfo *createinfo);
 
 Creates a pipeline object to be used in a compute workflow.
 
-Shader resource bindings must be authored to follow a particular convention depending on the shader format. See below for details.
+Shader resource bindings must be authored to follow a particular order depending on the shader format.
 
----
+For SPIR-V shaders, use the following resource sets:
 
-**SPIR-V (GLSL)**
+- 0: Sampled textures, followed by read-only storage textures, followed by read-only storage buffers
+- 1: Read-write storage textures, followed by read-write storage buffers
+- 2: Uniform buffers
+For DXBC and DXIL shaders, use the following register order:
 
-For compute shaders, use:
+- (t[n], space0): Sampled textures, followed by read-only storage textures, followed by read-only storage buffers
+- (u[n], space1): Read-write storage textures, followed by read-write storage buffers
+- (b[n], space2): Uniform buffers
+For MSL/metallib, use the following order:
 
-- Set 0 for samplers, read-only storage textures, and read-only storage buffers - Set 1 for read-write storage textures and read-write storage buffers - Set 2 for uniform data
-
-The first resource in a given set must have a `binding` of 0. Additional resources must appear at consecutive bindings (1, 2, etc), leaving no gaps in the set.
-
-All samplers must come first in the binding order of Set 0, in order of how they are bound via `()`.
-
-All read-only storage textures must come after all samplers in the binding order, in order of how they are bound via `()`.
-
-All read-only storage buffers must come after all read-only storage textures in the binding order, in order of how they are bound via `()`.
-
-All read-write storage textures must come first in the binding order of Set 1, in order of how they are bound via `()`.
-
-All read-write storage buffers must come after all read-write storage textures in the binding order, in order of how they are bound via `()`.
-
-**Example**
-
-If a compute shader binds 2 of each resource type, its binding layout should look like this:
-
-`c
-// Any samplers come first in Set 0, in SDL bind slot order
-layout(set = 0, binding = 0) uniform sampler2D samplerBoundToSlot0;
-layout(set = 0, binding = 1) uniform sampler2D samplerBoundToSlot1;
-// Any read-only storage textures come next in Set 0, in SDL bind slot order
-layout(set = 0, binding = 2) uniform image2D storageTextureBoundToSlot0;
-layout(set = 0, binding = 3) uniform image2D storageTextureBoundToSlot1;
-// Any read-only storage buffers come next in Set 0, in SDL bind slot order
-layout(set = 0, binding = 4) buffer storageBufferBoundToSlot0 { ... };
-layout(set = 0, binding = 5) buffer storageBufferBoundToSlot1 { ... };
-// Any read-write storage textures come first in Set 1, in SDL bind slot order
-layout(set = 1, binding = 0) uniform image2D rwStorageTextureBoundToSlot0;
-layout(set = 1, binding = 1) uniform image2D rwStorageTextureBoundToSlot1;
-// Any read-write storage buffers come next in Set 1, in SDL bind slot order
-layout(set = 1, binding = 2) buffer rwStorageBufferBoundToSlot0 { ... };
-layout(set = 1, binding = 3) buffer rwStorageBufferBoundToSlot1 { ... };
-// Any uniform buffers are in Set 2, in SDL slot order
-layout(set = 2, binding = 0) uniform UniformDataBoundToSlot0 { ... };
-layout(set = 2, binding = 1) uniform UniformDataBoundToSlot1 { ... };
-`
----
-
-**DXBC / DXIL (HLSL)**
-
-For compute shaders, use:
-
-- `(t[n], space0)` for sampled textures, read-only storage textures, and read-only storage buffers - `(s[n], space0)` for samplers - `(u[n], space1)` for read-write storage textures and read-write storage buffers - `(b[n], space2)` for uniform data
-
-The first resource in a given register set must have a register index of `0`. Additional resources must appear at consecutive indices (1, 2, etc), leaving no gaps in the register set.
-
-All sampled textures must come first in the `t` register set, in order of how they are bound via `()`.
-
-All sampler objects must be in the `s` register set, in the same order as the textures above.
-
-All read-only storage textures must come after all samplers in the `t` register set, in order of how they are bound via `SDL_BindComputeStorageTextures()`.
-
-All read-only storage buffers must come after all storage textures in the `t` register set, in order of how they are bound via `SDL_BindComputeStorageBuffers()`.
-
-All read-write storage textures must come first in the `u` register set in `space1`, in order of how they are bound via `()`.
-
-All read-write storage buffers must come after all read-write storage textures in the `u` register set in `space1`, in order of how they are bound via `()`.
-
-**Example**
-
-If a compute shader binds 2 of each resource type, the layout should look like this:
-
-`c
-// Any samplers and sampled textures come first in their respective register sets, in SDL bind slot order
-SamplerState SamplerBoundToSlot0 : register( s0, space0 );
-SamplerState SamplerBoundToSlot1 : register( s1, space0 );
-Texture2D SampledTextureBoundToSlot0 : register( t0, space0 );
-Texture2D SampledTextureBoundToSlot1 : register( t1, space0 );
-// Any read-only storage textures come next in the `t` register set, in SDL bind slot order
-Texture2D StorageTextureBoundToSlot0 : register( t2, space0 );
-Texture2D StorageTextureBoundToSlot1 : register( t3, space0 );
-// Any read-only storage buffers come next in the `t` register set, in SDL bind slot order
-ByteAddressBuffer StorageBufferBoundToSlot0 : register( t4, space0 );
-ByteAddressBuffer StorageBufferBoundToSlot1 : register( t5, space0 );
-// Any read-write storage textures come first in the `u` register set in space1, in SDL bind slot order
-RWTexture2D RWStorageTextureBoundToSlot0 : register( u0, space1 );
-RWTexture2D RWStorageTextureBoundToSlot1 : register( u1, space1 );
-// Any read-write storage buffers come next in the `u` register set in space1, in SDL bind slot order
-RWByteAddressBuffer RWStorageTextureBoundToSlot0 : register( u2, space1 );
-RWByteAddressBuffer RWStorageTextureBoundToSlot1 : register( u3, space1 );
-// Any uniform buffers are in the `b` register set in space2, in SDL slot order
-cbuffer UniformDataBoundToSlot0 : register( b0, space2 ) { ... };
-cbuffer UniformDataBoundToSlot1 : register( b1, space2 ) { ... };
-`
----
-
-**MSL / Metallib (Metal Shading Language)**
-
-The first resource in a given argument table must have an index of `0`. Additional resources must appear at consecutive indices (1, 2, etc), leaving no gaps in the table.
-
-All sampled textures must come first in the `[[texture]]` argument table, in order of how they are bound via `()`.
-
-All sampler objects must be in the `[[sampler]]` argument table, in the same order as the textures above.
-
-All read-only storage textures must come after all sampled textures in the `[[texture]]` argument table, in order of how they are bound via `()`.
-
-All read-write storage textures must come after all read-only storage textures in the `[[texture]]` argument table, in order of how they are bound via `()`.
-
-All uniform buffers must come first in the `[[buffer]]` argument table, in order of their slots in `()`.
-
-All read-only storage buffers must come after all uniform buffers in the `[[buffer]]` argument table, in order of how they are bound via `()`.
-
-All read-write storage buffers must come after all read-only storage buffers in the `[[buffer]]` argument table, in order of how they are bound via `()`.
-
-**Example**
-
-For a compute shader binding 2 of each resource type, the main function signature should look like this:
-
-`c
-kernel void ExampleComputeShader(
-// Any samplers go in the `sampler` table, in SDL bind slot order
-sampler samplerBoundToSlot0 [[sampler(0)]],
-sampler samplerBoundToSlot1 [[sampler(1)]],
-// Any sampled textures come first in the `texture` table, in SDL bind slot order
-texture2d<float> sampledTextureBoundToSlot0 [[texture(0)]],
-texture2d<float> sampledTextureBoundToSlot1 [[texture(1)]],
-// Any read-only storage textures come next in the `texture` table, in SDL bind slot order
-texture2d<float> storageTextureBoundToSlot0 [[texture(2)]],
-texture2d<float> storageTextureBoundToSlot1 [[texture(3)]],
-// Any read-write storage textures come next in the `texture` table, in SDL bind slot order
-texture2d<float, access::write> rwStorageTextureBoundToSlot0 [[texture(4)]];
-texture2d<float, access::write> rwStorageTextureBoundToSlot1 [[texture(5)]];
-// Any uniform buffers come first in the `buffer` table, in SDL slot order
-constant SomeUniformStruct uniformDataBoundToSlot0 [[buffer(0)]],
-constant SomeUniformStruct uniformDataBoundToSlot1 [[buffer(1)]],
-// Any read-only storage buffers come next in the `buffer` table, in SDL bind slot order
-device SomeBufferStruct& storageBufferBoundToSlot0 [[buffer(2)]],
-device SomeBufferStruct& storageBufferBoundToSlot1 [[buffer(3)]]);
-// Any read-write storage buffers come next in the `buffer` table, in SDL bind slot order
-device SomeBufferStruct& rwStorageBufferBoundToSlot0 [[buffer(4)]];
-device SomeBufferStruct& rwStorageBufferBoundToSlot1 [[buffer(5)]]);
-`
----
-
-There are optional properties that can be provided through `props`. These are the supported properties:
-
-- `SDL_PROP_GPU_COMPUTEPIPELINE_CREATE_NAME_STRING`: a name that can be displayed in debugging tools.
+- [[buffer]]: Uniform buffers, followed by read-only storage buffers, followed by read-write storage buffers
+- [[texture]]: Sampled textures, followed by read-only storage textures, followed by read-write storage textures
 
 **Parameters**
 
@@ -5907,9 +5747,9 @@ There are optional properties that can be provided through `props`. These are th
 
 **Returns**
 
-a compute pipeline object on success, or `null` on failure; call `SDL.GetError`() for more information.
+a compute pipeline object on success, or `null` on failure; call `SDL.GetError` for more information.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.CreateGPUComputePipeline(System.IntPtr,SDL3.SDL.GPUComputePipelineCreateInfo@)`
 
@@ -6205,136 +6045,44 @@ public static IntPtr CreateGPUShader(IntPtr device, in SDL.GPUShaderCreateInfo c
 
 **SDL declaration**
 
-extern SDL_DECLSPEC SDL_GPUShader * SDLCALL SDL_CreateGPUShader( SDL_GPUDevice *device, const SDL_GPUShaderCreateInfo *createinfo);
+extern SDL_DECLSPEC SDL_GPUShader *SDLCALL SDL_CreateGPUShader(SDL_GPUDevice *device, const SDL_GPUShaderCreateInfo *createinfo);
 
 Creates a shader to be used when creating a graphics pipeline.
 
-Shader resource bindings must be authored to follow a particular convention depending on the shader format. See below for details.
+Shader resource bindings must be authored to follow a particular order depending on the shader format.
 
----
+For SPIR-V shaders, use the following resource sets:
 
-**SPIR-V (GLSL)**
+For vertex shaders:
 
-For vertex shaders, use: - Set 0 for samplers, storage textures, and storage buffers - Set 1 for uniform data
+- 0: Sampled textures, followed by storage textures, followed by storage buffers
+- 1: Uniform buffers
+For fragment shaders:
 
-For fragment shaders, use: - Set 2 for samplers, storage textures, and storage buffers - Set 3 for uniform data
+- 2: Sampled textures, followed by storage textures, followed by storage buffers
+- 3: Uniform buffers
+For DXBC and DXIL shaders, use the following register order:
 
-The first resource in a given set must have a `binding` of 0. Additional resources must appear at consecutive bindings (1, 2, etc), leaving no gaps in the set.
+For vertex shaders:
 
-All samplers must come first in the binding order, in order of how they are bound via `SDL_BindGPU*Samplers()`.
+- (t[n], space0): Sampled textures, followed by storage textures, followed by storage buffers
+- (s[n], space0): Samplers with indices corresponding to the sampled textures
+- (b[n], space1): Uniform buffers
+For pixel shaders:
 
-All storage textures must come after all samplers in the binding order, in order of how they are bound via `SDL_Bind*StorageTextures()`.
+- (t[n], space2): Sampled textures, followed by storage textures, followed by storage buffers
+- (s[n], space2): Samplers with indices corresponding to the sampled textures
+- (b[n], space3): Uniform buffers
+For MSL/metallib, use the following order:
 
-All storage buffers must come after all storage textures in the binding order, in order of how they are bound via `SDL_Bind*StorageBuffers()`.
-
-**Example**
-
-If a vertex shader binds 2 samplers, 2 storage textures, 2 storage buffers, and 2 uniform buffers, its binding layout should look like this:
-
-`c
-// Any samplers come first in the set, in SDL bind slot order
-layout(set = 0, binding = 0) uniform sampler2D samplerBoundToSlot0;
-layout(set = 0, binding = 1) uniform sampler2D samplerBoundToSlot1;
-// Any storage textures come next in the set, in SDL bind slot order
-layout(set = 0, binding = 2) uniform image2D storageTextureBoundToSlot0;
-layout(set = 0, binding = 3) uniform image2D storageTextureBoundToSlot1;
-// Any storage buffers come next in the set, in SDL bind slot order
-layout(set = 0, binding = 4) buffer storageBufferBoundToSlot0 { ... };
-layout(set = 0, binding = 5) buffer storageBufferBoundToSlot1 { ... };
-// Any uniform buffers are in their own set, in SDL slot order
-layout(set = 1, binding = 0) uniform UniformDataBoundToSlot0 { ... };
-layout(set = 1, binding = 1) uniform UniformDataBoundToSlot1 { ... };
-`
----
-
-**DXBC / DXIL (HLSL)**
-
-For vertex shaders, use: - `(t[n], space0)` for sampled textures, storage textures, and storage buffers - `(s[n], space0)` for samplers - `(b[n],
-space1)` for uniform data
-
-For fragment (aka "pixel") shaders, use: - `(t[n], space2)` for sampled textures, storage textures, and storage buffers - `(s[n], space2)` for samplers - `(b[n], space3)` for uniform data
-
-The first resource in a given register set must have a register index of `0`. Additional resources must appear at consecutive indices (1, 2, etc), leaving no gaps in the register set.
-
-All sampled textures must come first in the `t` register set, in order of how they are bound via `SDL_BindGPU*Samplers()`.
-
-All sampler objects must be in the `s` register set, in the same order as the textures above.
-
-All storage textures must come after all samplers in the `t` register set, in order of how they are bound via `SDL_Bind*StorageTextures()`.
-
-All storage buffers must come after all storage textures in the `t` register set, in order of how they are bound via `SDL_Bind*StorageBuffers()`.
-
-**Example**
-
-If a pixel shader binds 2 samplers, 2 storage textures, 2 storage buffers, and 2 uniform buffers, its binding layout should look like this:
-
-`c
-// Any samplers and sampled textures come first in their respective register sets, in SDL bind slot order
-SamplerState SamplerBoundToSlot0 : register( s0, space2 );
-SamplerState SamplerBoundToSlot1 : register( s1, space2 );
-Texture2D SampledTextureBoundToSlot0 : register( t0, space2 );
-Texture2D SampledTextureBoundToSlot1 : register( t1, space2 );
-// Any storage textures come next in the `t` register set, in SDL bind slot order
-Texture2D StorageTextureBoundToSlot0 : register( t2, space2 );
-Texture2D StorageTextureBoundToSlot1 : register( t3, space2 );
-// Any storage buffers come next in the `t` register set, in SDL bind slot order
-ByteAddressBuffer StorageBufferBoundToSlot0 : register( t4, space2 );
-ByteAddressBuffer StorageBufferBoundToSlot1 : register( t5, space2 );
-// Any uniform buffers are in the `b` register set *and* in their own space, in SDL slot order
-cbuffer UniformDataBoundToSlot0 : register( b0, space3 ) { ... };
-cbuffer UniformDataBoundToSlot1 : register( b1, space3 ) { ... };
-`
----
-
-**MSL / Metallib (Metal Shading Language)**
-
-The first resource in a given argument table must have an index of `0`. Additional resources must appear at consecutive indices (1, 2, etc), leaving no gaps in the table. (_Except_ in the case of vertex buffers, which are mentioned below.)
-
-All sampled textures must come first in the `[[texture]]` argument table, in order of how they are bound via `SDL_BindGPU*Samplers()`.
-
-All sampler objects must be in the `[[sampler]]` argument table, in the same order as the textures above.
-
-All storage textures must come after all sampled textures in the `[[texture]]` argument table, in order of how they are bound via `SDL_BindGPU*StorageTextures()`.
-
-All uniform buffers must come first in the `[[buffer]]` argument table, in order of their slots in `SDL_PushGPU*UniformData()`.
-
-All storage buffers must come after all uniform buffers in the `[[buffer]]` argument table, in order of how they are bound via `SDL_BindGPU*StorageBuffers()`.
-
-In Metal, vertex buffers are also included in the `[[buffer]]` argument table. To work around this, SDL forces the vertex buffer bound to slot 0 to be bound at `[[buffer(14)]]`. The vertex buffer in slot 1 will be bound to `[[buffer(15)]]`, and so on. Rather than manually authoring vertex buffer indices, use the `[[stage_in]]` attribute which will automatically use the vertex input information from the `SDL_GPUGraphicsPipeline`.
-
-**Example**
-
-For a vertex shader with 1 vertex buffer, 2 samplers, 2 storage textures, 2 storage buffers, and 2 uniform buffers, the main function signature should look something like this:
-
-`c
-vertex VertexOutput ExampleVertexShader(
-// Vertex buffers are their own special thing...
-SomeVertexInput input [[stage_in]], // alternatively, SomeVertexInput input [[buffer(14)]]
-// Any samplers go in the `sampler` table, in SDL bind slot order
-sampler samplerBoundToSlot0 [[sampler(0)]],
-sampler samplerBoundToSlot1 [[sampler(1)]],
-// Any sampled textures come first in the `texture` table, in SDL bind slot order
-texture2d<float> sampledTextureBoundToSlot0 [[texture(0)]],
-texture2d<float> sampledTextureBoundToSlot1 [[texture(1)]],
-// Any storage textures come next in the `texture` table, in SDL bind slot order
-texture2d<float> storageTextureBoundToSlot0 [[texture(2)]],
-texture2d<float> storageTextureBoundToSlot1 [[texture(3)]],
-// Any uniform buffers come first in the `buffer` table, in SDL slot order
-constant SomeUniformStruct uniformDataBoundToSlot0 [[buffer(0)]],
-constant SomeUniformStruct uniformDataBoundToSlot1 [[buffer(1)]],
-// Any storage buffers come next in the `buffer` table, in SDL bind slot order
-device SomeBufferStruct& storageBufferBoundToSlot0 [[buffer(2)]],
-device SomeBufferStruct& storageBufferBoundToSlot1 [[buffer(3)]]);
-`
----
-
-Shader semantics other than system-value semantics do not matter in D3D12. For ease of use, the SDL implementation assumes that non system-value semantics will all be `TEXCOORD`. If you are using HLSL as the shader source language, your vertex semantics should start at `TEXCOORD0` and increment like so: `TEXCOORD1`, `TEXCOORD2`, etc.
-
-If you wish to change the semantic prefix to something other than `TEXCOORD` you can use `SDL.Props.GPUDeviceCreateD3D12SemanticNameString` with `SDL.CreateGPUDeviceWithProperties`().
+- [[texture]]: Sampled textures, followed by storage textures
+- [[sampler]]: Samplers with indices corresponding to the sampled textures
+- [[buffer]]: Uniform buffers, followed by storage buffers. Vertex buffer 0 is bound at [[buffer(14)]], vertex buffer 1 at [[buffer(15)]], and so on. Rather than manually authoring vertex buffer indices, use the [[stage_in]] attribute which will automatically use the vertex input information from the SDL_GPUGraphicsPipeline.
+Shader semantics other than system-value semantics do not matter in D3D12 and for ease of use the SDL implementation assumes that non system-value semantics will all be TEXCOORD. If you are using HLSL as the shader source language, your vertex semantics should start at TEXCOORD0 and increment like so: TEXCOORD1, TEXCOORD2, etc. If you wish to change the semantic prefix to something other than TEXCOORD you can use `SDL.Props.GPUDeviceCreateD3D12SemanticNameString` with `SDL.CreateGPUDeviceWithProperties`.
 
 There are optional properties that can be provided through `props`. These are the supported properties:
 
-- `SDL.Props.GPUShaderCreateNameString`: a name that can be displayed in debugging tools.
+- `SDL.Props.GPUSamplerCreateNameString`: a name that can be displayed in debugging tools.
 
 **Parameters**
 
@@ -6345,9 +6093,9 @@ There are optional properties that can be provided through `props`. These are th
 
 **Returns**
 
-a shader object on success, or `null` on failure; call `SDL.GetError`() for more information.
+a shader object on success, or `null` on failure; call `SDL.GetError` for more information.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.CreateGPUShader(System.IntPtr,SDL3.SDL.GPUShaderCreateInfo@)`
 
@@ -6403,15 +6151,11 @@ public static IntPtr CreateGPUTransferBuffer(IntPtr device, in SDL.GPUTransferBu
 
 **SDL declaration**
 
-extern SDL_DECLSPEC SDL_GPUTransferBuffer * SDLCALL SDL_CreateGPUTransferBuffer( SDL_GPUDevice *device, const SDL_GPUTransferBufferCreateInfo *createinfo);
+extern SDL_DECLSPEC SDL_GPUTransferBuffer *SDLCALL SDL_CreateGPUTransferBuffer(SDL_GPUDevice *device, const SDL_GPUTransferBufferCreateInfo *createinfo);
 
 Creates a transfer buffer to be used when uploading to or downloading from graphics resources.
 
 Download buffers can be particularly expensive to create, so it is good practice to reuse them if data will be downloaded regularly.
-
-There are optional properties that can be provided through `props`. These are the supported properties:
-
-- `SDL.Props.GPUTransferBufferCreateNameString`: a name that can be displayed in debugging tools.
 
 **Parameters**
 
@@ -6422,84 +6166,11 @@ There are optional properties that can be provided through `props`. These are th
 
 **Returns**
 
-a transfer buffer on success, or `null` on failure; call `SDL.GetError`() for more information.
+a transfer buffer on success, or `null` on failure; call `SDL.GetError` for more information.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.CreateGPUTransferBuffer(System.IntPtr,SDL3.SDL.GPUTransferBufferCreateInfo@)`
-
-### `SDL.CreateGPUXRSession`
-
-```csharp
-public static int CreateGPUXRSession(IntPtr device, IntPtr createInfo, out ulong session);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC XrResult SDLCALL SDL_CreateGPUXRSession(SDL_GPUDevice *device, const XrSessionCreateInfo *createinfo, XrSession *session);
-
-Creates an OpenXR session.
-
-The OpenXR system ID is pulled from the passed GPU context.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `device` | `IntPtr` | a GPU context. |
-| `createInfo` | `IntPtr` | the create info for the OpenXR session, sans the system ID. |
-| `session` | `out ulong` | a pointer filled in with an OpenXR session created for the given device. |
-
-**Returns**
-
-the result of the call.
-
-**Remarks**
-
-points to a complete native `XrSessionCreateInfo` from the application's OpenXR binding. XR handles use the 64-bit ABI defined by SDL.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.CreateGPUXRSession(System.IntPtr,System.IntPtr,System.UInt64@)`
-
-### `SDL.CreateGPUXRSwapchain`
-
-```csharp
-public static int CreateGPUXRSwapchain(IntPtr device, ulong session, IntPtr createInfo, SDL.GPUTextureFormat format, out ulong swapchain, out IntPtr textures);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC XrResult SDLCALL SDL_CreateGPUXRSwapchain( SDL_GPUDevice *device, XrSession session, const XrSwapchainCreateInfo *createinfo, SDL_GPUTextureFormat format, XrSwapchain *swapchain, SDL_GPUTexture ***textures);
-
-Creates an OpenXR swapchain.
-
-The array returned via `textures` is sized according to `xrEnumerateSwapchainImages`, and thus should only be accessed via index values returned from `xrAcquireSwapchainImage`.
-
-Applications are still allowed to call `xrEnumerateSwapchainImages` on the returned XrSwapchain if they need to get the exact size of the array.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `device` | `IntPtr` | a GPU context. |
-| `session` | `ulong` | an OpenXR session created for the given device. |
-| `createInfo` | `IntPtr` | the create info for the OpenXR swapchain, sans the format. |
-| `format` | `SDL.GPUTextureFormat` | a supported format for the OpenXR swapchain. |
-| `swapchain` | `out ulong` | a pointer filled in with the created OpenXR swapchain. |
-| `textures` | `out IntPtr` | a pointer filled in with the array of created swapchain images. |
-
-**Returns**
-
-the result of the call.
-
-**Remarks**
-
-Pass the returned image-array pointer to `SDL.DestroyGPUXRSwapchain`. Do not free it separately.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.CreateGPUXRSwapchain(System.IntPtr,System.UInt64,System.IntPtr,SDL3.SDL.GPUTextureFormat,System.UInt64@,System.IntPtr@)`
 
 ### `SDL.CreateHapticEffect`
 
@@ -6570,8 +6241,6 @@ extern SDL_DECLSPEC SDL_Palette * SDLCALL SDL_CreatePalette(int ncolors);
 
 Create a palette structure with the specified number of color entries.
 
-If `ncolors` is larger than the palette's size - `firstcolor`, it is truncated to the amount that will fit.
-
 The palette entries are initialized to white.
 
 **Parameters**
@@ -6582,13 +6251,13 @@ The palette entries are initialized to white.
 
 **Returns**
 
-a new `SDL.Palette` structure on success or `null` on failure (e.g. if there wasn't enough memory); call `SDL.GetError`() for more information.
+a new `SDL.Palette` structure on success or `null` on failure (e.g. if there wasn't enough memory); call `SDL.GetError` for more information.
 
 **Thread safety**
 
 It is safe to call this function from any thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.CreatePalette(System.Int32)`
 
@@ -6703,15 +6372,25 @@ public static IntPtr CreateProcessWithProperties(uint props);
 
 **SDL declaration**
 
-extern SDL_DECLSPEC SDL_Process * SDLCALL SDL_CreateProcessWithProperties(SDL_PropertiesID props);
+extern SDL_DECLSPEC SDL_Process *SDLCALL SDL_CreateProcessWithProperties(SDL_PropertiesID props);
 
 Create a new process with the specified properties.
 
 These are the supported properties:
 
-- `SDL.Props.ProcessCreateArgsPointer`: an array of strings containing the program to run, any arguments, and a `null` pointer, e.g. const char *args[] = { "myprogram", "argument", `null` }. This is a required property. - `SDL.Props.ProcessCreateEnvironmentPointer`: an `SDL_Environment` pointer. If this property is set, it will be the entire environment for the process, otherwise the current environment is used. - `SDL.Props.ProcessCreateWorkingDirectoryString`: a UTF-8 encoded string representing the working directory for the process, defaults to the current working directory. - `SDL.Props.ProcessCreateSTDInNumber`: an `SDL.ProcessIO` value describing where standard input for the process comes from, defaults to `SDL.ProcessIO.Null`. - `SDL.Props.ProcessCreateSTDInPointer`: an `SDL_IOStream` pointer used for standard input when `SDL.Props.ProcessCreateSTDInNumber` is set to `SDL_PROCESS_STDIO_REDIRECT`. - `SDL.Props.ProcessCreateSTDOutNumber`: an `SDL.ProcessIO` value describing where standard output for the process goes to, defaults to `SDL.ProcessIO.Inherited`. - `SDL.Props.ProcessCreateSTDOutPointer`: an `SDL_IOStream` pointer used for standard output when `SDL.Props.ProcessCreateSTDOutNumber` is set to `SDL_PROCESS_STDIO_REDIRECT`. - `SDL.Props.ProcessCreateSTDErrNumber`: an `SDL.ProcessIO` value describing where standard error for the process goes to, defaults to `SDL.ProcessIO.Inherited`. - `SDL.Props.ProcessCreateSTDErrPointer`: an `SDL_IOStream` pointer used for standard error when `SDL.Props.ProcessCreateSTDErrNumber` is set to `SDL_PROCESS_STDIO_REDIRECT`. - `SDL.Props.ProcessCreateSTDErrToSTDOutBoolean`: `true` if the error output of the process should be redirected into the standard output of the process. This property has no effect if `SDL.Props.ProcessCreateSTDErrNumber` is set. - `SDL.Props.ProcessCreateBackgroundBoolean`: `true` if the process should run in the background. In this case the default input and output is `SDL.ProcessIO.Null` and the exitcode of the process is not available, and will always be 0. This is not required to launch a program asynchronously, this is for detaching a child process from its parent completely (a so-called "double fork" on Unix). Created processes run asynchronously by default, regardless of this property. - `SDL.Props.ProcessCreateCMDLineString`: a string containing the program to run and any parameters. This string is passed directly to `CreateProcess` on Windows, and does nothing on other platforms. This property is only important if you want to start programs that does non-standard command-line processing, and in most cases using `SDL.Props.ProcessCreateArgsPointer` is sufficient.
-
-On POSIX platforms, wait() and waitpid(-1, ...) should not be called, and SIGCHLD should not be ignored or handled because those would prevent SDL from properly tracking the lifetime of the underlying process. You should use `SDL.WaitProcess`() instead.
+- `SDL.Props.ProcessCreateArgsPointer`: an array of strings containing the program to run, any arguments, and a `null` pointer, e.g. const char *args[] = { "myprogram", "argument", `null`}. This is a required property.
+- `SDL.Props.ProcessCreateEnvironmentPointer`: an SDL_Environment pointer. If this property is set, it will be the entire environment for the process, otherwise the current environment is used.
+- `SDL.Props.ProcessCreateWorkingDirectoryString`: a UTF-8 encoded string representing the working directory for the process, defaults to the current working directory.
+- `SDL.Props.ProcessCreateSTDInNumber`: an SDL_ProcessIO value describing where standard input for the process comes from, defaults to `SDL.ProcessIO.Null`.
+- `SDL.Props.ProcessCreateSTDInPointer`: an SDL_IOStream pointer used for standard input when `SDL.Props.ProcessCreateSTDInNumber` is set to `SDL.ProcessIO.Redirect`.
+- `SDL.Props.ProcessCreateSTDOutNumber`: an SDL_ProcessIO value describing where standard output for the process goes to, defaults to `SDL.ProcessIO.Inherited`.
+- `SDL.Props.ProcessCreateSTDOutPointer`: an SDL_IOStream pointer used for standard output when `SDL.Props.ProcessCreateSTDOutNumber` is set to `SDL.ProcessIO.Redirect`..
+- `SDL.Props.ProcessCreateSTDErrNumber`: an SDL_ProcessIO value describing where standard error for the process goes to, defaults to `SDL.ProcessIO.Inherited`.
+- `SDL.Props.ProcessCreateSTDErrPointer`: an SDL_IOStream pointer used for standard error when `SDL.Props.ProcessCreateSTDErrNumber` is set to `SDL.ProcessIO.Redirect`.
+- `SDL.Props.ProcessCreateSTDErrToSTDOutBoolean`: `true` if the error output of the process should be redirected into the standard output of the process. This property has no effect if `SDL.Props.ProcessCreateSTDErrNumber` is set.
+- `SDL.Props.ProcessCreateBackgroundBoolean`: `true` if the process should run in the background. In this case the default input and output is `SDL.ProcessIO.Null` and the exitcode of the process is not available, and will always be 0.
+- `SDL.Props.ProcessCreateCMDLineString`: a string containing the program to run and any parameters. This string is passed directly to `CreateProcess` on Windows, and does nothing on other platforms. This property is only important if you want to start programs that does non-standard command-line processing, and in most cases using `SDL.Props.ProcessCreateArgsPointer` is sufficient.
+On POSIX platforms, wait() and waitpid(-1, ...) should not be called, and SIGCHLD should not be ignored or handled because those would prevent SDL from properly tracking the lifetime of the underlying process. You should use `SDL.WaitProcess` instead.
 
 **Parameters**
 
@@ -6727,7 +6406,7 @@ the newly created and running process, or `null` if the process couldn't be crea
 
 It is safe to call this function from any thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.CreateProcessWithProperties(System.UInt32)`
 
@@ -6808,19 +6487,24 @@ Create a 2D rendering context for a window, with the specified properties.
 
 These are the supported properties:
 
-- `SDL.Props.RendererCreateNameString`: the name of the rendering driver to use, if a specific one is desired - `SDL.Props.RendererCreateWindowPointer`: the window where rendering is displayed, required if this isn't a software renderer using a surface - `SDL.Props.RendererCreateSurfacePointer`: the surface where rendering is displayed, if you want a software renderer without a window - `SDL.Props.RendererCreateOutputColorspaceNumber`: an `SDL.Colorspace` value describing the colorspace for output to the display, defaults to `SDL.Colorspace.SRGB`. The direct3d11, direct3d12, and metal renderers support `SDL.Colorspace.SRGBLinear`, which is a linear color space and supports HDR output. If you select `SDL.Colorspace.SRGBLinear`, drawing still uses the sRGB colorspace, but values can go beyond 1.0 and float (linear) format textures can be used for HDR content. - `SDL.Props.RendererCreatePresentVSyncNumber`: non-zero if you want present synchronized with the refresh rate. This property can take any value that is supported by `SDL.SetRenderVSync`() for the renderer.
-
+- `SDL.Props.RendererCreateNameString`: the name of the rendering driver to use, if a specific one is desired
+- `SDL.Props.RendererCreateWindowPointer`: the window where rendering is displayed, required if this isn't a software renderer using a surface
+- `SDL.Props.RendererCreateSurfacePointer`: the surface where rendering is displayed, if you want a software renderer without a window
+- `SDL.Props.RendererCreateOutputColorspaceNumber`: an SDL_Colorspace value describing the colorspace for output to the display, defaults to `SDL.Colorspace.SRGB`. The direct3d11, direct3d12, and metal renderers support `SDL.Colorspace.SRGBLinear`, which is a linear color space and supports HDR output. If you select `SDL.Colorspace.SRGBLinear`, drawing still uses the sRGB colorspace, but values can go beyond 1.0 and float (linear) format textures can be used for HDR content.
+- `SDL.Props.RendererCreatePresentVSyncNumber`: non-zero if you want present synchronized with the refresh rate. This property can take any value that is supported by `SDL.SetRenderVSync` for the renderer.
 With the SDL GPU renderer (since SDL 3.4.0):
 
-- `SDL.Props.RendererCreateGPUDevicePointer`: the device to use with the renderer, optional. - `SDL.Props.RendererCreateGPUShadersSPIRVBoolean`: the app is able to provide SPIR-V shaders to `SDL_GPURenderState`, optional. - `SDL.Props.RendererCreateGPUShadersDXILBoolean`: the app is able to provide DXIL shaders to `SDL_GPURenderState`, optional. - `SDL.Props.RendererCreateGPUShadersMSLBoolean`: the app is able to provide MSL shaders to `SDL_GPURenderState`, optional.
-
-With the metal renderer:
-
-- `SDL.Props.RendererCreateMetalDevicePointer`: the MTLDevice to use with the renderer, optional. - `SDL.Props.RendererCreateMetalCommandQueuePointer`: the MTLCommandQueue to use with the renderer, optional. If you set this property it will implicitly set (and override) `SDL.Props.RendererCreateMetalDevicePointer`.
-
+- `SDL.Props.RendererCreateGPUShadersSPIRVBoolean`: the app is able to provide SPIR-V shaders to SDL_GPURenderState, optional.
+- `SDL.Props.RendererCreateGPUShadersDXILBoolean`: the app is able to provide DXIL shaders to SDL_GPURenderState, optional.
+- `SDL.Props.RendererCreateGPUShadersMSLBoolean`: the app is able to provide MSL shaders to SDL_GPURenderState, optional.
 With the vulkan renderer:
 
-- `SDL.Props.RendererCreateVulkanInstancePointer`: the VkInstance to use with the renderer, optional. - `SDL.Props.RendererCreateVulkanSurfaceNumber`: the VkSurfaceKHR to use with the renderer, optional. - `SDL.Props.RendererCreateVulkanPhysicalDevicePointer`: the VkPhysicalDevice to use with the renderer, optional. - `SDL.Props.RendererCreateVulkanDevicePointer`: the VkDevice to use with the renderer, optional. - `SDL.Props.RendererCreateVulkanGraphicsQueueFamilyIndexNumber`: the queue family index used for rendering. - `SDL.Props.RendererCreateVulkanPresentQueueFamilyIndexNumber`: the queue family index used for presentation.
+- `SDL.Props.RendererCreateVulkanInstancePointer`: the VkInstance to use with the renderer, optional.
+- `SDL.Props.RendererCreateVulkanSurfaceNumber`: the VkSurfaceKHR to use with the renderer, optional.
+- `SDL.Props.RendererCreateVulkanPhysicalDevicePointer`: the VkPhysicalDevice to use with the renderer, optional.
+- `SDL.Props.RendererCreateVulkanDevicePointer`: the VkDevice to use with the renderer, optional.
+- `SDL.Props.RendererCreateVulkanGraphicsQueueFamilyIndexNumber`: the queue family index used for rendering.
+- `SDL.Props.RendererCreateVulkanPresentQueueFamilyIndexNumber`: the queue family index used for presentation.
 
 **Parameters**
 
@@ -6830,13 +6514,13 @@ With the vulkan renderer:
 
 **Returns**
 
-a valid rendering context or `null` if there was an error; call `SDL.GetError`() for more information.
+a valid rendering context or `null` if there was an error; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.CreateRendererWithProperties(System.UInt32)`
 
@@ -7013,7 +6697,7 @@ Allocate a new surface with a specific pixel format and existing pixel data.
 
 No copy is made of the pixel data. Pixel data is not managed automatically; you must free the surface before you free the pixel data.
 
-Pitch is the offset in bytes from one row of pixels to the next, e.g. `(width * 4)` for `SDL.PixelFormat.RGBA8888`.
+Pitch is the offset in bytes from one row of pixels to the next, e.g. `width*4` for `SDL.PixelFormat.RGBA8888`.
 
 You may pass `null` for pixels and 0 for pitch to create a surface that you will fill in with valid values later.
 
@@ -7029,13 +6713,13 @@ You may pass `null` for pixels and 0 for pitch to create a surface that you will
 
 **Returns**
 
-the new `SDL.Surface` structure that is created or `null` on failure; call `SDL.GetError`() for more information.
+the new `SDL.Surface` structure that is created or `null` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 It is safe to call this function from any thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.CreateSurfaceFrom(System.Int32,System.Int32,SDL3.SDL.PixelFormat,System.IntPtr,System.Int32)`
 
@@ -7194,35 +6878,48 @@ Create a texture for a rendering context with the specified properties.
 
 These are the supported properties:
 
-- `SDL.Props.TextureCreateColorspaceNumber`: an `SDL.Colorspace` value describing the texture colorspace, defaults to `SDL.Colorspace.SRGBLinear` for floating point textures, `SDL.Colorspace.HDR10` for 10-bit textures, `SDL.Colorspace.SRGB` for other RGB textures and `SDL.Colorspace.JPEG` for YUV textures. - `SDL.Props.TextureCreateFormatNumber`: one of the enumerated values in `SDL.PixelFormat`, defaults to the best RGBA format for the renderer - `SDL.Props.TextureCreateAccessNumber`: one of the enumerated values in `SDL.TextureAccess`, defaults to `SDL.TextureAccess.Static` - `SDL.Props.TextureCreateWidthNumber`: the width of the texture in pixels, required - `SDL.Props.TextureCreateHeightNumber`: the height of the texture in pixels, required - `SDL.Props.TextureCreatePalettePointer`: an `SDL.Palette` to use with palettized texture formats. This can be set later with `SDL.SetTexturePalette`() - `SDL.Props.TextureCreateSDRWhitePointFloat`: for HDR10 and floating point textures, this defines the value of 100% diffuse white, with higher values being displayed in the High Dynamic Range headroom. This defaults to 100 for HDR10 textures and 1.0 for floating point textures. - `SDL.Props.TextureCreateHDRHeadroomFloat`: for HDR10 and floating point textures, this defines the maximum dynamic range used by the content, in terms of the SDR white point. This would be equivalent to maxCLL / `SDL.Props.TextureCreateSDRWhitePointFloat` for HDR10 content. If this is defined, any values outside the range supported by the display will be scaled into the available HDR headroom, otherwise they are clipped.
-
+- `SDL.Props.TextureCreateColorspaceNumber`: an `SDL.Colorspace` value describing the texture colorspace, defaults to `SDL.Colorspace.SRGBLinear` for floating point textures, `SDL.Colorspace.HDR10` for 10-bit textures, `SDL.Colorspace.SRGB` for other RGB textures and `SDL.Colorspace.JPEG` for YUV textures.
+- `SDL.Props.TextureCreateFormatNumber`: one of the enumerated values in `SDL.PixelFormat`, defaults to the best RGBA format for the renderer
+- `SDL.Props.TextureCreateAccessNumber`: one of the enumerated values in `SDL.TextureAccess`, defaults to `SDL.TextureAccess.Static`
+- `SDL.Props.TextureCreateWidthNumber`: the width of the texture in pixels, required
+- `SDL.Props.TextureCreateHeightNumber`: the height of the texture in pixels, required
+- `SDL.Props.TextureCreatePalettePointer`: an SDL_Palette to use with palettized texture formats. This can be set later with `SDL.SetTexturePalette`
+- `SDL.Props.TextureCreateSDRWhitePointFloat`: for HDR10 and floating point textures, this defines the value of 100% diffuse white, with higher values being displayed in the High Dynamic Range headroom. This defaults to 100 for HDR10 textures and 1.0 for floating point textures.
+- `SDL.Props.TextureCreateHDRHeadroomFloat`: for HDR10 and floating point textures, this defines the maximum dynamic range used by the content, in terms of the SDR white point. This would be equivalent to maxCLL / `SDL.Props.TextureCreateSDRWhitePointFloat` for HDR10 content. If this is defined, any values outside the range supported by the display will be scaled into the available HDR headroom, otherwise they are clipped.
 With the direct3d11 renderer:
 
-- `SDL.Props.TextureCreateD3D11TexturePointer`: the ID3D11Texture2D associated with the texture, if you want to wrap an existing texture. - `SDL.Props.TextureCreateD3D11TextureUPointer`: the ID3D11Texture2D associated with the U plane of a YUV texture, if you want to wrap an existing texture. - `SDL.Props.TextureCreateD3D11TextureVPointer`: the ID3D11Texture2D associated with the V plane of a YUV texture, if you want to wrap an existing texture.
-
+- `SDL.Props.TextureCreateD3D11TexturePointer`: the ID3D11Texture2D associated with the texture, if you want to wrap an existing texture.
+- `SDL.Props.TextureCreateD3D11TextureUPointer`: the ID3D11Texture2D associated with the U plane of a YUV texture, if you want to wrap an existing texture.
+- `SDL.Props.TextureCreateD3D11TextureVPointer`: the ID3D11Texture2D associated with the V plane of a YUV texture, if you want to wrap an existing texture.
 With the direct3d12 renderer:
 
-- `SDL.Props.TextureCreateD3D12TexturePointer`: the ID3D12Resource associated with the texture, if you want to wrap an existing texture. - `SDL.Props.TextureCreateD3D12TextureUPointer`: the ID3D12Resource associated with the U plane of a YUV texture, if you want to wrap an existing texture. - `SDL.Props.TextureCreateD3D12TextureVPointer`: the ID3D12Resource associated with the V plane of a YUV texture, if you want to wrap an existing texture.
-
+- `SDL.Props.TextureCreateD3D12TexturePointer`: the ID3D12Resource associated with the texture, if you want to wrap an existing texture.
+- `SDL.Props.TextureCreateD3D12TextureUPointer`: the ID3D12Resource associated with the U plane of a YUV texture, if you want to wrap an existing texture.
+- `SDL.Props.TextureCreateD3D12TextureVPointer`: the ID3D12Resource associated with the V plane of a YUV texture, if you want to wrap an existing texture.
 With the metal renderer:
 
-- `SDL.Props.TextureCreateMetalPixelbufferPointer`: the CVPixelBufferRef associated with the texture, if you want to create a texture from an existing pixel buffer. - `SDL.Props.TextureCreateMetalTexturePointer`: the MTLTexture associated with the texture, if you want to wrap an existing texture. - `SDL.Props.TextureCreateMetalTextureUVPointer`: the MTLTexture associated with the UV plane of an NV12 texture, if you want to wrap an existing texture. - `SDL.Props.TextureCreateMetalTextureUPointer`: the MTLTexture associated with the U plane of a YUV texture, if you want to wrap an existing texture. - `SDL.Props.TextureCreateMetalTextureVPointer`: the MTLTexture associated with the V plane of a YUV texture, if you want to wrap an existing texture. - `SDL.Props.TextureCreateMetalTextureUsageNumber`: any additional MTLTextureUsage that this texture should have, defaults to 0.
-
+- `SDL.Props.TextureCreateMetalPixelbufferPointer`: the CVPixelBufferRef associated with the texture, if you want to create a texture from an existing pixel buffer.
 With the opengl renderer:
 
-- `SDL.Props.TextureCreateOpenGLTextureNumber`: the GLuint texture associated with the texture, if you want to wrap an existing texture. - `SDL.Props.TextureCreateOpenGLTextureUVNumber`: the GLuint texture associated with the UV plane of an NV12 texture, if you want to wrap an existing texture. - `SDL.Props.TextureCreateOpenGlTextureUNumber`: the GLuint texture associated with the U plane of a YUV texture, if you want to wrap an existing texture. - `SDL.Props.TextureCreateOpenGLTextureVNumber`: the GLuint texture associated with the V plane of a YUV texture, if you want to wrap an existing texture.
-
+- `SDL.Props.TextureCreateOpenGLTextureNumber` the GLuint texture associated with the texture, if you want to wrap an existing texture.
+- `SDL.Props.TextureCreateOpenGLTextureUVNumber`: the GLuint texture associated with the UV plane of an NV12 texture, if you want to wrap an existing texture.
+- `SDL.Props.TextureCreateOpenGlTextureUNumber`: the GLuint texture associated with the U plane of a YUV texture, if you want to wrap an existing texture.
+- `SDL.Props.TextureCreateOpenGLTextureVNumber`: the GLuint texture associated with the V plane of a YUV texture, if you want to wrap an existing texture.
 With the opengles2 renderer:
 
-- `SDL.Props.TextureCreateOpenGLES2TextureNumber`: the GLuint texture associated with the texture, if you want to wrap an existing texture. - `SDL.Props.TextureCreateOpenGLES2TextureUVNumber`: the GLuint texture associated with the UV plane of an NV12 texture, if you want to wrap an existing texture. - `SDL.Props.TextureCreateOpenGLES2TextureUNumber`: the GLuint texture associated with the U plane of a YUV texture, if you want to wrap an existing texture. - `SDL.Props.TextureCreateOpenGLES2TextureVNumber`: the GLuint texture associated with the V plane of a YUV texture, if you want to wrap an existing texture.
-
+- `SDL.Props.TextureCreateOpenGLES2TextureNumber`: the GLuint texture associated with the texture, if you want to wrap an existing texture.
+- `SDL.Props.TextureCreateOpenGLES2TextureNumber`: the GLuint texture associated with the texture, if you want to wrap an existing texture.
+- `SDL.Props.TextureCreateOpenGLES2TextureUVNumber`: the GLuint texture associated with the UV plane of an NV12 texture, if you want to wrap an existing texture.
+- `SDL.Props.TextureCreateOpenGLES2TextureUNumber`: the GLuint texture associated with the U plane of a YUV texture, if you want to wrap an existing texture.
+- `SDL.Props.TextureCreateOpenGLES2TextureVNumber`: the GLuint texture associated with the V plane of a YUV texture, if you want to wrap an existing texture.
 With the vulkan renderer:
 
-- `SDL.Props.TextureCreateVulkanTextureNumber`: the VkImage associated with the texture, if you want to wrap an existing texture. For NV12 style textures this is the single two plane VkImage holding both the Y and UV planes, and for YUV style textures it is the VkImage holding the Y plane. - `SDL.Props.TextureCreateVulkanTextureUNumber`: the VkImage associated with the U plane of a YUV texture, if you want to wrap an existing texture. - `SDL.Props.TextureCreateVulkanTextureVNumber`: the VkImage associated with the V plane of a YUV texture, if you want to wrap an existing texture. - `SDL.Props.TextureCreateVulkanLayoutNumber`: the VkImageLayout for the VkImage, defaults to VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL. - `SDL.Props.TextureCreateVulkanUsageNumber`: additional VK_IMAGE_USAGE bits that should be used when creating the texture. VkImage, defaults to VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL. - `SDL.Props.TextureCreateVulkanAndroidHardwareBufferPointer`: the AHardwareBuffer to sample from, if you want to use an existing Android hardware buffer as the texture. You must use `SDL.PixelFormat.ExternalOES` for the texture format. You can't directly update the texture or use it as a render target. If the Android buffer contents change, you must recreate the texture to pick up the changes. The texture holds a reference to the buffer, so you can release your own reference once the texture has been created.
-
+- `SDL.Props.TextureCreateVulkanTextureNumber`: the VkImage with layout VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL associated with the texture, if you want to wrap an existing texture.
 With the GPU renderer:
-
-- `SDL.Props.TextureCreateGPUTexturePointer`: the `SDL_GPUTexture` associated with the texture, if you want to wrap an existing texture. - `SDL_PROP_TEXTURE_CREATE_GPU_TEXTURE_UV_NUMBER`: the `SDL_GPUTexture` associated with the UV plane of an NV12 texture, if you want to wrap an existing texture. - `SDL_PROP_TEXTURE_CREATE_GPU_TEXTURE_U_NUMBER`: the `SDL_GPUTexture` associated with the U plane of a YUV texture, if you want to wrap an existing texture. - `SDL_PROP_TEXTURE_CREATE_GPU_TEXTURE_V_NUMBER`: the `SDL_GPUTexture` associated with the V plane of a YUV texture, if you want to wrap an existing texture.
+- `SDL.Props.TextureCreateGPUTexturePointer`: the SDL_GPUTexture associated with the texture, if you want to wrap an existing texture.
+- `SDL.Props.TextureCreateGPUTextureUVNumber`: the SDL_GPUTexture associated with the UV plane of an NV12 texture, if you want to wrap an existing texture.
+- `SDL.Props.TextureCreateGPUTextureUNumber`: the SDL_GPUTexture associated with the U plane of a YUV texture, if you want to wrap an existing texture.
+- `SDL.Props.TextureCreateGPUTextureVNumber`: the SDL_GPUTexture associated with the V plane of a YUV texture, if you want to wrap an existing texture.
 
 **Parameters**
 
@@ -7233,13 +6930,13 @@ With the GPU renderer:
 
 **Returns**
 
-the created texture or `null` on failure; call `SDL.GetError`() for more information.
+the created texture or `null` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.CreateTextureWithProperties(System.IntPtr,System.UInt32)`
 
@@ -7410,13 +7107,11 @@ public static IntPtr CreateTray(IntPtr icon, string tooltip);
 
 **SDL declaration**
 
-extern SDL_DECLSPEC SDL_Tray * SDLCALL SDL_CreateTray(SDL_Surface *icon, const char *tooltip);
+extern SDL_DECLSPEC SDL_Tray *SDLCALL SDL_CreateTray(SDL_Surface *icon, const char *tooltip);
 
 Create an icon to be placed in the operating system's tray, or equivalent.
 
 Many platforms advise not using a system tray unless persistence is a necessary feature. Avoid needlessly creating a tray icon, as the user may feel like it clutters their interface.
-
-You should set the `SDL.Props.AppMetadataIdentifierString` property to ensure correct behaviour on some platforms like Linux.
 
 Using tray icons require the video subsystem.
 
@@ -7435,7 +7130,7 @@ The newly created system tray icon.
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.1.8.
 
 **XML member id:** `M:SDL3.SDL.CreateTray(System.IntPtr,System.String)`
 
@@ -7510,46 +7205,6 @@ This function should be called on the thread that created the tray.
 **Since:** This function is available since SDL 3.1.8.
 
 **XML member id:** `M:SDL3.SDL.CreateTraySubmenu(System.IntPtr)`
-
-### `SDL.CreateTrayWithProperties`
-
-```csharp
-public static IntPtr CreateTrayWithProperties(uint props);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC SDL_Tray * SDLCALL SDL_CreateTrayWithProperties(SDL_PropertiesID props);
-
-Create an icon to be placed in the operating system's tray, or equivalent.
-
-Many platforms advise not using a system tray unless persistence is a necessary feature. Avoid needlessly creating a tray icon, as the user may feel like it clutters their interface.
-
-You should set the `SDL.Props.AppMetadataIdentifierString` property to ensure correct behaviour on some platforms like Linux.
-
-Using tray icons require the video subsystem.
-
-These are the supported properties:
-
-- `SDL.Props.TrayCreateIconPointer`: an `SDL.Surface` to be used as the tray icon. May be `null`. - `SDL.Props.TrayCreateTooltipString`: a tooltip to be displayed when the mouse hovers the icon in UTF-8 encoding. Not supported on all platforms. May be `null`. - `SDL.Props.TrayCreateUserdataPointer`: an optional pointer to associate with the tray, which will be passed to click callbacks. May be `null`. - `SDL.Props.TrayCreateLeftClickCallbackPointer`: an `SDL_TrayClickCallback` to be invoked when the tray icon is left-clicked. Not supported on all platforms. The callback should return `true` to show the default menu, or `false` to skip showing it. May be `null`. - `SDL.Props.TrayCreateRightClickCallbackPointer`: an `SDL_TrayClickCallback` to be invoked when the tray icon is right-clicked. Not supported on all platforms. The callback should return `true` to show the default menu, or `false` to skip showing it. May be `null`. - `SDL.Props.TrayCreateMiddleClickCallbackPointer`: an `SDL_TrayClickCallback` to be invoked when the tray icon is middle-clicked. Not supported on all platforms. May be `null`.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `props` | `uint` | the properties to use. |
-
-**Returns**
-
-The newly created system tray icon.
-
-**Thread safety**
-
-This function should only be called on the main thread.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.CreateTrayWithProperties(System.UInt32)`
 
 ### `SDL.CreateWindow`
 
@@ -7674,43 +7329,70 @@ extern SDL_DECLSPEC SDL_Window * SDLCALL SDL_CreateWindowWithProperties(SDL_Prop
 
 Create a window with the specified properties.
 
-The window size is a request and may be different than expected based on the desktop layout and window manager policies. Your application should be prepared to handle a window of any size.
-
 These are the supported properties:
 
-- `SDL.Props.WindowCreateAlwaysOnTopBoolean`: `true` if the window should be always on top - `SDL.Props.WindowCreateBorderlessBoolean`: `true` if the window has no window decoration - `SDL.Props.WindowCreateConstrainPopupBoolean`: `true` if the "tooltip" and "menu" window types should be automatically constrained to be entirely within display bounds (default), `false` if no constraints on the position are desired. - `SDL.Props.WindowCreateExternalGraphicsContextBoolean`: `true` if the window will be used with an externally managed graphics context. - `SDL.Props.WindowCreateFocusableBoolean`: `true` if the window should accept keyboard input (defaults `true`) - `SDL.Props.WindowCreateFullscreenBoolean`: `true` if the window should start in fullscreen mode at desktop resolution - `SDL.Props.WindowCreateHeightNumber`: the height of the window - `SDL.Props.WindowCreateHiddenBoolean`: `true` if the window should start hidden - `SDL.Props.WindowCreateHighPixelDensityBoolean`: `true` if the window uses a high pixel density buffer if possible - `SDL.Props.WindowCreateMaximizedBoolean`: `true` if the window should start maximized - `SDL.Props.WindowCreateMenuBoolean`: `true` if the window is a popup menu - `SDL.Props.WindowCreateMetalBoolean`: `true` if the window will be used with Metal rendering - `SDL.Props.WindowCreateMinimizedBoolean`: `true` if the window should start minimized - `SDL.Props.WindowCreateModalBoolean`: `true` if the window is modal to its parent - `SDL.Props.WindowCreateMouseGrabbedBoolean`: `true` if the window starts with grabbed mouse focus - `SDL.Props.WindowCreateOpenGLBoolean`: `true` if the window will be used with OpenGL rendering - `SDL.Props.WindowCreateParentPointer`: an `SDL_Window` that will be the parent of this window, required for windows with the "tooltip", "menu", and "modal" properties - `SDL.Props.WindowCreateResizableBoolean`: `true` if the window should be resizable - `SDL.Props.WindowCreateTitleString`: the title of the window, in UTF-8 encoding - `SDL.Props.WindowCreateTransparentBoolean`: `true` if the window show transparent in the areas with alpha of 0 - `SDL.Props.WindowCreateTooltipBoolean`: `true` if the window is a tooltip - `SDL.Props.WindowCreateUtilityBoolean`: `true` if the window is a utility window, not showing in the task bar and window list - `SDL.Props.WindowCreateVulkanBoolean`: `true` if the window will be used with Vulkan rendering - `SDL.Props.WindowCreateWidthNumber`: the width of the window - `SDL.Props.WindowCreateXNumber`: the x position of the window, or `SDL_WINDOWPOS_CENTERED`, defaults to `SDL_WINDOWPOS_UNDEFINED`. This is relative to the parent for windows with the "tooltip" or "menu" property set. - `SDL.Props.WindowCreateYNumber`: the y position of the window, or `SDL_WINDOWPOS_CENTERED`, defaults to `SDL_WINDOWPOS_UNDEFINED`. This is relative to the parent for windows with the "tooltip" or "menu" property set.
-
+- `SDL.Props.WindowCreateAlwaysOnTopBoolean`: `true` if the window should be always on top
+- `SDL.Props.WindowCreateBorderlessBoolean`: `true` if the window has no window decoration
+- `SDL.Props.WindowCreateExternalGraphicsContextBoolean`: `true` if the window will be used with an externally managed graphics context.
+- `SDL.Props.WindowCreateFocusableBoolean`: `true` if the window should accept keyboard input (defaults `true`)
+- `SDL.Props.WindowCreateFullscreenBoolean`: `true` if the window should start in fullscreen mode at desktop resolution
+- `SDL.Props.WindowCreateHeightNumber`: the height of the window
+- `SDL.Props.WindowCreateHiddenBoolean`: `true` if the window should start hidden
+- `SDL.Props.WindowCreateHighPixelDensityBoolean`: `true` if the window uses a high pixel density buffer if possible
+- `SDL.Props.WindowCreateMaximizedBoolean`: `true` if the window should start maximized
+- `SDL.Props.WindowCreateMenuBoolean`: `true` if the window is a popup menu
+- `SDL.Props.WindowCreateMetalBoolean`: `true` if the window will be used with Metal rendering
+- `SDL.Props.WindowCreateMinimizedBoolean`: `true` if the window should start minimized
+- `SDL.Props.WindowCreateModalBoolean`: `true` if the window is modal to its parent
+- `SDL.Props.WindowCreateMouseGrabbedBoolean`: `true` if the window starts with grabbed mouse focus
+- `SDL.Props.WindowCreateOpenGLBoolean`: `true` if the window will be used with OpenGL rendering
+- `SDL.Props.WindowCreateParentPointer`: an SDL_Window that will be the parent of this window, required for windows with the `"tooltip,"``"menu"`, and `"modal"` properties
+- `SDL.Props.WindowCreateResizableBoolean`: `true` if the window should be resizable
+- `SDL.Props.WindowCreateTitleString`: the title of the window, in UTF-8 encoding
+- `SDL.Props.WindowCreateTransparentBoolean`: `true` if the window show transparent in the areas with alpha of 0
+- `SDL.Props.WindowCreateTooltipBoolean`: `true` if the window is a tooltip
+- `SDL.Props.WindowCreateUtilityBoolean`: `true` if the window is a utility window, not showing in the task bar and window list
+- `SDL.Props.WindowCreateVulkanBoolean`: `true` if the window will be used with Vulkan rendering
+- `SDL.Props.WindowCreateWidthNumber`: the width of the window
+- `SDL.Props.WindowCreateXNumber`: the x position of the window, or `SDL.WindowPosCentered`, defaults to `SDL.WindowPosUndefined`. This is relative to the parent for windows with the `"tooltip"` or `"menu"` property set.
+- `SDL.Props.WindowCreateYNumber`: the y position of the window, or `SDL.WindowPosCentered`, defaults to `SDL.WindowPosUndefined`. This is relative to the parent for windows with the `"tooltip"` or `"menu"` property set.
 These are additional supported properties on macOS:
 
-- `SDL.Props.WindowCreateCocoaWindowPointer`: the `(__unsafe_unretained)` NSWindow associated with the window, if you want to wrap an existing window. - `SDL.Props.WindowCreateCocoaViewPointer`: the `(__unsafe_unretained)` NSView associated with the window, defaults to `[window contentView]`
-
+- `SDL.Props.WindowCreateCocoaWindowPointer`: the `(__unsafe_unretained)` NSWindow associated with the window, if you want to wrap an existing window.
+- `SDL.Props.WindowCreateCocoaViewPointer`: the `(__unsafe_unretained)` NSView associated with the window, defaults to `[window contentView]`
 These are additional supported properties on iOS, tvOS, and visionOS:
 
 - `SDL.Props.WindowCreateWindowScenePointer`: the `(__unsafe_unretained)` UIWindowScene associated with the window, defaults to the active window scene.
+These are additional supported properties with visionOS:
 
+- `SDL.Props.WindowCreateVisionOSSettingsString`: the settings of the window in JSON format. If this isn't set, the window will have standard UIKit behavior. If this is set to `""` or a valid setting string then the window is created with enhanced features allowing curved display. The curvature in the settings is defined as a radius in millimeters. A common value for a gaming monitor is 1000 and a setting string for that would be `"{\"curvatureRadius\":1000}"`.
 These are additional supported properties on Wayland:
 
-- `SDL.Props.WindowCreateWaylandSurfaceRoleCustomBoolean` - `true` if the application wants to use the Wayland surface for a custom role and does not want it attached to an XDG toplevel window. See [README-wayland](https://wiki.libsdl.org/SDL3/README-wayland) for more information on using custom surfaces. - `SDL.Props.WindowCreateWaylandCreateEGLWindowBoolean` - `true` if the application wants an associated `wl_egl_window` object to be created and attached to the window, even if the window does not have the OpenGL property or `SDL_WINDOW_OPENGL` flag set. - `SDL.Props.WindowCreateWaylandWindowIDString` - a string used as a stable identifier for toplevel windows for the purpose of allowing the compositor to save/restore their state between runs. This should be human readable, but not translated, and must be unique for each individual window. - `SDL.Props.WindowCreateWaylandWLSurfacePointer` - the wl_surface associated with the window, if you want to wrap an existing window. See [README-wayland](https://wiki.libsdl.org/SDL3/README-wayland) for more information. - `SDL.Props.WindowCreateWaylandEnableInsetsBoolean` - `true` if the application wants to enable custom border inset window properties. See [README-wayland](https://wiki.libsdl.org/SDL3/README-wayland) for more information.
-
+- `SDL.Props.WindowCreateWaylandSurfaceRoleCustomBoolean` - `true` if the application wants to use the Wayland surface for a custom role and does not want it attached to an XDG toplevel window. See [README-wayland](https://wiki.libsdl.org/SDL3/README-wayland) for more information on using custom surfaces.
+- `SDL.Props.WindowCreateWaylandCreateEGLWindowBoolean` - `true` if the application wants an associated `wl_egl_window` object to be created and attached to the window, even if the window does not have the OpenGL property or `SDL.WindowFlags.OpenGL` flag set.
+- `SDL.Props.WindowCreateWaylandWLSurfacePointer` - the wl_surface associated with the window, if you want to wrap an existing window. See [README-wayland](https://wiki.libsdl.org/SDL3/README-wayland) for more information.
 These are additional supported properties on Windows:
 
-- `SDL.Props.WindowCreateWin32HWNDPointer`: the HWND associated with the window, if you want to wrap an existing window. - `SDL.Props.WindowCreateWin32PixelFormatHWNDPointer`: optional, another window to share pixel format with, useful for OpenGL windows - `SDL.Props.WindowCreateWin32StyleExNumber`: the window style (WS_EX_*) flags to use instead of the defaults.
-
+- `SDL.Props.WindowCreateWin32HWNDPointer`: the HWND associated with the window, if you want to wrap an existing window.
+- `SDL.Props.WindowCreateWin32PixelFormatHWNDPointer``: optional, another window to share pixel format with, useful for OpenGL windows
 These are additional supported properties with X11:
 
 - `SDL.Props.WindowCreateX11WindowNumber`: the X11 Window associated with the window, if you want to wrap an existing window.
-
-The window is implicitly shown if the "hidden" property is not set.
+The window is implicitly shown if the `"hidden"` property is not set.
 
 These are additional supported properties with Emscripten:
 
-- `SDL.Props.WindowCreateEmscriptennCanvasIdString`: the id given to the canvas element. This should start with a '#' sign - `SDL.Props.WindowCreateEmscriptenKeyboardElementString`: override the binding element for keyboard inputs for this canvas. The variable can be one of: - "#window": the javascript window object (default) - "#document": the javascript document object - "#screen": the javascript window.screen object - "#canvas": the WebGL canvas element - "#none": Don't bind anything at all - any other string without a leading # sign applies to the element on the page with that ID. Windows with the "tooltip" and "menu" properties are popup windows and have the behaviors and guidelines outlined in `SDL.CreatePopupWindow`().
+- `SDL.Props.WindowCreateEmscriptennCanvasIdString`: the id given to the canvas element. This should start with a `#` sign
+- `SDL.Props.WindowCreateEmscriptenKeyboardElementString`: override the binding element for keyboard inputs for this canvas. The variable can be one of:
+- `"#window"`: the javascript window object (default)
+- `"#document"`: the javascript document object
+- `"#screen"`: the javascript window.screen object
+- `"#canvas"`: the WebGL canvas element
+- `"#none"`: Don't bind anything at all
+- any other string without a leading # sign applies to the element on the page with that ID. Windows with the "tooltip" and "menu" properties are popup windows and have the behaviors and guidelines outlined in `SDL.CreatePopupWindow`.
+Windows with the `"tooltip"` and `"menu"` properties are popup windows and have the behaviors and guidelines outlined in `SDL.CreatePopupWindow`.
 
-These are additional supported properties with visionOS:
-
-- `SDL.Props.WindowCreateVisionOSSettingsString`: the settings of the window in JSON format. If this isn't set, the window will have standard UIKit behavior. If this is set to "" or a valid setting string then the window is created with enhanced features allowing curved display. The curvature in the settings is defined as a radius in millimeters. A common value for a gaming monitor is 1000 and a setting string for that would be "{\"curvatureRadius\":1000}".
-
-If this window is being created to be used with an `SDL_Renderer`, you should not add a graphics API specific property (`SDL.Props.WindowCreateOpenGLBoolean`, etc), as SDL will handle that internally when it chooses a renderer. However, SDL might need to recreate your window at that point, which may cause the window to appear briefly, and then flicker as it is recreated. The correct approach to this is to create the window with the `SDL.Props.WindowCreateHiddenBoolean` property set to `true`, then create the renderer, then show the window with `SDL.ShowWindow`().
+If this window is being created to be used with an SDL_Renderer, you should not add a graphics API specific property (`SDL.Props.WindowCreateOpenGLBoolean`, etc), as SDL will handle that internally when it chooses a renderer. However, SDL might need to recreate your window at that point, which may cause the window to appear briefly, and then flicker as it is recreated. The correct approach to this is to create the window with the `SDL.Props.WindowCreateHiddenBoolean` property set to `true`, then create the renderer, then show the window with `SDL.ShowWindow`.
 
 **Parameters**
 
@@ -7720,13 +7402,13 @@ If this window is being created to be used with an `SDL_Renderer`, you should no
 
 **Returns**
 
-the window that was created or `null` on failure; call `SDL.GetError`() for more information.
+the window that was created or `null` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.CreateWindowWithProperties(System.UInt32)`
 
@@ -8212,34 +7894,6 @@ This function should be called on the thread that created the renderer.
 **Since:** This function is available since SDL 3.4.0.
 
 **XML member id:** `M:SDL3.SDL.DestroyGPURenderState(System.IntPtr)`
-
-### `SDL.DestroyGPUXRSwapchain`
-
-```csharp
-public static int DestroyGPUXRSwapchain(IntPtr device, ulong swapchain, IntPtr swapchainImages);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC XrResult SDLCALL SDL_DestroyGPUXRSwapchain(SDL_GPUDevice *device, XrSwapchain swapchain, SDL_GPUTexture **swapchainImages);
-
-Destroys and OpenXR swapchain previously returned by `SDL.CreateGPUXRSwapchain`.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `device` | `IntPtr` | a GPU context. |
-| `swapchain` | `ulong` | a swapchain previously returned by `SDL.CreateGPUXRSwapchain`. |
-| `swapchainImages` | `IntPtr` | an array of swapchain images returned by the same call to `SDL.CreateGPUXRSwapchain`. |
-
-**Returns**
-
-the result of the call.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.DestroyGPUXRSwapchain(System.IntPtr,System.UInt64,System.IntPtr)`
 
 ### `SDL.DestroyHapticEffect`
 
@@ -9934,37 +9588,6 @@ It is safe to call this function from any thread.
 
 **XML member id:** `M:SDL3.SDL.GamepadHasButton(System.IntPtr,SDL3.SDL.GamepadButton)`
 
-### `SDL.GamepadHasCapSense`
-
-```csharp
-public static bool GamepadHasCapSense(IntPtr gamepad, SDL.GamepadCapSenseType type);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_GamepadHasCapSense(SDL_Gamepad *gamepad, SDL_GamepadCapSenseType type);
-
-Return whether a gamepad has a particular capsense.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `gamepad` | `IntPtr` | the gamepad to query. |
-| `type` | `SDL.GamepadCapSenseType` | the type of capsense to query. |
-
-**Returns**
-
-`true` if the capsense exists, `false` otherwise.
-
-**Thread safety**
-
-It is safe to call this function from any thread.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.GamepadHasCapSense(System.IntPtr,SDL3.SDL.GamepadCapSenseType)`
-
 ### `SDL.GamepadHasSensor`
 
 ```csharp
@@ -9976,8 +9599,6 @@ public static bool GamepadHasSensor(IntPtr gamepad, SDL.SensorType type);
 extern SDL_DECLSPEC bool SDLCALL SDL_GamepadHasSensor(SDL_Gamepad *gamepad, SDL_SensorType type);
 
 Return whether a gamepad has a particular sensor.
-
-Sensors are disabled by default and `SDL.SetGamepadSensorEnabled`() is used to enable them.
 
 **Parameters**
 
@@ -9994,7 +9615,7 @@ Sensors are disabled by default and `SDL.SetGamepadSensorEnabled`() is used to e
 
 It is safe to call this function from any thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.GamepadHasSensor(System.IntPtr,SDL3.SDL.SensorType)`
 
@@ -10041,7 +9662,7 @@ extern SDL_DECLSPEC void SDLCALL SDL_GDKResumeGPU(SDL_GPUDevice *device);
 
 Call this to resume GPU operation on Xbox after receiving the `SDL.EventType.WillEnterForeground` event.
 
-When resuming, this function MUST be called before calling any other `SDL_GPU` functions.
+When resuming, this function MUST be called before calling any other SDL_GPU functions.
 
 This function MUST be called from the application's render thread.
 
@@ -10049,37 +9670,11 @@ This function MUST be called from the application's render thread.
 
 | Name | Type | Description |
 |---|---|---|
-| `device` | `IntPtr` | a GPU context. |
+| `device` | `IntPtr` | device a GPU context. |
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.GDKResumeGPU(System.IntPtr)`
-
-### `SDL.GDKResumeRenderer`
-
-```csharp
-public static void GDKResumeRenderer(IntPtr renderer);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC void SDLCALL SDL_GDKResumeRenderer(SDL_Renderer *renderer);
-
-Call this to resume Render operations on Xbox after receiving the `SDL.EventType.WillEnterForeground` event.
-
-When resuming, this function MUST be called before calling any other `SDL_Render` functions.
-
-This function MUST be called on the application's render thread.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `renderer` | `IntPtr` | the renderer which should resume operation. |
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.GDKResumeRenderer(System.IntPtr)`
 
 ### `SDL.GDKSuspendComplete`
 
@@ -10093,21 +9688,9 @@ extern SDL_DECLSPEC void SDLCALL SDL_GDKSuspendComplete(void);
 
 Callback from the application to let the suspend continue.
 
-This should be called in response to an `SDL.EventType.DidEnterBackground` event, which can be detected via event watch. However, do NOT call this function directly from within an event watch callback. Instead, wait until the app has suppressed all rendering operations, then call this from the application render thread.
-
-When using `SDL_Render`, this should be called after calling `SDL.GDKSuspendRenderer`.
-
-When using `SDL_GPU`, this should be called after calling `SDL.GDKSuspendGPU`.
-
-If you're writing your own D3D12 renderer, this should be called after calling `ID3D12CommandQueue::SuspendX`.
-
 This function is only needed for Xbox GDK support; all other platforms will do nothing and set an "unsupported" error message.
 
-**Thread safety**
-
-This function is not thread safe.
-
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.GDKSuspendComplete`
 
@@ -10123,7 +9706,7 @@ extern SDL_DECLSPEC void SDLCALL SDL_GDKSuspendGPU(SDL_GPUDevice *device);
 
 Call this to suspend GPU operation on Xbox after receiving the `SDL.EventType.DidEnterBackground` event.
 
-Do NOT call any `SDL_GPU` functions after calling this function! This must also be called before calling `SDL.GDKSuspendComplete`.
+Do NOT call any SDL_GPU functions after calling this function! This must also be called before calling `SDL.GDKSuspendComplete`.
 
 This function MUST be called from the application's render thread.
 
@@ -10131,37 +9714,11 @@ This function MUST be called from the application's render thread.
 
 | Name | Type | Description |
 |---|---|---|
-| `device` | `IntPtr` | a GPU context. |
+| `device` | `IntPtr` | device a GPU context. |
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.GDKSuspendGPU(System.IntPtr)`
-
-### `SDL.GDKSuspendRenderer`
-
-```csharp
-public static void GDKSuspendRenderer(IntPtr renderer);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC void SDLCALL SDL_GDKSuspendRenderer(SDL_Renderer *renderer);
-
-Call this to suspend Render operations on Xbox after receiving the `SDL.EventType.DidEnterBackground` event.
-
-Do NOT call any `SDL_Render` functions after calling this function! This must also be called before calling `SDL.GDKSuspendComplete`.
-
-This function MUST be called on the application's render thread.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `renderer` | `IntPtr` | the renderer which should suspend operation. |
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.GDKSuspendRenderer(System.IntPtr)`
 
 ### `SDL.GenerateMipmapsForGPUTexture`
 
@@ -10812,44 +10369,6 @@ It is safe to call this function from any thread.
 **Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.GetAudioDeviceName(System.UInt32)`
-
-### `SDL.GetAudioDeviceProperties`
-
-```csharp
-public static uint GetAudioDeviceProperties(uint devid);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC SDL_PropertiesID SDLCALL SDL_GetAudioDeviceProperties(SDL_AudioDeviceID devid);
-
-Get the properties associated with an audio device.
-
-This can be used with both logical and physical devices. Note that while apps can hang any data they want here, physical device IDs are global; it would be better to assign data to one's own logical device so it doesn't interfere with other parts of the program that might be using the same physical device ID.
-
-Properties provided by SDL for physical devices will also be made available on their associated logical devices, unless otherwise noted.
-
-The application can hang any data it wants here, but the following properties are understood by SDL:
-
-- `SDL.Props.AudioDeviceUniqueIdString`: This identifier can be used to locate a specific device. In optimal conditions, this identifier will not change between runs of an app, hardware disconnection, and system reboots. However, depending on the hardware, operating system, and other circumstances, a device's identifier may change, so if the app cannot find a device with a previously queried identifier, the user should be prompted to choose a new device (possibly the same device, now with a new identifier). Device identifier strings have no specific format, the format may change in the future without warning, and are likely different between different operating systems on the same hardware. If the system cannot reasonably provide a unique identifier, this property will not be set. Note that property is useful for finding specific hardware again on a later run of the app, but often times it's better to just open the default device (`SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK` or `SDL_AUDIO_DEVICE_DEFAULT_RECORDING`), and let the user set this up globally on their platform.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `devid` | `uint` | the audio device instance id to query. |
-
-**Returns**
-
-a valid property ID on success or 0 on failure; call `SDL.GetError`() for more information.
-
-**Thread safety**
-
-It is safe to call this function from any thread.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.GetAudioDeviceProperties(System.UInt32)`
 
 ### `SDL.GetAudioDriver`
 
@@ -12461,66 +11980,6 @@ This function should only be called on the main thread.
 
 **XML member id:** `M:SDL3.SDL.GetDesktopDisplayMode(System.UInt32)`
 
-### `SDL.GetDeviceFormFactor`
-
-```csharp
-public static SDL.FormFactor GetDeviceFormFactor();
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC SDL_FormFactor SDLCALL SDL_GetDeviceFormFactor(void);
-
-Get the form factor of the current device.
-
-This function guesses what the device may be, but may report inaccurate or outright wrong results. For example, it may report a laptop as a desktop, or a car device as a phone.
-
-Depending on the usage, there may be different functions better suited for each purpose. For example, activating touch controls can be done by detecting the presence of a touchscreen rather than restricting to phones and tablets.
-
-**Returns**
-
-the best guess for the form factor of the current device.
-
-**Remarks**
-
-`SDL_FormFactor`
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.GetDeviceFormFactor`
-
-### `SDL.GetDeviceFormFactorName`
-
-```csharp
-public static string GetDeviceFormFactorName(SDL.FormFactor formFactor);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC const char* SDLCALL SDL_GetDeviceFormFactorName(SDL_FormFactor form_factor);
-
-Get a short name for the current device.
-
-The name will be in English.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `formFactor` | `SDL.FormFactor` | the form factor to query. |
-
-**Returns**
-
-a human-readable name for the given form factor, or "`SDL.FormFactor.Unknown`" if the form factor isn't recognized.
-
-**Remarks**
-
-`SDL_FormFactor`
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.GetDeviceFormFactorName(SDL3.SDL.FormFactor)`
-
 ### `SDL.GetDirect3D9AdapterIndex`
 
 ```csharp
@@ -12886,19 +12345,17 @@ extern SDL_DECLSPEC SDL_Environment * SDLCALL SDL_GetEnvironment(void);
 
 Get the process environment.
 
-This is initialized at application start and is not affected by setenv() and unsetenv() calls after that point. Use `SDL.SetEnvironmentVariable`() and `SDL.UnsetEnvironmentVariable`() if you want to modify this environment, or `SDL_setenv_unsafe`() or `SDL_unsetenv_unsafe`() if you want changes to persist in the C runtime environment after `SDL.Quit`().
-
-Note that on Windows, the variable names pulled in from the system at startup have their ASCII values uppercased, to match what most platforms expect even though the Windows system environment table is case-insensitive. Once those uppercased variable names are in an `SDL_Environment`, SDL treats them as case-sensitive.
+This is initialized at application start and is not affected by setenv() and unsetenv() calls after that point. Use `SDL.SetEnvironmentVariable` and `SDL.UnsetEnvironmentVariable` if you want to modify this environment, or SDL_setenv_unsafe() or SDL_unsetenv_unsafe() if you want changes to persist in the C runtime environment after `SDL.Quit`.
 
 **Returns**
 
-a pointer to the environment for the process or `null` on failure; call `SDL.GetError`() for more information.
+a pointer to the environment for the process or `null` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 It is safe to call this function from any thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.GetEnvironment`
 
@@ -12957,13 +12414,13 @@ Get all variables in the environment.
 
 **Returns**
 
-a `null` terminated array of pointers to environment variables in the form "variable=value" or `null` on failure; call `SDL.GetError`() for more information. This is a single allocation that should be freed with `SDL.Free`() when it is no longer needed.
+a `null` terminated array of pointers to environment variables in the form "variable=value" or `null` on failure; call `SDL.GetError` for more information. This is a single allocation that should be freed with `SDL.Free` when it is no longer needed.
 
 **Thread safety**
 
 It is safe to call this function from any thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.GetEnvironmentVariables(System.IntPtr)`
 
@@ -13512,37 +12969,6 @@ It is safe to call this function from any thread.
 **Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.GetGamepadButtonLabelForType(SDL3.SDL.GamepadType,SDL3.SDL.GamepadButton)`
-
-### `SDL.GetGamepadCapSense`
-
-```csharp
-public static bool GetGamepadCapSense(IntPtr gamepad, SDL.GamepadCapSenseType type);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_GetGamepadCapSense(SDL_Gamepad *gamepad, SDL_GamepadCapSenseType type);
-
-Get the current state of a capsense on a gamepad.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `gamepad` | `IntPtr` | a gamepad. |
-| `type` | `SDL.GamepadCapSenseType` | the type of capsense to query. |
-
-**Returns**
-
-`true` if the capsense is touched, `false` otherwise.
-
-**Thread safety**
-
-It is safe to call this function from any thread.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.GetGamepadCapSense(System.IntPtr,SDL3.SDL.GamepadCapSenseType)`
 
 ### `SDL.GetGamepadConnectionState`
 
@@ -14970,9 +14396,9 @@ The names of drivers are all simple, low-ASCII identifiers, like "vulkan", "meta
 
 **Returns**
 
-the name of the GPU driver with the given **index** or `null` when the index is out of bounds; call `SDL.GetError`() for more information.
+the name of the GPU driver with the given index.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.GetGPUDriver(System.Int32)`
 
@@ -15060,40 +14486,6 @@ the texture format of the swapchain.
 **Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.GetGPUSwapchainTextureFormat(System.IntPtr,System.IntPtr)`
-
-### `SDL.GetGPUXRSwapchainFormats`
-
-```csharp
-public static SDL.GPUTextureFormat[] GetGPUXRSwapchainFormats(IntPtr device, ulong session, out int numFormats);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC SDL_GPUTextureFormat * SDLCALL SDL_GetGPUXRSwapchainFormats(SDL_GPUDevice *device, XrSession session, int *num_formats);
-
-Queries the GPU device for supported XR swapchain image formats.
-
-The returned pointer should be allocated with `SDL.Malloc`() and will be passed to `SDL.Free`().
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `device` | `IntPtr` | a GPU context. |
-| `session` | `ulong` | an OpenXR session created for the given device. |
-| `numFormats` | `out int` | a pointer filled with the number of supported XR swapchain formats. |
-
-**Returns**
-
-a 0 terminated array of supported formats or `null` on failure; call `SDL.GetError`() for more information. This should be freed with `SDL.Free`() when it is no longer needed.
-
-**Remarks**
-
-The wrapper copies the native array and releases it using `SDL.Free`.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.GetGPUXRSwapchainFormats(System.IntPtr,System.UInt64,System.Int32@)`
 
 ### `SDL.GetGrabbedWindow`
 
@@ -16288,72 +15680,6 @@ a 0 terminated array of joystick instance IDs or `null` on failure; call `SDL.Ge
 
 **XML member id:** `M:SDL3.SDL.GetJoysticks(System.Int32@)`
 
-### `SDL.GetJoystickSensorData`
-
-```csharp
-public static bool GetJoystickSensorData(IntPtr joystick, SDL.SensorType type, Span<float> data, int numValues);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_GetJoystickSensorData(SDL_Joystick *joystick, SDL_SensorType type, float *data, int num_values);
-
-Get the current state of a joystick sensor.
-
-The number of values and interpretation of the data is sensor dependent. See the remarks in `SDL.SensorType` for details for each type of sensor.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `joystick` | `IntPtr` | the joystick to query. |
-| `type` | `SDL.SensorType` | the type of sensor to query. |
-| `data` | `Span<float>` | a pointer filled with the current sensor state. |
-| `numValues` | `int` | the number of values to write to data. |
-
-**Returns**
-
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
-
-**Thread safety**
-
-It is safe to call this function from any thread.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.GetJoystickSensorData(System.IntPtr,SDL3.SDL.SensorType,System.Span{System.Single},System.Int32)`
-
-### `SDL.GetJoystickSensorDataRate`
-
-```csharp
-public static float GetJoystickSensorDataRate(IntPtr joystick, SDL.SensorType type);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC float SDLCALL SDL_GetJoystickSensorDataRate(SDL_Joystick *joystick, SDL_SensorType type);
-
-Get the data rate (number of events per second) of a joystick sensor.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `joystick` | `IntPtr` | the joystick to query. |
-| `type` | `SDL.SensorType` | the type of sensor to query. |
-
-**Returns**
-
-the data rate, or 0.0f if the data rate is not available.
-
-**Thread safety**
-
-It is safe to call this function from any thread.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.GetJoystickSensorDataRate(System.IntPtr,SDL3.SDL.SensorType)`
-
 ### `SDL.GetJoystickSerial`
 
 ```csharp
@@ -17465,38 +16791,6 @@ It is safe to call this function from any thread.
 
 **XML member id:** `M:SDL3.SDL.GetNumLogicalCPUCores`
 
-### `SDL.GetNumProperties`
-
-```csharp
-public static int GetNumProperties(uint props);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC int SDLCALL SDL_GetNumProperties(SDL_PropertiesID props);
-
-Get the current number of items in a group of properties.
-
-For an invalid `SDL_PropertiesID`, this returns zero and does not set an error message.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `props` | `uint` | the properties to query. |
-
-**Returns**
-
-the number of property items available.
-
-**Thread safety**
-
-It is safe to call this function from any thread.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.GetNumProperties(System.UInt32)`
-
 ### `SDL.GetNumRenderDrivers`
 
 ```csharp
@@ -17548,56 +16842,6 @@ This function should only be called on the main thread.
 **Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.GetNumVideoDrivers`
-
-### `SDL.GetOpenHarmonyInternalStoragePath`
-
-```csharp
-public static string GetOpenHarmonyInternalStoragePath();
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC const char * SDLCALL SDL_GetOpenHarmonyInternalStoragePath(void);
-
-Get the path used for internal storage for this OpenHarmony application.
-
-This path is unique to your application and cannot be written to by other applications.
-
-Your internal storage path is typically: `/data/storage/el2/base/files`.
-
-**Returns**
-
-the path used for internal storage or `null` on failure; call `SDL.GetError`() for more information.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.GetOpenHarmonyInternalStoragePath`
-
-### `SDL.GetOpenHarmonySDKVersion`
-
-```csharp
-public static int GetOpenHarmonySDKVersion();
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC int SDLCALL SDL_GetOpenHarmonySDKVersion(void);
-
-Query OpenHarmony API level of the current device.
-
-- API level 20: OpenHarmony 6.0.0 - API level 18: OpenHarmony 5.1.0 - API level 16: OpenHarmony 5.0.4 - API level 15: OpenHarmony 5.0.3 - API level 14: OpenHarmony 5.0.2 - API level 13: OpenHarmony 5.0.1 - API level 12: OpenHarmony 5.0.0 - API level 11: OpenHarmony 4.1.0 - API level 10: OpenHarmony 4.0.0 - API level 9: OpenHarmony 3.2.0
-
-**Returns**
-
-the OpenHarmony API level.
-
-**Thread safety**
-
-It is safe to call this function from any thread.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.GetOpenHarmonySDKVersion`
 
 ### `SDL.GetOriginalMemoryFunctions`
 
@@ -17735,13 +16979,13 @@ Get the count per second of the high resolution counter.
 
 **Returns**
 
-the frequency at which the result from `SDL.GetPerformanceCounter` is adjusted, measured in counts per second. This value is platform-dependent.
+a platform-specific count per second.
 
 **Thread safety**
 
 It is safe to call this function from any thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.GetPerformanceFrequency`
 
@@ -18833,9 +18077,7 @@ public static bool GetRenderClipRect(IntPtr renderer, out SDL.Rect rect);
 
 extern SDL_DECLSPEC bool SDLCALL SDL_GetRenderClipRect(SDL_Renderer *renderer, SDL_Rect *rect);
 
-Get the clip rectangle for the current target.
-
-Each render target has its own clip rectangle. This function gets the cliprect for the current render target.
+Get the clip rectangle for the current target. Each render target has its own clip rectangle. This function gets the cliprect for the current render target.
 
 **Parameters**
 
@@ -18846,48 +18088,15 @@ Each render target has its own clip rectangle. This function gets the cliprect f
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.GetRenderClipRect(System.IntPtr,SDL3.SDL.Rect@)`
-
-### `SDL.GetRenderClipRectFloat`
-
-```csharp
-public static bool GetRenderClipRectFloat(IntPtr renderer, out SDL.FRect rect);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_GetRenderClipRectFloat(SDL_Renderer *renderer, SDL_FRect *rect);
-
-Get the clip rectangle for the current target.
-
-Each render target has its own clip rectangle. This function gets the cliprect for the current render target.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `renderer` | `IntPtr` | the rendering context. |
-| `rect` | `out SDL.FRect` | an `SDL.FRect` structure filled in with the current clipping area or an empty rectangle if clipping is disabled. |
-
-**Returns**
-
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
-
-**Thread safety**
-
-This function should only be called on the main thread.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.GetRenderClipRectFloat(System.IntPtr,SDL3.SDL.FRect@)`
 
 ### `SDL.GetRenderColorScale`
 
@@ -19157,31 +18366,38 @@ Get the properties associated with a renderer.
 
 The following read-only properties are provided by SDL:
 
-- `SDL.Props.RendererNameString`: the name of the rendering driver - `SDL.Props.RendererWindowPointer`: the window where rendering is displayed, if any - `SDL.Props.RendererSurfacePointer`: the surface where rendering is displayed, if this is a software renderer without a window - `SDL.Props.RendererVSyncNumber`: the current vsync setting - `SDL.Props.RendererMaxTextureSizeNumber`: the maximum texture width and height - `SDL.Props.RendererTextureFormatsPointer`: a (const `SDL.PixelFormat` *) array of pixel formats, terminated with `SDL.PixelFormat.Unknown`, representing the available texture formats for this renderer. - `SDL.Props.RendererTextureWrappingBoolean`: `true` if the renderer supports `SDL_TEXTURE_ADDRESS_WRAP` on non-power-of-two textures. - `SDL.Props.RendererOutputColorspaceNumber`: an `SDL.Colorspace` value describing the colorspace for output to the display, defaults to `SDL.Colorspace.SRGB`. - `SDL.Props.RendererHDREnabledBoolean`: `true` if the output colorspace is `SDL.Colorspace.SRGBLinear` and the renderer is showing on a display with HDR enabled. This property can change dynamically when `SDL.EventType.WindowHDRStateChanged` is sent. - `SDL.Props.RendererSDRWhitePointFloat`: the value of SDR white in the `SDL.Colorspace.SRGBLinear` colorspace. When HDR is enabled, this value is automatically multiplied into the color scale. This property can change dynamically when `SDL.EventType.WindowHDRStateChanged` is sent. - `SDL.Props.RendererHDRHeadroomFloat`: the additional high dynamic range that can be displayed, in terms of the SDR white point. When HDR is not enabled, this will be 1.0. This property can change dynamically when `SDL.EventType.WindowHDRStateChanged` is sent.
-
+- `SDL.Props.RendererNameString`: the name of the rendering driver
+- `SDL.Props.RendererWindowPointer`: the window where rendering is displayed, if any
+- `SDL.Props.RendererSurfacePointer`: the surface where rendering is displayed, if this is a software renderer without a window
+- `SDL.Props.RendererVSyncNumber`: the current vsync setting
+- `SDL.Props.RendererMaxTextureSizeNumber`: the maximum texture width and height
+- `SDL.Props.RendererTextureFormatsPointer`: a (const SDL_PixelFormat *) array of pixel formats, terminated with `SDL.PixelFormat.Unknown`, representing the available texture formats for this renderer.
+- `SDL.Props.RendererTextureWrappingBoolean`: `true` if the renderer supports SDL_TEXTURE_ADDRESS_WRAP on non-power-of-two textures.
+- `SDL.Props.RendererOutputColorspaceNumber`: an SDL_Colorspace value describing the colorspace for output to the display, defaults to `SDL.Colorspace.SRGB`.
+- `SDL.Props.RendererHDREnabledBoolean`: `true` if the output colorspace is `SDL.Colorspace.SRGBLinear` and the renderer is showing on a display with HDR enabled. This property can change dynamically when `SDL.EventType.WindowHDRStateChanged` is sent.
+- `SDL.Props.RendererSDRWhitePointFloat`: the value of SDR white in the `SDL.Colorspace.SRGBLinear` colorspace. When HDR is enabled, this value is automatically multiplied into the color scale. This property can change dynamically when `SDL.EventType.WindowHDRStateChanged` is sent.
+- `SDL.Props.RendererHDRHeadroomFloat`: the additional high dynamic range that can be displayed, in terms of the SDR white point. When HDR is not enabled, this will be 1.0. This property can change dynamically when `SDL.EventType.WindowHDRStateChanged` is sent.
 With the direct3d renderer:
 
 - `SDL.Props.RendererD3D9DevicePointer`: the IDirect3DDevice9 associated with the renderer
-
 With the direct3d11 renderer:
 
-- `SDL.Props.RendererD3D11DevicePointer`: the ID3D11Device associated with the renderer - `SDL.Props.RendererD3D11SwapchainPointer`: the IDXGISwapChain1 associated with the renderer. This may change when the window is resized.
-
+- `SDL.Props.RendererD3D11DevicePointer`: the ID3D11Device associated with the renderer
+- `SDL.Props.RendererD3D11SwapchainPointer`: the IDXGISwapChain1 associated with the renderer. This may change when the window is resized.
 With the direct3d12 renderer:
 
-- `SDL.Props.RendererD3D12DevicePointer`: the ID3D12Device associated with the renderer - `SDL.Props.RendererD3D12SwapchainPointer`: the IDXGISwapChain4 associated with the renderer. - `SDL.Props.RendererD3D12CommandQueuePointer`: the ID3D12CommandQueue associated with the renderer
-
-With the metal renderer:
-
-- `SDL.Props.RendererMetalDevicePointer`: the MTLDevice associated with the renderer - `SDL.Props.RendererMetalCommandQueuePointer`: the MTLCommandQueue associated with the renderer. Work submitted on this queue will be ordered relative to other rendering. `SDL.FlushRenderer`() can be used to guarantee the current rendering has been submitted.
-
+- `SDL.Props.RendererD3D12DevicePointer`: the ID3D12Device associated with the renderer
+- `SDL.Props.RendererD3D12SwapchainPointer`: the IDXGISwapChain4 associated with the renderer.
+- `SDL.Props.RendererD3D12CommandQueuePointer`: the ID3D12CommandQueue associated with the renderer
 With the vulkan renderer:
 
-- `SDL.Props.RendererVulkanInstancePointer`: the VkInstance associated with the renderer - `SDL.Props.RendererVulkanSurfaceNumber`: the VkSurfaceKHR associated with the renderer - `SDL.Props.RendererVulkanPhysicalDevicePointer`: the VkPhysicalDevice associated with the renderer - `SDL.Props.RendererVulkanDevicePointer`: the VkDevice associated with the renderer - `SDL.Props.RendererVulkanGraphicsQueueFamilyIndexNumber`: the queue family index used for rendering - `SDL.Props.RendererVulkanPresentQueueFamilyIndexNumber`: the queue family index used for presentation - `SDL.Props.RendererVulkanSwapchainImageCountNumber`: the number of swapchain images, or potential frames in flight, used by the Vulkan renderer
-
-With the gpu renderer:
-
-- `SDL.Props.RendererGPUDevicePointer`: the `SDL_GPUDevice` associated with the renderer
+- `SDL.Props.RendererVulkanInstancePointer`: the VkInstance associated with the renderer
+- `SDL.Props.RendererVulkanSurfaceNumber`: the VkSurfaceKHR associated with the renderer
+- `SDL.Props.RendererVulkanPhysicalDevicePointer`: the VkPhysicalDevice associated with the renderer
+- `SDL.Props.RendererVulkanDevicePointer`: the VkDevice associated with the renderer
+- `SDL.Props.RendererVulkanGraphicsQueueFamilyIndexNumber`: the queue family index used for rendering
+- `SDL.Props.RendererVulkanPresentQueueFamilyIndexNumber`: the queue family index used for presentation
+- `SDL.Props.RendererVulkanSwapchainImageCountNumber`: the number of swapchain images, or potential frames in flight, used by the Vulkan renderer
 
 **Parameters**
 
@@ -19191,13 +18407,13 @@ With the gpu renderer:
 
 **Returns**
 
-a valid property ID on success or 0 on failure; call `SDL.GetError`() for more information.
+a valid property ID on success or 0 on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 It is safe to call this function from any thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.GetRendererProperties(System.IntPtr)`
 
@@ -19514,9 +18730,7 @@ public static bool GetRenderViewport(IntPtr renderer, out SDL.Rect rect);
 
 extern SDL_DECLSPEC bool SDLCALL SDL_GetRenderViewport(SDL_Renderer *renderer, SDL_Rect *rect);
 
-Get the drawing area for the current target.
-
-Each render target has its own viewport. This function gets the viewport for the current render target.
+Get the drawing area for the current target. Each render target has its own viewport. This function gets the viewport for the current render target.
 
 **Parameters**
 
@@ -19527,48 +18741,15 @@ Each render target has its own viewport. This function gets the viewport for the
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.GetRenderViewport(System.IntPtr,SDL3.SDL.Rect@)`
-
-### `SDL.GetRenderViewportFloat`
-
-```csharp
-public static bool GetRenderViewportFloat(IntPtr renderer, out SDL.FRect rect);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_GetRenderViewportFloat(SDL_Renderer *renderer, SDL_FRect *rect);
-
-Get the drawing area for the current target.
-
-Each render target has its own viewport. This function gets the viewport for the current render target.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `renderer` | `IntPtr` | the rendering context. |
-| `rect` | `out SDL.FRect` | an `SDL.FRect` structure filled in with the current drawing area. |
-
-**Returns**
-
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
-
-**Thread safety**
-
-This function should only be called on the main thread.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.GetRenderViewportFloat(System.IntPtr,SDL3.SDL.FRect@)`
 
 ### `SDL.GetRenderVSync`
 
@@ -19737,7 +18918,7 @@ public static void GetRGBA(uint pixelvalue, in SDL.PixelFormatDetails format, in
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void SDLCALL SDL_GetRGBA(Uint32 pixelvalue, const SDL_PixelFormatDetails *format, const SDL_Palette *palette, Uint8 *r, Uint8 *g, Uint8 *b, Uint8 *a);
+extern SDL_DECLSPEC void SDLCALL SDL_GetRGBA(Uint32 pixel, const SDL_PixelFormatDetails *format, const SDL_Palette *palette, Uint8 *r, Uint8 *g, Uint8 *b, Uint8 *a);
 
 Get RGBA values from a pixel in the specified format.
 
@@ -19761,7 +18942,7 @@ If the format has no alpha component, the alpha will be returned as 0xff (100% o
 
 It is safe to call this function from any thread, as long as the palette is not modified.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.GetRGBA(System.UInt32,SDL3.SDL.PixelFormatDetails@,SDL3.SDL.Palette@,System.Byte@,System.Byte@,System.Byte@,System.Byte@)`
 
@@ -19773,7 +18954,7 @@ public static void GetRGBA(uint pixelvalue, in SDL.PixelFormatDetails format, In
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void SDLCALL SDL_GetRGBA(Uint32 pixelvalue, const SDL_PixelFormatDetails *format, const SDL_Palette *palette, Uint8 *r, Uint8 *g, Uint8 *b, Uint8 *a);
+extern SDL_DECLSPEC void SDLCALL SDL_GetRGBA(Uint32 pixel, const SDL_PixelFormatDetails *format, const SDL_Palette *palette, Uint8 *r, Uint8 *g, Uint8 *b, Uint8 *a);
 
 Get RGBA values from a pixel in the specified format.
 
@@ -19797,7 +18978,7 @@ If the format has no alpha component, the alpha will be returned as 0xff (100% o
 
 It is safe to call this function from any thread, as long as the palette is not modified.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.GetRGBA(System.UInt32,SDL3.SDL.PixelFormatDetails@,System.IntPtr,System.Byte@,System.Byte@,System.Byte@,System.Byte@)`
 
@@ -21021,35 +20202,52 @@ Get the properties associated with a texture.
 
 The following read-only properties are provided by SDL:
 
-- `SDL.Props.TextureColorspaceNumber`: an `SDL.Colorspace` value describing the texture colorspace. - `SDL.Props.TextureFormatNumber`: one of the enumerated values in `SDL.PixelFormat`. - `SDL.Props.TextureAccessNumber`: one of the enumerated values in `SDL.TextureAccess`. - `SDL.Props.TextureWidthNumber`: the width of the texture in pixels. - `SDL.Props.TextureHeightNumber`: the height of the texture in pixels. - `SDL.Props.TextureSDRWhitePointFloat`: for HDR10 and floating point textures, this defines the value of 100% diffuse white, with higher values being displayed in the High Dynamic Range headroom. This defaults to 100 for HDR10 textures and 1.0 for other textures. - `SDL.Props.TextureHDRHeadroomFloat`: for HDR10 and floating point textures, this defines the maximum dynamic range used by the content, in terms of the SDR white point. If this is defined, any values outside the range supported by the display will be scaled into the available HDR headroom, otherwise they are clipped. This defaults to 1.0 for SDR textures, 4.0 for HDR10 textures, and no default for floating point textures.
-
+- `SDL.Props.TextureColorspaceNumber`: an SDL_Colorspace value describing the texture colorspace.
+- `SDL.Props.TextureFormatNumber`: one of the enumerated values in `SDL.PixelFormat`.
+- `SDL.Props.TextureAccessNumber`: one of the enumerated values in `SDL.TextureAccess`.
+- `SDL.Props.TextureWidthNumber`: the width of the texture in pixels.
+- `SDL.Props.TextureHeightNumber`: the height of the texture in pixels.
+- `SDL.Props.TextureSDRWhitePointFloat`: for HDR10 and floating point textures, this defines the value of 100% diffuse white, with higher values being displayed in the High Dynamic Range headroom. This defaults to 100 for HDR10 textures and 1.0 for other textures.
+- `SDL.Props.TextureHDRHeadroomFloat`: for HDR10 and floating point textures, this defines the maximum dynamic range used by the content, in terms of the SDR white point. If this is defined, any values outside the range supported by the display will be scaled into the available HDR headroom, otherwise they are clipped. This defaults to 1.0 for SDR textures, 4.0 for HDR10 textures, and no default for floating point textures.
 With the direct3d11 renderer:
 
-- `SDL.Props.TextureD3D11TexturePointer`: the ID3D11Texture2D associated with the texture - `SDL.Props.TextureD3D11TextureUPointer`: the ID3D11Texture2D associated with the U plane of a YUV texture - `SDL.Props.TextureD3D11TextureVPointer`: the ID3D11Texture2D associated with the V plane of a YUV texture
-
+- `SDL.Props.TextureD3D11TexturePointer`: the ID3D11Texture2D associated with the texture
+- `SDL.Props.TextureD3D11TextureUPointer`: the ID3D11Texture2D associated with the U plane of a YUV texture
+- `SDL.Props.TextureD3D11TextureVPointer`: the ID3D11Texture2D associated with the V plane of a YUV texture
 With the direct3d12 renderer:
 
-- `SDL.Props.TextureD3D12TexturePointer`: the ID3D12Resource associated with the texture - `SDL.Props.TextureD3D12TextureUPointer`: the ID3D12Resource associated with the U plane of a YUV texture - `SDL.Props.TextureD3D12TextureVPointer`: the ID3D12Resource associated with the V plane of a YUV texture
-
-With the metal renderer:
-
-- `SDL.Props.TextureMetalTexturePointer`: the MTLTexture associated with the texture - `SDL.Props.TextureMetalTextureUVPointer`: the MTLTexture associated with the UV plane of an NV12 texture - `SDL.Props.TextureMetalTextureUPointer`: the MTLTexture associated with the U plane of a YUV texture style texture - `SDL.Props.TextureMetalTextureVPointer`: the MTLTexture associated with the V plane of a YUV texture
-
+- `SDL.Props.TextureD3D12TexturePointer`: the ID3D12Resource associated with the texture
+- `SDL.Props.TextureD3D12TextureUPointer`: the ID3D12Resource associated with the U plane of a YUV texture
+- `SDL.Props.TextureD3D12TextureVPointer`: the ID3D12Resource associated with the V plane of a YUV texture
 With the vulkan renderer:
 
-- `SDL.Props.TextureVulkanTextureNumber`: the VkImage associated with the texture. For NV12 style textures this is the single two plane VkImage holding both the Y and UV planes, and for YUV style textures it is the VkImage holding the Y plane. - `SDL.Props.TextureVulkanTextureUNumber`: the VkImage associated with the U plane of a YUV texture - `SDL.Props.TextureVulkanTextureVNumber`: the VkImage associated with the V plane of a YUV texture
-
+- `SDL.Props.TextureVulkanTextureNumber`: the VkImage associated with the texture, if you want to wrap an existing texture.
+- `SDL.Props.TextureCreateVulkanLayoutNumber`: the VkImageLayout for the VkImage, defaults to VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL.
 With the opengl renderer:
 
-- `SDL.Props.TextureOpenGLTextureNumber`: the GLuint texture associated with the texture - `SDL.Props.TextureOpenGLTextureUVNumber`: the GLuint texture associated with the UV plane of an NV12 texture - `SDL.Props.TextureOpenGLTextureUNumber`: the GLuint texture associated with the U plane of a YUV texture - `SDL.Props.TextureOpenGLTextureVNumber`: the GLuint texture associated with the V plane of a YUV texture - `SDL.Props.TextureOpenGLTextureTargetNumber`: the GLenum for the texture target (`GL_TEXTURE_2D`, `GL_TEXTURE_RECTANGLE_ARB`, etc) - `SDL.Props.TextureOpenGLTexWFloat`: the texture coordinate width of the texture (0.0 - 1.0) - `SDL.Props.TextureOpenGLTexHFloat`: the texture coordinate height of the texture (0.0 - 1.0)
-
+- `SDL.Props.TextureOpenGLTextureNumber`: the GLuint texture associated with the texture
+- `SDL.Props.TextureOpenGLTextureUVNumber`: the GLuint texture associated with the UV plane of an NV12 texture
+- `SDL.Props.TextureOpenGLTextureUNumber`: the GLuint texture associated with the U plane of a YUV texture
+- `SDL.Props.TextureOpenGLTextureVNumber`: the GLuint texture associated with the V plane of a YUV texture
+- `SDL.Props.TextureOpenGLTextureTargetNumber`: the GLenum for the texture target (`GL_TEXTURE_2D`, `GL_TEXTURE_RECTANGLE_ARB`, etc)
+- `SDL.Props.TextureOpenGLTexWFloat`: the texture coordinate width of the texture (0.0 - 1.0)
+- `SDL.Props.TextureOpenGLTexHFloat`: the texture coordinate height of the texture (0.0 - 1.0)
 With the opengles2 renderer:
 
-- `SDL.Props.TextureOpenGLES2TextureNumber`: the GLuint texture associated with the texture - `SDL.Props.TextureOpenGLES2TextureUVNumber`: the GLuint texture associated with the UV plane of an NV12 texture - `SDL.Props.TextureOpenGLES2TextureUNumber`: the GLuint texture associated with the U plane of a YUV texture - `SDL.Props.TextureOpenGLES2TextureVNumber`: the GLuint texture associated with the V plane of a YUV texture - `SDL.Props.TextureOpenGLES2TextureTargetNumber`: the GLenum for the texture target (`GL_TEXTURE_2D`, `GL_TEXTURE_EXTERNAL_OES`, etc)
-
+- `SDL.Props.TextureOpenGLES2TextureNumber`: the GLuint texture associated with the texture
+- `SDL.Props.TextureOpenGLES2TextureUVNumber`: the GLuint texture associated with the UV plane of an NV12 texture
+- `SDL.Props.TextureOpenGLES2TextureUNumber`: the GLuint texture associated with the U plane of a YUV texture
+- `SDL.Props.TextureOpenGLES2TextureVNumber`: the GLuint texture associated with the V plane of a YUV texture
+- `SDL.Props.TextureOpenGLES2TextureTargetNumber`: the GLenum for the texture target (`GL_TEXTURE_2D`, `GL_TEXTURE_EXTERNAL_OES`, etc)
 With the gpu renderer:
 
-- `SDL.Props.TextureGPUTexturePointer`: the `SDL_GPUTexture` associated with the texture - `SDL.Props.TextureGPUTextureUVPointer`: the `SDL_GPUTexture` associated with the UV plane of an NV12 texture - `SDL.Props.TextureGPUTextureUPointer`: the `SDL_GPUTexture` associated with the U plane of a YUV texture - `SDL.Props.TextureGPUTextureVPointer`: the `SDL_GPUTexture` associated with the V plane of a YUV texture
+- `SDL.Props.TextureOpenGLES2TextureTargetNumber`: the SDL_GPUTexture associated with the texture
+With the gpu renderer:
+
+- `SDL.Props.TextureGPUTexturePointer`: the SDL_GPUTexture associated with the texture
+- `SDL.Props.TextureGPUTextureUVPointer`: the SDL_GPUTexture associated with the UV plane of an NV12 texture
+- `SDL.Props.TextureGPUTextureUPointer`: the SDL_GPUTexture associated with the U plane of a YUV texture
+- `SDL.Props.TextureGPUTextureVPointer`: the SDL_GPUTexture associated with the V plane of a YUV texture
 
 **Parameters**
 
@@ -21059,13 +20257,13 @@ With the gpu renderer:
 
 **Returns**
 
-a valid property ID on success or 0 on failure; call `SDL.GetError`() for more information.
+a valid property ID on success or 0 on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 It is safe to call this function from any thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.GetTextureProperties(System.IntPtr)`
 
@@ -22473,63 +21671,72 @@ Get the properties associated with a window.
 
 The following read-only properties are provided by SDL:
 
-- `SDL.Props.WindowShapePointer`: the surface associated with a shaped window - `SDL.Props.WindowHDREnabledBoolean`: `true` if the window has HDR headroom above the SDR white point. This property can change dynamically when `SDL.EventType.WindowHDRStateChanged` is sent. - `SDL.Props.WindowSDRWhiteLevelFloat`: the value of SDR white in the `SDL.Colorspace.SRGBLinear` colorspace. On Windows this corresponds to the SDR white level in scRGB colorspace, and on Apple platforms this is always 1.0 for EDR content. This property can change dynamically when `SDL.EventType.WindowHDRStateChanged` is sent. - `SDL.Props.WindowHDRHeadroomFloat`: the additional high dynamic range that can be displayed, in terms of the SDR white point. When HDR is not enabled, this will be 1.0. This property can change dynamically when `SDL.EventType.WindowHDRStateChanged` is sent.
-
+- `SDL.Props.WindowShapePointer`: the surface associated with a shaped window
+- `SDL.Props.WindowHDREnabledBoolean`: `true` if the window has HDR headroom above the SDR white point. This property can change dynamically when `SDL.EventType.WindowHDRStateChanged` is sent.
+- `SDL.Props.WindowSDRWhiteLevelFloat`: the value of SDR white in the `SDL.Colorspace.SRGBLinear` colorspace. On Windows this corresponds to the SDR white level in scRGB colorspace, and on Apple platforms this is always 1.0 for EDR content. This property can change dynamically when `SDL.EventType.WindowHDRStateChanged` is sent.
+- `SDL.Props.WindowHDRHeadroomFloat`: the additional high dynamic range that can be displayed, in terms of the SDR white point. When HDR is not enabled, this will be 1.0. This property can change dynamically when `SDL.EventType.WindowHDRStateChanged` is sent.
 On Android:
 
-- `SDL.Props.WindowAndroidWindowPointer`: the ANativeWindow associated with the window - `SDL.Props.WindowAndroidSurfacePointer`: the EGLSurface associated with the window
-
-On OpenHarmony/HarmonyOS:
-
-- `SDL.Props.WindowOpenHarmonyXComponentPointer`: the OH_NativeXComponent associated with the window - `SDL.Props.WindowOpenHarmonyWindowPointer`: the OHNativeWindow associated with the window - `SDL.Props.WindowOpenHarmonySurfacePointer`: the EGLSurface associated with the window
-
+- `SDL.Props.WindowAndroidWindowPointer`: the ANativeWindow associated with the window
+- `SDL.Props.WindowAndroidSurfacePointer`: the EGLSurface associated with the window
 On iOS:
 
-- `SDL.Props.WindowUIKitWindowPointer`: the `(__unsafe_unretained)` UIWindow associated with the window - `SDL.Props.WindowUIKitMetalViewTagNumber`: the NSInteger tag associated with metal views on the window - `SDL.Props.WindowUIKitOpenglFramebufferNumber`: the OpenGL view's framebuffer object. It must be bound when rendering to the screen using OpenGL. - `SDL.Props.WindowUIKitOpenglRenderbufferNumber`: the OpenGL view's renderbuffer object. It must be bound when `SDL.GLSwapWindow` is called. - `SDL.Props.WindowUIKitOpenglResolveFramebufferNumber`: the OpenGL view's resolve framebuffer, when MSAA is used.
+- `SDL.Props.WindowUIKitWindowPointer`: the `(__unsafe_unretained)` UIWindow associated with the window
+- `SDL.Props.WindowUIKitMetalViewTagNumber`: the NSInteger tag associated with metal views on the window
+- `SDL.Props.WindowUIKitOpenglFramebufferNumber`: the OpenGL view's framebuffer object. It must be bound when rendering to the screen using OpenGL.
+- `SDL.Props.WindowUIKitOpenglRenderbufferNumber`: the OpenGL view's renderbuffer object. It must be bound when `SDL.GLSwapWindow` is called.
+- `SDL.Props.WindowUIKitOpenglResolveFramebufferNumber`: the OpenGL view's resolve framebuffer, when MSAA is used.
+On visionOS:
 
+- `SDL.Props.WindowVisionOSSettingsString`: the current settings of the window in JSON format, or `null` if the window has standard UIKit behavior. `SDL.EventType.WindowSettingsChanged` is sent when this value changes.
 On KMS/DRM:
 
-- `SDL.Props.WindowKMSDRMDeviceIndexNumber`: the device index associated with the window (e.g. the X in /dev/dri/cardX) - `SDL.Props.WindowKMSDRMDRMFDNumber`: the DRM FD associated with the window - `SDL.Props.WindowKMSDRMGBMDevicePointer`: the GBM device associated with the window
-
+- `SDL.Props.WindowKMSDRMDeviceIndexNumber`: the device index associated with the window (e.g. the X in /dev/dri/cardX)
+- `SDL.Props.WindowKMSDRMDRMFDNumber`: the DRM FD associated with the window
+- `SDL.Props.WindowKMSDRMGBMDevicePointer`: the GBM device associated with the window
 On macOS:
 
-- `SDL.Props.WindowCocoaWindowPointer`: the `(__unsafe_unretained)` NSWindow associated with the window - `SDL.Props.WindowCocoaMetalViewTagNumber`: the NSInteger tag associated with metal views on the window
-
+- `SDL.Props.WindowCocoaWindowPointer`: the `(__unsafe_unretained)` NSWindow associated with the window
+- `SDL.Props.WindowCocoaMetalViewTagNumber`: the NSInteger tag associated with metal views on the window
 On OpenVR:
 
 - `SDL.Props.WindowOpenVROverlayIdNumber`: the OpenVR Overlay Handle ID for the associated overlay window.
-
 On QNX:
 
-- `SDL.Props.WindowQNXWindowPointer`: the screen_window_t associated with the window. - `SDL.Props.WindowQNXSurfacePointer`: the EGLSurface associated with the window
-
+- `SDL.Props.WindowQNXWindowPointer`: the screen_window_t associated with the window.
+- `SDL.Props.WindowQNXSurfacePointer`: the EGLSurface associated with the window
 On Vivante:
 
-- `SDL.Props.WindowVivanteDisplayPointer`: the EGLNativeDisplayType associated with the window - `SDL.Props.WindowVivanteWindowPointer`: the EGLNativeWindowType associated with the window - `SDL.Props.WindowVivanteSurfacePointer`: the EGLSurface associated with the window
-
+- `SDL.Props.WindowVivanteDisplayPointer`: the EGLNativeDisplayType associated with the window
+- `SDL.Props.WindowVivanteWindowPointer`: the EGLNativeWindowType associated with the window
+- `SDL.Props.WindowVivanteSurfacePointer`: the EGLSurface associated with the window
 On Windows:
 
-- `SDL.Props.WindowWin32HWNDPointer`: the HWND associated with the window - `SDL.Props.WindowWin32HDCPointer`: the HDC associated with the window - `SDL.Props.WindowWin32InstancePointer`: the HINSTANCE associated with the window
-
+- `SDL.Props.WindowWin32HWNDPointer`: the HWND associated with the window
+- `SDL.Props.WindowWin32HDCPointer`: the HDC associated with the window
+- `SDL.Props.WindowWin32InstancePointer`: the HINSTANCE associated with the window
 On Wayland:
 
 Note: The `xdg_*` window objects do not internally persist across window show/hide calls. They will be `null` if the window is hidden and must be queried each time it is shown.
 
-Note: The `border_inset_*` properties can be set by the application when client-side decorations such as shadows or invisible resize borders extend beyond the visible frame (see docs/README-wayland.md for details).
-
-- `SDL.Props.WindowWaylandDisplayPointer`: the wl_display associated with the window - `SDL.Props.WindowWaylandSurfacePointer`: the wl_surface associated with the window - `SDL.Props.WindowWaylandViewportPointer`: the wp_viewport associated with the window - `SDL.Props.WindowWaylandEGLWindowPointer`: the wl_egl_window associated with the window - `SDL.Props.WindowWaylandWindowIDString`: the window identification string, initially set with `SDL.Props.WindowCreateWaylandWindowIDString`, and used as an identifier for session management. Setting this to `null` or an empty string ("") before hiding or destroying the window will cause any session information associated with the window to be removed - `SDL.Props.WindowWaylandXDGSurfacePointer`: the xdg_surface associated with the window - `SDL.Props.WindowWaylandXDGToplevelPointer`: the xdg_toplevel role associated with the window - '`SDL.Props.WindowWaylandXDGToplevelExportHandleString`': the export handle associated with the window - `SDL.Props.WindowWaylandXDGPopupPointer`: the xdg_popup role associated with the window - `SDL.Props.WindowWaylandXDGPositionerPointer`: the xdg_positioner associated with the window, in popup mode - `SDL.Props.WindowWaylandBorderInsetLeftNumber`: the left border inset of the visible window - `SDL.Props.WindowWaylandBorderInsetTopNumber`: the top border inset of the visible window - `SDL.Props.WindowWaylandBorderInsetRightNumber`: the right border inset of the visible window - `SDL.Props.WindowWaylandBorderInsetBottomNumber`: the bottom border inset of the visible window
-
+- `SDL.Props.WindowWaylandDisplayPointer`: the wl_display associated with the window
+- `SDL.Props.WindowWaylandSurfacePointer`: the wl_surface associated with the window
+- `SDL.Props.WindowWaylandViewportPointer`: the wp_viewport associated with the window
+- `SDL.Props.WindowWaylandEGLWindowPointer`: the wl_egl_window associated with the window
+- `SDL.Props.WindowWaylandXDGSurfacePointer`: the xdg_surface associated with the window
+- `SDL.Props.WindowWaylandXDGToplevelPointer`: the xdg_toplevel role associated with the window
+- `SDL.Props.WindowWaylandXDGToplevelExportHandleString`: the export handle associated with the window
+- `SDL.Props.WindowWaylandXDGPopupPointer`: the xdg_popup role associated with the window
+- `SDL.Props.WindowWaylandXDGPositionerPointer`: the xdg_positioner associated with the window, in popup mode
 On X11:
 
-- `SDL.Props.WindowX11DisplayPointer`: the X11 Display associated with the window - `SDL.Props.WindowX11ScreenNumber`: the screen number associated with the window - `SDL.Props.WindowX11WindowNumber`: the X11 Window associated with the window
-
+- `SDL.Props.WindowX11DisplayPointer`: the X11 Display associated with the window
+- `SDL.Props.WindowX11ScreenNumber`: the screen number associated with the window
+- `SDL.Props.WindowX11WindowNumber`: the X11 Window associated with the window
 On Emscripten:
 
-- `SDL.Props.WindowEMScriptenCanvasIdString`: the id the canvas element will have - `SDL.Props.WindowEMScriptenKeyboardElementString`: the keyboard element that associates keyboard events to this window
-
-On visionOS:
-
-- `SDL.Props.WindowVisionOSSettingsString`: the current settings of the window in JSON format, or `null` if the window has standard UIKit behavior. `SDL.EventType.WindowSettingsChanged` is sent when this value changes.
+- `SDL.Props.WindowEMScriptenCanvasIdString`: the id the canvas element will have
+- `SDL.Props.WindowEMScriptenKeyboardElementString`: the keyboard element that associates keyboard events to this window
 
 **Parameters**
 
@@ -22539,13 +21746,13 @@ On visionOS:
 
 **Returns**
 
-a valid property ID on success or 0 on failure; call `SDL.GetError`() for more information.
+a valid property ID on success or `0` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.GetWindowProperties(System.IntPtr)`
 
@@ -24304,28 +23511,6 @@ It is safe to call this function from any thread.
 
 **XML member id:** `M:SDL3.SDL.HasSSE42`
 
-### `SDL.HasSVE2`
-
-```csharp
-public static bool HasSVE2();
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_HasSVE2(void);
-
-Determine whether the CPU has SVE2 (Scalable Vector Extension 2).
-
-This is only relevant on ARM64 Linux. On other platforms it always returns `false`.
-
-**Returns**
-
-`true` if the CPU has SVE2, `false` otherwise.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.HasSVE2`
-
 ### `SDL.HIDBLEScan`
 
 ```csharp
@@ -24838,15 +24023,15 @@ extern SDL_DECLSPEC int SDLCALL SDL_hid_init(void);
 
 Initialize the HIDAPI library.
 
-This function initializes the HIDAPI library. Calling it is not strictly necessary, as it will be called automatically by `SDL.HIDEnumerate`(), `SDL.HIDOpen`(), and `SDL.HIDOpenPath`() if needed. This function should be called at the beginning of execution however, if there is a chance of HIDAPI handles being opened by different threads simultaneously.
+This function initializes the HIDAPI library. Calling it is not strictly necessary, as it will be called automatically by `SDL.HIDEnumerate`, `SDL.HIDOpen`, and `SDL.HIDOpenPath` if needed. This function should be called at the beginning of execution however, if there is a chance of HIDAPI handles being opened by different threads simultaneously.
 
-Each call to this function should have a matching call to `SDL.HIDExit`()
+Each call to this function should have a matching call to `SDL.HIDExit`
 
 **Returns**
 
-0 on success or a negative error code on failure; call `SDL.GetError`() for more information.
+0 on success or a negative error code on failure; call `SDL.GetError` for more information.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.HIDInit`
 
@@ -25555,25 +24740,34 @@ public static IntPtr IOFromFile(string file, string mode);
 
 extern SDL_DECLSPEC SDL_IOStream * SDLCALL SDL_IOFromFile(const char *file, const char *mode);
 
-Use this function to create a new `SDL_IOStream` structure for reading from and/or writing to a named file.
+Use this function to create a new SDL_IOStream structure for reading from and/or writing to a named file.
 
 The `mode` string is treated roughly the same as in a call to the C library's fopen(), even if SDL doesn't happen to use fopen() behind the scenes.
 
 Available `mode` strings:
 
-- "r": Open a file for reading. The file must exist. - "w": Create an empty file for writing. If a file with the same name already exists its content is erased and the file is treated as a new empty file. - "wx": Create an empty file for writing. If a file with the same name already exists, the call fails. - "a": Append to a file. Writing operations append data at the end of the file. The file is created if it does not exist. - "r+": Open a file for update both reading and writing. The file must exist. - "w+": Create an empty file for both reading and writing. If a file with the same name already exists its content is erased and the file is treated as a new empty file. - "w+x": Create an empty file for both reading and writing. If a file with the same name already exists, the call fails. - "a+": Open a file for reading and appending. All writing operations are performed at the end of the file, protecting the previous content to be overwritten. You can reposition (fseek, rewind) the internal pointer to anywhere in the file for reading, but writing operations will move it back to the end of file. The file is created if it does not exist.
-
-**NOTE**: In order to open a file as a binary file, a "b" character has to be included in the `mode` string. This additional "b" character can either be appended at the end of the string (thus making the following compound modes: "rb", "wb", "ab", "r+b", "w+b", "a+b") or be inserted between the letter and the "+" sign for the mixed modes ("rb+", "wb+", "ab+"). Additional characters may follow the sequence, although they should have no effect. For example, "t" is sometimes appended to make explicit the file is a text file.
+- "r": Open a file for reading. The file must exist.
+- "w": Create an empty file for writing. If a file with the same name already exists its content is erased and the file is treated as a new empty file.
+- "wx": Create an empty file for writing. If a file with the same name already exists, the call fails.
+- "a": Append to a file. Writing operations append data at the end of the file. The file is created if it does not exist.
+- "r+": Open a file for update both reading and writing. The file must exist.
+- "w+": Create an empty file for both reading and writing. If a file with the same name already exists its content is erased and the file is treated as a new empty file.
+- "w+x": Create an empty file for both reading and writing. If a file with the same name already exists, the call fails.
+- "a+": Open a file for reading and appending. All writing operations are performed at the end of the file, protecting the previous content to be overwritten. You can reposition (fseek, rewind) the internal pointer to anywhere in the file for reading, but writing operations will move it back to the end of file. The file is created if it does not exist.
+NOTE: In order to open a file as a binary file, a "b" character has to be included in the `mode` string. This additional "b" character can either be appended at the end of the string (thus making the following compound modes: "rb", "wb", "ab", "r+b", "w+b", "a+b") or be inserted between the letter and the "+" sign for the mixed modes ("rb+", "wb+", "ab+"). Additional characters may follow the sequence, although they should have no effect. For example, "t" is sometimes appended to make explicit the file is a text file.
 
 This function supports Unicode filenames, but they must be encoded in UTF-8 format, regardless of the underlying operating system.
 
-In Android, `SDL.IOFromFile`() can be used to open content:// URIs. As a fallback, `SDL.IOFromFile`() will transparently open a matching filename in the app's `assets`.
+In Android, `SDL.IOFromFile` can be used to open content:// URIs. As a fallback, `SDL.IOFromFile` will transparently open a matching filename in the app's `assets`.
 
-Closing the `SDL_IOStream` will close SDL's internal file handle.
+Closing the SDL_IOStream will close SDL's internal file handle.
 
 The following properties may be set at creation time by SDL:
 
-- `SDL.Props.IOStreamWindowsHandlePointer`: a pointer, that can be cast to a win32 `HANDLE`, that this `SDL_IOStream` is using to access the filesystem. If the program isn't running on Windows, or SDL used some other method to access the filesystem, this property will not be set. - `SDL.Props.IOStreamSTDIOFilePointer`: a pointer, that can be cast to a stdio `FILE *`, that this `SDL_IOStream` is using to access the filesystem. If SDL used some other method to access the filesystem, this property will not be set. PLEASE NOTE that if SDL is using a different C runtime than your app, trying to use this pointer will almost certainly result in a crash! This is mostly a problem on Windows; make sure you build SDL and your app with the same compiler and settings to avoid it. - `SDL_PROP_IOSTREAM_FILE_DESCRIPTOR_NUMBER`: a file descriptor that this `SDL_IOStream` is using to access the filesystem. - `SDL.Props.IOStreamAndroidAAssetPointer`: a pointer, that can be cast to an Android NDK `AAsset *`, that this `SDL_IOStream` is using to access the filesystem. If SDL used some other method to access the filesystem, this property will not be set. - `SDL.Props.IOStreamOpenHarmonyRawFile64Pointer`: a pointer, that can be cast to an OpenHarmony/HarmonyOS `RawFile64 *`, that this `SDL_IOStream` is using to access the filesystem. If SDL used some other method to access the filesystem, this property will not be set.
+- `SDL.Props.IOStreamWindowsHandlePointer`: a pointer, that can be cast to a win32 `HANDLE`, that this SDL_IOStream is using to access the filesystem. If the program isn't running on Windows, or SDL used some other method to access the filesystem, this property will not be set.
+- `SDL.Props.IOStreamSTDIOFilePointer`: a pointer, that can be cast to a stdio `FILE *`, that this SDL_IOStream is using to access the filesystem. If SDL used some other method to access the filesystem, this property will not be set. PLEASE NOTE that if SDL is using a different C runtime than your app, trying to use this pointer will almost certainly result in a crash! This is mostly a problem on Windows; make sure you build SDL and your app with the same compiler and settings to avoid it.
+- `SDL.Props.IOStreamFileDescriptorNumber`: a file descriptor that this SDL_IOStream is using to access the filesystem.
+- `SDL.Props.IOStreamAndroidAAssetPointer`: a pointer, that can be cast to an Android NDK `AAsset *`, that this SDL_IOStream is using to access the filesystem. If SDL used some other method to access the filesystem, this property will not be set.
 
 **Parameters**
 
@@ -25584,13 +24778,13 @@ The following properties may be set at creation time by SDL:
 
 **Returns**
 
-a pointer to the `SDL_IOStream` structure that is created or `null` on failure; call `SDL.GetError`() for more information.
+a pointer to the SDL_IOStream structure that is created or `null` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 It is safe to call this function from any thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.IOFromFile(System.String,System.String)`
 
@@ -26104,32 +25298,6 @@ Query whether or not the current mouse has haptic capabilities.
 
 **XML member id:** `M:SDL3.SDL.IsMouseHaptic`
 
-### `SDL.IsPhone`
-
-```csharp
-public static bool IsPhone();
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_IsPhone(void);
-
-Query if the current device is a phone.
-
-If SDL can't determine this, it will return `false`.
-
-**Returns**
-
-`true` if the device is a phone, `false` otherwise.
-
-**Thread safety**
-
-It is safe to call this function from any thread.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.IsPhone`
-
 ### `SDL.IsPixelFormat10Bit`
 
 ```csharp
@@ -26350,7 +25518,7 @@ If SDL can't determine this, it will return `false`.
 
 It is safe to call this function from any thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.IsTablet`
 
@@ -26379,26 +25547,6 @@ It is safe to call this function from any thread.
 **Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.IsTV`
-
-### `SDL.IsUbuntuTouch`
-
-```csharp
-public static bool IsUbuntuTouch();
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_IsUbuntuTouch(void);
-
-Detect whether the current platform is Ubuntu Touch.
-
-**Returns**
-
-`true` if the platform is Ubuntu Touch; `false` otherwise.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.IsUbuntuTouch`
 
 ### `SDL.JoystickConnected`
 
@@ -26453,70 +25601,6 @@ If joystick events are disabled, you must call `SDL.UpdateJoysticks` yourself an
 It is safe to call this function from any thread.
 
 **XML member id:** `M:SDL3.SDL.JoystickEventsEnabled`
-
-### `SDL.JoystickHasSensor`
-
-```csharp
-public static bool JoystickHasSensor(IntPtr joystick, SDL.SensorType type);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_JoystickHasSensor(SDL_Joystick *joystick, SDL_SensorType type);
-
-Return whether a joystick has a particular sensor.
-
-Sensors are disabled by default and `SDL.SetJoystickSensorEnabled`() is used to enable them.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `joystick` | `IntPtr` | the joystick to query. |
-| `type` | `SDL.SensorType` | the type of sensor to query. |
-
-**Returns**
-
-`true` if the sensor exists, `false` otherwise.
-
-**Thread safety**
-
-It is safe to call this function from any thread.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.JoystickHasSensor(System.IntPtr,SDL3.SDL.SensorType)`
-
-### `SDL.JoystickSensorEnabled`
-
-```csharp
-public static bool JoystickSensorEnabled(IntPtr joystick, SDL.SensorType type);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_JoystickSensorEnabled(SDL_Joystick *joystick, SDL_SensorType type);
-
-Query whether sensor data reporting is enabled for a joystick.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `joystick` | `IntPtr` | the joystick to query. |
-| `type` | `SDL.SensorType` | the type of sensor to query. |
-
-**Returns**
-
-`true` if the sensor is enabled, `false` otherwise.
-
-**Thread safety**
-
-It is safe to call this function from any thread.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.JoystickSensorEnabled(System.IntPtr,SDL3.SDL.SensorType)`
 
 ### `SDL.KillProcess`
 
@@ -26764,75 +25848,6 @@ It is safe to call this function from any thread.
 
 **XML member id:** `M:SDL3.SDL.LoadFunction(System.IntPtr,System.String)`
 
-### `SDL.LoadJPG`
-
-```csharp
-public static IntPtr LoadJPG(string file);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC SDL_Surface * SDLCALL SDL_LoadJPG(const char *file);
-
-Load a JPEG image from a file.
-
-This is intended as a convenience function for loading images from trusted sources. If you want to load arbitrary images you should use libjpeg or another image loading library designed with security in mind.
-
-The new surface should be freed with `SDL.DestroySurface`(). Not doing so will result in a memory leak.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `file` | `string` | the JPG file to load. |
-
-**Returns**
-
-a pointer to a new `SDL.Surface` structure or `null` on failure; call `SDL.GetError`() for more information.
-
-**Thread safety**
-
-It is safe to call this function from any thread.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.LoadJPG(System.String)`
-
-### `SDL.LoadJPGIO`
-
-```csharp
-public static IntPtr LoadJPGIO(IntPtr src, bool closeio);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC SDL_Surface * SDLCALL SDL_LoadJPG_IO(SDL_IOStream *src, bool closeio);
-
-Load a JPEG image from a seekable SDL data stream.
-
-This is intended as a convenience function for loading images from trusted sources. If you want to load arbitrary images you should use libjpeg or another image loading library designed with security in mind.
-
-The new surface should be freed with `SDL.DestroySurface`(). Not doing so will result in a memory leak.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `src` | `IntPtr` | the data stream for the surface. |
-| `closeio` | `bool` | if `true`, calls `SDL.CloseIO`() on `src` before returning, even in the case of an error. |
-
-**Returns**
-
-a pointer to a new `SDL.Surface` structure or `null` on failure; call `SDL.GetError`() for more information.
-
-**Thread safety**
-
-It is safe to call this function from any thread.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.LoadJPGIO(System.IntPtr,System.Boolean)`
-
 ### `SDL.LoadObject`
 
 ```csharp
@@ -26938,9 +25953,7 @@ public static IntPtr LoadSurface(string file);
 
 extern SDL_DECLSPEC SDL_Surface * SDLCALL SDL_LoadSurface(const char *file);
 
-Load a BMP, PNG or JPEG image from a file.
-
-The new surface should be freed with `SDL.DestroySurface`(). Not doing so will result in a memory leak.
+Load a BMP, PNG or JPEG image from a file. The new surface should be freed with `SDL.DestroySurface`. Not doing so will result in a memory leak.
 
 **Parameters**
 
@@ -26950,7 +25963,7 @@ The new surface should be freed with `SDL.DestroySurface`(). Not doing so will r
 
 **Returns**
 
-a pointer to a new `SDL.Surface` structure or `null` on failure; call `SDL.GetError`() for more information.
+a pointer to a new SDL_Surface structure or `null` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
@@ -26972,18 +25985,18 @@ extern SDL_DECLSPEC SDL_Surface * SDLCALL SDL_LoadSurface_IO(SDL_IOStream *src, 
 
 Load a BMP, PNG or JPEG image from a seekable SDL data stream.
 
-The new surface should be freed with `SDL.DestroySurface`(). Not doing so will result in a memory leak.
+The new surface should be freed with `SDL.DestroySurface`. Not doing so will result in a memory leak.
 
 **Parameters**
 
 | Name | Type | Description |
 |---|---|---|
 | `src` | `IntPtr` | the data stream for the surface. |
-| `closeio` | `bool` | if `true`, calls `SDL.CloseIO`() on `src` before returning, even in the case of an error. |
+| `closeio` | `bool` | if `true`, calls `SDL.CloseIO` on `src` before returning, even in the case of an error. |
 
 **Returns**
 
-a pointer to a new `SDL.Surface` structure or `null` on failure; call `SDL.GetError`() for more information.
+a pointer to a new SDL_Surface structure or `null` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
@@ -27865,11 +26878,11 @@ public static IntPtr MapGPUTransferBuffer(IntPtr device, IntPtr transferBuffer, 
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void * SDLCALL SDL_MapGPUTransferBuffer( SDL_GPUDevice *device, SDL_GPUTransferBuffer *transfer_buffer, bool cycle);
+extern SDL_DECLSPEC void *SDLCALL SDL_MapGPUTransferBuffer(SDL_GPUDevice *device, SDL_GPUTransferBuffer *transfer_buffer, bool cycle);
 
 Maps a transfer buffer into application address space.
 
-You must unmap the transfer buffer before encoding upload commands using `SDL.UnmapGPUTransferBuffer`. The memory is owned by the graphics driver - do NOT call `SDL.Free`() on the returned pointer.
+You must unmap the transfer buffer before encoding upload commands. The memory is owned by the graphics driver - do NOT call `SDL.Free` on the returned pointer.
 
 **Parameters**
 
@@ -27881,9 +26894,9 @@ You must unmap the transfer buffer before encoding upload commands using `SDL.Un
 
 **Returns**
 
-the address of the mapped transfer buffer memory, or `null` on failure; call `SDL.GetError`() for more information.
+the address of the mapped transfer buffer memory, or `null` on failure; call `SDL.GetError` for more information.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.MapGPUTransferBuffer(System.IntPtr,System.IntPtr,System.Boolean)`
 
@@ -29329,84 +28342,6 @@ a user storage container on success or `null` on failure; call `SDL.GetError` fo
 **Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.OpenUserStorage(System.String,System.String,System.UInt32)`
-
-### `SDL.OpenXRGetXrGetInstanceProcAddr`
-
-```csharp
-public static IntPtr OpenXRGetXrGetInstanceProcAddr();
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC PFN_xrGetInstanceProcAddr SDLCALL SDL_OpenXR_GetXrGetInstanceProcAddr(void);
-
-Get the address of the `xrGetInstanceProcAddr` function.
-
-This should be called after either calling `SDL.OpenXRLoadLibrary`() or creating an OpenXR `SDL_GPUDevice`.
-
-The actual type of the returned function pointer is PFN_xrGetInstanceProcAddr, but that isn't always available. You should include the OpenXR headers before this header, or cast the return value of this function to the correct type.
-
-**Returns**
-
-the function pointer for `xrGetInstanceProcAddr` or `null` on failure; call `SDL.GetError`() for more information.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.OpenXRGetXrGetInstanceProcAddr`
-
-### `SDL.OpenXRLoadLibrary`
-
-```csharp
-public static bool OpenXRLoadLibrary();
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_OpenXR_LoadLibrary(void);
-
-Dynamically load the OpenXR loader.
-
-This can be called at any time.
-
-SDL keeps a reference count of the OpenXR loader, calling this function multiple times will increment that count, rather than loading the library multiple times.
-
-If not called, this will be implicitly called when creating a GPU device with OpenXR.
-
-This function will use the platform default OpenXR loader name, unless the `SDL.Hints.OpenXRLibrary` hint is set.
-
-**Returns**
-
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
-
-**Thread safety**
-
-This function is not thread safe.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.OpenXRLoadLibrary`
-
-### `SDL.OpenXRUnloadLibrary`
-
-```csharp
-public static void OpenXRUnloadLibrary();
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC void SDLCALL SDL_OpenXR_UnloadLibrary(void);
-
-Unload the OpenXR loader previously loaded by `SDL.OpenXRLoadLibrary`.
-
-SDL keeps a reference count of the OpenXR loader, calling this function will decrement that count. Once the reference count reaches zero, the library is unloaded.
-
-**Thread safety**
-
-This function is not thread safe.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.OpenXRUnloadLibrary`
 
 ### `SDL.OutOfMemory`
 
@@ -31058,19 +29993,19 @@ extern SDL_DECLSPEC Uint32 SDLCALL SDL_rand_bits(void);
 
 Generate 32 pseudo-random bits.
 
-You likely want to use `SDL.Rand`() to get a pseudo-random number instead.
+You likely want to use `SDL.Rand` to get a pseudo-random number instead.
 
 There are no guarantees as to the quality of the random sequence produced, and this should not be used for security (cryptography, passwords) or where money is on the line (loot-boxes, casinos). There are many random number libraries available with different characteristics and you should pick one of those to meet any serious needs.
 
 **Returns**
 
-a random value in the range of [0-`SDL_MAX_UINT32`].
+a random value in the range of [0-SDL_MAX_UINT32].
 
 **Thread safety**
 
 All calls should be made from a single thread
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.RandBits`
 
@@ -31086,7 +30021,7 @@ extern SDL_DECLSPEC Uint32 SDLCALL SDL_rand_bits_r(Uint64 *state);
 
 Generate 32 pseudo-random bits.
 
-You likely want to use `SDL.RandR`() to get a pseudo-random number instead.
+You likely want to use `SDL.RandR` to get a pseudo-random number instead.
 
 There are no guarantees as to the quality of the random sequence produced, and this should not be used for security (cryptography, passwords) or where money is on the line (loot-boxes, casinos). There are many random number libraries available with different characteristics and you should pick one of those to meet any serious needs.
 
@@ -31098,13 +30033,13 @@ There are no guarantees as to the quality of the random sequence produced, and t
 
 **Returns**
 
-a random value in the range of [0-`SDL_MAX_UINT32`].
+a random value in the range of [0-SDL_MAX_UINT32].
 
 **Thread safety**
 
 This function is thread-safe, as long as the state pointer isn't shared between threads.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.RandBitsR(System.UInt64@)`
 
@@ -31164,7 +30099,7 @@ a random value in the range of [0.0, 1.0).
 
 This function is thread-safe, as long as the state pointer isn't shared between threads.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.RandFR(System.UInt64@)`
 
@@ -31610,7 +30545,7 @@ public static bool ReadSurfacePixel(IntPtr surface, int x, int y, out byte r, ou
 
 extern SDL_DECLSPEC bool SDLCALL SDL_ReadSurfacePixel(SDL_Surface *surface, int x, int y, Uint8 *r, Uint8 *g, Uint8 *b, Uint8 *a);
 
-Retrieves a single pixel from a surface as RGBA in the sRGB colorspace.
+Retrieves a single pixel from a surface.
 
 This function prioritizes correctness over speed: it is suitable for unit tests, but is not intended for use in a game engine.
 
@@ -31630,13 +30565,13 @@ Like `SDL.GetRGBA`, this uses the entire 0..255 range when converting color comp
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function can be called on different threads with different surfaces.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.ReadSurfacePixel(System.IntPtr,System.Int32,System.Int32,System.Byte@,System.Byte@,System.Byte@,System.Byte@)`
 
@@ -31650,7 +30585,7 @@ public static bool ReadSurfacePixelFloat(IntPtr surface, int x, int y, out float
 
 extern SDL_DECLSPEC bool SDLCALL SDL_ReadSurfacePixelFloat(SDL_Surface *surface, int x, int y, float *r, float *g, float *b, float *a);
 
-Retrieves a single pixel from a surface as RGBA in the sRGB colorspace.
+Retrieves a single pixel from a surface.
 
 This function prioritizes correctness over speed: it is suitable for unit tests, but is not intended for use in a game engine.
 
@@ -31668,13 +30603,13 @@ This function prioritizes correctness over speed: it is suitable for unit tests,
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function can be called on different threads with different surfaces.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.ReadSurfacePixelFloat(System.IntPtr,System.Int32,System.Int32,System.Single@,System.Single@,System.Single@,System.Single@)`
 
@@ -32242,7 +31177,7 @@ Release a frame of video acquired from a camera.
 
 Let the back-end reuse the internal buffer for camera.
 
-This function _must_ be called only on surface objects returned by `SDL.AcquireCameraFrame`(). This function should be called as quickly as possible after acquisition, as SDL keeps a small FIFO queue of surfaces for video frames; if surfaces aren't released in a timely manner, SDL may drop upcoming video frames from the camera.
+This function _must_ be called only on surface objects returned by `SDL.AcquireCameraFrame`. This function should be called as quickly as possible after acquisition, as SDL keeps a small FIFO queue of surfaces for video frames; if surfaces aren't released in a timely manner, SDL may drop upcoming video frames from the camera.
 
 If the app needs to keep the surface for a significant time, they should make a copy of it and release the original.
 
@@ -32259,7 +31194,7 @@ The app should not use the surface again after calling this function; assume the
 
 It is safe to call this function from any thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.ReleaseCameraFrame(System.IntPtr,System.IntPtr)`
 
@@ -32271,13 +31206,11 @@ public static void ReleaseGPUBuffer(IntPtr device, IntPtr buffer);
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void SDLCALL SDL_ReleaseGPUBuffer( SDL_GPUDevice *device, SDL_GPUBuffer *buffer);
+extern SDL_DECLSPEC void SDLCALL SDL_ReleaseGPUBuffer(SDL_GPUDevice *device, SDL_GPUBuffer *buffer);
 
 Frees the given buffer as soon as it is safe to do so.
 
 You must not reference the buffer after calling this function.
-
-It is safe to pass `null` for `buffer`, in that case this function is a no-op.
 
 **Parameters**
 
@@ -32286,7 +31219,7 @@ It is safe to pass `null` for `buffer`, in that case this function is a no-op.
 | `device` | `IntPtr` | a GPU context. |
 | `buffer` | `IntPtr` | a buffer to be destroyed. |
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.ReleaseGPUBuffer(System.IntPtr,System.IntPtr)`
 
@@ -32298,13 +31231,11 @@ public static void ReleaseGPUComputePipeline(IntPtr device, IntPtr computePipeli
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void SDLCALL SDL_ReleaseGPUComputePipeline( SDL_GPUDevice *device, SDL_GPUComputePipeline *compute_pipeline);
+extern SDL_DECLSPEC void SDLCALL SDL_ReleaseGPUComputePipeline(SDL_GPUDevice *device, SDL_GPUComputePipeline *compute_pipeline);
 
 Frees the given compute pipeline as soon as it is safe to do so.
 
 You must not reference the compute pipeline after calling this function.
-
-It is safe to pass `null` for `computePipeline`, in that case this function is a no-op.
 
 **Parameters**
 
@@ -32313,7 +31244,7 @@ It is safe to pass `null` for `computePipeline`, in that case this function is a
 | `device` | `IntPtr` | a GPU context. |
 | `computePipeline` | `IntPtr` | a compute pipeline to be destroyed. |
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.ReleaseGPUComputePipeline(System.IntPtr,System.IntPtr)`
 
@@ -32325,13 +31256,9 @@ public static void ReleaseGPUFence(IntPtr device, IntPtr fence);
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void SDLCALL SDL_ReleaseGPUFence( SDL_GPUDevice *device, SDL_GPUFence *fence);
+extern SDL_DECLSPEC void SDLCALL SDL_ReleaseGPUFence(SDL_GPUDevice *device, SDL_GPUFence *fence);
 
-Releases a fence obtained from `SDL.SubmitGPUCommandBufferAndAcquireFence`.
-
-You must not reference the fence after calling this function.
-
-It is safe to pass `null` for `fence`, in that case this function is a no-op.
+Releases a fence obtained from `SDL.SubmitGPUCommandBufferAndAcquireFence`. You must not reference the fence after calling this function.
 
 **Parameters**
 
@@ -32340,7 +31267,7 @@ It is safe to pass `null` for `fence`, in that case this function is a no-op.
 | `device` | `IntPtr` | a GPU context. |
 | `fence` | `IntPtr` | a fence. |
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.ReleaseGPUFence(System.IntPtr,System.IntPtr)`
 
@@ -32352,13 +31279,11 @@ public static void ReleaseGPUGraphicsPipeline(IntPtr device, IntPtr graphicsPipe
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void SDLCALL SDL_ReleaseGPUGraphicsPipeline( SDL_GPUDevice *device, SDL_GPUGraphicsPipeline *graphics_pipeline);
+extern SDL_DECLSPEC void SDLCALL SDL_ReleaseGPUGraphicsPipeline(SDL_GPUDevice *device, SDL_GPUGraphicsPipeline *graphics_pipeline);
 
 Frees the given graphics pipeline as soon as it is safe to do so.
 
 You must not reference the graphics pipeline after calling this function.
-
-It is safe to pass `null` for `graphicsPipeline`, in that case this function is a no-op.
 
 **Parameters**
 
@@ -32367,7 +31292,7 @@ It is safe to pass `null` for `graphicsPipeline`, in that case this function is 
 | `device` | `IntPtr` | a GPU context. |
 | `graphicsPipeline` | `IntPtr` | a graphics pipeline to be destroyed. |
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.ReleaseGPUGraphicsPipeline(System.IntPtr,System.IntPtr)`
 
@@ -32379,13 +31304,11 @@ public static void ReleaseGPUSampler(IntPtr device, IntPtr sampler);
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void SDLCALL SDL_ReleaseGPUSampler( SDL_GPUDevice *device, SDL_GPUSampler *sampler);
+extern SDL_DECLSPEC void SDLCALL SDL_ReleaseGPUSampler(SDL_GPUDevice *device, SDL_GPUSampler *sampler);
 
 Frees the given sampler as soon as it is safe to do so.
 
 You must not reference the sampler after calling this function.
-
-It is safe to pass `null` for `sampler`, in that case this function is a no-op.
 
 **Parameters**
 
@@ -32394,7 +31317,7 @@ It is safe to pass `null` for `sampler`, in that case this function is a no-op.
 | `device` | `IntPtr` | a GPU context. |
 | `sampler` | `IntPtr` | a sampler to be destroyed. |
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.ReleaseGPUSampler(System.IntPtr,System.IntPtr)`
 
@@ -32406,13 +31329,11 @@ public static void ReleaseGPUShader(IntPtr device, IntPtr shader);
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void SDLCALL SDL_ReleaseGPUShader( SDL_GPUDevice *device, SDL_GPUShader *shader);
+extern SDL_DECLSPEC void SDLCALL SDL_ReleaseGPUShader(SDL_GPUDevice *device, SDL_GPUShader *shader);
 
 Frees the given shader as soon as it is safe to do so.
 
 You must not reference the shader after calling this function.
-
-It is safe to pass `null` for `shader`, in that case this function is a no-op.
 
 **Parameters**
 
@@ -32421,7 +31342,7 @@ It is safe to pass `null` for `shader`, in that case this function is a no-op.
 | `device` | `IntPtr` | a GPU context. |
 | `shader` | `IntPtr` | a shader to be destroyed. |
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.ReleaseGPUShader(System.IntPtr,System.IntPtr)`
 
@@ -32433,13 +31354,11 @@ public static void ReleaseGPUTexture(IntPtr device, IntPtr texture);
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void SDLCALL SDL_ReleaseGPUTexture( SDL_GPUDevice *device, SDL_GPUTexture *texture);
+extern SDL_DECLSPEC void SDLCALL SDL_ReleaseGPUTexture(SDL_GPUDevice *device, SDL_GPUTexture *texture);
 
 Frees the given texture as soon as it is safe to do so.
 
 You must not reference the texture after calling this function.
-
-It is safe to pass `null` for `texture`, in that case this function is a no-op.
 
 **Parameters**
 
@@ -32448,7 +31367,7 @@ It is safe to pass `null` for `texture`, in that case this function is a no-op.
 | `device` | `IntPtr` | a GPU context. |
 | `texture` | `IntPtr` | a texture to be destroyed. |
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.ReleaseGPUTexture(System.IntPtr,System.IntPtr)`
 
@@ -32460,13 +31379,11 @@ public static void ReleaseGPUTransferBuffer(IntPtr device, IntPtr transferBuffer
 
 **SDL declaration**
 
-extern SDL_DECLSPEC void SDLCALL SDL_ReleaseGPUTransferBuffer( SDL_GPUDevice *device, SDL_GPUTransferBuffer *transfer_buffer);
+extern SDL_DECLSPEC void SDLCALL SDL_ReleaseGPUTransferBuffer(SDL_GPUDevice *device, SDL_GPUTransferBuffer *transfer_buffer);
 
 Frees the given transfer buffer as soon as it is safe to do so.
 
 You must not reference the transfer buffer after calling this function.
-
-It is safe to pass `null` for `transferBuffer`, in that case this function is a no-op.
 
 **Parameters**
 
@@ -32475,7 +31392,7 @@ It is safe to pass `null` for `transferBuffer`, in that case this function is a 
 | `device` | `IntPtr` | a GPU context. |
 | `transferBuffer` | `IntPtr` | a transfer buffer to be destroyed. |
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.ReleaseGPUTransferBuffer(System.IntPtr,System.IntPtr)`
 
@@ -32584,32 +31501,6 @@ It is safe to call this function from any thread.
 **Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.RemoveHintCallback(System.String,SDL3.SDL.HintCallback,System.IntPtr)`
-
-### `SDL.RemoveNotification`
-
-```csharp
-public static bool RemoveNotification(uint notification);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_RemoveNotification(SDL_NotificationID notification);
-
-Remove a notification.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `notification` | `uint` | the ID of the notification to remove. |
-
-**Returns**
-
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.RemoveNotification(System.UInt32)`
 
 ### `SDL.RemovePath`
 
@@ -32873,13 +31764,13 @@ Each render target has its own clip rectangle. This function checks the cliprect
 
 **Returns**
 
-`true` if clipping is enabled or `false` if not; call `SDL.GetError`() for more information.
+`true` if clipping is enabled or `false` if not; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.RenderClipEnabled(System.IntPtr)`
 
@@ -33229,18 +32120,18 @@ Color and alpha modulation is done per vertex (`SDL.SetTextureColorMod` and `SDL
 | `texture` | `IntPtr` | (optional) The SDL texture to use. |
 | `vertices` | `ReadOnlySpan<SDL.Vertex>` | vertices. |
 | `numVertices` | `int` | number of vertices. |
-| `indices` | `IntPtr` | (optional) An array of integer indices into the 'vertices' array, if `null` all vertices will be rendered in sequential order. |
+| `indices` | `IntPtr` | (optional) An array of integer indices into the `vertices` array, if `null` all vertices will be rendered in sequential order. |
 | `numIndices` | `int` | number of indices. |
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.RenderGeometry(System.IntPtr,System.IntPtr,System.ReadOnlySpan{SDL3.SDL.Vertex},System.Int32,System.IntPtr,System.Int32)`
 
@@ -33266,18 +32157,18 @@ Color and alpha modulation is done per vertex (`SDL.SetTextureColorMod` and `SDL
 | `texture` | `IntPtr` | (optional) The SDL texture to use. |
 | `vertices` | `ReadOnlySpan<SDL.Vertex>` | vertices. |
 | `numVertices` | `int` | number of vertices. |
-| `indices` | `ReadOnlySpan<int>` | (optional) An array of integer indices into the 'vertices' array, if `null` all vertices will be rendered in sequential order. |
+| `indices` | `ReadOnlySpan<int>` | (optional) An array of integer indices into the `vertices` array, if `null` all vertices will be rendered in sequential order. |
 | `numIndices` | `int` | number of indices. |
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.RenderGeometry(System.IntPtr,System.IntPtr,System.ReadOnlySpan{SDL3.SDL.Vertex},System.Int32,System.ReadOnlySpan{System.Int32},System.Int32)`
 
@@ -33303,18 +32194,18 @@ Color and alpha modulation is done per vertex (`SDL.SetTextureColorMod` and `SDL
 | `texture` | `IntPtr` | (optional) The SDL texture to use. |
 | `vertices` | `SDL.Vertex[]` | vertices. |
 | `numVertices` | `int` | number of vertices. |
-| `indices` | `int[]` | (optional) An array of integer indices into the 'vertices' array, if `null` all vertices will be rendered in sequential order. |
+| `indices` | `int[]` | (optional) An array of integer indices into the `vertices` array, if `null` all vertices will be rendered in sequential order. |
 | `numIndices` | `int` | number of indices. |
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.RenderGeometry(System.IntPtr,System.IntPtr,SDL3.SDL.Vertex[],System.Int32,System.Int32[],System.Int32)`
 
@@ -33340,18 +32231,18 @@ Color and alpha modulation is done per vertex (`SDL.SetTextureColorMod` and `SDL
 | `texture` | `IntPtr` | (optional) The SDL texture to use. |
 | `vertices` | `SDL.Vertex[]` | vertices. |
 | `numVertices` | `int` | number of vertices. |
-| `indices` | `IntPtr` | (optional) An array of integer indices into the 'vertices' array, if `null` all vertices will be rendered in sequential order. |
+| `indices` | `IntPtr` | (optional) An array of integer indices into the `vertices` array, if `null` all vertices will be rendered in sequential order. |
 | `numIndices` | `int` | number of indices. |
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.RenderGeometry(System.IntPtr,System.IntPtr,SDL3.SDL.Vertex[],System.Int32,System.IntPtr,System.Int32)`
 
@@ -33382,19 +32273,19 @@ Color and alpha modulation is done per vertex (`SDL.SetTextureColorMod` and `SDL
 | `uv` | `float[]` | vertex normalized texture coordinates. |
 | `uvStride` | `int` | byte size to move from one element to the next element. |
 | `numVertices` | `int` | number of vertices. |
-| `indices` | `byte[]` | (optional) An array of indices into the 'vertices' arrays, if `null` all vertices will be rendered in sequential order. |
+| `indices` | `byte[]` | (optional) An array of indices into the `vertices` arrays, if `null` all vertices will be rendered in sequential order. |
 | `numIndices` | `int` | number of indices. |
 | `sizeIndices` | `int` | index size: 1 (byte), 2 (short), 4 (int). |
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.RenderGeometryRaw(System.IntPtr,System.IntPtr,System.Single[],System.Int32,SDL3.SDL.FColor[],System.Int32,System.Single[],System.Int32,System.Int32,System.Byte[],System.Int32,System.Int32)`
 
@@ -33425,19 +32316,19 @@ Color and alpha modulation is done per vertex (`SDL.SetTextureColorMod` and `SDL
 | `uv` | `float[]` | vertex normalized texture coordinates. |
 | `uvStride` | `int` | byte size to move from one element to the next element. |
 | `numVertices` | `int` | number of vertices. |
-| `indices` | `IntPtr` | (optional) An array of indices into the 'vertices' arrays, if `null` all vertices will be rendered in sequential order. |
+| `indices` | `IntPtr` | (optional) An array of indices into the `vertices` arrays, if `null` all vertices will be rendered in sequential order. |
 | `numIndices` | `int` | number of indices. |
 | `sizeIndices` | `int` | index size: 1 (byte), 2 (short), 4 (int). |
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.RenderGeometryRaw(System.IntPtr,System.IntPtr,System.Single[],System.Int32,SDL3.SDL.FColor[],System.Int32,System.Single[],System.Int32,System.Int32,System.IntPtr,System.Int32,System.Int32)`
 
@@ -33468,19 +32359,19 @@ Color and alpha modulation is done per vertex (`SDL.SetTextureColorMod` and `SDL
 | `uv` | `IntPtr` | vertex normalized texture coordinates. |
 | `uvStride` | `int` | byte size to move from one element to the next element. |
 | `numVertices` | `int` | number of vertices. |
-| `indices` | `IntPtr` | (optional) An array of indices into the 'vertices' arrays, if `null` all vertices will be rendered in sequential order. |
+| `indices` | `IntPtr` | (optional) An array of indices into the `vertices` arrays, if `null` all vertices will be rendered in sequential order. |
 | `numIndices` | `int` | number of indices. |
 | `sizeIndices` | `int` | index size: 1 (byte), 2 (short), 4 (int). |
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.RenderGeometryRaw(System.IntPtr,System.IntPtr,System.IntPtr,System.Int32,System.IntPtr,System.Int32,System.IntPtr,System.Int32,System.Int32,System.IntPtr,System.Int32,System.Int32)`
 
@@ -33506,24 +32397,24 @@ Color and alpha modulation is done per vertex (`SDL.SetTextureColorMod` and `SDL
 | `texture` | `IntPtr` | (optional) The SDL texture to use. |
 | `xy` | `ReadOnlySpan<float>` | vertex positions. |
 | `xyStride` | `int` | byte size to move from one element to the next element. |
-| `color` | `ReadOnlySpan<float>` | vertex colors (as `SDL.FColor`). |
+| `color` | `ReadOnlySpan<float>` | vertex colors as consecutive float components matching `SDL.FColor` layout. |
 | `colorStride` | `int` | byte size to move from one element to the next element. |
 | `uv` | `ReadOnlySpan<float>` | vertex normalized texture coordinates. |
 | `uvStride` | `int` | byte size to move from one element to the next element. |
 | `numVertices` | `int` | number of vertices. |
-| `indices` | `ReadOnlySpan<TIndex>` | (optional) An array of indices into the 'vertices' arrays, if `null` all vertices will be rendered in sequential order. |
+| `indices` | `ReadOnlySpan<TIndex>` | (optional) An array of indices into the `vertices` arrays, if `null` all vertices will be rendered in sequential order. |
 | `numIndices` | `int` | number of indices. |
 | `sizeIndices` | `int` | index size: 1 (byte), 2 (short), 4 (int). |
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.RenderGeometryRaw``1(System.IntPtr,System.IntPtr,System.ReadOnlySpan{System.Single},System.Int32,System.ReadOnlySpan{System.Single},System.Int32,System.ReadOnlySpan{System.Single},System.Int32,System.Int32,System.ReadOnlySpan{``0},System.Int32,System.Int32)`
 
@@ -33554,19 +32445,19 @@ Color and alpha modulation is done per vertex (`SDL.SetTextureColorMod` and `SDL
 | `uv` | `Span<float>` | vertex normalized texture coordinates. |
 | `uvStride` | `int` | byte size to move from one element to the next element. |
 | `numVertices` | `int` | number of vertices. |
-| `indices` | `Span<TIndex>` | (optional) An array of indices into the 'vertices' arrays, if `null` all vertices will be rendered in sequential order. |
+| `indices` | `Span<TIndex>` | (optional) An array of indices into the `vertices` arrays, if `null` all vertices will be rendered in sequential order. |
 | `numIndices` | `int` | number of indices. |
 | `sizeIndices` | `int` | index size: 1 (byte), 2 (short), 4 (int). |
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.RenderGeometryRaw``1(System.IntPtr,System.IntPtr,System.Span{System.Single},System.Int32,System.Span{SDL3.SDL.FColor},System.Int32,System.Span{System.Single},System.Int32,System.Int32,System.Span{``0},System.Int32,System.Int32)`
 
@@ -35499,7 +34390,7 @@ Each render target has its own viewport. This function checks the viewport for t
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.RenderViewportSet(System.IntPtr)`
 
@@ -35554,7 +34445,7 @@ You do not need to call this for built-in functionality of SDL; recording from a
 
 This function never blocks. Instead, the app-supplied callback will be called when a decision has been made. This callback may happen on a different thread, and possibly much later, as it might wait on a user to respond to a system dialog. If permission has already been granted for a specific entitlement, the callback will still fire, probably on the current thread and before this function returns.
 
-If the request submission fails, this function returns `false` and the callback will NOT be called, but this should only happen in catastrophic conditions, like memory running out. Normally there will be a yes or no to the request through the callback.
+If the request submission fails, this function returns `false` and the `callback` will NOT be called, but this should only happen in catastrophic `conditions`, like memory running out. Normally there will be a yes or no to `the request` through the callback.
 
 For the `permission` parameter, choose a value from here:
 
@@ -35576,79 +34467,9 @@ https://developer.android.com/reference/android/Manifest.permission
 
 It is safe to call this function from any thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.RequestAndroidPermission(System.String,SDL3.SDL.RequestAndroidPermissionCallback,System.IntPtr)`
-
-### `SDL.RequestNotificationPermission`
-
-```csharp
-public static bool RequestNotificationPermission();
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_RequestNotificationPermission(void);
-
-Requests permission from the system to display notifications.
-
-A return value of `true` only means that the system supports notifications, and that the request for permission was successfully issued. It does not reflect any user settings to allow or deny notifications.
-
-**Returns**
-
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.RequestNotificationPermission`
-
-### `SDL.RequestOpenHarmonyPermission`
-
-```csharp
-public static bool RequestOpenHarmonyPermission(string permission, SDL.RequestOpenHarmonyPermissionCallback cb, IntPtr userdata);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_RequestOpenHarmonyPermission(const char *permission, SDL_RequestOpenHarmonyPermissionCallback cb, void *userdata);
-
-Request permissions at runtime, asynchronously.
-
-You do not need to call this for built-in functionality of SDL; recording from a microphone or reading images from a camera, using standard SDL APIs, will manage permission requests for you.
-
-This function never blocks. Instead, the app-supplied callback will be called when a decision has been made. This callback may happen on a different thread, and possibly much later, as it might wait on a user to respond to a system dialog. If permission has already been granted for a specific entitlement, the callback will still fire, probably on the current thread and before this function returns.
-
-If the request submission fails, this function returns `false` and the callback will NOT be called, but this should only happen in catastrophic conditions, like memory running out. Normally there will be a yes or no to the request through the callback.
-
-For the `permission` parameter, choose a value from here:
-
-https://developer.huawei.com/consumer/en/doc/harmonyos-guides/app-permissions
-
-Strings should be in the form of "ohos.permission.PERMISSION_NAME".
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `permission` | `string` | the permission to request. |
-| `cb` | `SDL.RequestOpenHarmonyPermissionCallback` | the callback to trigger when the request has a response. |
-| `userdata` | `IntPtr` | an app-controlled pointer that is passed to the callback. |
-
-**Returns**
-
-`true` if the request was submitted, `false` if there was an error submitting. The result of the request is only ever reported through the callback, not this return value.
-
-**Remarks**
-
-Keep alive until its response has been delivered.
-
-**Thread safety**
-
-It is safe to call this function from any thread.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.RequestOpenHarmonyPermission(System.String,SDL3.SDL.RequestOpenHarmonyPermissionCallback,System.IntPtr)`
 
 ### `SDL.ResetAssertionReport`
 
@@ -36926,15 +35747,22 @@ Specify metadata about your app through a set of properties.
 
 You can optionally provide metadata about your app to SDL. This is not required, but strongly encouraged.
 
-There are several locations where SDL can make use of metadata (an "About" box in the macOS menu bar, the name of the app can be shown on some audio mixers, etc). Any piece of metadata can be left out, if a specific detail doesn't make sense for the app.
+There are several locations where SDL can make use of metadata (an `"About"` box in the macOS menu bar, the name of the app can be shown on some audio mixers, etc). Any piece of metadata can be left out, if a specific detail doesn't make sense for the app.
 
 This function should be called as early as possible, before `SDL.Init`. Multiple calls to this function are allowed, but various state might not change once it has been set up with a previous call to this function.
 
-Once set, this metadata can be read using `SDL.GetAppMetadataProperty`().
+Once set, this metadata can be read using `SDL.GetAppMetadataProperty`.
 
 These are the supported properties:
 
-- `SDL.Props.AppMetadataNameString`: The human-readable name of the application, like "My Game 2: Bad Guy's Revenge!". This will show up anywhere the OS shows the name of the application separately from window titles, such as volume control applets, etc. If not provided by the app, SDL will attempt to pick a reasonable default (the app's binary's name if the platform can provide it, or "SDL Application" if all else fails). - `SDL.Props.AppMetadataVersionString`: The version of the app that is running; there are no rules on format, so "1.0.3beta2" and "April 22nd, 2024" and a git hash are all valid options. This has no default. - `SDL.Props.AppMetadataIdentifierString`: A unique string that identifies this app. This must be in reverse-domain format, like "com.example.mygame2". This string is used by desktop compositors to identify and group windows together, as well as match applications with associated desktop settings and icons. If you plan to package your application in a container such as Flatpak, the app ID should match the name of your Flatpak container as well. This has no default. - `SDL.Props.AppMetadataCreatorString`: The human-readable name of the creator/developer/maker of this app, like "MojoWorkshop, LLC" - `SDL.Props.AppMetadataCopyrightString`: The human-readable copyright notice, like "Copyright (c) 2024 MojoWorkshop, LLC" or whatnot. Keep this to one line, don't paste a copy of a whole software license in here. This has no default. - `SDL.Props.AppMetadataURLString`: A URL to the app on the web. Maybe a product page, or a storefront, or even a GitHub repository, for user's further information This has no default. - `SDL.Props.AppMetadataTypeString`: The type of application this is. Currently this string can be "game" for a video game, "mediaplayer" for a media player, or generically "application" if nothing else applies. Future versions of SDL might add new types. This defaults to "application".
+- `SDL.Props.AppMetadataNameString``: The human-readable name of the application, like `"My Game 2: Bad Guy's Revenge!"`. This will show up anywhere the OS shows the name of the application separately from window titles, such as volume control applets, etc. If not provided by the app, SDL will attempt to pick a reasonable default (the app's binary's name if the platform can provide it, or `"SDL Application"` if all else fails).
+- `SDL.Props.AppMetadataVersionString`: The version of the app that is running; there are no rules on format, so `"1.0.3beta2"` and `"April 22nd,
+2024"` and a git hash are all valid options. This has no default.
+- `SDL.Props.AppMetadataIdentifierString`: A unique string that identifies this app. This must be in reverse-domain format, like `"com.example.mygame2"`. This string is used by desktop compositors to identify and group windows together, as well as match applications with associated desktop settings and icons. If you plan to package your application in a container such as Flatpak, the app ID should match the name of your Flatpak container as well. This has no default.
+- `SDL.Props.AppMetadataCreatorString`: The human-readable name of the creator/developer/maker of this app, like `"MojoWorkshop, LLC"`
+- `SDL.Props.AppMetadataCopyrightString`: The human-readable copyright notice, like `"Copyright (c) 2024 MojoWorkshop, LLC"` or whatnot. Keep this to one line, don't paste a copy of a whole software license in here. This has no default.
+- `SDL.Props.AppMetadataURLString`: A URL to the app on the web. Maybe a product page, or a storefront, or even a GitHub repository, for user's further information This has no default.
+- `SDL.Props.AppMetadataTypeString`: The type of application this is. Currently this string can be `"game"` for a video game, `"mediaplayer"` for a media player, or generically `"application"` if nothing else applies. Future versions of SDL might add new types. This defaults to `"application"`.
 
 **Parameters**
 
@@ -36945,13 +35773,13 @@ These are the supported properties:
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 It is safe to call this function from any thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.SetAppMetadataProperty(System.String,System.String)`
 
@@ -38088,8 +36916,6 @@ extern SDL_DECLSPEC bool SDLCALL SDL_SetGamepadSensorEnabled(SDL_Gamepad *gamepa
 
 Set whether data reporting for a gamepad sensor is enabled.
 
-Sensors are disabled by default and this function is used to enable them.
-
 **Parameters**
 
 | Name | Type | Description |
@@ -38100,13 +36926,13 @@ Sensors are disabled by default and this function is used to enable them.
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 It is safe to call this function from any thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.SetGamepadSensorEnabled(System.IntPtr,SDL3.SDL.SensorType,System.Boolean)`
 
@@ -38206,7 +37032,7 @@ public static bool SetGPURenderState(IntPtr renderer, IntPtr state);
 
 **SDL declaration**
 
-extern SDL_DECLSPEC bool SDLCALL SDL_SetGPURenderState(SDL_Renderer *renderer, SDL_GPURenderState *state);
+extern SDL_DECLSPEC bool SDLCALL SDL_SetRenderGPUState(SDL_Renderer *renderer, SDL_GPURenderState *state);
 
 Set custom GPU render state.
 
@@ -38221,7 +37047,7 @@ This function sets custom GPU render state for subsequent draw calls. This allow
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
@@ -38301,108 +37127,6 @@ This function should be called on the thread that created the renderer.
 **Since:** This function is available since SDL 3.4.0
 
 **XML member id:** `M:SDL3.SDL.SetGPURenderStateFragmentUniforms(System.IntPtr,System.UInt32,System.ReadOnlySpan{System.Byte})`
-
-### `SDL.SetGPURenderStateSamplerBindings`
-
-```csharp
-public static bool SetGPURenderStateSamplerBindings(IntPtr state, int numSamplerBindings, SDL.GPUTextureSamplerBinding[] samplerBindings);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_SetGPURenderStateSamplerBindings(SDL_GPURenderState *state, int num_sampler_bindings, const SDL_GPUTextureSamplerBinding *sampler_bindings);
-
-Set sampler bindings variables in a custom GPU render state.
-
-The data is copied and will be binded using `SDL.BindGPUFragmentSamplers`() during draw call execution.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `state` | `IntPtr` | the state to modify. |
-| `numSamplerBindings` | `int` | The number of additional fragment samplers to bind. |
-| `samplerBindings` | `SDL.GPUTextureSamplerBinding[]` | Additional fragment samplers to bind. |
-
-**Returns**
-
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
-
-**Thread safety**
-
-This function should be called on the thread that created the renderer.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.SetGPURenderStateSamplerBindings(System.IntPtr,System.Int32,SDL3.SDL.GPUTextureSamplerBinding[])`
-
-### `SDL.SetGPURenderStateStorageBuffers`
-
-```csharp
-public static bool SetGPURenderStateStorageBuffers(IntPtr state, int numStorageBuffers, IntPtr[] storageBuffers);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_SetGPURenderStateStorageBuffers(SDL_GPURenderState *state, int num_storage_buffers, SDL_GPUBuffer *const *storage_buffers);
-
-Set storage buffers variables in a custom GPU render state.
-
-The data is copied and will be binded using `SDL.BindGPUFragmentStorageBuffers`() during draw call execution.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `state` | `IntPtr` | the state to modify. |
-| `numStorageBuffers` | `int` | The number of storage buffers to bind. |
-| `storageBuffers` | `IntPtr[]` | Storage buffers to bind. |
-
-**Returns**
-
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
-
-**Thread safety**
-
-This function should be called on the thread that created the renderer.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.SetGPURenderStateStorageBuffers(System.IntPtr,System.Int32,System.IntPtr[])`
-
-### `SDL.SetGPURenderStateStorageTextures`
-
-```csharp
-public static bool SetGPURenderStateStorageTextures(IntPtr state, int numStorageTextures, IntPtr[] storageTextures);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_SetGPURenderStateStorageTextures(SDL_GPURenderState *state, int num_storage_textures, SDL_GPUTexture *const *storage_textures);
-
-Set storage textures variables in a custom GPU render state.
-
-The data is copied and will be binded using `SDL.BindGPUFragmentStorageTextures`() during draw call execution.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `state` | `IntPtr` | the state to modify. |
-| `numStorageTextures` | `int` | The number of storage textures to bind. |
-| `storageTextures` | `IntPtr[]` | Storage textures to bind. |
-
-**Returns**
-
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
-
-**Thread safety**
-
-This function should be called on the thread that created the renderer.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.SetGPURenderStateStorageTextures(System.IntPtr,System.Int32,System.IntPtr[])`
 
 ### `SDL.SetGPUScissor`
 
@@ -38871,40 +37595,6 @@ It is safe to call this function from any thread.
 
 **XML member id:** `M:SDL3.SDL.SetJoystickPlayerIndex(System.IntPtr,System.Int32)`
 
-### `SDL.SetJoystickSensorEnabled`
-
-```csharp
-public static bool SetJoystickSensorEnabled(IntPtr joystick, SDL.SensorType type, bool enabled);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_SetJoystickSensorEnabled(SDL_Joystick *joystick, SDL_SensorType type, bool enabled);
-
-Set whether data reporting for a joystick sensor is enabled.
-
-Sensors are disabled by default and this function is used to enable them.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `joystick` | `IntPtr` | the joystick to update. |
-| `type` | `SDL.SensorType` | the type of sensor to enable/disable. |
-| `enabled` | `bool` | whether data reporting should be enabled. |
-
-**Returns**
-
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
-
-**Thread safety**
-
-It is safe to call this function from any thread.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.SetJoystickSensorEnabled(System.IntPtr,SDL3.SDL.SensorType,System.Boolean)`
-
 ### `SDL.SetJoystickVirtualAxis`
 
 ```csharp
@@ -39294,11 +37984,9 @@ extern SDL_DECLSPEC bool SDLCALL SDL_SetMemoryFunctions(SDL_malloc_func malloc_f
 
 Replace SDL's memory allocation functions with a custom set.
 
-It is not safe to call this function once any allocations have been made, as future calls to `SDL.Free` will use the new allocator, even if they came from an `SDL.Malloc` made with the old one!
+It is not safe to call this function once any allocations have been made, as future calls to SDL_free will use the new allocator, even if they came from an SDL_malloc made with the old one!
 
 If used, usually this needs to be the first call made into the SDL library, if not the very first thing done at program startup time.
-
-It is legal to call this with all 4 parameters set to `null`, which will restore the original memory functions without having to query them with `SDL.GetOriginalMemoryFunctions`() first.
 
 **Parameters**
 
@@ -39311,13 +37999,13 @@ It is legal to call this with all 4 parameters set to `null`, which will restore
 
 **Returns**
 
-`true` on success or `false` on failure. This only fails if there is a mix of `null` and non-`null` parameters. Failure will not set an error message (which allocates memory) so do _not_ call `SDL.GetError`() in response to a failure here.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 It is safe to call this function from any thread, but one should not replace the memory functions once any allocations are made!
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.SetMemoryFunctions(SDL3.SDL.MallocFunc,SDL3.SDL.CallocFunc,SDL3.SDL.ReallocFunc,SDL3.SDL.FreeFunc)`
 
@@ -39576,9 +38264,7 @@ public static bool SetRenderClipRect(IntPtr renderer, in SDL.Rect rect);
 
 extern SDL_DECLSPEC bool SDLCALL SDL_SetRenderClipRect(SDL_Renderer *renderer, const SDL_Rect *rect);
 
-Set the clip rectangle for rendering on the specified target.
-
-Each render target has its own clip rectangle. This function sets the cliprect for the current render target.
+Set the clip rectangle for rendering on the specified target. Each render target has its own clip rectangle. This function sets the cliprect for the current render target.
 
 **Parameters**
 
@@ -39589,13 +38275,13 @@ Each render target has its own clip rectangle. This function sets the cliprect f
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.SetRenderClipRect(System.IntPtr,SDL3.SDL.Rect@)`
 
@@ -39609,9 +38295,7 @@ public static bool SetRenderClipRect(IntPtr renderer, IntPtr rect);
 
 extern SDL_DECLSPEC bool SDLCALL SDL_SetRenderClipRect(SDL_Renderer *renderer, const SDL_Rect *rect);
 
-Set the clip rectangle for rendering on the specified target.
-
-Each render target has its own clip rectangle. This function sets the cliprect for the current render target.
+Set the clip rectangle for rendering on the specified target. Each render target has its own clip rectangle. This function sets the cliprect for the current render target.
 
 **Parameters**
 
@@ -39622,63 +38306,15 @@ Each render target has its own clip rectangle. This function sets the cliprect f
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.SetRenderClipRect(System.IntPtr,System.IntPtr)`
-
-### `SDL.SetRenderClipRectFloat`
-
-```csharp
-public static bool SetRenderClipRectFloat(IntPtr renderer, in SDL.FRect rect);
-```
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `renderer` | `IntPtr` |  |
-| `rect` | `in SDL.FRect` |  |
-
-**XML member id:** `M:SDL3.SDL.SetRenderClipRectFloat(System.IntPtr,SDL3.SDL.FRect@)`
-
-### `SDL.SetRenderClipRectFloat`
-
-```csharp
-public static bool SetRenderClipRectFloat(IntPtr renderer, IntPtr rect);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_SetRenderClipRectFloat(SDL_Renderer *renderer, const SDL_FRect *rect);
-
-Set the clip rectangle for rendering on the specified target.
-
-Each render target has its own clip rectangle. This function sets the cliprect for the current render target.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `renderer` | `IntPtr` | the rendering context. |
-| `rect` | `IntPtr` | an `SDL.FRect` structure representing the clip area, relative to the viewport, or `null` to disable clipping. |
-
-**Returns**
-
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
-
-**Thread safety**
-
-This function should only be called on the main thread.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.SetRenderClipRectFloat(System.IntPtr,System.IntPtr)`
 
 ### `SDL.SetRenderColorScale`
 
@@ -39986,24 +38622,22 @@ Drawing will clip to this area (separately from any clipping done with `SDL.SetR
 
 The area's width and height must be >= 0.
 
-Each render target has its own viewport. This function sets the viewport for the current render target.
-
 **Parameters**
 
 | Name | Type | Description |
 |---|---|---|
 | `renderer` | `IntPtr` | the rendering context. |
-| `rect` | `in SDL.Rect` | the `SDL.Rect` structure representing the drawing area, or `null` to set the viewport to the entire target. |
+| `rect` | `in SDL.Rect` | the `SDL.Rect` structure representing the drawing area. |
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.SetRenderViewport(System.IntPtr,SDL3.SDL.Rect@)`
 
@@ -40034,67 +38668,15 @@ Each render target has its own viewport. This function sets the viewport for the
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.SetRenderViewport(System.IntPtr,System.IntPtr)`
-
-### `SDL.SetRenderViewportFloat`
-
-```csharp
-public static bool SetRenderViewportFloat(IntPtr renderer, in SDL.FRect rect);
-```
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `renderer` | `IntPtr` |  |
-| `rect` | `in SDL.FRect` |  |
-
-**XML member id:** `M:SDL3.SDL.SetRenderViewportFloat(System.IntPtr,SDL3.SDL.FRect@)`
-
-### `SDL.SetRenderViewportFloat`
-
-```csharp
-public static bool SetRenderViewportFloat(IntPtr renderer, IntPtr rect);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_SetRenderViewportFloat(SDL_Renderer *renderer, const SDL_FRect *rect);
-
-Set the drawing area for rendering on the current target.
-
-Drawing will clip to this area (separately from any clipping done with `SDL.SetRenderClipRect`), and the top left of the area will become coordinate (0, 0) for future drawing commands.
-
-The area's width and height must be >= 0.
-
-Each render target has its own viewport. This function sets the viewport for the current render target.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `renderer` | `IntPtr` | the rendering context. |
-| `rect` | `IntPtr` | the `SDL.FRect` structure representing the drawing area, or `null` to set the viewport to the entire target. |
-
-**Returns**
-
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
-
-**Thread safety**
-
-This function should only be called on the main thread.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.SetRenderViewportFloat(System.IntPtr,System.IntPtr)`
 
 ### `SDL.SetRenderVSync`
 
@@ -40660,7 +39242,7 @@ public static bool SetTextureBlendMode(IntPtr texture, SDL.BlendMode blendMode);
 
 extern SDL_DECLSPEC bool SDLCALL SDL_SetTextureBlendMode(SDL_Texture *texture, SDL_BlendMode blendMode);
 
-Set the blend mode for a texture.
+Set the blend mode for a texture, used by `SDL.RenderTexture`.
 
 This blend mode is used for any drawing that involves this texture.
 
@@ -40671,17 +39253,17 @@ If the blend mode is not supported, the closest supported mode is chosen and thi
 | Name | Type | Description |
 |---|---|---|
 | `texture` | `IntPtr` | the texture to update. |
-| `blendMode` | `SDL.BlendMode` | the `SDL_BlendMode` to use for texture blending. |
+| `blendMode` | `SDL.BlendMode` | the `SDL.BlendMode` to use for texture blending. |
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.SetTextureBlendMode(System.IntPtr,SDL3.SDL.BlendMode)`
 
@@ -42312,76 +40894,6 @@ This function should only be called on the main thread.
 
 **XML member id:** `M:SDL3.SDL.ShowMessageBox(SDL3.SDL.MessageBoxData@,System.Int32@)`
 
-### `SDL.ShowNotification`
-
-```csharp
-public static uint ShowNotification(string title, string message, IntPtr image, SDL.NotificationAction[] actions, int numActions);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC SDL_NotificationID SDLCALL SDL_ShowNotification(const char *title, const char *message, SDL_Surface *image, SDL_NotificationAction *actions, int num_actions);
-
-Show a system notification with normal priority.
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `title` | `string` | UTF-8 title text, required. |
-| `message` | `string` | UTF-8 message text, may be `null`. |
-| `image` | `IntPtr` | The image associated with this notification, may be `null`. |
-| `actions` | `SDL.NotificationAction[]` | An array of actions to attach to the notification, may be `null`. |
-| `numActions` | `int` | The number of actions in the actions array. |
-
-**Returns**
-
-A non-zero `SDL_NotificationID` on success or 0 on failure; call `SDL.GetError`() for more information.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.ShowNotification(System.String,System.String,System.IntPtr,SDL3.SDL.NotificationAction[],System.Int32)`
-
-### `SDL.ShowNotificationWithProperties`
-
-```csharp
-public static uint ShowNotificationWithProperties(uint props);
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC SDL_NotificationID SDLCALL SDL_ShowNotificationWithProperties(SDL_PropertiesID props);
-
-Show a system notification.
-
-System notifications are small, asynchronous popup windows that notify the user of some information. How they are displayed is system dependent.
-
-These are the supported properties:
-
-- `SDL.Props.NotificationTitleString`: the title of the notification, in UTF-8 encoding. This property is required. - `SDL.Props.NotificationActionsPointer`: An array of pointers to `SDL.NotificationAction` structs that will add actions to the notification, usually in the form of buttons or menu items. Note that systems may have a limit on the maximum number of actions that a notification can have. - `SDL_PROP_NOTIFICATIONS_ACTION_COUNT_NUMBER`: the number of actions in the array of actions, if it exists. - `SDL.Props.NotificationImagePointer`: a pointer to an `SDL.Surface` containing an image that will be attached to the notification. In most cases, the image is displayed in the form of a large icon or thumbnail alongside the message body. Notifications on Apple platforms can be expanded to show a larger format image. - `SDL.Props.NotificationMessageString`: the message body of the notification, in UTF-8 encoding. - `SDL.Props.NotificationPriorityNumber`: an `SDL.NotificationPriority` value representing the notification priority. - `SDL.Props.NotificationReplacesNumber`: the `SDL_NotificationID` of a previously shown notification that this notification should replace. - `SDL.Props.NotificationSoundString`: sets a sound to play when the notification is shown. This can have the value "default", to play the system default notification sound, "silent", to play no sound, or contain the path to a file with a custom sound. The paths and formats that can be used for custom sounds are system-specific, and can have some restrictions, depending on the platform: - Apple platforms require that the sound file is contained within the app bundle. Supported formats are: Linear PCM, MA4 (IMA/ADPCM), uLaw, or aLaw, in an .aiff, .wav, or .caf file. - Windows can only play custom notification sounds when the app is packaged inside an MSIX installer. Playback from arbitrary file paths is not supported. Supported formats are: .aac, .flac, .m4a, .mp3, .wav, and .wma. - Unix platforms can generally load sounds from any arbitrary path, as long as the read permissions are correct. Supported formats are: ogg/opus, ogg/vorbis, and wav/pcm. If this property is not set, the system default sound will be used. - `SDL.Props.NotificationTransientBoolean`: `true` if the notification should not persist in the system notification center after initially being shown.
-
-Not all properties are supported by all platforms.
-
-Notifications are available on: - Windows 10 or higher - macOS 10.14 or higher - iOS 11 or higher - *nix platforms that support the org.freedesktop.Notifications, or org.freedesktop.portal.Notification interfaces
-
-**Parameters**
-
-| Name | Type | Description |
-|---|---|---|
-| `props` | `uint` | the properties to be used when creating this notification. |
-
-**Returns**
-
-A non-zero `SDL_NotificationID` on success or 0 on failure; call `SDL.GetError`() for more information.
-
-**Remarks**
-
-`SDL_NotificationPriority`
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.ShowNotificationWithProperties(System.UInt32)`
-
 ### `SDL.ShowOpenFileDialog`
 
 ```csharp
@@ -42393,6 +40905,8 @@ public static void ShowOpenFileDialog(SDL.DialogFileCallback callback, IntPtr us
 extern SDL_DECLSPEC void SDLCALL SDL_ShowOpenFileDialog(SDL_DialogFileCallback callback, void *userdata, SDL_Window *window, const SDL_DialogFileFilter *filters, int nfilters, const char *default_location, bool allow_many);
 
 Displays a dialog that lets the user select a file on their filesystem.
+
+This function should only be invoked from the main thread.
 
 This is an asynchronous function; it will return immediately, and the result will be passed to the callback.
 
@@ -42416,15 +40930,11 @@ On Linux, dialogs may require XDG Portals, which requires DBus, which requires a
 | `defaultLocation` | `string` | the default folder or file to start the dialog at, may be `null`. Not all platforms support this option. |
 | `allowMany` | `bool` | if non-zero, the user will be allowed to select multiple entries. Not all platforms support this option. |
 
-**Remarks**
-
-`SDL_DialogFileCallback`
-
 **Thread safety**
 
 This function should be called only from the main thread. The callback may be invoked from the same thread or from a different one, depending on the OS's constraints.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.ShowOpenFileDialog(SDL3.SDL.DialogFileCallback,System.IntPtr,System.IntPtr,SDL3.SDL.DialogFileFilter[],System.Int32,System.String,System.Boolean)`
 
@@ -42781,7 +41291,7 @@ extern SDL_DECLSPEC bool SDLCALL SDL_StartTextInputWithProperties(SDL_Window *wi
 
 Start accepting Unicode text input events in a window, with properties describing the input.
 
-This function will enable text input (`SDL.EventType.TextInput` and `SDL.EventType.TextEditing` events) in the specified window. Please use this function paired with `SDL.StopTextInput`().
+This function will enable text input (`SDL.EventType.TextInput` and `SDL.EventType.TextEditing` events) in the specified window. Please use this function paired with `SDL.StopTextInput`.
 
 Text input events are not received by default.
 
@@ -42789,15 +41299,17 @@ On some platforms using this function shows the screen keyboard and/or activates
 
 These are the supported properties:
 
-- `SDL.Props.TextInputTypeNumber` - an `SDL.TextInputType` value that describes text being input, defaults to `SDL.TextInputType.Text`. - `SDL.Props.TextInputCapitalizationNumber` - an `SDL.Capitalization` value that describes how text should be capitalized, defaults to `SDL.Capitalization.Sentences` for normal text entry, `SDL.Capitalization.Words` for `SDL.TextInputType.TextName`, and `SDL.Capitalization.None` for e-mail addresses, usernames, and passwords. - `SDL.Props.TextInputAutoCorrectBoolean` - `true` to enable auto completion and auto correction, defaults to `true`. - `SDL.Props.TextInputMultilineBoolean` - `true` if multiple lines of text are allowed. This defaults to `true` if `SDL.Hints.ReturnKeyHidesIME` is "0" or is not set, and defaults to `false` if `SDL.Hints.ReturnKeyHidesIME` is "1". - `SDL.Props.TextInputTitleString` - a title for the top of the on-screen keyboard window, if it has one. - `SDL.Props.TextInputPlaceholderString` - the placeholder shown before the user starts typing, when the field is empty. - `SDL.Props.TextInputDefaultTextString` - text to prefill the text field with. - `SDL.Props.TextInputMaxLengthNumber` - maximum length for the text field, in characters (not bytes).
-
+- `SDL.Props.TextInputTypeNumber` - an `SDL.TextInputType` value that describes text being input, defaults to `SDL.TextInputType.Text`.
+- `SDL.Props.TextInputCapitalizationNumber` - an `SDL.Capitalization` value that describes how text should be capitalized, defaults to `SDL.Capitalization.Sentences` for normal text entry, `SDL.Capitalization.Words` for `SDL.TextInputType.TextName`, and `SDL.Capitalization.None` for e-mail addresses, usernames, and passwords.
+- `SDL.Props.TextInputAutoCorrectBoolean` - `true` to enable auto completion and auto correction, defaults to `true`.
+- `SDL.Props.TextInputMultilineBoolean` - `true` if multiple lines of text are allowed. This defaults to `true` if `SDL.Hints.ReturnKeyHidesIME` is "0" or is not set, and defaults to `false` if `SDL.Hints.ReturnKeyHidesIME` is "1".
+- `SDL.Props.TextInputTitleString` - a title for the top of the on-screen keyboard window, if it has one.
+- `SDL.Props.TextInputPlaceholderString` - the placeholder shown before the user starts typing, when the field is empty.
+- `SDL.Props.TextInputDefaultTextString` - text to prefill the text field with.
+- `SDL.Props.TextInputMaxLengthNumber` - maximum length for the text field, in characters (not bytes).
 On Android you can directly specify the input type:
 
 - `SDL.Props.TextInputAndroidInputTypeNumber` - the text input type to use, overriding other properties. This is documented at https://developer.android.com/reference/android/text/InputType
-
-On HarmonyOS/OpenHarmony you can directly specify the input type:
-
-- `SDL.Props.TextInputOpenHarmonyInputTypeNumber` - the text input type to use, overriding other properties. This is documented at https://developer.android.com/reference/android/text/InputType
 
 **Parameters**
 
@@ -42808,13 +41320,13 @@ On HarmonyOS/OpenHarmony you can directly specify the input type:
 
 **Returns**
 
-`true` on success or `false` on failure; call `SDL.GetError`() for more information.
+`true` on success or `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.StartTextInputWithProperties(System.IntPtr,System.UInt32)`
 
@@ -43578,32 +42090,6 @@ It is safe to call this function from any thread.
 
 **XML member id:** `M:SDL3.SDL.TimeToWindows(System.Int64,System.UInt32@,System.UInt32@)`
 
-### `SDL.TryLockJoysticks`
-
-```csharp
-public static bool TryLockJoysticks();
-```
-
-**SDL declaration**
-
-extern SDL_DECLSPEC bool SDLCALL SDL_TryLockJoysticks(void) SDL_TRY_ACQUIRE(true, SDL_event_lock);
-
-Locking for atomic access to the joystick API.
-
-The SDL joystick functions are thread-safe, however you can lock the joysticks while processing to guarantee that the joystick list won't change and joystick and gamepad events will not be delivered.
-
-**Returns**
-
-`true` if the joysticks were successfully locked, `false` otherwise.
-
-**Thread safety**
-
-It is safe to call this function from any thread.
-
-**Since:** This function is available since SDL 3.6.0.
-
-**XML member id:** `M:SDL3.SDL.TryLockJoysticks`
-
 ### `SDL.TryLockMutex`
 
 ```csharp
@@ -44274,7 +42760,7 @@ This is called automatically by the event loop if any joystick events are enable
 
 It is safe to call this function from any thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.UpdateJoysticks`
 
@@ -45431,7 +43917,7 @@ Wait until the specified timeout (in milliseconds) for the next available event.
 
 If `event` is not `null`, the next event is removed from the queue and stored in the `SDL.Event` structure pointed to by `event`.
 
-As this function may implicitly call `SDL.PumpEvents`(), you can only call this function in the thread that initialized the video subsystem.
+As this function may implicitly call `SDL.PumpEvents`, you can only call this function in the thread that initialized the video subsystem.
 
 The timeout is not guaranteed, the actual wait time could be longer due to system scheduling.
 
@@ -45440,7 +43926,7 @@ The timeout is not guaranteed, the actual wait time could be longer due to syste
 | Name | Type | Description |
 |---|---|---|
 | `event` | `out SDL.Event` | the `SDL.Event` structure to be filled in with the next event from the queue, or `null`. |
-| `timeoutMs` | `int` | the maximum number of milliseconds to wait for the next available event, or -1 to wait indefinitely. |
+| `timeoutMs` | `int` | the maximum number of milliseconds to wait for the next available event, or `-1` to wait indefinitely. |
 
 **Returns**
 
@@ -45450,7 +43936,7 @@ The timeout is not guaranteed, the actual wait time could be longer due to syste
 
 This function should only be called on the main thread.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.WaitEventTimeout(SDL3.SDL.Event@,System.Int32)`
 
@@ -45563,7 +44049,7 @@ public static bool WaitForGPUSwapchain(IntPtr device, IntPtr window);
 
 **SDL declaration**
 
-extern SDL_DECLSPEC bool SDLCALL SDL_WaitForGPUSwapchain( SDL_GPUDevice *device, SDL_Window *window);
+extern SDL_DECLSPEC bool SDLCALL SDL_WaitForGPUSwapchain(SDL_GPUDevice *device, SDL_Window *window);
 
 Blocks the thread until all presenting command buffers are finished executing.
 
@@ -45576,13 +44062,13 @@ Blocks the thread until all presenting command buffers are finished executing.
 
 **Returns**
 
-`true` on success, `false` on failure; call `SDL.GetError`() for more information.
+`true` on success, `false` on failure; call `SDL.GetError` for more information.
 
 **Thread safety**
 
 This function should only be called from the thread that created the window.
 
-**Since:** This function is available since SDL 3.2.0.
+**Since:** This function is available since SDL 3.2.0
 
 **XML member id:** `M:SDL3.SDL.WaitForGPUSwapchain(System.IntPtr,System.IntPtr)`
 
