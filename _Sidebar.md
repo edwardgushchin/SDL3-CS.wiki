@@ -1,4 +1,4 @@
-<!-- sdl3-cs-wiki managed-version="3.4.18.1" source-commit="96675af9d3c5b080ed47638d3879f2f0ce7c2c38" generated-at="2026-10-21T13:42:10Z" -->
+<!-- sdl3-cs-wiki managed-version="3.4.20.0" source-commit="f439bbaee9dd1a1ca7546b3c5453c88bad9c376c" generated-at="2026-11-06T15:35:46Z" -->
 
 * [SDL3-CS Wiki](SDL3‐CS-Wiki)
 * [API Reference](API-Reference)

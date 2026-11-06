@@ -1,4 +1,4 @@
-<!-- sdl3-cs-wiki managed-version="3.4.18.1" source-commit="96675af9d3c5b080ed47638d3879f2f0ce7c2c38" generated-at="2026-10-21T13:42:10Z" -->
+<!-- sdl3-cs-wiki managed-version="3.4.20.0" source-commit="f439bbaee9dd1a1ca7546b3c5453c88bad9c376c" generated-at="2026-11-06T15:35:46Z" -->
 
 # SDL core API
 
@@ -1047,6 +1047,8 @@ public static uint AudioFrameSize(SDL.AudioSpec x);
 Calculate the size of each audio frame (in bytes) from an `SDL.AudioSpec`.
 
 This reports on the size of an audio sample frame: stereo Sint16 data (2 channels of 2 bytes each) would be 4 bytes per frame, for example.
+
+This casts the value to unsigned int to avoid implicit sign conversion.
 
 **Parameters**
 
@@ -15948,6 +15950,8 @@ This function gives you the current state after all events have been processed, 
 
 Note: This function doesn't take into account whether shift has been pressed or not.
 
+Note that this function is "thread safe," in that calling it from two threads at once will return the same array and that it won't be reallocated or free'd without warning, as more events arrive, the contents of this array may change without warning or any sort of thread synchronization. For apps that need precision, it is better to use the key events in the SDL event queue.
+
 **Parameters**
 
 | Name | Type | Description |
@@ -26129,7 +26133,9 @@ Each SDL_AudioStream has an internal mutex it uses to protect its data structure
 
 One does not need to lock a stream to use in it most cases, as the stream manages this lock internally. However, this lock is held during callbacks, which may run from arbitrary threads at any time, so if an app needs to protect shared data during those callbacks, locking the stream guarantees that the callback is not running while the lock is held.
 
-As this is just a wrapper over SDL_LockMutex for an internal lock; it has all the same attributes (recursive locks are allowed, etc).
+As this is just a wrapper over `SDL.LockMutex` for an internal lock; it has all the same attributes (recursive locks are allowed, etc).
+
+Note that when the stream's callback runs, SDL is holding both an internal mutex for the audio device and the stream's lock, in that order. Which is to say: while this function can protect arbitrary data, calling into some SDL audio functions while holding this lock may cause a deadlock--the app holds this lock, and then calls into something that wants to obtain the device lock, in the opposite order that SDL's audio thread obtained them. Therefore, best practice is to use this function to protect simple app data against the audio callback, and be careful about what SDL functions one calls while locked outside of the callback.
 
 **Parameters**
 
